@@ -1,0 +1,4 @@
+[submodule "infrastructure/k8s-cluster"]
+	path = infrastructure/k8s-cluster
+	url = https://github.com/OdalizRoldan/microservices-demo-thesis.git
+	branch = research/thesis

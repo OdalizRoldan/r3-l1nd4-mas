@@ -1,0 +1,15 @@
+# Python
+  venv/
+  __pycache__/
+  *.pyc
+  *.pyo
+  .env
+
+  # Experiments output
+  experiments/*.log
+  experiments/*.csv
+  experiments/*.json
+
+  # OS
+  .DS_Store
+  Thumbs.db
