@@ -266,9 +266,11 @@ def execute_on_memgraph(cypher: str):
 
     driver = GraphDatabase.driver("bolt://localhost:7687", auth=("", ""))
     with driver.session() as session:
-        for stmt in cypher.split(";"):
-            stmt = stmt.strip()
-            if stmt and not stmt.startswith("//"):
+        for statement in cypher.split(";"):
+            clean_lines = [l for l in statement.split("\n")
+                           if not l.strip().startswith("//")]
+            stmt = "\n".join(clean_lines).strip()
+            if stmt:
                 session.run(stmt)
                 print(f"  OK: {stmt[:80]}...")
     driver.close()
