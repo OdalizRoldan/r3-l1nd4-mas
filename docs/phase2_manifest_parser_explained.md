@@ -316,5 +316,32 @@ Las aristas ahora llevan suficiente contexto para que el agente pueda responder 
 
 ---
 
+---
+
+## 11. Historial de correcciones
+
+| Versión | Corrección | Impacto |
+|---|---|---|
+| v1 | Versión inicial | `USES_DB` de CartService→Redis nunca se creaba porque `CartService_db` no existía en el grafo (bug heredado del Paso 1) |
+| v1 | Bug heredado de `execute_on_memgraph`: mismo problema de comentarios que en Phase 1 | Statements precedidos por líneas `//` eran silenciosamente descartados |
+| v2 | Corrección del filtro de comentarios en `execute_on_memgraph` | Todos los statements ejecutan correctamente; ambas `USES_DB` se crean |
+| v2 | CartService_db creado correctamente al re-ejecutar Phase 1 corregido | La `USES_DB` CartService→Redis ahora existe en el grafo |
+
+### Estado final verificado del grafo (Paso 1 + Paso 2 correctos)
+
+| Tipo de elemento | Cantidad |
+|---|---|
+| Nodos de servicio (9 proto + Frontend) | 10 |
+| Nodos RpcMethod | 9 |
+| Nodos Database | 3 |
+| **Total nodos** | **22** |
+| Relaciones CALLS | 20 |
+| Relaciones EXPOSES | 9 |
+| Relaciones OWNS_DB | 3 |
+| Relaciones USES_DB | 2 |
+| **Total relaciones** | **34** |
+
+---
+
 *Documentación de tesis — Phase 1, Step 2.*
 *Autor: Claude (Huston) + Odaliz Roldán, 2026.*
