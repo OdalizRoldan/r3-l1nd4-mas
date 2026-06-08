@@ -28,7 +28,7 @@ import yaml  # pip install pyyaml
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
-REPO_ROOT      = Path(__file__).parent.parent
+REPO_ROOT      = Path(__file__).parent.parent.parent
 MANIFESTS_DIR  = REPO_ROOT / "infrastructure" / "k8s-cluster" / "kubernetes-manifests"
 
 # ---------------------------------------------------------------------------
@@ -341,7 +341,7 @@ def main():
 
     # ── Cypher ──────────────────────────────────────────────────────────────
     cypher = generate_enrichment_cypher(deps)
-    out_file = Path(__file__).parent.parent / "knowledge_graph" / "phase2_k8s_enrichment.cypher"
+    out_file = Path(__file__).parent.parent.parent / "knowledge_graph" / "phase2_k8s_enrichment.cypher"
     out_file.write_text(cypher, encoding="utf-8")
     print(f"\nCypher saved to: {out_file}")
 

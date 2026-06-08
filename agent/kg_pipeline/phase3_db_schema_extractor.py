@@ -44,7 +44,7 @@ from typing import Any
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
-REPO_ROOT         = Path(__file__).parent.parent
+REPO_ROOT         = Path(__file__).parent.parent.parent
 PRODUCTS_JSON     = REPO_ROOT / "infrastructure" / "k8s-cluster" / \
                     "src" / "productcatalogservice" / "products.json"
 REDIS_STORE_CS    = REPO_ROOT / "infrastructure" / "k8s-cluster" / \

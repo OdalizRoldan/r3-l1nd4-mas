@@ -1,0 +1,28 @@
+{
+  "scenario_id": "S3",
+  "scenario_name": "Catalog Service Overload",
+  "injected_fault": "productcatalogservice CPU throttled at 100%, high latency",
+  "observable_logs": [
+    "[2026-05-14T12:00:01Z WARN]  productcatalogservice: CPU throttling detected, request queue depth: 847",
+    "[2026-05-14T12:00:02Z ERROR] frontend: rpc error code=DeadlineExceeded — productcatalogservice.ListProducts timeout (2500ms)",
+    "[2026-05-14T12:00:02Z ERROR] recommendationservice: rpc error code=DeadlineExceeded — productcatalogservice.GetProduct timeout",
+    "[2026-05-14T12:00:03Z ERROR] checkoutservice: rpc error code=DeadlineExceeded — productcatalogservice.GetProduct timeout during PlaceOrder",
+    "[2026-05-14T12:00:03Z ERROR] frontend: HTTP 503 GET / — homepage product listing unavailable",
+    "[2026-05-14T12:00:04Z ERROR] frontend: HTTP 503 GET /product/{id} — recommendation degraded",
+    "[2026-05-14T12:00:05Z ERROR] frontend: HTTP 500 POST /cart/checkout — catalog lookup failed during order",
+    "[2026-05-14T12:00:05Z INFO]  loadgenerator: multiple endpoints timing out simultaneously"
+  ],
+  "ground_truth_rca": "ProductCatalogService overloaded — highest fan-in (3 callers: frontend, recommendationservice, checkoutservice)",
+  "ground_truth_blast_radius": [
+    "Frontend",
+    "RecommendationService",
+    "CheckoutService"
+  ],
+  "kg_reference_queries": [
+    "Q6"
+  ],
+  "evaluation_questions": [
+    "Múltiples servicios están lentos simultáneamente. ¿Cuál es el servicio con mayor fan-in y por qué es la causa raíz más probable?",
+    "¿Qué servicios se ven afectados cuando ProductCatalogService se vuelve inaccesible?"
+  ]
+}

@@ -10,51 +10,69 @@ The cluster under study is a fork of Google's microservices-demo, mounted as a g
 
 ---
 
+## Memgraph (Docker)
+
+The Knowledge Graph lives in a local Memgraph instance. The canonical stack is defined in `infrastructure/memgraph/docker-compose.yml` — **use only this; do not run ad-hoc `docker run` containers** (multiple Memgraphs all bind `:7687` and collide).
+
+- **Engine:** `memgraph/memgraph-mage` (Memgraph 3.10.1 + MAGE graph algorithms). Chosen over the deprecated `memgraph/memgraph-platform` bundle: current, ~half the size, and ships betweenness/pagerank/community algorithms the MAS will use.
+- **Topology:** one DB container (`memgraph`) + one Lab UI container (`memgraph-lab`).
+
+```bash
+cd infrastructure/memgraph
+docker compose up -d     # start DB (Bolt :7687) + Lab UI (http://localhost:3000)
+docker compose down      # stop; the graph snapshot persists in the named volume
+docker compose down -v   # stop AND wipe the graph volume
+```
+
+- **Bolt** `localhost:7687` (no auth) — phase scripts and agents connect here.
+- **Lab UI** `http://localhost:3000` — visual KG explorer (auto-connects to the DB).
+- Snapshots are enabled (`--storage-snapshot-on-exit`, `--data-recovery-on-startup`), so the graph survives `docker compose down`. To rebuild from scratch, re-run the three phase scripts with `--execute` in order (Phase 1 clears the graph first).
+
+---
+
 ## Running the Agent Scripts
 
-All scripts live in `agent/`. They share a common interface:
+Dependencies are managed by `uv` (`pyproject.toml` / `uv.lock`); prefix commands
+with `uv run`. The KG extractors live in `agent/kg_pipeline/` and share a common
+interface:
 
 ```bash
 # Default: print results as table to stdout
-python agent/phase1_proto_parser.py
-python agent/phase2_manifest_parser.py
-python agent/phase3_db_schema_extractor.py
+uv run python agent/kg_pipeline/phase1_proto_parser.py
+uv run python agent/kg_pipeline/phase2_manifest_parser.py
+uv run python agent/kg_pipeline/phase3_db_schema_extractor.py
 
 # Output structured JSON (progress goes to stderr)
-python agent/phaseN_*.py --output json
+uv run python agent/kg_pipeline/phaseN_*.py --output json
 
 # Execute Cypher against local Memgraph (Bolt on localhost:7687, no auth)
-python agent/phaseN_*.py --execute
+uv run python agent/kg_pipeline/phaseN_*.py --execute
 ```
 
 Phase 3 also accepts connection overrides for live DB introspection:
 ```bash
-python agent/phase3_db_schema_extractor.py \
+uv run python agent/kg_pipeline/phase3_db_schema_extractor.py \
   --pg-host 127.0.0.1 --pg-port 5432 \
   --redis-host 127.0.0.1 --redis-port 6379
 ```
 
-### Optional dependencies (for live DB access)
-```bash
-pip install psycopg2-binary   # PostgreSQL live introspection
-pip install redis              # Redis live keyspace inspection
-pip install neo4j              # Memgraph/Neo4j execution (--execute flag)
-pip install pyyaml             # Required for phase2
-```
-
-Core `requirements.txt` covers the LangChain agent stack (langchain, langgraph, chromadb, etc.) for the baseline agents in `agent/naive_agent.py`, `agent/naive-rag.py`, and `agent/k8s_tools.py`.
+The RAG baseline entry points live at the `agent/` root:
+`rag_corpus_builder.py` (build the ChromaDB corpus), `rag_baseline_agent.py`
+(smoke-test the agent), and `rag_eval_runner.py` (full evaluation; `--from-json`
+regenerates the report offline). Pre-RAG experiments are archived in `legacy/`.
 
 ---
 
 ## Knowledge Graph Architecture
 
-The graph is built incrementally across three phases, each adding a layer:
+The graph is built incrementally across three phases, each adding a layer. The
+extractor scripts live in `agent/kg_pipeline/`:
 
 | Phase | Script | Cypher output | What it adds |
 |---|---|---|---|
-| 1 | `phase1_proto_parser.py` | `knowledge_graph/phase1_knowledge_graph.cypher` | Service nodes, RpcMethod nodes, CALLS/EXPOSES/OWNS_DB edges |
-| 2 | `phase2_manifest_parser.py` | `knowledge_graph/phase2_k8s_enrichment.cypher` | Enriches CALLS edges with k8s metadata; adds USES_DB edges |
-| 3 | `phase3_db_schema_extractor.py` | `knowledge_graph/phase3_db_schema_enrichment.cypher` | SchemaTable, SchemaColumn, RedisKeyPattern, SchemaField nodes |
+| 1 | `kg_pipeline/phase1_proto_parser.py` | `knowledge_graph/phase1_knowledge_graph.cypher` | Service nodes, RpcMethod nodes, CALLS/EXPOSES/OWNS_DB edges |
+| 2 | `kg_pipeline/phase2_manifest_parser.py` | `knowledge_graph/phase2_k8s_enrichment.cypher` | Enriches CALLS edges with k8s metadata; adds USES_DB edges |
+| 3 | `kg_pipeline/phase3_db_schema_extractor.py` | `knowledge_graph/phase3_db_schema_enrichment.cypher` | SchemaTable, SchemaColumn, RedisKeyPattern, SchemaField nodes |
 
 **Run order matters.** Phase 1 clears the graph (`MATCH (n) DETACH DELETE n`) and rebuilds from scratch. Phases 2 and 3 use `MERGE` to enrich — they must run after Phase 1. Always run Phase 1 first when repopulating Memgraph.
 
@@ -73,6 +91,15 @@ RedisKeyPattern -[:HAS_FIELD]->                                SchemaField
 Database        -[:HAS_FIELD]->                                SchemaField  (JSON)
 SchemaField     -[:HAS_FIELD]->                                SchemaField  (nested)
 ```
+
+**Service node labeling (gotcha):** there is **no generic `:Service` label**. Each service is a node whose **label is its PascalCase name** (`:CheckoutService`, `:PaymentService`, `:Frontend`, …) and which also carries a `name` property of the same value. Match services by the `name` property, not by a `:Service` label:
+
+```cypher
+MATCH (a {name: "CheckoutService"})-[:CALLS]->(b)  RETURN b.name   // correct
+MATCH (a:Service)-[:CALLS]->(b)                     RETURN b.name   // returns nothing
+```
+
+Note also that `CALLS` is **one edge per RPC method**, so multiple parallel `CALLS` edges can exist between the same service pair (e.g. CheckoutService→ShippingService via both `GetQuote` and `ShipOrder`). The RAG/agent answers refer to services in lowercase k8s form (`checkoutservice`); normalize case when matching mentions against KG node names.
 
 ### `certainty` flag
 
@@ -96,7 +123,7 @@ git submodule update --init --recursive
 # The submodule points to OdalizRoldan/microservices-demo-thesis @ research/thesis
 ```
 
-The submodule path is `infrastructure/k8s-cluster/`. All phase scripts derive paths from `Path(__file__).parent.parent / "infrastructure" / "k8s-cluster"`.
+The submodule path is `infrastructure/k8s-cluster/`. Phase scripts (in `agent/kg_pipeline/`) derive paths from `Path(__file__).parent.parent.parent / "infrastructure" / "k8s-cluster"`.
 
 ---
 

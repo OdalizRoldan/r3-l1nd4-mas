@@ -23,7 +23,7 @@ from dataclasses import dataclass, field
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
-REPO_ROOT = Path(__file__).parent.parent / "infrastructure" / "k8s-cluster"
+REPO_ROOT = Path(__file__).parent.parent.parent / "infrastructure" / "k8s-cluster"
 PROTO_FILE = REPO_ROOT / "protos" / "demo.proto"
 SRC_DIR    = REPO_ROOT / "src"
 
@@ -315,7 +315,7 @@ def main():
         print("="*60)
 
         # Save to file
-        out_file = Path(__file__).parent.parent / "knowledge_graph" / "phase1_knowledge_graph.cypher"
+        out_file = Path(__file__).parent.parent.parent / "knowledge_graph" / "phase1_knowledge_graph.cypher"
         out_file.write_text(cypher, encoding="utf-8")
         print(f"\nCypher saved to: {out_file}")
 

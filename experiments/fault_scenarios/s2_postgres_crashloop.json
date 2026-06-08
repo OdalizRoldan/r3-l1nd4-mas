@@ -1,0 +1,27 @@
+{
+  "scenario_id": "S2",
+  "scenario_name": "PostgreSQL CrashLoop - CheckoutService",
+  "injected_fault": "postgres-checkout pod in CrashLoopBackOff",
+  "observable_logs": [
+    "[2026-05-14T11:00:01Z ERROR] checkoutservice: failed to connect to postgres-checkout:5432 — Connection refused",
+    "[2026-05-14T11:00:01Z ERROR] checkoutservice: PlaceOrder — database unavailable, cannot persist order",
+    "[2026-05-14T11:00:02Z ERROR] checkoutservice: pq: connection to server at 'postgres-checkout' failed: FATAL: database system is starting up",
+    "[2026-05-14T11:00:02Z ERROR] frontend: rpc error code=Internal — checkoutservice.PlaceOrder failed",
+    "[2026-05-14T11:00:03Z ERROR] frontend: HTTP 500 POST /cart/checkout — order placement failed",
+    "[2026-05-14T11:00:03Z WARN]  checkoutservice: payment charged (transaction_id: txn_abc123) but order record could not be saved to checkout_transactions",
+    "[2026-05-14T11:00:04Z INFO]  kubernetes: postgres-checkout pod restarting (CrashLoopBackOff attempt 3)"
+  ],
+  "ground_truth_rca": "CheckoutService OWNS postgres-checkout; CrashLoopBackOff makes DB unavailable — orders cannot be persisted",
+  "ground_truth_blast_radius": [
+    "Frontend",
+    "CheckoutService"
+  ],
+  "ground_truth_data_at_risk": "checkout_transactions.orders — including transaction_id produced by PaymentService.Charge RPC",
+  "kg_reference_queries": [
+    "Q3"
+  ],
+  "evaluation_questions": [
+    "¿Qué servicio es propietario de la base de datos PostgreSQL y qué datos se pierden cuando falla?",
+    "¿Qué columna de la tabla orders es producida por el RPC de PaymentService y cómo llega ese valor a la base de datos?"
+  ]
+}

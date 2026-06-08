@@ -1,0 +1,49 @@
+# Memgraph Knowledge Graph stack for the TFG.
+# ---------------------------------------------------------------------------
+# Engine: Memgraph 3.10.1 with the MAGE graph-algorithms build
+#         (image memgraph/memgraph-mage:latest, pulled 2026-06-01).
+#         MAGE ships betweenness/pagerank/community algorithms used by the MAS.
+# Topology: ONE database container (memgraph) + ONE web UI container (lab).
+#   - Bolt  :7687  -> phase scripts and agents connect here (neo4j driver, no auth)
+#   - 7444         -> log/monitoring stream consumed by Lab
+#   - Lab   :3000  -> http://localhost:3000 (visual KG explorer)
+#
+# Usage (from this folder):
+#   docker compose up -d        # start DB + Lab
+#   docker compose down         # stop (snapshot persists in the volume)
+#   docker compose down -v      # stop AND wipe the graph volume
+#
+# NOTE: snapshots are enabled so the graph survives a restart. The canonical
+# way to repopulate from scratch is still: run the 3 phase scripts with
+# --execute in order (Phase 1 clears the graph first).
+# ---------------------------------------------------------------------------
+
+services:
+  memgraph:
+    image: memgraph/memgraph-mage:latest
+    container_name: memgraph
+    ports:
+      - "7687:7687"   # Bolt protocol (drivers)
+      - "7444:7444"   # monitoring / log stream
+    command:
+      - "--storage-snapshot-on-exit=true"
+      - "--storage-snapshot-interval-sec=300"
+      - "--data-recovery-on-startup=true"
+    volumes:
+      - memgraph_data:/var/lib/memgraph
+    restart: unless-stopped
+
+  lab:
+    image: memgraph/lab:latest
+    container_name: memgraph-lab
+    ports:
+      - "3000:3000"   # Memgraph Lab web UI
+    depends_on:
+      - memgraph
+    environment:
+      - QUICK_CONNECT_MG_HOST=memgraph
+      - QUICK_CONNECT_MG_PORT=7687
+    restart: unless-stopped
+
+volumes:
+  memgraph_data:
