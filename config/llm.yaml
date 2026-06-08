@@ -1,0 +1,47 @@
+llm:
+  # Proveedor activo. Uno de:
+  #   "anthropic", "deepseek", "openai", "gemini", "groq", "ollama"
+  #
+  # Regla de fairness #2 de la Fase 2: el baseline RAG y el sistema KG-MAS
+  # propuesto deben usar EL MISMO modelo. Por eso el baseline corre sobre
+  # Claude Sonnet 4.6. No cambies esto sin justificarlo en la tesis.
+  provider: anthropic
+
+  # Opciones comunes (aplican a todos los proveedores salvo override en el bloque)
+  temperature: 0.0
+  max_tokens: 1024
+
+  # Anthropic — Claude Sonnet 4.6 (modelo del baseline y del sistema propuesto)
+  anthropic:
+    api_key_env: ANTHROPIC_API_KEY
+    model: claude-sonnet-4-6
+
+  # DeepSeek (endpoint compatible con OpenAI) — se mantiene para comparación
+  #   - deepseek-chat     (V3, generalista)
+  #   - deepseek-reasoner (R1, razonamiento CoT — más lento/caro)
+  deepseek:
+    api_key_env: DEEPSEEK_API_KEY
+    base_url: https://api.deepseek.com
+    model: deepseek-chat
+
+  # OpenAI
+  openai:
+    api_key_env: OPENAI_API_KEY
+    base_url: https://api.openai.com/v1
+    model: gpt-4o-mini
+
+  # Google Gemini (https://aistudio.google.com/apikey)
+  gemini:
+    api_key_env: GOOGLE_API_KEY
+    model: gemini-2.0-flash
+
+  # Groq (https://console.groq.com)
+  groq:
+    api_key_env: GROQ_API_KEY
+    model: llama-3.3-70b-versatile
+
+  # Ollama local (no requiere API key)
+  ollama:
+    host: http://localhost:11434
+    model: qwen3:4b
+    num_predict: 1024

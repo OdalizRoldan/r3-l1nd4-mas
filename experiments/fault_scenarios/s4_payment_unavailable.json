@@ -1,0 +1,30 @@
+{
+  "scenario_id": "S4",
+  "scenario_name": "Payment Service Unavailable",
+  "injected_fault": "paymentservice pod killed (OOMKilled)",
+  "observable_logs": [
+    "[2026-05-14T13:00:01Z ERROR] paymentservice: pod terminated — reason: OOMKilled",
+    "[2026-05-14T13:00:02Z ERROR] checkoutservice: rpc error code=Unavailable — paymentservice.Charge: connection refused to paymentservice:50051",
+    "[2026-05-14T13:00:02Z ERROR] checkoutservice: PlaceOrder aborted — payment processing failed at step Charge",
+    "[2026-05-14T13:00:03Z ERROR] frontend: rpc error code=Internal — checkoutservice.PlaceOrder returned error",
+    "[2026-05-14T13:00:03Z ERROR] frontend: HTTP 500 POST /cart/checkout — order could not be completed",
+    "[2026-05-14T13:00:04Z INFO]  frontend: GET /cart returning 200 OK — cart browsing unaffected",
+    "[2026-05-14T13:00:04Z INFO]  frontend: GET / returning 200 OK — product listing unaffected"
+  ],
+  "ground_truth_rca": "PaymentService unavailable (OOMKilled) — CheckoutService.PlaceOrder cannot complete Charge step",
+  "ground_truth_blast_radius": [
+    "CheckoutService"
+  ],
+  "ground_truth_path": [
+    "Frontend",
+    "CheckoutService",
+    "PaymentService"
+  ],
+  "kg_reference_queries": [
+    "Q5"
+  ],
+  "evaluation_questions": [
+    "El endpoint /cart/checkout falla pero /cart funciona. ¿Cuál es la ruta completa desde Frontend hasta el servicio fallido real?",
+    "¿Qué servicios se ven afectados en cascada cuando PaymentService está caído?"
+  ]
+}

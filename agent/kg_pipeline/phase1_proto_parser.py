@@ -23,7 +23,7 @@ from dataclasses import dataclass, field
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
-REPO_ROOT = Path(__file__).parent.parent / "microservices-demo"
+REPO_ROOT = Path(__file__).parent.parent.parent / "infrastructure" / "k8s-cluster"
 PROTO_FILE = REPO_ROOT / "protos" / "demo.proto"
 SRC_DIR    = REPO_ROOT / "src"
 
@@ -187,14 +187,19 @@ def generate_cypher(services: list[Service]) -> str:
     lines.append("")
 
     # --- Create service nodes ---
+    # Services from proto + Frontend (HTTP gateway, not in proto)
     lines.append("// --- Microservice nodes ---")
-    for svc in services:
-        meta = SERVICE_META.get(svc.name, {})
+    proto_names = {svc.name for svc in services}
+    all_service_names = list(proto_names) + [
+        name for name in SERVICE_META if name not in proto_names
+    ]
+    for svc_name in all_service_names:
+        meta = SERVICE_META.get(svc_name, {})
         lang = meta.get("language", "unknown")
         port = meta.get("port", 0)
         db   = meta.get("db") or ""
         lines.append(
-            f'CREATE (:{svc.name} {{name: "{svc.name}", language: "{lang}", '
+            f'CREATE (:{svc_name} {{name: "{svc_name}", language: "{lang}", '
             f'port: {port}, db: "{db}"}});'
         )
     lines.append("")
@@ -248,8 +253,12 @@ def execute_on_memgraph(cypher: str):
     driver = GraphDatabase.driver("bolt://localhost:7687", auth=("", ""))
     with driver.session() as session:
         for statement in cypher.split(";"):
-            stmt = statement.strip()
-            if stmt and not stmt.startswith("//"):
+            # Strip comment lines before checking — section headers like
+            # "// --- Nodes ---\nCREATE ..." caused the CREATE to be skipped
+            clean_lines = [l for l in statement.split("\n")
+                           if not l.strip().startswith("//")]
+            stmt = "\n".join(clean_lines).strip()
+            if stmt:
                 session.run(stmt)
                 print(f"  OK: {stmt[:80]}...")
     driver.close()
@@ -306,7 +315,7 @@ def main():
         print("="*60)
 
         # Save to file
-        out_file = Path(__file__).parent / "phase1_knowledge_graph.cypher"
+        out_file = Path(__file__).parent.parent.parent / "knowledge_graph" / "phase1_knowledge_graph.cypher"
         out_file.write_text(cypher, encoding="utf-8")
         print(f"\nCypher saved to: {out_file}")
 

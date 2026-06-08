@@ -1,0 +1,27 @@
+{
+  "scenario_id": "S1",
+  "scenario_name": "Redis Timeout - CartService",
+  "injected_fault": "redis-cart pod killed",
+  "observable_logs": [
+    "[2026-05-14T10:01:05Z ERROR] cartservice: dial tcp redis-cart:6379: connect: connection refused",
+    "[2026-05-14T10:01:05Z ERROR] cartservice: GetCart failed: rpc error: code = Unavailable desc = timeout connecting to redis-cart:6379 after 5000ms",
+    "[2026-05-14T10:01:06Z ERROR] frontend: rpc error code=Unavailable - cartservice.GetCart returned error",
+    "[2026-05-14T10:01:06Z ERROR] frontend: HTTP 500 GET /cart — upstream cartservice unavailable",
+    "[2026-05-14T10:01:07Z ERROR] frontend: HTTP 500 POST /cart/checkout — cannot retrieve cart items",
+    "[2026-05-14T10:01:07Z WARN]  checkoutservice: PlaceOrder — cartservice.GetCart returned Unavailable, aborting order",
+    "[2026-05-14T10:01:08Z INFO]  loadgenerator: sending traffic to /cart endpoint (scenario S1)"
+  ],
+  "ground_truth_rca": "CartService cannot connect to redis-cart:6379 — redis-cart pod is down",
+  "ground_truth_blast_radius": [
+    "Frontend",
+    "CheckoutService"
+  ],
+  "kg_reference_queries": [
+    "Q1",
+    "Q4"
+  ],
+  "evaluation_questions": [
+    "¿Cuál es la causa raíz del HTTP 500 en el endpoint /cart del Frontend?",
+    "¿Qué servicios pierden funcionalidad si CartService no puede conectarse a Redis?"
+  ]
+}

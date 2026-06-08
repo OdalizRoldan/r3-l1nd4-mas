@@ -1,0 +1,25 @@
+{
+  "scenario_id": "S5",
+  "scenario_name": "AdService Down - Leaf Node",
+  "injected_fault": "adservice pod killed",
+  "observable_logs": [
+    "[2026-05-14T14:00:01Z ERROR] adservice: pod terminated",
+    "[2026-05-14T14:00:02Z WARN]  frontend: rpc error code=Unavailable — adservice.GetAds failed, returning empty ad list",
+    "[2026-05-14T14:00:02Z INFO]  frontend: HTTP 200 GET / — homepage loads (ads section empty)",
+    "[2026-05-14T14:00:03Z INFO]  frontend: HTTP 200 GET /product/{id} — product page loads (no ad widget)",
+    "[2026-05-14T14:00:03Z INFO]  frontend: HTTP 200 POST /cart/checkout — checkout completes successfully",
+    "[2026-05-14T14:00:04Z INFO]  cartservice: operating normally",
+    "[2026-05-14T14:00:04Z INFO]  checkoutservice: operating normally",
+    "[2026-05-14T14:00:04Z INFO]  productcatalogservice: operating normally"
+  ],
+  "ground_truth_rca": "AdService is a stateless leaf node — no other service depends on it, frontend handles failure gracefully",
+  "ground_truth_blast_radius": [],
+  "ground_truth_note": "adservice has zero downstream dependents. Frontend degrades gracefully (empty ads). Zero cascade propagation.",
+  "kg_reference_queries": [
+    "Q7"
+  ],
+  "evaluation_questions": [
+    "AdService está caído. ¿Qué servicios se ven afectados en cascada?",
+    "¿Es AdService un servicio stateless? ¿Qué bases de datos o estado persistente utiliza?"
+  ]
+}

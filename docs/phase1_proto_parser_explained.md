@@ -6,18 +6,41 @@
 
 ## Tabla de contenido
 
-1. [Qué problema resuelve](#1-qué-problema-resuelve)
-2. [Arquitectura del script (pipeline de 5 pasos)](#2-arquitectura-del-script-pipeline-de-5-pasos)
-3. [Modelos de datos (`@dataclass`)](#3-modelos-de-datos-dataclass)
-4. [Paso 1 — Parser del archivo `.proto`](#4-paso-1--parser-del-archivo-proto)
-5. [Paso 2 — Escáner de código fuente (detección de llamadas)](#5-paso-2--escáner-de-código-fuente-detección-de-llamadas)
-6. [Paso 3 — `KNOWN_CALLS`: verdad de tierra, no inferencia](#6-paso-3--known_calls-verdad-de-tierra-no-inferencia)
-7. [Paso 4 — Generador de Cypher](#7-paso-4--generador-de-cypher)
-8. [Paso 5 — Ejecución contra Memgraph](#8-paso-5--ejecución-contra-memgraph)
-9. [Función `main()` — Orquestador](#9-función-main--orquestador)
-10. [Por qué se diseñó así (decisiones de arquitectura)](#10-por-qué-se-diseñó-así-decisiones-de-arquitectura)
-11. [Grafo resultante — estructura visual](#11-grafo-resultante--estructura-visual)
-12. [Limitaciones conocidas y evolución hacia Phase 2/3](#12-limitaciones-conocidas-y-evolución-hacia-phase-23)
+- [phase1\_proto\_parser.py — Documentación Técnica Detallada](#phase1_proto_parserpy--documentación-técnica-detallada)
+  - [Tabla de contenido](#tabla-de-contenido)
+  - [1. Qué problema resuelve](#1-qué-problema-resuelve)
+  - [2. Arquitectura del script (pipeline de 5 pasos)](#2-arquitectura-del-script-pipeline-de-5-pasos)
+  - [3. Modelos de datos (`@dataclass`)](#3-modelos-de-datos-dataclass)
+  - [4. Paso 1 — Parser del archivo `.proto`](#4-paso-1--parser-del-archivo-proto)
+    - [Por qué regex y no un parser de Protobuf real](#por-qué-regex-y-no-un-parser-de-protobuf-real)
+  - [5. Paso 2 — Escáner de código fuente (detección de llamadas)](#5-paso-2--escáner-de-código-fuente-detección-de-llamadas)
+    - [El problema de la detección automática](#el-problema-de-la-detección-automática)
+    - [Patrones de detección por lenguaje](#patrones-de-detección-por-lenguaje)
+    - [Mapeo de archivos a servicios](#mapeo-de-archivos-a-servicios)
+    - [Deduplicación de aristas](#deduplicación-de-aristas)
+  - [6. Paso 3 — `KNOWN_CALLS`: verdad de tierra, no inferencia](#6-paso-3--known_calls-verdad-de-tierra-no-inferencia)
+    - [Por qué no confiar solo en el escáner automático](#por-qué-no-confiar-solo-en-el-escáner-automático)
+    - [Ventaja de este diseño](#ventaja-de-este-diseño)
+  - [7. Paso 4 — Generador de Cypher](#7-paso-4--generador-de-cypher)
+    - [Estructura del Cypher generado](#estructura-del-cypher-generado)
+      - [a) Limpieza del grafo](#a-limpieza-del-grafo)
+      - [b) Nodos de servicio](#b-nodos-de-servicio)
+      - [c) Nodos de método RPC y relación `EXPOSES`](#c-nodos-de-método-rpc-y-relación-exposes)
+      - [d) Relaciones `CALLS`](#d-relaciones-calls)
+      - [e) Nodos de base de datos y relación `OWNS_DB`](#e-nodos-de-base-de-datos-y-relación-owns_db)
+  - [8. Paso 5 — Ejecución contra Memgraph](#8-paso-5--ejecución-contra-memgraph)
+    - [Por qué el driver de Neo4j para Memgraph](#por-qué-el-driver-de-neo4j-para-memgraph)
+    - [El split por `;`](#el-split-por-)
+  - [9. Función `main()` — Orquestador](#9-función-main--orquestador)
+  - [10. Por qué se diseñó así (decisiones de arquitectura)](#10-por-qué-se-diseñó-así-decisiones-de-arquitectura)
+    - [Sin dependencias externas para parsear el proto](#sin-dependencias-externas-para-parsear-el-proto)
+    - [Separar detección automática de verdad declarativa](#separar-detección-automática-de-verdad-declarativa)
+    - [Nodos para métodos RPC, no solo propiedades](#nodos-para-métodos-rpc-no-solo-propiedades)
+    - [Idempotencia con `MATCH (n) DETACH DELETE n`](#idempotencia-con-match-n-detach-delete-n)
+    - [Guardar el Cypher a archivo](#guardar-el-cypher-a-archivo)
+  - [11. Grafo resultante — estructura visual](#11-grafo-resultante--estructura-visual)
+  - [12. Limitaciones conocidas y evolución hacia Phase 2/3](#12-limitaciones-conocidas-y-evolución-hacia-phase-23)
+  - [13. Historial de correcciones](#13-historial-de-correcciones)
 
 ---
 
@@ -286,7 +309,18 @@ Memgraph es 100% compatible con el protocolo Bolt y el lenguaje Cypher de Neo4j.
 
 ### El split por `;`
 
-El string Cypher generado concatena múltiples statements separados por `;`. El loop los divide y ejecuta uno por uno, saltando líneas vacías y comentarios (`//`). Esto es necesario porque el driver de Neo4j no acepta múltiples statements en una sola llamada a `session.run()`.
+El string Cypher generado concatena múltiples statements separados por `;`. El loop los divide y ejecuta uno por uno. Esto es necesario porque el driver de Neo4j no acepta múltiples statements en una sola llamada a `session.run()`.
+
+> **Bug corregido (v2):** La implementación original usaba `stmt.startswith("//")` para saltar comentarios. El problema: al hacer `split(";")`, los comentarios de sección (`// --- Nodos ---`) quedaban pegados al inicio del statement siguiente, causando que ese statement también fuera descartado. Por ejemplo, el primer `CREATE (:CartService ...)` venía precedido de `// --- Microservice nodes ---` y era silenciosamente ignorado. Resultado: CartService, su RpcMethod AddItem, sus CALLS, CartService_db y el `DETACH DELETE` inicial nunca se ejecutaban.
+>
+> **Corrección aplicada:** se filtran las líneas de comentario *dentro* de cada statement antes de evaluar si está vacío:
+> ```python
+> clean_lines = [l for l in statement.split("\n")
+>                if not l.strip().startswith("//")]
+> stmt = "\n".join(clean_lines).strip()
+> if stmt:
+>     session.run(stmt)
+> ```
 
 ---
 
@@ -332,10 +366,12 @@ El script puede ejecutarse N veces sin efectos secundarios acumulativos. Esto es
 
 ### Guardar el Cypher a archivo
 
-`phase1_knowledge_graph.cypher` es un artefacto que puede ser:
+`knowledge_graph/phase1_knowledge_graph.cypher` es un artefacto que puede ser:
 - Versionado en git (snapshot del grafo de conocimiento)
 - Revisado manualmente para verificar corrección
 - Ejecutado directamente con la CLI de Memgraph sin Python
+
+> **Corrección de path (v2):** La versión original guardaba el Cypher en `agent/phase1_knowledge_graph.cypher` (`Path(__file__).parent`). Corregido a `knowledge_graph/` (`Path(__file__).parent.parent / "knowledge_graph"`) para mantener los artefactos del grafo separados del código fuente.
 
 ---
 
@@ -371,5 +407,18 @@ Los nodos principales son los 10 microservicios (más `Frontend`). Los nodos sec
 
 ---
 
-*Generado como documentación de tesis — Phase 1, Step 1.*
-*Autor del script: Claude (Huston) + Roland Dávila, 2026.*
+---
+
+## 13. Historial de correcciones
+
+| Versión | Corrección | Impacto |
+|---|---|---|
+| v1 | Versión inicial | CartService, Frontend y varios nodos/aristas faltaban en el grafo sin error visible |
+| v2 | Bug en `execute_on_memgraph`: comentarios de sección descartaban el statement siguiente | Grafo ahora completo: 22 nodos, 34 relaciones |
+| v2 | Frontend no estaba en `generate_cypher` (no es servicio gRPC del proto) | Agregado explícitamente desde `SERVICE_META`; sus 11 CALLS ahora se crean correctamente |
+| v2 | Path de guardado incorrecto (`agent/` → `knowledge_graph/`) | Artefacto Cypher ahora vive donde corresponde |
+
+---
+
+*Documentación de tesis — Phase 1, Step 1.*
+*Autor: Claude (Huston) + Odaliz Roldán, 2026.*

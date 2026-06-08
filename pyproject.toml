@@ -1,0 +1,18 @@
+[project]
+name = "r3-l1nd4-mas"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "chromadb>=1.5.9",
+    "langchain-anthropic>=1.4.4",
+    "langchain-core>=1.4.0",
+    "langchain-openai>=1.2.2",
+    "langsmith>=0.8.7",
+    "matplotlib>=3.10.9",
+    "neo4j>=6.2.0",
+    "python-dotenv>=1.2.2",
+    "pyyaml>=6.0.3",
+    "requests>=2.34.2",
+]

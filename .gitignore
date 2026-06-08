@@ -1,15 +1,19 @@
 # Python
-  venv/
-  __pycache__/
-  *.pyc
-  *.pyo
-  .env
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
 
-  # Experiments output
-  experiments/*.log
-  experiments/*.csv
-  experiments/*.json
+# Environment / secrets — NEVER commit real keys (use .env.example as template)
+.env
 
-  # OS
-  .DS_Store
-  Thumbs.db
+# Experiments — ignore the regenerable vector store, logs and smoke runs.
+# The FROZEN baseline (results JSON, report, figures, fault scenarios) IS tracked.
+experiments/chroma_db/
+experiments/smoke/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
