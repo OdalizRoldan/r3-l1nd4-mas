@@ -7,15 +7,15 @@
 MATCH (n) DETACH DELETE n;
 
 // --- Microservice nodes ---
-CREATE (:RecommendationService {name: "RecommendationService", language: "Python", port: 8080, db: ""});
-CREATE (:CheckoutService {name: "CheckoutService", language: "Go", port: 5050, db: "PostgreSQL"});
+CREATE (:CurrencyService {name: "CurrencyService", language: "Node.js", port: 7000, db: ""});
 CREATE (:CartService {name: "CartService", language: "C#", port: 7070, db: "Redis"});
-CREATE (:ShippingService {name: "ShippingService", language: "Go", port: 50051, db: ""});
-CREATE (:AdService {name: "AdService", language: "Java", port: 9555, db: ""});
+CREATE (:CheckoutService {name: "CheckoutService", language: "Go", port: 5050, db: "PostgreSQL"});
 CREATE (:PaymentService {name: "PaymentService", language: "Node.js", port: 50051, db: ""});
+CREATE (:ShippingService {name: "ShippingService", language: "Go", port: 50051, db: ""});
+CREATE (:RecommendationService {name: "RecommendationService", language: "Python", port: 8080, db: ""});
+CREATE (:AdService {name: "AdService", language: "Java", port: 9555, db: ""});
 CREATE (:EmailService {name: "EmailService", language: "Python", port: 8080, db: ""});
 CREATE (:ProductCatalogService {name: "ProductCatalogService", language: "Go", port: 3550, db: "JSON"});
-CREATE (:CurrencyService {name: "CurrencyService", language: "Node.js", port: 7000, db: ""});
 CREATE (:Frontend {name: "Frontend", language: "Go", port: 8080, db: ""});
 
 // --- RPC Method nodes ---
