@@ -10,6 +10,23 @@ The cluster under study is a fork of Google's microservices-demo, mounted as a g
 
 ---
 
+## Spec-Driven Development (SDD)
+
+This repo follows lightweight **Spec-Driven Development**: engineering work is specced
+before it is coded.
+
+- **`specs/constitution.md`** — project-wide invariants (hypothesis, fairness rules, KG
+  gotchas, scope discipline). **Read it before implementing anything.**
+- **`specs/NNN-name/`** — one folder per feature: `spec.md` (WHAT/WHY + acceptance
+  criteria), `plan.md` (HOW), `tasks.md` (ordered, verifiable tasks).
+- **`tasks.md` is the source of truth for tasks** — Jira mirrors it, not the reverse.
+  Mark `[x]` and reference the commit as tasks land.
+- **Active feature:** `specs/001-mas-etapa1/` — the MAS-KG (Objetivo 3).
+- Scope and deviations from the approved profile:
+  `docs/planning/{alcance_y_delimitacion,desviaciones_perfil}.md`.
+
+---
+
 ## Memgraph (Docker)
 
 The Knowledge Graph lives in a local Memgraph instance. The canonical stack is defined in `infrastructure/memgraph/docker-compose.yml` — **use only this; do not run ad-hoc `docker run` containers** (multiple Memgraphs all bind `:7687` and collide).
@@ -76,7 +93,7 @@ extractor scripts live in `agent/kg_pipeline/`:
 
 **Run order matters.** Phase 1 clears the graph (`MATCH (n) DETACH DELETE n`) and rebuilds from scratch. Phases 2 and 3 use `MERGE` to enrich — they must run after Phase 1. Always run Phase 1 first when repopulating Memgraph.
 
-**Memgraph is in-memory by default.** The graph is lost on restart. Re-populate by running all three scripts with `--execute` in order.
+**Memgraph runs in RAM but persists via snapshots.** The compose stack enables `--storage-snapshot-on-exit`, `--storage-snapshot-interval-sec=300`, and `--data-recovery-on-startup`, storing snapshots in the `memgraph_data` named volume. The graph therefore **survives container/Docker restarts and `docker compose down`** — it is recovered automatically on startup. It is only wiped by `docker compose down -v` (or removing the volume). To rebuild from scratch, re-run all three phase scripts with `--execute` in order (Phase 1 clears the graph first).
 
 ### Graph node/relationship taxonomy
 

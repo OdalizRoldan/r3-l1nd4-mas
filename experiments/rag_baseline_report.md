@@ -13,13 +13,13 @@
 | Preguntas con ≥1 alucinación | 3/12 |
 | Alucinación estructural — macro (media de tasas por pregunta) | 7.50% |
 | Alucinación estructural — micro (aristas falsas / afirmadas) | 4.57% |
-| Blast-radius F1 (subconjunto válido, n=7) | 0.630 |
+| Blast-radius F1 (subconjunto válido, n=7) | 0.630 ± 0.326 |
 | Blast-radius F1 (todas las preguntas, contaminado) | 0.395 |
-| Score juez (media) | 0.611 |
-| Score σ media entre repeticiones (T=0) | 0.100 |
+| Score juez (media ± σ entre preguntas) | 0.611 ± 0.374 |
+| Score σ media entre repeticiones (inestabilidad a T=0) | 0.100 |
 | Acierto causa raíz | 63.89% |
-| Latencia media (ms) | 16124 |
-| Tokens de salida (media) | 722 |
+| Latencia media (ms) | 16124 ± 2660 |
+| Tokens de salida (media) | 722 ± 174 |
 
 ## Por pregunta
 

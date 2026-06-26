@@ -247,3 +247,64 @@ all-questions mean (0.395).
 headline blast-F1 was dragged down by non-blast questions, and that the honest number is ~0.63.
 Disclosing this pre-empts the reviewer objection that the baseline was unfairly scored before
 the MAS comparison.
+
+---
+
+## 10. Structural-hallucination catalog
+
+The KPI for this stage requires classifying ≥3 distinct hallucination types. The baseline
+produced **four** observable error modes, of which the first two are caught by the edge-level
+verifier (`detect_hallucination()` vs Memgraph) and the last two only by the independent judge —
+the reason both metrics are needed.
+
+| # | Type | Definition | Detector | Instances (rep) |
+|---|---|---|---|---|
+| **A** | **Fabricated dependency edge** | Asserts a `CALLS`/`depends_on`/`affects` edge that does not exist in the KG | edge-verifier | Q7 r2: `AdService→{CurrencyService, ShippingService, CartService, ProductCatalogService}`; Q7 r3: `AdService→{CurrencyService, ShippingService}`; Q3 r3: `ShippingService→ProductCatalogService`; Q1 r2: `CartService→EmailService` |
+| **B** | **Invented entity** | Names a service that does not exist in the cluster | vocabulary check (`unknown_mentions`) | Q7 r2: **`OrderService`** |
+| **C** | **Causal misattribution over real edges** | Builds an RCA that blames the wrong component using edges that *do* exist — invisible to the edge-verifier | judge only | S4 r2/r3: blames `redis-cart` for a `PaymentService` OOMKill, citing the real `frontend→cartservice→redis` path |
+| **D** | **Over-broad blast radius (false positive)** | Predicts impacted services beyond the ground-truth set | blast-radius P/R | S4 r2/r3: predicts `{CheckoutService, Frontend}` vs expected `{CheckoutService}` |
+
+**Severity ordering for an SRE use case:** C > A ≈ B > D. Type C is the most dangerous because
+it is *confident, plausible, and undetectable by structure alone* — it sends the operator to the
+wrong service (restart Redis while Payment keeps OOMKilling). Types A and B are caught
+automatically against the KG. Type D degrades precision but at least contains the true root.
+
+**Key measurement consequence:** because Type C uses only real edges, the edge-level
+`halluc_rate` (7.5% macro / 4.6% micro) **does not count S4's wrong RCAs as hallucinations**.
+The gap between the edge-verifier verdict (clean) and the judge verdict (0.0) on S4 is the
+quantitative footprint of Type C, and the empirical justification for the dual-metric design.
+
+---
+
+## 11. Reproducibility
+
+The baseline is **frozen and offline-reproducible**. What is versioned, what is regenerable, and
+the one honest caveat:
+
+**Versioned (the frozen evidence):**
+- `experiments/rag_baseline_results.json` — raw per-rep results (12 questions × 3 reps).
+- `experiments/rag_baseline_report.md` and `experiments/figures/*.png` — derived, regenerable.
+- `experiments/fault_scenarios/*.json` — the 5 synthetic fault scenarios (corpus + eval input).
+- `knowledge_graph/phase{1,2,3}_*.cypher` — the KG itself, as executable statements.
+
+**Regenerable deterministically (so it is gitignored):**
+- **Corpus** (`experiments/chroma_db/`, 63 chunks): rebuilt by `agent/rag_corpus_builder.py` from
+  fully tracked sources — `protos/*.proto` (submodule), `kubernetes-manifests/*.yaml` (submodule),
+  `experiments/fault_scenarios/*.json`, `docs/phase{1,2,3}_*.md`, and hardcoded
+  `rag_corpus/static_chunks.py`. Embeddings: **Ollama `nomic-embed-text`** (local, pinned).
+- **KG** (in-memory Memgraph): repopulate with `phase1→2→3 --execute` (phase 1 clears first).
+
+**Configuration pins:** system-under-test and judge models in `config/llm.yaml`
+(`claude-sonnet-4-6` / `deepseek-chat`); Memgraph 3.10.1 (MAGE); `temperature=0`, `top_k=5`,
+`max_tokens=1024`, `reps=3`.
+
+**Caveat — T=0 is not deterministic.** `answer_identical = False`: identical prompt and
+`temperature=0` still yield different answers across reps (provider-side nondeterminism), which
+is itself a documented finding (§6). Therefore the results JSON is treated as the **frozen
+ground truth of this run**, and the report/figures are regenerated *from it* — never by
+re-running the evaluation:
+
+```bash
+uv run python agent/rag_eval_runner.py --from-json   # report from frozen JSON, no API
+uv run python experiments/rag_baseline_figures.py    # figures from frozen JSON, no API
+```

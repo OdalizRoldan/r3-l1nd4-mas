@@ -10,6 +10,23 @@ The cluster under study is a fork of Google's microservices-demo, mounted as a g
 
 ---
 
+## Spec-Driven Development (SDD)
+
+This repo follows lightweight **Spec-Driven Development**: engineering work is specced
+before it is coded.
+
+- **`specs/constitution.md`** — project-wide invariants (hypothesis, fairness rules, KG
+  gotchas, scope discipline). **Read it before implementing anything.**
+- **`specs/NNN-name/`** — one folder per feature: `spec.md` (WHAT/WHY + acceptance
+  criteria), `plan.md` (HOW), `tasks.md` (ordered, verifiable tasks).
+- **`tasks.md` is the source of truth for tasks** — Jira mirrors it, not the reverse.
+  Mark `[x]` and reference the commit as tasks land.
+- **Active feature:** `specs/001-mas-etapa1/` — the MAS-KG (Objetivo 3).
+- Scope and deviations from the approved profile:
+  `docs/planning/{alcance_y_delimitacion,desviaciones_perfil}.md`.
+
+---
+
 ## Memgraph (Docker)
 
 The Knowledge Graph lives in a local Memgraph instance. The canonical stack is defined in `infrastructure/memgraph/docker-compose.yml` — **use only this; do not run ad-hoc `docker run` containers** (multiple Memgraphs all bind `:7687` and collide).
