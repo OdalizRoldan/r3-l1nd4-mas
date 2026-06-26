@@ -26,5 +26,3 @@ Opción mínima — solo el motor (MAGE)
     docker ps
     Test-NetConnection -ComputerName localhost -Port 7687
 
-    (Nota: no puedo verificar qué imagen tienes localmente ni si Docker está corriendo — estos son los comandos estándar según la config del repo; si usas
-    una instalación nativa de Memgraph en vez de Docker, el arranque sería distinto.)
