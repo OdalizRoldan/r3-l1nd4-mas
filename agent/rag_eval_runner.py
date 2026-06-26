@@ -184,6 +184,11 @@ def overall_summary(results: list[dict], use_judge: bool) -> dict:
         vals = [key_fn(r) for r in rows]
         return round(statistics.mean(vals), 4) if vals else 0.0
 
+    def sd(key_fn, subset=None):  # population stdev ACROSS questions (metric spread)
+        rows = results if subset is None else subset
+        vals = [key_fn(r) for r in rows]
+        return round(statistics.pstdev(vals), 4) if len(vals) > 1 else 0.0
+
     # Blast-F1 only over the subset where it is semantically defined (S1-S5, Q1, Q4).
     blast_items = [r for r in results
                    if is_blast_applicable(r["kind"], r["category"])]
@@ -201,16 +206,20 @@ def overall_summary(results: list[dict], use_judge: bool) -> dict:
         "halluc_rate_mean": m(lambda r: r["aggregate"]["halluc_rate_mean"]),  # macro
         "halluc_rate_micro": round(tot_hall / tot_claims, 4) if tot_claims else 0.0,
         "blast_f1_mean": m(lambda r: r["aggregate"]["blast_f1_mean"], subset=blast_items),
+        "blast_f1_sd": sd(lambda r: r["aggregate"]["blast_f1_mean"], subset=blast_items),
         "blast_f1_mean_all": m(lambda r: r["aggregate"]["blast_f1_mean"]),  # contaminated
         "blast_f1_n": len(blast_items),
         "latency_ms_mean": m(lambda r: r["aggregate"]["latency_ms_mean"]),
+        "latency_ms_sd": sd(lambda r: r["aggregate"]["latency_ms_mean"]),
         "output_tokens_mean": m(lambda r: r["aggregate"]["output_tokens_mean"]),
+        "output_tokens_sd": sd(lambda r: r["aggregate"]["output_tokens_mean"]),
         "questions_with_hallucination": sum(
             1 for r in results if r["aggregate"]["halluc_count_mean"] > 0),
     }
     if use_judge:
         summ["score_mean"] = m(lambda r: r["aggregate"]["score_mean"])
-        summ["score_stdev_mean"] = m(lambda r: r["aggregate"].get("score_stdev", 0.0))
+        summ["score_sd"] = sd(lambda r: r["aggregate"]["score_mean"])           # across questions
+        summ["score_stdev_mean"] = m(lambda r: r["aggregate"].get("score_stdev", 0.0))  # across reps
         summ["root_cause_hit_rate"] = m(lambda r: r["aggregate"]["root_cause_hit_rate"])
     return summ
 
@@ -234,18 +243,18 @@ def write_markdown(meta: dict, results: list[dict], summary: dict, use_judge: bo
         f"| Preguntas con ≥1 alucinación | {summary['questions_with_hallucination']}/{summary['n_questions']} |",
         f"| Alucinación estructural — macro (media de tasas por pregunta) | {summary['halluc_rate_mean']:.2%} |",
         f"| Alucinación estructural — micro (aristas falsas / afirmadas) | {summary.get('halluc_rate_micro', 0):.2%} |",
-        f"| Blast-radius F1 (subconjunto válido, n={summary.get('blast_f1_n', '?')}) | {summary['blast_f1_mean']:.3f} |",
+        f"| Blast-radius F1 (subconjunto válido, n={summary.get('blast_f1_n', '?')}) | {summary['blast_f1_mean']:.3f} ± {summary.get('blast_f1_sd', 0):.3f} |",
         f"| Blast-radius F1 (todas las preguntas, contaminado) | {summary.get('blast_f1_mean_all', summary['blast_f1_mean']):.3f} |",
     ]
     if use_judge:
         L += [
-            f"| Score juez (media) | {summary['score_mean']:.3f} |",
-            f"| Score σ media entre repeticiones (T=0) | {summary.get('score_stdev_mean', 0):.3f} |",
+            f"| Score juez (media ± σ entre preguntas) | {summary['score_mean']:.3f} ± {summary.get('score_sd', 0):.3f} |",
+            f"| Score σ media entre repeticiones (inestabilidad a T=0) | {summary.get('score_stdev_mean', 0):.3f} |",
             f"| Acierto causa raíz | {summary['root_cause_hit_rate']:.2%} |",
         ]
     L += [
-        f"| Latencia media (ms) | {summary['latency_ms_mean']:.0f} |",
-        f"| Tokens de salida (media) | {summary['output_tokens_mean']:.0f} |",
+        f"| Latencia media (ms) | {summary['latency_ms_mean']:.0f} ± {summary.get('latency_ms_sd', 0):.0f} |",
+        f"| Tokens de salida (media) | {summary['output_tokens_mean']:.0f} ± {summary.get('output_tokens_sd', 0):.0f} |",
         "",
         "## Por pregunta",
         "",
