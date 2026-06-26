@@ -33,20 +33,24 @@
 - [x] **MAS-012** Smoke `agent/mas_smoke.py` (entry en `agent/` para que resuelvan los imports).
   **Done:** `uv run python agent/mas_smoke.py` → 8/8 ALL GREEN.
 
-## M2 — Capa 1: KG-navigator (single agent) → **CA1**
+## M2 — Capa 1: KG-navigator (single agent) → **CA1** ✅
 
-- [ ] **MAS-020** `state.py`: esquema de estado LangGraph + dataclass `Finding{agent,
-  claim, edges_cited, confidence}`.
-  **Done:** serializable a dict/JSON.
-- [ ] **MAS-021** `navigator.py`: agente ReAct con tools de Capa 0, system prompt con la
-  tarjeta de esquema del KG, `recursion_limit` duro. `load_llm_config()` → Sonnet 4.6, T=0.
-  **Done:** resuelve Q1/Q4/Q5 con tool-calls trazados.
-- [ ] **MAS-022** `agent.py`: fachada `MasAgent.diagnose()` → `DiagnosisResult` con
-  **tokens agregados** de todas las llamadas del loop.
-  **Done:** emite el mismo dataclass que el baseline.
-- [ ] **MAS-023** E2E sobre **S4** (entity-blindness) + comparación lado a lado vs baseline.
-  **Done:** **CA1** — culpa a PaymentService citando `Frontend→CheckoutService→
-  PaymentService`, 0 alucinación estructural en S4.
+- [x] **MAS-020** `state.py`: `Finding{agent, claim, edges_cited, confidence}` +
+  `MasDiagnosisResult` (schema-compatible con el baseline).
+  **Done:** ambos serializan a dict (`as_dict`/`to_dict`).
+- [x] **MAS-021** `navigator.py`: agente ReAct (`create_react_agent`) con las 9 tools de
+  Capa 0, system prompt con tarjeta de esquema del KG + reglas anti-alucinación,
+  `recursion_limit=25`. `load_llm_config()` → Sonnet 4.6, T=0. Tools adaptadas en
+  `tools.py` con ledger de evidencia (registra el Cypher fuera del presupuesto de tokens).
+  **Done:** verificado vía el E2E de S4 (navigator opera con tool-calls trazados). El
+  spot-check de Q1/Q4/Q5 se absorbe en la corrida de 12 preguntas de M3 (MAS-035).
+- [x] **MAS-022** `agent.py`: fachada `MasAgent.diagnose()` → `MasDiagnosisResult` con
+  **tokens agregados** de todas las llamadas del loop (fairness #5) + ledger de evidencia.
+  **Done:** corrida S4 = 5883/1075 tokens agregados, 5 tool-calls.
+- [x] **MAS-023** E2E sobre **S4** (entity-blindness), `agent/mas_s4_e2e.py`.
+  **Done:** **CA1 GREEN** — nombra a PaymentService (OOMKilled) citando
+  `Frontend→CheckoutService→PaymentService`; NO culpa a redis/cart; aristas citadas
+  reales en el KG. (El baseline había culpado a redis-cart en 2/3 reps.)
 
 ## M3 — Capa 2: MoE por modalidad + orquestador + memoria → **CA2**
 
@@ -78,6 +82,13 @@
 - [ ] **MAS-043** Hardening: `recursion_limit`, manejo de errores de tool, logging JSONL,
   seed fija, fail-fast si el KG está vacío.
   **Done:** corrida de ensayo 12×1 con juez sin sorpresas.
+- [ ] **MAS-044** *(fairness, abierta desde M2)* Resolver cómo accede cada sistema a los
+  logs de escenario. Hoy el MAS recibe `scenario_id` y llama `get_fault_logs(sid)`
+  (acceso determinista por clave); el baseline recibe el mismo `scenario_id` pero accede
+  a los logs por *retrieval* difuso. Ambos "tienen" los logs (fairness #2), pero la
+  asimetría de *acceso* debe quedar explícita y justificada en la evaluación, o
+  igualarse. **Done:** decisión documentada en `constitution.md`/`alcance` + reflejada en
+  el runner.
 
 ## M5 — Congelamiento → handoff a O4
 

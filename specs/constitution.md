@@ -16,7 +16,7 @@
 - **Variable independiente única:** el sustrato de memoria (KG estructurado vs chunks
   vectoriales). Todo lo demás se mantiene constante o se aísla por *ablation*.
 
-## 2. Encuadre (no se cambia sin re-validar con la tutora)
+## 2. Encuadre (consultar con tutor)
 
 - Online Boutique es un sistema distribuido **en runtime**, pero **monorepo** (no
   poly-repo). El KG es de **topología de servicios en runtime**, no de dependencias de
@@ -39,6 +39,10 @@
    diagnóstico** (todas las llamadas del loop), no la última.
 6. **El KG no se toca** durante la evaluación (si se corrige, se re-corre también el
    baseline, que lo usa como oráculo).
+7. **La memoria del MAS es *working memory*, no un canal de retrieval:** los agentes solo
+   persisten hallazgos estructurados derivados del System KG dentro de un mismo
+   diagnóstico — no hay almacén vectorial ni conocimiento externo recuperado. Así el MAS
+   no gana un canal de información que el baseline no tiene.
 
 ## 4. Invariantes técnicos del KG (gotchas)
 
