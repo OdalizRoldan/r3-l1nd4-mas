@@ -1,7 +1,4 @@
-# SRE AI Agent with a Knowledge Graph for Kubernetes Microservices
-
-> Undergraduate thesis (TFG) — Universidad Privada Boliviana.
-> Author: **Odaliz Rojas Roldán** · Advisor: **Ph.D. Da Silva Ovando**.
+# SRE AI Agent with a Knowledge Graph for Distributed Systems
 
 A research project that builds an SRE diagnosis agent which reasons about a
 heterogeneous microservices cluster (Google's **Online Boutique**) through a
@@ -52,10 +49,10 @@ deployment to `checkoutservice`, yielding three persistence technologies —
 
 | Obj. | Goal | Status |
 |---|---|---|
-| **O1** | KG base (topology, dependencies, DB schema) in Memgraph | ✅ built & benchmarked (67 nodes / 79 rels / 20 CALLS) |
-| **O2** | Diagnose the vector-RAG baseline (control group) | ✅ frozen — see [analysis](docs/experiments/experiment_iteration_1_rag_baseline_analysis.md) |
-| **O3** | Design the Multi-Agent System over the KG | 🚧 in progress |
-| **O4** | Fair comparison MAS-KG vs RAG (stats + ablations) | ⏳ pending |
+| **O1** | KG base (topology, dependencies, DB schema) in Memgraph |  built & benchmarked (67 nodes / 79 rels / 20 CALLS) |
+| **O2** | Diagnose the vector-RAG baseline (control group) |  frozen — see [analysis](docs/experiments/experiment_iteration_1_rag_baseline_analysis.md) |
+| **O3** | Design the Multi-Agent System over the KG |  in progress |
+| **O4** | Fair comparison MAS-KG vs RAG (stats + ablations) |  pending |
 
 ## Quickstart
 
