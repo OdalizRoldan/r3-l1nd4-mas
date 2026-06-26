@@ -9,9 +9,6 @@ from __future__ import annotations
 
 from langgraph.prebuilt import create_react_agent
 
-from rag_agent.config import load_llm_config
-from rag_agent.llm import create_llm_from_config
-
 from .kg_tools import KGTools
 from .tools import build_tools
 
@@ -46,10 +43,7 @@ Be concise and fully grounded in tool results.
 """
 
 
-def build_navigator(kg: KGTools, ledger: list[dict], cfg: dict | None = None):
-    """Compile the ReAct KG-navigator. Tool calls are recorded into `ledger`."""
-    cfg = cfg or load_llm_config(verbose=False)
-    llm = create_llm_from_config(cfg)
+def build_navigator(kg: KGTools, ledger: list[dict], llm):
+    """Compile the ReAct KG-navigator with the given LLM. Tool calls go to `ledger`."""
     tools = build_tools(kg, ledger)
-    agent = create_react_agent(llm, tools, prompt=SYSTEM_PROMPT)
-    return agent, cfg
+    return create_react_agent(llm, tools, prompt=SYSTEM_PROMPT)

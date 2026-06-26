@@ -14,6 +14,44 @@
 ingesta determinista, ya implementado en `agent/kg_pipeline/`). Patrón supervisor +
 subgrafos con estado; tracing LangSmith. Ref: `desviaciones_perfil.md` §C.
 
+## Arquitectura (figura oficial del diseño — Etapa 1)
+
+```
+                          ┌──────────────────────────────┐     Respuesta final
+   User Query ──────────▶ │  System Agent (orquestador)   │ ──▶ (RCA + aristas ──▶ User
+                          └───────────────┬──────────────┘      citadas)
+                                          │ enruta + agrega Findings
+                                          │ ── antes de responder ──▶ Validación contrafactual
+                          ┌───────────────┼───────────────┐         (Capa 3, determinista):
+                          ▼               ▼               ▼          simulate_failure sobre el KG
+                    Persistency         Logs          Topology       + compara síntomas predichos
+                      Agent            Agent            Agent         vs logs observados → confirma
+                          │               │               │          o rechaza la hipótesis
+                          │               ▼               │
+                          │        Logs observables       │      ← MoE por modalidad (TrioXpert)
+                          │        (escenarios S1-S5)      │
+                          └──────┐                  ┌──────┘
+                                 ▼                  ▼
+                  Capa 0 — herramientas deterministas (Cypher fijo, sin LLM)
+                                        │
+                                        ▼
+                                   System KG  ◀── Repo Online Boutique (fases 1-3)
+
+   Todos los agentes (orquestador + 3 especialistas) usan el MISMO LLM:
+        Anthropic · claude-sonnet-4-6 · T=0   (fairness #1, constitution §3)
+```
+
+**División de trabajo (núcleo del aporte).** Las piezas deterministas (Capa 0 + Capa 3)
+producen los **hechos verificados**; el **LLM** hace el **razonamiento** que no es un
+cálculo fijo: entiende la pregunta en lenguaje natural, planifica qué herramientas llamar
+y con qué argumentos, interpreta y **fusiona** la evidencia de las tres modalidades, forma
+la hipótesis de causa raíz, y redacta el RCA. El LLM **no puede inventar topología** —toda
+afirmación estructural viene de una tool—, y por eso queda *anclado*: ahí muere la
+alucinación estructural que sufre el RAG. La comparación es justa porque **ambos sistemas
+usan el mismo LLM para razonar**; lo que cambia es *cómo le llegan los hechos* (chunks
+vectoriales difusos vs. herramientas deterministas sobre el grafo) — esa es la variable
+independiente.
+
 ## Estructura de archivos
 
 ```

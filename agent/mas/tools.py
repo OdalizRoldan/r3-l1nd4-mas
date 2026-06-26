@@ -2,8 +2,12 @@
 
 Wraps each deterministic tool so a LangGraph agent can call it. Every call is also
 appended to a shared `ledger` (the evidence trail) carrying the exact Cypher — that
-ledger is the provenance the agent's RCA cites, kept OUT of the LLM's token budget.
-The LLM only sees the compact data the tool returns.
+ledger is the provenance the RCA cites, kept OUT of the LLM's token budget. The LLM only
+sees the compact data the tool returns.
+
+`build_tools(kg, ledger, only=...)` returns the tools; `only` selects a subset by name so
+each modality specialist (M3) gets just its own tools. The `*_TOOLS` tuples name the
+modality groups.
 """
 
 from __future__ import annotations
@@ -15,9 +19,16 @@ from langchain_core.tools import BaseTool, tool
 from .kg_tools import KGTools
 from .log_tools import get_scenario_logs
 
+TOPOLOGY_TOOLS = ("list_services", "find_callers", "find_callees",
+                  "get_rpc_methods", "trace_path", "blast_radius")
+PERSISTENCE_TOOLS = ("get_databases", "schema_of")
+LOGS_TOOLS = ("get_fault_logs",)
 
-def build_tools(kg: KGTools, ledger: list[dict]) -> list[BaseTool]:
-    """Build the LangChain tools bound to `kg`; each call is logged to `ledger`."""
+
+def build_tools(kg: KGTools, ledger: list[dict],
+                only: tuple[str, ...] | None = None) -> list[BaseTool]:
+    """Build LangChain tools bound to `kg`, each logging to `ledger`. If `only` is given,
+    return just the tools whose name is in it (used to scope a modality specialist)."""
 
     def record(tr) -> str:
         ledger.append(tr.as_dict())
@@ -70,5 +81,9 @@ def build_tools(kg: KGTools, ledger: list[dict]) -> list[BaseTool]:
         ledger.append(tr.as_dict())
         return json.dumps(tr.data, ensure_ascii=False, default=str)
 
-    return [list_services, find_callers, find_callees, get_rpc_methods,
-            trace_path, blast_radius, get_databases, schema_of, get_fault_logs]
+    tools = [list_services, find_callers, find_callees, get_rpc_methods,
+             trace_path, blast_radius, get_databases, schema_of, get_fault_logs]
+    if only is not None:
+        keep = set(only)
+        tools = [t for t in tools if t.name in keep]
+    return tools

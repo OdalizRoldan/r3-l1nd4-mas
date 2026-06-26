@@ -52,22 +52,32 @@
   `Frontend→CheckoutService→PaymentService`; NO culpa a redis/cart; aristas citadas
   reales en el KG. (El baseline había culpado a redis-cart en 2/3 reps.)
 
-## M3 — Capa 2: MoE por modalidad + orquestador + memoria → **CA2**
+## M3 — Capa 2: MoE por modalidad + orquestador + memoria → **CA2** ✅
 
-- [ ] **MAS-030** `specialists.py` — agente **Topología** (refactor del navigator).
-  **Done:** responde preguntas de topología en aislamiento.
-- [ ] **MAS-031** `specialists.py` — agente **Logs** (cadena de errores de los logs).
-  **Done:** extrae la secuencia causal de S1-S5.
-- [ ] **MAS-032** `specialists.py` — agente **Estado/Persistencia** (OWNS_DB/USES_DB +
-  esquemas + `certainty`).
-  **Done:** responde preguntas de persistencia en aislamiento.
-- [ ] **MAS-033** `orchestrator.py` — supervisor que enruta por tipo de pregunta y agrega
-  `Finding`s; redacta RCA **solo con aristas citadas**.
-  **Done:** un diagnóstico end-to-end pasa por ≥2 especialistas y agrega.
-- [ ] **MAS-034** `memory.py` — store de `Finding` + volcado JSONL por corrida.
-  **Done:** el JSONL refleja qué agente aportó qué.
-- [ ] **MAS-035** Corrida E2E de las **12 consultas** (1 rep, sin juez).
-  **Done:** **CA2** — 12/12 producen RCA sin intervención manual.
+Patrón: **specialists-as-tools**. El orquestador (`orchestrator.py`) es un ReAct cuyas
+tools consultan los 3 especialistas (`specialists.py`); cada consulta deja un `Finding`
+en la working memory + suma sus tokens (agregación fairness #5). Tools por modalidad vía
+`build_tools(..., only=...)`. Validado E2E sobre S4 en `agent/mas_moe_e2e.py` (GREEN: 3
+especialistas consultados, nombra PaymentService, no culpa redis/cart, cita la ruta).
+
+- [x] **MAS-030** `specialists.py` — agente **Topología** (navigator acotado a tools de
+  topología vía `TOPOLOGY_TOOLS`).
+  **Done:** en la corrida S4 trazó el grafo completo (11 tool-calls), sin inventar aristas.
+- [x] **MAS-031** `specialists.py` — agente **Logs** (`get_fault_logs` + cadena causal).
+  **Done:** en S4 extrajo el origen (paymentservice OOMKilled) y la propagación.
+- [x] **MAS-032** `specialists.py` — agente **Estado/Persistencia** (`get_databases` /
+  `schema_of` + `certainty`).
+  **Done:** en S4 reportó "sin BD" como resultado *live*, sin inventar.
+- [x] **MAS-033** `orchestrator.py` — supervisor que enruta y agrega `Finding`s; redacta
+  RCA solo con lo reportado por los especialistas.
+  **Done:** en S4 consultó **3** especialistas (≥2) y agregó → RCA correcto.
+- [x] **MAS-034** `memory.py` — store de `Finding` + volcado JSONL (`experiments/mas_findings.jsonl`).
+  **Done:** el JSONL tiene 1 línea por especialista con agente/claim/nº-aristas.
+- [x] **MAS-035** Corrida E2E de las **12 consultas** (1 rep, sin juez) —
+  `agent/mas_12q_smoke.py` (acepta subset `benchmarks`/`scenarios`).
+  **Done: CA2 GREEN** — **12/12** producen RCA sin intervención manual (7/7 benchmarks +
+  5/5 escenarios; los escenarios se re-corrieron tras una caída de red que cortó la 1ª
+  pasada). Todos los escenarios consultaron ≥2 especialistas.
 
 ## M4 — Capa 3: contrafactual + ablations + runner → **CA3, CA4**
 
@@ -80,7 +90,10 @@
   **Done:** **CA4** — emite `experiments/mas_results.json` con el mismo esquema que
   `rag_baseline_results.json`.
 - [ ] **MAS-043** Hardening: `recursion_limit`, manejo de errores de tool, logging JSONL,
-  seed fija, fail-fast si el KG está vacío.
+  seed fija, fail-fast si el KG está vacío. **+ resiliencia de red** (lección de MAS-035:
+  una caída de red colgó el SDK de Anthropic ~645s en una llamada): poner `timeout` +
+  `max_retries` acotado al cliente LLM, y hacer el runner **reanudable** (guardar
+  resultados parciales) para no perder corridas largas (clave para el eval 12×3 de M4).
   **Done:** corrida de ensayo 12×1 con juez sin sorpresas.
 - [ ] **MAS-044** *(fairness, abierta desde M2)* Resolver cómo accede cada sistema a los
   logs de escenario. Hoy el MAS recibe `scenario_id` y llama `get_fault_logs(sid)`

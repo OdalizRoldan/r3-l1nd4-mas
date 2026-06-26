@@ -22,14 +22,15 @@ from rag_agent.kg_client import KGClient, build_service_vocab, extract_services
 QUESTION = ("El endpoint /cart/checkout falla pero /cart funciona. "
             "¿Cuál es la ruta completa desde Frontend hasta el servicio fallido real?")
 
-agent = MasAgent(verbose=True)
+agent = MasAgent(single_agent=True, verbose=True)   # M2 ablation: the single navigator
 res = agent.diagnose(QUESTION, scenario_id="S4")
 
 print("\n=== MAS answer (S4) ===")
 print(res.answer)
 print("\n=== tools called (evidence ledger) ===")
-for e in res.evidence:
-    print(f"  {e['tool']}({e['params']}) -> {e['data']}")
+for f in res.evidence:
+    for e in f.get("edges_cited", []):
+        print(f"  {e['tool']}({e['params']}) -> {e['data']}")
 print(f"\ntokens in/out: {res.input_tokens}/{res.output_tokens} | "
       f"tool-calls: {res.n_tool_calls} | {res.latency_ms:.0f} ms")
 
