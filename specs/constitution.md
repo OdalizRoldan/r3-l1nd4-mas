@@ -43,6 +43,14 @@
    persisten hallazgos estructurados derivados del System KG dentro de un mismo
    diagnóstico — no hay almacén vectorial ni conocimiento externo recuperado. Así el MAS
    no gana un canal de información que el baseline no tiene.
+8. **Acceso a logs — asimetría inherente, no ventaja (MAS-044):** ambos sistemas tienen los
+   MISMOS logs de escenario como artefacto fuente — *verificado*: el corpus del baseline
+   indexa los chunks `fault_log` de los 5 escenarios (`build_fault_log_chunks`), y el MAS
+   usa los mismos `observable_logs`. El baseline los accede por **recuperación vectorial**
+   (difusa, puede no recuperarlos); el MAS por **herramienta determinista**
+   (`get_fault_logs`). Esa diferencia de *acceso* es precisamente la variable independiente
+   (sustrato difuso vs. determinista), no un canal de información extra; el id de escenario
+   es contexto realista de SRE (entrada de incidente), y el baseline también lo recibe.
 
 ## 4. Invariantes técnicos del KG (gotchas)
 

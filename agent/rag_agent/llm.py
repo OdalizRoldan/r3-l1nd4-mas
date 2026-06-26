@@ -15,11 +15,21 @@ def create_llm_from_config(cfg: dict):
     api_key     = cfg.get("resolved_api_key")
     tags        = ["rag-baseline", f"provider:{provider}", f"model:{model}"]
 
+    # Optional resilience knobs. Absent from cfg -> SDK defaults, so the baseline (whose
+    # cfg never sets these) stays byte-identical; only callers that opt in (the MAS and its
+    # eval runner) get a bounded per-request timeout + retry cap, so a network blip can't
+    # hang a long run for minutes.
+    resilience: dict = {}
+    if cfg.get("request_timeout") is not None:
+        resilience["timeout"] = cfg["request_timeout"]
+    if cfg.get("max_retries") is not None:
+        resilience["max_retries"] = cfg["max_retries"]
+
     if provider == "anthropic":
         from langchain_anthropic import ChatAnthropic
         return ChatAnthropic(
             model=model, temperature=temperature, max_tokens=max_tokens,
-            api_key=api_key, tags=tags,
+            api_key=api_key, tags=tags, **resilience,
         )
 
     if provider == "deepseek":
@@ -28,6 +38,7 @@ def create_llm_from_config(cfg: dict):
         return ChatOpenAI(
             model=model, temperature=temperature, max_tokens=max_tokens, api_key=api_key,
             base_url=block.get("base_url") or "https://api.deepseek.com", tags=tags,
+            **resilience,
         )
 
     if provider == "openai":
@@ -35,7 +46,7 @@ def create_llm_from_config(cfg: dict):
         block = cfg.get("openai", {}) or {}
         return ChatOpenAI(
             model=model, temperature=temperature, max_tokens=max_tokens, api_key=api_key,
-            base_url=block.get("base_url"), tags=tags,
+            base_url=block.get("base_url"), tags=tags, **resilience,
         )
 
     if provider == "groq":

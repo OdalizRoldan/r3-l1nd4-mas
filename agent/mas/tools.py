@@ -34,45 +34,53 @@ def build_tools(kg: KGTools, ledger: list[dict],
         ledger.append(tr.as_dict())
         return json.dumps(tr.data, ensure_ascii=False, default=str)
 
+    def safe(produce) -> str:
+        """Run a tool, returning a graceful error string instead of crashing the agent if
+        the KG call fails (e.g. a transient Bolt hiccup mid-run)."""
+        try:
+            return record(produce())
+        except Exception as e:  # noqa: BLE001 - surface as data, don't kill the run
+            return json.dumps({"error": f"tool failed: {type(e).__name__}: {e}"})
+
     @tool
     def list_services() -> str:
         """List every microservice present in the topology graph."""
-        return record(kg.list_services())
+        return safe(kg.list_services)
 
     @tool
     def find_callers(service: str) -> str:
         """Services that directly CALL `service` (its upstream dependents)."""
-        return record(kg.find_callers(service))
+        return safe(lambda: kg.find_callers(service))
 
     @tool
     def find_callees(service: str) -> str:
         """Services that `service` directly CALLS (its downstream dependencies)."""
-        return record(kg.find_callees(service))
+        return safe(lambda: kg.find_callees(service))
 
     @tool
     def get_rpc_methods(source: str, target: str) -> str:
         """RPC method(s) `source` invokes on `target` — the failure mechanism."""
-        return record(kg.get_rpc_methods(source, target))
+        return safe(lambda: kg.get_rpc_methods(source, target))
 
     @tool
     def trace_path(source: str, target: str) -> str:
         """Shortest directed CALL path from `source` to `target` (list of services)."""
-        return record(kg.trace_path(source, target))
+        return safe(lambda: kg.trace_path(source, target))
 
     @tool
     def blast_radius(service: str) -> str:
         """Services transitively affected if `service` fails (its upstream callers)."""
-        return record(kg.blast_radius(service))
+        return safe(lambda: kg.blast_radius(service))
 
     @tool
     def get_databases(service: str) -> str:
         """Databases a service owns/uses and their engine (Redis/PostgreSQL/JSON)."""
-        return record(kg.get_databases(service))
+        return safe(lambda: kg.get_databases(service))
 
     @tool
     def schema_of(database: str) -> str:
         """Schema of a Database node (tables/columns/redis patterns + certainty)."""
-        return record(kg.schema_of(database))
+        return safe(lambda: kg.schema_of(database))
 
     @tool
     def get_fault_logs(scenario_id: str) -> str:

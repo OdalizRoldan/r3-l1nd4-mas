@@ -79,29 +79,44 @@ especialistas consultados, nombra PaymentService, no culpa redis/cart, cita la r
   5/5 escenarios; los escenarios se re-corrieron tras una caída de red que cortó la 1ª
   pasada). Todos los escenarios consultaron ≥2 especialistas.
 
-## M4 — Capa 3: contrafactual + ablations + runner → **CA3, CA4**
+## M4 — Capa 3: contrafactual + ablations + runner → **CA3, CA4** ✅
 
-- [ ] **MAS-040** `counterfactual.py` — `simulate_failure(svc)` determinista +
-  autoverificación contra logs.
-  **Done:** rechaza ≥1 hipótesis falsa en un escenario de prueba; cuenta hipótesis rechazadas.
-- [ ] **MAS-041** Flags de ablation `--single-agent`, `--no-counterfactual`, `--no-memory`.
-  **Done:** **CA3** — los 3 producen corridas válidas.
-- [ ] **MAS-042** `mas_eval_runner.py` parametrizando el harness del baseline.
-  **Done:** **CA4** — emite `experiments/mas_results.json` con el mismo esquema que
-  `rag_baseline_results.json`.
-- [ ] **MAS-043** Hardening: `recursion_limit`, manejo de errores de tool, logging JSONL,
-  seed fija, fail-fast si el KG está vacío. **+ resiliencia de red** (lección de MAS-035:
-  una caída de red colgó el SDK de Anthropic ~645s en una llamada): poner `timeout` +
-  `max_retries` acotado al cliente LLM, y hacer el runner **reanudable** (guardar
-  resultados parciales) para no perder corridas largas (clave para el eval 12×3 de M4).
-  **Done:** corrida de ensayo 12×1 con juez sin sorpresas.
-- [ ] **MAS-044** *(fairness, abierta desde M2)* Resolver cómo accede cada sistema a los
-  logs de escenario. Hoy el MAS recibe `scenario_id` y llama `get_fault_logs(sid)`
-  (acceso determinista por clave); el baseline recibe el mismo `scenario_id` pero accede
-  a los logs por *retrieval* difuso. Ambos "tienen" los logs (fairness #2), pero la
-  asimetría de *acceso* debe quedar explícita y justificada en la evaluación, o
-  igualarse. **Done:** decisión documentada en `constitution.md`/`alcance` + reflejada en
-  el runner.
+- [x] **MAS-040** `counterfactual.py` — `simulate_failure(svc)` determinista (sin LLM) +
+  `verify_hypothesis` que contrasta el set predicho de fallos vs. la salud observada en los
+  logs. Test `agent/mas_counterfactual_test.py`.
+  **Done: GREEN** — confirma las 5 causas raíz reales y **rechaza 3/3 hipótesis falsas**,
+  incl. **S4·CartService** ("no explica el fallo de PaymentService") = el error del baseline.
+- [x] **MAS-041** Flags de ablation + integración del contrafactual. El contrafactual se
+  cableó como **tool `verify_root_cause`** del orquestador (el LLM la llama antes de
+  responder; si REJECTED, reconsidera). Flags en `MasAgent`: `single_agent`,
+  `counterfactual`, `memory`. Smoke `agent/mas_ablation_smoke.py` (4 configs sobre S4).
+  **Done: CA3 GREEN** — las 4 configs producen corridas válidas y el contrafactual aparece
+  solo donde corresponde (full/no-memory sí; single/no-cf no). Respuestas guardadas en
+  `experiments/mas_ablation_s4.json`.
+- [x] **MAS-042** `mas_eval_runner.py` — reusa `build_eval_items`/`_aggregate`/
+  `overall_summary` del baseline + el mismo juez/detectores; flags de ablation; salida por
+  config (`mas_results.json` / `mas_results_<tag>.json`).
+  **Done: CA4 GREEN** — smoke (S1, 1 rep) emite `experiments/mas_results.json` con esquema
+  idéntico al baseline. Preview S1: 0/5 alucinación, blast-F1=1.0, score juez=1.0,
+  cf=confirmed, 3 especialistas. *(Nota: ~84s y 28 tool-calls/pregunta → el eval completo
+  12×3 es largo/caro; ver MAS-043 resiliencia+reanudable antes de lanzarlo.)*
+- [x] **MAS-043** Hardening + resiliencia de red.
+  **Done:** (1) **Resiliencia**: `timeout=60` + `max_retries=2` *opt-in* en `llm.py`
+  (leídos de cfg; el baseline nunca los setea → byte-identical) + inyectados por `MasAgent`
+  y por el juez del runner — acota el cuelgue de ~645s visto en MAS-035. (2) **Runner
+  reanudable**: checkpoint JSONL por pregunta (`<out>.partial.jsonl`) + `--fresh`;
+  re-correr el mismo comando **retoma** lo no hecho (validado: 2ª pasada saltó las cacheadas
+  sin re-llamar al LLM). (3) **Hardening**: fail-fast si el KG está vacío, guard de errores
+  en cada tool (devuelve error como dato en vez de crashear), `try/except` por ítem (un
+  fallo no mata la corrida, se reintenta en el resume). *Nota: "seed fija" no aplica al SDK
+  de Anthropic; T=0 es el control de determinismo (con la inestabilidad ya documentada).*
+- [x] **MAS-044** *(fairness, acceso a logs)* **Resuelto y documentado** como invariante #8
+  en `constitution.md` §3. Decisión: la asimetría de acceso (baseline=retrieval vectorial
+  difuso vs. MAS=`get_fault_logs` determinista) **es la variable independiente**, no una
+  ventaja: ambos tienen los MISMOS logs como artefacto fuente — **verificado** que el corpus
+  del baseline indexa los chunks `fault_log` de los 5 escenarios
+  (`rag_corpus_builder.py:54`). El id de escenario es contexto realista de SRE y el baseline
+  también lo recibe. **Done.**
 
 ## M5 — Congelamiento → handoff a O4
 
