@@ -120,10 +120,12 @@ especialistas consultados, nombra PaymentService, no culpa redis/cart, cita la r
 
 ## M5 — Congelamiento → handoff a O4
 
-- [ ] **MAS-050** Tag `mas-v1.0`; a partir de aquí solo se evalúa.
-  **Done:** tag en git + nota en bitácora.
-- [ ] **MAS-051** Pista de redacción: diagrama del grafo LangGraph + flujo de un
-  diagnóstico (S4) paso a paso → sección de Diseño del TFG.
+- [~] **MAS-050** Tag `mas-v1.0`; a partir de aquí solo se evalúa (no se cambia lógica).
+  Bitácora día 6 escrita (`docs/bitacora/6_viernes_26-06-26.md`). **Pendiente del tag por la
+  usuaria:** `git tag mas-v1.0` (Claude no ejecuta git en este repo).
+- [x] **MAS-051** Pista de redacción: sección de Diseño del MAS en
+  `docs/tfg/diseno_mas_moe.md` con **2 figuras Mermaid** (arquitectura + secuencia de un
+  diagnóstico S4) + el ejemplo trabajado paso a paso con datos reales.
   **Done:** ≥2 diagramas en borrador.
 
 ---

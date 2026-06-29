@@ -38,6 +38,8 @@ preservando los expertos de *logs* y topología.
 El sistema se organiza en cuatro capas. Las capas 0 y 3 son **deterministas (sin LLM)**;
 las capas 1 y 2 son **agénticas (con LLM)**.
 
+![Métricas de calidad, MAS-KG vs RAG baseline](../architecture/new-architecture.png)
+
 ```
                           ┌──────────────────────────────┐     Respuesta final
    Consulta ────────────▶ │  System Agent (orquestador)   │ ──▶ (RCA + aristas ──▶ Usuario
@@ -188,7 +190,55 @@ base), las **mismas consultas de evaluación** y el **mismo juez** neutral. El c
 expertos, para una comparación honesta. Estas garantías se detallan en el capítulo de
 diseño experimental.
 
+## X.11 Figuras (Mermaid — renderizables)
+
+**Figura 1 — Arquitectura del MAS-KG (Etapa 1).**
+
+```mermaid
+flowchart TD
+    U([Consulta del usuario]) --> SA{{System Agent<br/>orquestador}}
+    SA --> R([Respuesta final<br/>RCA + aristas citadas])
+    SA -->|enruta y agrega| T[Topology Agent]
+    SA -->|enruta y agrega| L[Logs Agent]
+    SA -->|enruta y agrega| P[Persistence Agent]
+    SA -.->|valida hipotesis| CF[[Contrafactual<br/>determinista]]
+    T --> C0[Capa 0<br/>herramientas Cypher deterministas]
+    P --> C0
+    L --> LG[(Logs observables<br/>S1-S5)]
+    C0 --> KG[(System KG)]
+    CF --> KG
+    CF --> LG
+    RP[(Repo Online Boutique)] --> KG
+    SA -.-> M([claude-sonnet-4-6 · T=0])
+    T -.-> M
+    L -.-> M
+    P -.-> M
+```
+
+**Figura 2 — Flujo de un diagnóstico (escenario S4, datos reales).**
+
+```mermaid
+sequenceDiagram
+    actor U as Usuario
+    participant SA as System Agent
+    participant L as Logs Agent
+    participant T as Topology Agent
+    participant P as Persistence Agent
+    participant CF as Contrafactual
+    U->>SA: Ruta del fallo? (escenario S4)
+    SA->>L: analiza los logs de S4
+    L-->>SA: origen = paymentservice OOMKilled
+    SA->>T: traza ruta y blast radius
+    T-->>SA: Frontend->Checkout->Payment; blast = {Checkout, Frontend}
+    SA->>P: paymentservice tiene BD?
+    P-->>SA: ninguna (resultado live)
+    SA->>CF: verify_root_cause(PaymentService)
+    CF-->>SA: CONFIRMED (explica los fallos, sin contradecir sanos)
+    SA->>U: RCA: PaymentService (OOMKilled) + ruta citada
+```
+
 ---
 
-*Borrador generado en la pista paralela de redacción (Etapa 1). Pendiente: figuras
-vectoriales, tabla de resultados comparativos (Objetivo 4) y referencias en formato BibTeX.*
+*Borrador generado en la pista paralela de redacción (Etapa 1). Pendiente: exportar las
+figuras Mermaid a vectorial, tabla de resultados comparativos (Objetivo 4) y referencias en
+formato BibTeX.*
