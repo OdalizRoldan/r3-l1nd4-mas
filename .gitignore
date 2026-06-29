@@ -9,9 +9,12 @@ __pycache__/
 .env
 
 # Experiments — ignore the regenerable vector store, logs and smoke runs.
-# The FROZEN baseline (results JSON, report, figures, fault scenarios) IS tracked.
+# The FROZEN results (results JSON, reports, figures, fault scenarios) ARE tracked.
+# Resumable-runner checkpoints and the working-memory trace are NOT (regenerable).
 experiments/chroma_db/
 experiments/smoke/
+experiments/*.partial.jsonl
+experiments/mas_findings.jsonl
 *.log
 
 # OS
