@@ -33,58 +33,99 @@
 - [x] **MAS-012** Smoke `agent/mas_smoke.py` (entry en `agent/` para que resuelvan los imports).
   **Done:** `uv run python agent/mas_smoke.py` → 8/8 ALL GREEN.
 
-## M2 — Capa 1: KG-navigator (single agent) → **CA1**
+## M2 — Capa 1: KG-navigator (single agent) → **CA1** ✅
 
-- [ ] **MAS-020** `state.py`: esquema de estado LangGraph + dataclass `Finding{agent,
-  claim, edges_cited, confidence}`.
-  **Done:** serializable a dict/JSON.
-- [ ] **MAS-021** `navigator.py`: agente ReAct con tools de Capa 0, system prompt con la
-  tarjeta de esquema del KG, `recursion_limit` duro. `load_llm_config()` → Sonnet 4.6, T=0.
-  **Done:** resuelve Q1/Q4/Q5 con tool-calls trazados.
-- [ ] **MAS-022** `agent.py`: fachada `MasAgent.diagnose()` → `DiagnosisResult` con
-  **tokens agregados** de todas las llamadas del loop.
-  **Done:** emite el mismo dataclass que el baseline.
-- [ ] **MAS-023** E2E sobre **S4** (entity-blindness) + comparación lado a lado vs baseline.
-  **Done:** **CA1** — culpa a PaymentService citando `Frontend→CheckoutService→
-  PaymentService`, 0 alucinación estructural en S4.
+- [x] **MAS-020** `state.py`: `Finding{agent, claim, edges_cited, confidence}` +
+  `MasDiagnosisResult` (schema-compatible con el baseline).
+  **Done:** ambos serializan a dict (`as_dict`/`to_dict`).
+- [x] **MAS-021** `navigator.py`: agente ReAct (`create_react_agent`) con las 9 tools de
+  Capa 0, system prompt con tarjeta de esquema del KG + reglas anti-alucinación,
+  `recursion_limit=25`. `load_llm_config()` → Sonnet 4.6, T=0. Tools adaptadas en
+  `tools.py` con ledger de evidencia (registra el Cypher fuera del presupuesto de tokens).
+  **Done:** verificado vía el E2E de S4 (navigator opera con tool-calls trazados). El
+  spot-check de Q1/Q4/Q5 se absorbe en la corrida de 12 preguntas de M3 (MAS-035).
+- [x] **MAS-022** `agent.py`: fachada `MasAgent.diagnose()` → `MasDiagnosisResult` con
+  **tokens agregados** de todas las llamadas del loop (fairness #5) + ledger de evidencia.
+  **Done:** corrida S4 = 5883/1075 tokens agregados, 5 tool-calls.
+- [x] **MAS-023** E2E sobre **S4** (entity-blindness), `agent/mas_s4_e2e.py`.
+  **Done:** **CA1 GREEN** — nombra a PaymentService (OOMKilled) citando
+  `Frontend→CheckoutService→PaymentService`; NO culpa a redis/cart; aristas citadas
+  reales en el KG. (El baseline había culpado a redis-cart en 2/3 reps.)
 
-## M3 — Capa 2: MoE por modalidad + orquestador + memoria → **CA2**
+## M3 — Capa 2: MoE por modalidad + orquestador + memoria → **CA2** ✅
 
-- [ ] **MAS-030** `specialists.py` — agente **Topología** (refactor del navigator).
-  **Done:** responde preguntas de topología en aislamiento.
-- [ ] **MAS-031** `specialists.py` — agente **Logs** (cadena de errores de los logs).
-  **Done:** extrae la secuencia causal de S1-S5.
-- [ ] **MAS-032** `specialists.py` — agente **Estado/Persistencia** (OWNS_DB/USES_DB +
-  esquemas + `certainty`).
-  **Done:** responde preguntas de persistencia en aislamiento.
-- [ ] **MAS-033** `orchestrator.py` — supervisor que enruta por tipo de pregunta y agrega
-  `Finding`s; redacta RCA **solo con aristas citadas**.
-  **Done:** un diagnóstico end-to-end pasa por ≥2 especialistas y agrega.
-- [ ] **MAS-034** `memory.py` — store de `Finding` + volcado JSONL por corrida.
-  **Done:** el JSONL refleja qué agente aportó qué.
-- [ ] **MAS-035** Corrida E2E de las **12 consultas** (1 rep, sin juez).
-  **Done:** **CA2** — 12/12 producen RCA sin intervención manual.
+Patrón: **specialists-as-tools**. El orquestador (`orchestrator.py`) es un ReAct cuyas
+tools consultan los 3 especialistas (`specialists.py`); cada consulta deja un `Finding`
+en la working memory + suma sus tokens (agregación fairness #5). Tools por modalidad vía
+`build_tools(..., only=...)`. Validado E2E sobre S4 en `agent/mas_moe_e2e.py` (GREEN: 3
+especialistas consultados, nombra PaymentService, no culpa redis/cart, cita la ruta).
 
-## M4 — Capa 3: contrafactual + ablations + runner → **CA3, CA4**
+- [x] **MAS-030** `specialists.py` — agente **Topología** (navigator acotado a tools de
+  topología vía `TOPOLOGY_TOOLS`).
+  **Done:** en la corrida S4 trazó el grafo completo (11 tool-calls), sin inventar aristas.
+- [x] **MAS-031** `specialists.py` — agente **Logs** (`get_fault_logs` + cadena causal).
+  **Done:** en S4 extrajo el origen (paymentservice OOMKilled) y la propagación.
+- [x] **MAS-032** `specialists.py` — agente **Estado/Persistencia** (`get_databases` /
+  `schema_of` + `certainty`).
+  **Done:** en S4 reportó "sin BD" como resultado *live*, sin inventar.
+- [x] **MAS-033** `orchestrator.py` — supervisor que enruta y agrega `Finding`s; redacta
+  RCA solo con lo reportado por los especialistas.
+  **Done:** en S4 consultó **3** especialistas (≥2) y agregó → RCA correcto.
+- [x] **MAS-034** `memory.py` — store de `Finding` + volcado JSONL (`experiments/mas_findings.jsonl`).
+  **Done:** el JSONL tiene 1 línea por especialista con agente/claim/nº-aristas.
+- [x] **MAS-035** Corrida E2E de las **12 consultas** (1 rep, sin juez) —
+  `agent/mas_12q_smoke.py` (acepta subset `benchmarks`/`scenarios`).
+  **Done: CA2 GREEN** — **12/12** producen RCA sin intervención manual (7/7 benchmarks +
+  5/5 escenarios; los escenarios se re-corrieron tras una caída de red que cortó la 1ª
+  pasada). Todos los escenarios consultaron ≥2 especialistas.
 
-- [ ] **MAS-040** `counterfactual.py` — `simulate_failure(svc)` determinista +
-  autoverificación contra logs.
-  **Done:** rechaza ≥1 hipótesis falsa en un escenario de prueba; cuenta hipótesis rechazadas.
-- [ ] **MAS-041** Flags de ablation `--single-agent`, `--no-counterfactual`, `--no-memory`.
-  **Done:** **CA3** — los 3 producen corridas válidas.
-- [ ] **MAS-042** `mas_eval_runner.py` parametrizando el harness del baseline.
-  **Done:** **CA4** — emite `experiments/mas_results.json` con el mismo esquema que
-  `rag_baseline_results.json`.
-- [ ] **MAS-043** Hardening: `recursion_limit`, manejo de errores de tool, logging JSONL,
-  seed fija, fail-fast si el KG está vacío.
-  **Done:** corrida de ensayo 12×1 con juez sin sorpresas.
+## M4 — Capa 3: contrafactual + ablations + runner → **CA3, CA4** ✅
+
+- [x] **MAS-040** `counterfactual.py` — `simulate_failure(svc)` determinista (sin LLM) +
+  `verify_hypothesis` que contrasta el set predicho de fallos vs. la salud observada en los
+  logs. Test `agent/mas_counterfactual_test.py`.
+  **Done: GREEN** — confirma las 5 causas raíz reales y **rechaza 3/3 hipótesis falsas**,
+  incl. **S4·CartService** ("no explica el fallo de PaymentService") = el error del baseline.
+- [x] **MAS-041** Flags de ablation + integración del contrafactual. El contrafactual se
+  cableó como **tool `verify_root_cause`** del orquestador (el LLM la llama antes de
+  responder; si REJECTED, reconsidera). Flags en `MasAgent`: `single_agent`,
+  `counterfactual`, `memory`. Smoke `agent/mas_ablation_smoke.py` (4 configs sobre S4).
+  **Done: CA3 GREEN** — las 4 configs producen corridas válidas y el contrafactual aparece
+  solo donde corresponde (full/no-memory sí; single/no-cf no). Respuestas guardadas en
+  `experiments/mas_ablation_s4.json`.
+- [x] **MAS-042** `mas_eval_runner.py` — reusa `build_eval_items`/`_aggregate`/
+  `overall_summary` del baseline + el mismo juez/detectores; flags de ablation; salida por
+  config (`mas_results.json` / `mas_results_<tag>.json`).
+  **Done: CA4 GREEN** — smoke (S1, 1 rep) emite `experiments/mas_results.json` con esquema
+  idéntico al baseline. Preview S1: 0/5 alucinación, blast-F1=1.0, score juez=1.0,
+  cf=confirmed, 3 especialistas. *(Nota: ~84s y 28 tool-calls/pregunta → el eval completo
+  12×3 es largo/caro; ver MAS-043 resiliencia+reanudable antes de lanzarlo.)*
+- [x] **MAS-043** Hardening + resiliencia de red.
+  **Done:** (1) **Resiliencia**: `timeout=60` + `max_retries=2` *opt-in* en `llm.py`
+  (leídos de cfg; el baseline nunca los setea → byte-identical) + inyectados por `MasAgent`
+  y por el juez del runner — acota el cuelgue de ~645s visto en MAS-035. (2) **Runner
+  reanudable**: checkpoint JSONL por pregunta (`<out>.partial.jsonl`) + `--fresh`;
+  re-correr el mismo comando **retoma** lo no hecho (validado: 2ª pasada saltó las cacheadas
+  sin re-llamar al LLM). (3) **Hardening**: fail-fast si el KG está vacío, guard de errores
+  en cada tool (devuelve error como dato en vez de crashear), `try/except` por ítem (un
+  fallo no mata la corrida, se reintenta en el resume). *Nota: "seed fija" no aplica al SDK
+  de Anthropic; T=0 es el control de determinismo (con la inestabilidad ya documentada).*
+- [x] **MAS-044** *(fairness, acceso a logs)* **Resuelto y documentado** como invariante #8
+  en `constitution.md` §3. Decisión: la asimetría de acceso (baseline=retrieval vectorial
+  difuso vs. MAS=`get_fault_logs` determinista) **es la variable independiente**, no una
+  ventaja: ambos tienen los MISMOS logs como artefacto fuente — **verificado** que el corpus
+  del baseline indexa los chunks `fault_log` de los 5 escenarios
+  (`rag_corpus_builder.py:54`). El id de escenario es contexto realista de SRE y el baseline
+  también lo recibe. **Done.**
 
 ## M5 — Congelamiento → handoff a O4
 
-- [ ] **MAS-050** Tag `mas-v1.0`; a partir de aquí solo se evalúa.
-  **Done:** tag en git + nota en bitácora.
-- [ ] **MAS-051** Pista de redacción: diagrama del grafo LangGraph + flujo de un
-  diagnóstico (S4) paso a paso → sección de Diseño del TFG.
+- [~] **MAS-050** Tag `mas-v1.0`; a partir de aquí solo se evalúa (no se cambia lógica).
+  Bitácora día 6 escrita (`docs/bitacora/6_viernes_26-06-26.md`). **Pendiente del tag por la
+  usuaria:** `git tag mas-v1.0` (Claude no ejecuta git en este repo).
+- [x] **MAS-051** Pista de redacción: sección de Diseño del MAS en
+  `docs/tfg/diseno_mas_moe.md` con **2 figuras Mermaid** (arquitectura + secuencia de un
+  diagnóstico S4) + el ejemplo trabajado paso a paso con datos reales.
   **Done:** ≥2 diagramas en borrador.
 
 ---

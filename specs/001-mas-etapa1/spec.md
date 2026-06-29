@@ -23,7 +23,11 @@ afirmación (trazabilidad verificable contra el grafo).
 - **RF3** — Especialistas por **modalidad de señal**: Topología, Logs, Estado-persistencia.
 - **RF4** — Orquestador que enruta según el tipo de pregunta, agrega hallazgos y redacta
   el RCA **citando aristas**.
-- **RF5** — Memoria por agente (persistencia de hallazgos entre pasos del razonamiento).
+- **RF5 — Memoria de trabajo por agente** (working memory): persistencia de *hallazgos
+  estructurados* entre pasos de un mismo diagnóstico — `Finding{agent, claim,
+  edges_cited, confidence}`. Cuaderno efímero por consulta, **no** un almacén vectorial
+  ni una fuente de conocimiento; solo contiene lo derivado del System KG. Se vuelca a
+  JSONL para reproducibilidad. (Ver RNF2 y `constitution.md` §3.)
 - **RF6** — **Validación contrafactual determinista**: simular la caída de un servicio
   sobre el grafo y autoverificar la hipótesis contra los logs observados.
 - **RF7** — Responder las **12 consultas de evaluación** (7 benchmark KG + 5 escenarios
@@ -34,7 +38,11 @@ afirmación (trazabilidad verificable contra el grafo).
 
 ## Requisitos no funcionales / invariantes
 
-- **RNF1** — Fairness (constitución §3).
+- **RNF1 — Comparación equitativa (fairness).** El MAS y el baseline difieren *solo* en
+  el sustrato de memoria (KG vs vector); todos los demás factores se mantienen idénticos
+  según `constitution.md` §3 (mismo LLM a T=0, mismos artefactos fuente, mismas 12
+  preguntas, mismo juez, **baseline no amputado**). Protege la validez interna del
+  experimento: hace que cualquier diferencia medida sea atribuible al KG y no a un confound.
 - **RNF2** — **MAS KG-puro**: sin retrieval vectorial; el vector es exclusivamente el baseline.
 - **RNF3** — Determinismo en la capa de tools y en el contrafactual (cero LLM ahí).
 - **RNF4** — Reproducibilidad: seed fija, 3 repeticiones, snapshot (constitución §7).

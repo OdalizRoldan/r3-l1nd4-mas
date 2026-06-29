@@ -1,62 +1,21 @@
 # SRE AI Agent with a Knowledge Graph for Distributed Systems
 
-A research project that builds an SRE diagnosis agent which reasons about a
-heterogeneous microservices cluster (Google's **Online Boutique**) through a
-structured **Knowledge Graph in Memgraph**, instead of raw `kubectl` output or a
-flat vector index.
+An SRE diagnosis agent that reasons about a heterogeneous microservices cluster
+(Google's **Online Boutique**) through a typed **Knowledge Graph in Memgraph** —
+not raw `kubectl` output or a flat vector index. It performs Root-Cause Analysis by
+**deterministic graph traversal**, which anchors the LLM and eliminates *structural
+hallucination* (inventing dependency edges that don't exist).
 
-## Abstract
+The thesis compares two systems under strict fairness: a **vector-RAG baseline**
+(control) and the proposed **Multi-Agent System (MAS-KG)**.
 
-Centralized vector RAG is **blind to dependencies**: it answers what fits in a
-single retrieved chunk but collapses on multi-hop traversal, shortest-path,
-set-complement and causal-discrimination queries — and, when forced, fabricates
-non-existent dependency edges (*structural hallucination*). This work (a) builds a
-typed Knowledge Graph of the cluster's topology, persistence and call structure,
-(b) empirically characterizes the vector-RAG baseline's failure modes as a control
-group, and (c) proposes a **Multi-Agent System (MAS-KG)** that performs Root-Cause
-Analysis by deterministic graph traversal over that KG.
+---
 
-The cluster under study is a fork of `microservices-demo` that adds a PostgreSQL
-deployment to `checkoutservice`, yielding three persistence technologies —
-**Redis** (CartService), **PostgreSQL** (CheckoutService) and a **JSON file**
-(ProductCatalogService) — so cross-database traceability can be tested.
+## Getting started
 
-## Architecture
-
-```
-              cluster artifacts (submodule)
-        protos · k8s manifests · fault scenarios
-                        │
-          ┌─────────────┴──────────────┐
-          ▼  agent/kg_pipeline/         ▼  agent/rag_corpus/
-   phase1 proto  ─┐               ChromaDB vector corpus
-   phase2 manifest├─►  Memgraph KG            │
-   phase3 db schema┘   (bolt :7687)           │
-   phase4 benchmarks         │                ▼
-                             │        agent/rag_agent/  (RAG baseline)
-                             │                │
-                             └──────►  agent/rag_eval_runner.py
-                                   (12 queries × 3 reps, T=0)
-                                   ├─ detect_hallucination()  vs KG
-                                   ├─ judge_rca()  (independent DeepSeek judge)
-                                   └─ blast_radius_metrics()
-                                              │
-                                              ▼
-                                   experiments/ (frozen results + figures)
-```
-
-## Project status
-
-| Obj. | Goal | Status |
-|---|---|---|
-| **O1** | KG base (topology, dependencies, DB schema) in Memgraph |  built & benchmarked (67 nodes / 79 rels / 20 CALLS) |
-| **O2** | Diagnose the vector-RAG baseline (control group) |  frozen — see [analysis](docs/experiments/experiment_iteration_1_rag_baseline_analysis.md) |
-| **O3** | Design the Multi-Agent System over the KG |  in progress |
-| **O4** | Fair comparison MAS-KG vs RAG (stats + ablations) |  pending |
-
-## Quickstart
-
-**Prerequisites:** [`uv`](https://docs.astral.sh/uv/), Docker, and the cluster submodule.
+**Prerequisites:** [`uv`](https://docs.astral.sh/uv/), Docker, and a Git client.
+API keys are only needed to run live evaluations (step 5) — steps 1–4 and the
+offline reproduction below work without them.
 
 ```bash
 # 1. Clone with the submodule (Online Boutique fork @ research/thesis)
@@ -65,69 +24,148 @@ git submodule update --init --recursive
 # 2. Install dependencies (uv manages the venv from pyproject.toml / uv.lock)
 uv sync
 
-# 3. Secrets — copy the template and fill in your API keys
+# 3. Secrets — copy the template and fill in your keys
 cp .env.example .env        # ANTHROPIC_API_KEY (system) + DEEPSEEK_API_KEY (judge)
 
 # 4. Start Memgraph (DB on bolt :7687 + Lab UI on http://localhost:3000)
 cd infrastructure/memgraph && docker compose up -d && cd ../..
 
-# 5. Build the Knowledge Graph (run phases IN ORDER; phase 1 clears the graph)
+# 5. Build the Knowledge Graph — run phases IN ORDER (phase 1 clears the graph)
 uv run python agent/kg_pipeline/phase1_proto_parser.py        --execute
 uv run python agent/kg_pipeline/phase2_manifest_parser.py     --execute
 uv run python agent/kg_pipeline/phase3_db_schema_extractor.py --execute
-
-# 6. Build the RAG corpus and run the baseline evaluation
-uv run python agent/rag_corpus_builder.py
-uv run python agent/rag_eval_runner.py        # 12 queries × 3 reps, with judge
 ```
 
-## Reproduce the frozen baseline (no API calls)
-
-The control-group results are versioned, so the analysis and figures can be
-regenerated **without** re-running the (non-deterministic, T=0) evaluation:
+**Verify it works** — open the [Lab UI](http://localhost:3000) and run
+`MATCH (n) RETURN count(n)` (expect ~67 nodes), or regenerate the frozen reports
+**offline, with no API calls**:
 
 ```bash
-uv run python agent/rag_eval_runner.py --from-json   # recompute metrics + report
-uv run python experiments/rag_baseline_figures.py    # regenerate the 3 figures
+uv run python agent/mas_vs_baseline.py               # master comparison table
+uv run python experiments/mas_vs_baseline_figures.py # the 5 result figures
 ```
 
-Both read only `experiments/rag_baseline_results.json`.
+To exercise the live agents (needs API keys): build the RAG corpus and run either
+evaluation — see [Evaluation](#evaluation).
+
+---
+
+## Architecture
+
+The KG is built once, then both systems answer the **same 12 queries** over it and
+are compared head-to-head.
+
+```
+   cluster artifacts (submodule)             ┌───────────────────────────────┐
+   protos · k8s manifests · scenarios        │  MAS-KG  (agent/mas/)          │
+              │                               │  L0 deterministic KG tools     │
+   agent/kg_pipeline/ phase1-3   ──►  Memgraph│  L1 KG-navigator (ReAct)       │
+              │                      KG (7687) │  L2 MoE: topology·logs·persist │
+              │                          │  ├─►│  L3 counterfactual validation  │
+              ▼                          │     └───────────────┬───────────────┘
+   agent/rag_corpus/  ChromaDB           │                     │
+              │                          │     ┌───────────────▼───────────────┐
+              └─►  agent/rag_agent/  ◄────┘     │  agent/mas_eval_runner.py      │
+                   (RAG baseline)               │  agent/rag_eval_runner.py      │
+                          │                     │  12 queries × 3 reps, T=0      │
+                          └────────────────────►│  ├ detect_hallucination vs KG  │
+                                                │  ├ judge_rca (DeepSeek judge)  │
+                                                │  └ blast_radius_metrics        │
+                                                └───────────────┬───────────────┘
+                                       agent/mas_vs_baseline.py  ▼
+                                       experiments/ (frozen JSON + figures + report)
+```
+
+---
+
+## Project status
+
+| Obj. | Goal | Status |
+|---|---|---|
+| **O1** | KG base (topology, dependencies, DB schema) in Memgraph | done — built & benchmarked (67 nodes / 79 rels / 20 CALLS) |
+| **O2** | Diagnose the vector-RAG baseline (control group) | done — frozen ([analysis](docs/rag-evaluation/experiment_iteration_1_rag_baseline_analysis.md)) |
+| **O3** | Design the Multi-Agent System over the KG | done — frozen `mas-v1.0` ([design](docs/tfg/diseno_mas_moe.md)) |
+| **O4** | Fair comparison MAS-KG vs RAG (stats + ablations) | done — ([results](docs/tfg/resultados.md)) |
+
+---
+
+## Results
+
+The MAS-KG **cuts structural hallucination ~8×** and **solves all 5 failure
+scenarios** (vs 7/12 root-cause hits for the baseline), at a significant cost in
+latency and tokens. Ablations localize the merit: the **counterfactual layer is the
+hallucination guardrail**, while the MoE layer does not pay for itself on this set.
+
+| Metric (12 queries × 3 reps, T=0) | RAG baseline | MAS-KG | Note |
+|---|---|---|---|
+| Structural hallucination (micro) | 4.57 % | **0.57 %** | ~8× lower |
+| Root-cause hit | 7/12 | **10/12** | +3, no regressions (McNemar p=0.25) |
+| Judge score | 0.61 | **0.79** | Cliff's δ=+0.29 |
+| Latency / tokens | 16 s / 1.6k | 43 s / 15.7k | 2.7× / 9.9× — the only *significant* Δ |
+
+Full write-up: [`docs/tfg/resultados.md`](docs/tfg/resultados.md) ·
+figures in `experiments/figures/` · stats in `experiments/comparison*.{json,md}`.
+Every table and figure regenerates offline from the frozen JSON (no API).
+
+---
+
+## Evaluation
+
+```bash
+# RAG baseline — build the corpus once, then evaluate
+uv run python agent/rag_corpus_builder.py
+uv run python agent/rag_eval_runner.py                 # 12×3 with judge
+
+# MAS-KG — full system + the 3 ablations (resumable; checkpoints per question)
+uv run python agent/mas_eval_runner.py                 # full
+uv run python agent/mas_eval_runner.py --single-agent      # ablation: no MoE
+uv run python agent/mas_eval_runner.py --no-counterfactual # ablation: no L3
+uv run python agent/mas_eval_runner.py --no-memory         # ablation: no Finding store
+
+# Compare + regenerate figures (offline, no API — reads frozen JSON only)
+uv run python agent/mas_vs_baseline.py                 # MAS vs baseline
+uv run python agent/mas_vs_baseline.py --ablations     # full vs each ablation
+uv run python experiments/mas_vs_baseline_figures.py   # 5 figures
+uv run python agent/rag_eval_runner.py --from-json     # baseline report, offline
+```
+
+Live runs need API keys (`.env`) and a running Memgraph; the comparison and figure
+scripts do not.
+
+---
 
 ## Repository layout
 
 ```
-agent/                     # supported Python code
-├── kg_pipeline/           #   KG extractors phase1-4 (build the graph)
-├── rag_agent/             #   RAG baseline agent (retriever, LLM, evaluation)
-├── rag_corpus/            #   corpus construction (chunking, embeddings, index)
-├── rag_corpus_builder.py  #   CLI: build the ChromaDB corpus
-├── rag_baseline_agent.py  #   CLI: smoke-test the agent
-└── rag_eval_runner.py     #   CLI: full evaluation (+ --from-json offline report)
+agent/
+├── kg_pipeline/           # KG extractors phase1-3 (build the graph)
+├── mas/                   # MAS-KG: L0 tools, navigator, MoE specialists,
+│                          #   orchestrator, counterfactual, memory
+├── rag_agent/ rag_corpus/ # RAG baseline agent + corpus construction
+├── mas_eval_runner.py     # CLI: MAS evaluation (+ ablation flags, resumable)
+├── mas_vs_baseline.py     # CLI: paired stats — Wilcoxon/bootstrap/Cliff's δ/McNemar
+├── rag_eval_runner.py     # CLI: RAG evaluation (+ --from-json offline)
+└── rag_corpus_builder.py  # CLI: build the ChromaDB corpus
 
 knowledge_graph/           # generated .cypher per phase
-experiments/               # frozen results (JSON), report, figures, fault scenarios
-                           #   (chroma_db/ and smoke/ are gitignored — regenerable)
+experiments/               # frozen results (JSON), reports, figures, scenarios
+specs/                     # Spec-Driven Development: constitution + 001 (MAS) + 002 (eval)
 infrastructure/
 ├── memgraph/              # docker-compose stack (DB + Lab UI)
 └── k8s-cluster/           # submodule: Online Boutique fork @ research/thesis
 docs/
-├── phase{1,2,3}_*_explained.md   # technical docs per extractor (Spanish)
-├── experiments/                  # experiment analyses (iteration reports)
-├── planning/                     # roadmap, Jira import, profile
-└── bitacora/                     # daily work logs
+├── tfg/                   # thesis chapters: diseno_mas_moe.md, resultados.md
+├── kg/                    # KG technical docs per extractor (Spanish)
+├── rag-evaluation/        # baseline iteration analyses
+├── architecture/ planning/ # diagrams, roadmap, scope
+└── bitacora/              # daily work logs (N_weekday_DD-MM-YY.md)
 legacy/                    # pre-RAG experiments, kept for reference only
 ```
 
-## Key results (baseline)
-
-The vector-RAG baseline succeeds on chunk-local questions but fails on
-graph-structural ones, hallucinates non-existent edges when forced to commit, and
-is **non-deterministic even at T=0**. Full analysis and figures:
-
-- [`docs/experiments/experiment_iteration_1_rag_baseline_analysis.md`](docs/experiments/experiment_iteration_1_rag_baseline_analysis.md)
-- `experiments/figures/` — score vs hallucination, the S4 entity-blindness case, and blast-F1 fairness.
+---
 
 ## Conventions
 
 [Conventional Commits](https://www.conventionalcommits.org/). Agent guidance for
-this repo lives in [`CLAUDE.md`](CLAUDE.md) / [`AGENTS.md`](AGENTS.md).
+this repo lives in [`CLAUDE.md`](CLAUDE.md); engineering is specced before it is
+coded — start at [`specs/constitution.md`](specs/constitution.md).
