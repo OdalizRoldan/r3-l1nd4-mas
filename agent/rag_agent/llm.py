@@ -49,6 +49,17 @@ def create_llm_from_config(cfg: dict):
             base_url=block.get("base_url"), tags=tags, **resilience,
         )
 
+    if provider == "local":
+        from langchain_openai import ChatOpenAI
+        block = cfg.get("local", {}) or {}
+        base_url = block.get("base_url")
+        if not base_url:
+            raise ValueError("llm.local.base_url missing in config/llm.yaml")
+        return ChatOpenAI(
+            model=model, temperature=temperature, max_tokens=max_tokens, api_key=api_key,
+            base_url=base_url, tags=tags, **resilience,
+        )
+
     if provider == "groq":
         from langchain_groq import ChatGroq
         return ChatGroq(

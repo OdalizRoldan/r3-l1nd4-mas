@@ -24,7 +24,7 @@ LLM_CONFIG = CONFIG_DIR / "llm.yaml"
 DEFAULT_TOP_K       = 5
 DEFAULT_EMBED_MODEL = "nomic-embed-text"
 
-SUPPORTED_PROVIDERS = {"anthropic", "deepseek", "openai", "gemini", "groq", "ollama"}
+SUPPORTED_PROVIDERS = {"anthropic", "deepseek", "openai", "gemini", "groq", "ollama", "local"}
 
 _DEFAULT_KEY_ENV = {
     "anthropic": "ANTHROPIC_API_KEY",
@@ -90,9 +90,14 @@ def load_llm_config(
         print(f"[FAIL] no model defined for provider '{provider}' in {path}", file=sys.stderr)
         sys.exit(1)
 
-    # Resolve API key (Ollama is local, needs none)
+    # Resolve API key (Ollama is local, needs none; "local" acepta key opcional)
     if provider == "ollama":
         cfg["resolved_api_key"] = "EMPTY"
+    elif provider == "local":
+        # Servidores OpenAI-compatible locales (vLLM) suelen aceptar cualquier key;
+        # si LOCAL_API_KEY (o el api_key_env del bloque) no esta en .env, se usa "EMPTY".
+        env_name = block.get("api_key_env")
+        cfg["resolved_api_key"] = (os.getenv(env_name) if env_name else None) or "EMPTY"
     else:
         env_name = block.get("api_key_env") or _DEFAULT_KEY_ENV.get(provider)
         api_key  = os.getenv(env_name) if env_name else None

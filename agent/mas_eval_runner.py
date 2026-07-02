@@ -15,18 +15,25 @@ specialists were consulted).
 Ablations (spec RF8): `--single-agent`, `--no-counterfactual`, `--no-memory`. Each writes a
 separate `experiments/mas_results_<tag>.json` (the full MoE writes `mas_results.json`).
 
+Multi-model grid (benchmark v2): `--provider local --model <id>` runs the SAME pipeline
+against a model served on the OpenAI-compatible endpoint of config/llm.yaml (`llm.local`).
+The output filename gains a `__<provider>-<model>` suffix so frozen artifacts
+(`mas_results*.json` from the Sonnet runs) are never overwritten.
+
 Usage:
     uv run python agent/mas_eval_runner.py                        # full MoE, 3 reps
     uv run python agent/mas_eval_runner.py --reps 1 --subset scenarios
     uv run python agent/mas_eval_runner.py --single-agent        # ablation
     uv run python agent/mas_eval_runner.py --no-counterfactual
     uv run python agent/mas_eval_runner.py --limit 1 --reps 1     # smoke
+    uv run python agent/mas_eval_runner.py --provider local --model openai/gpt-oss-120b
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -110,6 +117,11 @@ def main() -> None:
     p.add_argument("--judge-provider", default=DEFAULT_JUDGE_PROVIDER,
                    help="Neutral grader provider (must differ from the MAS provider)")
     p.add_argument("--judge-model", default=None)
+    p.add_argument("--provider", default=None,
+                   help="Override system-under-test provider (e.g. 'local' for the "
+                        "OpenAI-compatible endpoint of the multi-model grid)")
+    p.add_argument("--model", default=None,
+                   help="Override system-under-test model id (e.g. openai/gpt-oss-120b)")
     p.add_argument("--single-agent", action="store_true", help="Ablation: no MoE")
     p.add_argument("--no-counterfactual", action="store_true", help="Ablation: no Capa 3")
     p.add_argument("--no-memory", action="store_true", help="Ablation: no Finding store")
@@ -141,7 +153,13 @@ def main() -> None:
 
     tag = config_tag(args)
     use_judge = not args.no_judge
-    mas = MasAgent(single_agent=args.single_agent,
+    # cfg=None -> MasAgent loads the active provider from config/llm.yaml (Sonnet path,
+    # byte-identical to the frozen runs). Overrides only kick in via CLI.
+    sut_cfg = None
+    if args.provider or args.model:
+        sut_cfg = load_llm_config(provider_override=args.provider,
+                                  model_override=args.model, verbose=True)
+    mas = MasAgent(cfg=sut_cfg, single_agent=args.single_agent,
                    counterfactual=not args.no_counterfactual,
                    memory=not args.no_memory, verbose=True)
 
@@ -159,9 +177,15 @@ def main() -> None:
 
     # --- Resumable checkpoint (MAS-043): one JSON line per completed item, so a crash or
     # network death does not lose finished work — re-run the SAME command to resume. ---
+    # A model/provider override gets its own suffixed file (and thus its own checkpoint):
+    # the frozen Sonnet artifacts mas_results*.json are never touched by grid runs.
+    model_suffix = ""
+    if args.provider or args.model:
+        model_suffix = "__" + re.sub(r"[^A-Za-z0-9._-]+", "-",
+                                     f"{mas.provider}-{mas.model}")
+    base = "mas_results" if tag == "full" else f"mas_results_{tag}"
     out = Path(args.out) if args.out else (
-        REPO_ROOT / "experiments" /
-        ("mas_results.json" if tag == "full" else f"mas_results_{tag}.json"))
+        REPO_ROOT / "experiments" / f"{base}{model_suffix}.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     ckpt = out.with_name(out.stem + ".partial.jsonl")
     if args.fresh and ckpt.exists():

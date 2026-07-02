@@ -45,3 +45,12 @@ llm:
     host: http://localhost:11434
     model: qwen3:4b
     num_predict: 1024
+
+  # Endpoint local OpenAI-compatible (vLLM u otro) — grid multi-modelo del benchmark v2.
+  # No reemplaza la regla de fairness: el grid corre AMBAS arquitecturas (RAG y MAS) con
+  # cada modelo, via CLI (--provider local --model <id>), sin tocar el provider activo.
+  # Si el servidor exige API key, definir LOCAL_API_KEY en .env; si no, se envia "EMPTY".
+  local:
+    api_key_env: LOCAL_API_KEY
+    base_url: https://gauging-humble-gloss.ngrok-free.dev/v1/
+    model: openai/gpt-oss-120b
