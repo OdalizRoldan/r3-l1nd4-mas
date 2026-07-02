@@ -153,6 +153,15 @@ def eval_item(item: dict, agent: RagBaselineAgent, judge_llm, kg: KGClient,
     return {**item, "reps": reps_out, "aggregate": _aggregate(reps_out, use_judge)}
 
 
+def _ungrounded_rate(h: dict) -> float:
+    """Tasa de claims sin grounding: (aristas falsas + servicios inexistentes) sobre todos
+    los claims resolubles. `hallucination_rate` sola premia inventar servicios enteros —
+    esos claims caen en unknown_entity y salen del denominador, asi que un modelo que
+    confabula topologia completa puntua 0% (hallazgo del mini-run 24B, 02-jul-26)."""
+    scored = h["n_verified"] + h["n_hallucinated"] + h["n_unknown_entity"]
+    return (h["n_hallucinated"] + h["n_unknown_entity"]) / scored if scored else 0.0
+
+
 def _aggregate(reps_out: list[dict], use_judge: bool) -> dict:
     def mean(xs): return round(statistics.mean(xs), 4) if xs else 0.0
     def stdev(xs): return round(statistics.pstdev(xs), 4) if len(xs) > 1 else 0.0
@@ -161,6 +170,10 @@ def _aggregate(reps_out: list[dict], use_judge: bool) -> dict:
     agg = {
         "halluc_rate_mean": mean([r["hallucination"]["hallucination_rate"] for r in reps_out]),
         "halluc_count_mean": mean([r["hallucination"]["n_hallucinated"] for r in reps_out]),
+        "ungrounded_rate_mean": mean([_ungrounded_rate(r["hallucination"]) for r in reps_out]),
+        "ungrounded_count_mean": mean([r["hallucination"]["n_hallucinated"]
+                                       + r["hallucination"]["n_unknown_entity"]
+                                       for r in reps_out]),
         "blast_f1_mean": mean([r["blast_radius"]["f1"] for r in reps_out]),
         "latency_ms_mean": mean([r["latency_ms"] for r in reps_out]),
         "output_tokens_mean": mean([r["output_tokens"] for r in reps_out]),
@@ -201,10 +214,24 @@ def overall_summary(results: list[dict], use_judge: bool) -> dict:
     tot_claims = sum(rep["hallucination"]["n_claims"]
                      for r in results for rep in r["reps"])
 
+    # Ungrounded (aristas falsas + servicios inexistentes): SIEMPRE desde los verdicts
+    # por rep, no desde `aggregate`, para que funcione tambien con items cacheados por
+    # checkpoints previos a la metrica y con los JSON congelados.
+    tot_ungr = sum(rep["hallucination"]["n_hallucinated"]
+                   + rep["hallucination"]["n_unknown_entity"]
+                   for r in results for rep in r["reps"])
+    tot_scored = sum(rep["hallucination"]["n_verified"]
+                     + rep["hallucination"]["n_hallucinated"]
+                     + rep["hallucination"]["n_unknown_entity"]
+                     for r in results for rep in r["reps"])
+
     summ = {
         "n_questions": len(results),
         "halluc_rate_mean": m(lambda r: r["aggregate"]["halluc_rate_mean"]),  # macro
         "halluc_rate_micro": round(tot_hall / tot_claims, 4) if tot_claims else 0.0,
+        "ungrounded_rate_mean": m(lambda r: statistics.mean(
+            [_ungrounded_rate(rep["hallucination"]) for rep in r["reps"]])),
+        "ungrounded_rate_micro": round(tot_ungr / tot_scored, 4) if tot_scored else 0.0,
         "blast_f1_mean": m(lambda r: r["aggregate"]["blast_f1_mean"], subset=blast_items),
         "blast_f1_sd": sd(lambda r: r["aggregate"]["blast_f1_mean"], subset=blast_items),
         "blast_f1_mean_all": m(lambda r: r["aggregate"]["blast_f1_mean"]),  # contaminated
@@ -215,6 +242,11 @@ def overall_summary(results: list[dict], use_judge: bool) -> dict:
         "output_tokens_sd": sd(lambda r: r["aggregate"]["output_tokens_mean"]),
         "questions_with_hallucination": sum(
             1 for r in results if r["aggregate"]["halluc_count_mean"] > 0),
+        "questions_with_ungrounded": sum(
+            1 for r in results if any(
+                rep["hallucination"]["n_hallucinated"]
+                + rep["hallucination"]["n_unknown_entity"] > 0
+                for rep in r["reps"])),
     }
     if use_judge:
         summ["score_mean"] = m(lambda r: r["aggregate"]["score_mean"])
