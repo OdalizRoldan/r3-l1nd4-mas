@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import statistics
 import sys
 from datetime import datetime
@@ -256,7 +257,8 @@ def overall_summary(results: list[dict], use_judge: bool) -> dict:
     return summ
 
 
-def write_markdown(meta: dict, results: list[dict], summary: dict, use_judge: bool) -> None:
+def write_markdown(meta: dict, results: list[dict], summary: dict, use_judge: bool,
+                   out_md: Path = OUT_MD) -> None:
     L = [
         "# RAG Baseline — Evaluation Report (Etapa 2.3, Objetivo 2)",
         "",
@@ -330,8 +332,8 @@ def write_markdown(meta: dict, results: list[dict], summary: dict, use_judge: bo
     if not any_h:
         L.append("_(ninguna detectada)_")
 
-    OUT_MD.write_text("\n".join(L) + "\n", encoding="utf-8")
-    print(f"[OK] Markdown -> {OUT_MD}", file=sys.stderr)
+    out_md.write_text("\n".join(L) + "\n", encoding="utf-8")
+    print(f"[OK] Markdown -> {out_md}", file=sys.stderr)
 
 
 # --------------------------------------------------------------------------- #
@@ -357,18 +359,36 @@ def main() -> None:
                         "baseline frozen. Use after changing reporting logic.")
     args = p.parse_args()
 
+    # Rutas de salida: un override de provider/model sufija los archivos (mismo
+    # esquema que mas_eval_runner) para que las corridas del grid multi-modelo
+    # NUNCA pisen el baseline congelado. El sufijo usa los valores RESUELTOS de
+    # config/llm.yaml, asi --from-json con los mismos flags regenera el mismo
+    # archivo que produjo la corrida (no hay llamada a API, solo resolucion).
+    out_json, out_md = OUT_JSON, OUT_MD
+    if args.provider or args.model:
+        sut_cfg = load_llm_config(provider_override=args.provider,
+                                  model_override=args.model, verbose=False)
+        suffix = "__" + re.sub(r"[^A-Za-z0-9._-]+", "-",
+                               f"{sut_cfg['provider']}-{sut_cfg['resolved_model']}")
+        out_json = OUT_JSON.with_name(OUT_JSON.stem + suffix + OUT_JSON.suffix)
+        out_md = OUT_MD.with_name(OUT_MD.stem + suffix + OUT_MD.suffix)
+
     # Offline path: re-derive metrics + report from the frozen raw data. This is
     # how the baseline report is corrected without re-running (and perturbing,
     # since T=0 is non-deterministic) the evaluation.
     if args.from_json:
-        data = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+        if not out_json.exists():
+            print(f"[FAIL] No existe {out_json.name} — corre primero la evaluacion "
+                  f"con los mismos --provider/--model.", file=sys.stderr)
+            sys.exit(1)
+        data = json.loads(out_json.read_text(encoding="utf-8"))
         meta, results = data["meta"], data["results"]
         use_judge = meta.get("judge", True)
         summary = overall_summary(results, use_judge)
         data["summary"] = summary
-        OUT_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=2),
+        out_json.write_text(json.dumps(data, ensure_ascii=False, indent=2),
                             encoding="utf-8")
-        write_markdown(meta, results, summary, use_judge)
+        write_markdown(meta, results, summary, use_judge, out_md=out_md)
         print("[OK] Reporte regenerado desde JSON congelado (sin llamadas a API).",
               file=sys.stderr)
         print("\n=== SUMMARY ===", file=sys.stderr)
@@ -438,13 +458,13 @@ def main() -> None:
         "bolt": "bolt://localhost:7687",
     }
 
-    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(
+    out_json.parent.mkdir(parents=True, exist_ok=True)
+    out_json.write_text(
         json.dumps({"meta": meta, "summary": summary, "results": results},
                    ensure_ascii=False, indent=2),
         encoding="utf-8")
-    print(f"\n[OK] JSON -> {OUT_JSON}", file=sys.stderr)
-    write_markdown(meta, results, summary, use_judge)
+    print(f"\n[OK] JSON -> {out_json}", file=sys.stderr)
+    write_markdown(meta, results, summary, use_judge, out_md=out_md)
 
     kg.close()
     print("\n=== SUMMARY ===", file=sys.stderr)
