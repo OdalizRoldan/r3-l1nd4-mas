@@ -44,13 +44,15 @@ from typing import Any
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
-REPO_ROOT         = Path(__file__).parent.parent.parent
-PRODUCTS_JSON     = REPO_ROOT / "infrastructure" / "k8s-cluster" / \
-                    "src" / "productcatalogservice" / "products.json"
-REDIS_STORE_CS    = REPO_ROOT / "infrastructure" / "k8s-cluster" / \
-                    "src" / "cartservice" / "src" / "cartstore" / "RedisCartStore.cs"
-CHECKOUT_MAIN_GO  = REPO_ROOT / "infrastructure" / "k8s-cluster" / \
-                    "src" / "checkoutservice" / "main.go"
+# REPO_ROOT es la raiz de ESTE repositorio (no del sistema bajo estudio); solo
+# se usa para relativizar rutas en la salida. Todo lo especifico del sistema
+# (rutas, DDL curado, key pattern) viene del system profile (spec 003).
+REPO_ROOT = Path(__file__).parent.parent.parent
+
+try:
+    from .system_profile import SystemProfile, load_profile
+except ImportError:  # ejecucion standalone (sys.path[0] = kg_pipeline/)
+    from system_profile import SystemProfile, load_profile
 
 # ---------------------------------------------------------------------------
 # Data model
@@ -112,84 +114,46 @@ class JsonSchema:
 # 1. PostgreSQL extractor
 # ---------------------------------------------------------------------------
 
-# Inferred DDL: derived from PlaceOrder logic in main.go.
-# The CheckoutService currently has no application-level DB writes (intentional,
-# see RESEARCH_CHANGES.md). This schema represents the target design for Phase 2.
-INFERRED_PG_TABLES: list[SchemaTable] = [
-    SchemaTable(
-        name="orders",
-        columns=[
-            SchemaColumn("order_id",            "UUID",         nullable=False, is_primary_key=True,
-                         note="uuid.NewUUID() from PlaceOrder"),
-            SchemaColumn("user_id",             "VARCHAR(128)", nullable=False,
-                         note="req.UserId"),
-            SchemaColumn("email",               "VARCHAR(256)", nullable=False,
-                         note="req.Email — used by sendOrderConfirmation"),
-            SchemaColumn("user_currency",       "VARCHAR(3)",   nullable=False,
-                         note="req.UserCurrency — ISO-4217 code"),
-            SchemaColumn("transaction_id",      "VARCHAR(128)", nullable=False,
-                         note="PaymentService.Charge response — txID"),
-            SchemaColumn("shipping_tracking_id","VARCHAR(128)", nullable=False,
-                         note="ShippingService.ShipOrder response"),
-            SchemaColumn("total_currency_code", "VARCHAR(3)",   nullable=False,
-                         note="pb.Money.CurrencyCode of total"),
-            SchemaColumn("total_units",         "BIGINT",       nullable=False,
-                         note="pb.Money.Units of total — whole amount"),
-            SchemaColumn("total_nanos",         "INTEGER",      nullable=False,
-                         note="pb.Money.Nanos of total — fractional part"),
-            SchemaColumn("shipping_currency_code","VARCHAR(3)", nullable=False,
-                         note="shippingCostLocalized.CurrencyCode"),
-            SchemaColumn("shipping_units",      "BIGINT",       nullable=False,
-                         note="shippingCostLocalized.Units"),
-            SchemaColumn("shipping_nanos",      "INTEGER",      nullable=False,
-                         note="shippingCostLocalized.Nanos"),
-            SchemaColumn("created_at",          "TIMESTAMPTZ",  nullable=False,
-                         note="order creation timestamp"),
+# El DDL curado (antes INFERRED_PG_TABLES hardcodeado aqui) vive ahora en el
+# perfil (persistence.postgres.inferred_tables) y se materializa con esto:
+
+def tables_from_profile(prof: SystemProfile) -> list[SchemaTable]:
+    """Materializa persistence.postgres.inferred_tables como SchemaTable/Column."""
+    tables = []
+    for t in prof.pg_tables:
+        columns = [
+            SchemaColumn(
+                name=c["name"],
+                data_type=str(c["data_type"]),
+                nullable=c.get("nullable", True),
+                is_primary_key=c.get("is_primary_key", False),
+                is_foreign_key=c.get("is_foreign_key", False),
+                references=c.get("references"),
+                note=c.get("note", ""),
+            )
+            for c in t["columns"]
         ]
-    ),
-    SchemaTable(
-        name="order_items",
-        columns=[
-            SchemaColumn("id",              "BIGSERIAL",    nullable=False, is_primary_key=True),
-            SchemaColumn("order_id",        "UUID",         nullable=False, is_foreign_key=True,
-                         references="orders.order_id",
-                         note="FK to orders"),
-            SchemaColumn("product_id",      "VARCHAR(64)",  nullable=False,
-                         note="pb.CartItem.ProductId"),
-            SchemaColumn("quantity",        "INTEGER",      nullable=False,
-                         note="pb.CartItem.Quantity"),
-            SchemaColumn("cost_currency_code","VARCHAR(3)", nullable=False,
-                         note="converted price currency — convertCurrency()"),
-            SchemaColumn("cost_units",      "BIGINT",       nullable=False,
-                         note="pb.Money.Units of item price"),
-            SchemaColumn("cost_nanos",      "INTEGER",      nullable=False,
-                         note="pb.Money.Nanos of item price"),
-        ]
-    ),
-    SchemaTable(
-        name="shipping_addresses",
-        columns=[
-            SchemaColumn("id",             "BIGSERIAL",    nullable=False, is_primary_key=True),
-            SchemaColumn("order_id",       "UUID",         nullable=False, is_foreign_key=True,
-                         references="orders.order_id",
-                         note="FK to orders"),
-            SchemaColumn("street_address", "VARCHAR(256)", nullable=True,
-                         note="pb.Address.StreetAddress"),
-            SchemaColumn("city",           "VARCHAR(128)", nullable=True,
-                         note="pb.Address.City"),
-            SchemaColumn("state",          "VARCHAR(128)", nullable=True,
-                         note="pb.Address.State"),
-            SchemaColumn("country",        "VARCHAR(64)",  nullable=True,
-                         note="pb.Address.Country"),
-            SchemaColumn("zip_code",       "VARCHAR(16)",  nullable=True,
-                         note="pb.Address.ZipCode"),
-        ]
-    ),
-]
+        tables.append(SchemaTable(name=t["name"], columns=columns))
+    return tables
+
+
+def redis_pattern_from_profile(prof: SystemProfile) -> RedisKeyPattern:
+    """Materializa persistence.redis.key_pattern (antes INFERRED_REDIS_KEY_PATTERN)."""
+    kp = prof.redis_key_pattern
+    return RedisKeyPattern(
+        pattern=kp["pattern"],
+        key_type=kp["key_type"],
+        value_encoding=kp["value_encoding"],
+        value_proto_type=kp["value_proto_type"],
+        value_fields=list(kp.get("value_fields", [])),
+        certainty=kp.get("certainty", "inferred"),
+        ttl=str(kp.get("ttl", "none")),
+    )
 
 
 def extract_postgres_schema(host: str, port: int, dbname: str,
-                            user: str, password: str) -> PostgresSchema:
+                            user: str, password: str,
+                            fallback_tables: list[SchemaTable]) -> PostgresSchema:
     """
     Try a live connection to PostgreSQL and query information_schema.
     Falls back gracefully to the inferred DDL if connection fails or DB is empty.
@@ -217,7 +181,7 @@ def extract_postgres_schema(host: str, port: int, dbname: str,
             return PostgresSchema(
                 database=dbname,
                 certainty="inferred",
-                tables=INFERRED_PG_TABLES
+                tables=fallback_tables
             )
 
         tables = []
@@ -275,36 +239,15 @@ def extract_postgres_schema(host: str, port: int, dbname: str,
         return PostgresSchema(
             database=dbname,
             certainty="inferred",
-            tables=INFERRED_PG_TABLES
+            tables=fallback_tables
         )
 
 
 # ---------------------------------------------------------------------------
 # 2. Redis extractor
 # ---------------------------------------------------------------------------
-
-# Inferred from RedisCartStore.cs:
-#   _cache.SetAsync(userId, cart.ToByteArray())    ← key = userId, value = Cart proto
-#   _cache.GetAsync(userId) → Hipstershop.Cart.Parser.ParseFrom(value)
-# The IDistributedCache maps to StackExchange.Redis under the hood.
-# Key format is set by ASP.NET Core's distributed cache: plain string userId.
-
-INFERRED_REDIS_KEY_PATTERN = RedisKeyPattern(
-    pattern="<user_id>",
-    key_type="string",
-    value_encoding="protobuf",
-    value_proto_type="hipstershop.Cart",
-    value_fields=[
-        {"field": "user_id",  "proto_type": "string",        "note": "Cart owner"},
-        {"field": "items",    "proto_type": "repeated CartItem",
-         "nested": [
-             {"field": "product_id", "proto_type": "string",  "note": "ProductCatalogService id"},
-             {"field": "quantity",   "proto_type": "int32",   "note": "item count"},
-         ]},
-    ],
-    certainty="inferred",
-    ttl="none",
-)
+# El key pattern curado vive en el perfil (persistence.redis.key_pattern; la
+# evidencia de curacion — RedisCartStore.cs — se cita alli).
 
 
 def extract_redis_schema(host: str, port: int) -> tuple[dict, str]:
@@ -663,14 +606,14 @@ def generate_cypher(
 # Execute against Memgraph
 # ---------------------------------------------------------------------------
 
-def execute_on_memgraph(cypher: str):
+def execute_on_memgraph(cypher: str, bolt_uri: str):
     try:
         from neo4j import GraphDatabase
     except ImportError:
         print("ERROR: pip install neo4j")
         return
 
-    driver = GraphDatabase.driver("bolt://localhost:7687", auth=("", ""))
+    driver = GraphDatabase.driver(bolt_uri, auth=("", ""))
     with driver.session() as session:
         for statement in cypher.split(";"):
             clean_lines = [l for l in statement.split("\n")
@@ -750,16 +693,26 @@ def main():
     ap.add_argument("--output",   choices=["table", "json"], default="table")
     ap.add_argument("--execute",  action="store_true",
                     help="Push schema enrichment to Memgraph")
-    # PostgreSQL connection overrides
-    ap.add_argument("--pg-host",     default="localhost")
-    ap.add_argument("--pg-port",     type=int, default=5432)
-    ap.add_argument("--pg-db",       default="checkout_transactions")
-    ap.add_argument("--pg-user",     default="admin_db")
-    ap.add_argument("--pg-password", default="secretpassword")
+    ap.add_argument("--profile",  default=None,
+                    help="System profile YAML (default: config/system_profile.yaml)")
+    # PostgreSQL connection overrides (default: persistence.postgres.connection del perfil)
+    ap.add_argument("--pg-host",     default=None)
+    ap.add_argument("--pg-port",     type=int, default=None)
+    ap.add_argument("--pg-db",       default=None)
+    ap.add_argument("--pg-user",     default=None)
+    ap.add_argument("--pg-password", default=None)
     # Redis connection overrides
     ap.add_argument("--redis-host", default="localhost")
     ap.add_argument("--redis-port", type=int, default=6379)
     args = ap.parse_args()
+
+    prof = load_profile(args.profile)
+    pg_conn = prof.pg_connection
+    pg_host     = args.pg_host     if args.pg_host     is not None else pg_conn.get("host", "localhost")
+    pg_port     = args.pg_port     if args.pg_port     is not None else int(pg_conn.get("port", 5432))
+    pg_db       = args.pg_db       if args.pg_db       is not None else prof.pg_database
+    pg_user     = args.pg_user     if args.pg_user     is not None else pg_conn.get("user", "")
+    pg_password = args.pg_password if args.pg_password is not None else str(pg_conn.get("password", ""))
 
     def log(msg: str = ""):
         """Print progress to stderr so it never pollutes JSON stdout output."""
@@ -771,8 +724,9 @@ def main():
     # ── PostgreSQL ──────────────────────────────────────────────────────
     log("\n[1/3] Extracting PostgreSQL schema...")
     pg_schema = extract_postgres_schema(
-        host=args.pg_host, port=args.pg_port,
-        dbname=args.pg_db, user=args.pg_user, password=args.pg_password,
+        host=pg_host, port=pg_port,
+        dbname=pg_db, user=pg_user, password=pg_password,
+        fallback_tables=tables_from_profile(prof),
     )
 
     # ── Redis ───────────────────────────────────────────────────────────
@@ -780,13 +734,13 @@ def main():
     redis_stats, redis_certainty = extract_redis_schema(
         host=args.redis_host, port=args.redis_port
     )
-    redis_pattern = INFERRED_REDIS_KEY_PATTERN
+    redis_pattern = redis_pattern_from_profile(prof)
     if redis_certainty == "live":
         redis_pattern.certainty = "live"
 
     # ── JSON ────────────────────────────────────────────────────────────
     log("\n[3/3] Inferring JSON schema...")
-    json_schema = extract_json_schema(PRODUCTS_JSON)
+    json_schema = extract_json_schema(prof.json_source)
     log(f"  [JSON] Schema inferred from {json_schema.record_count} product records.")
 
     # ── Output ──────────────────────────────────────────────────────────
@@ -836,13 +790,13 @@ def main():
 
     # ── Cypher ──────────────────────────────────────────────────────────
     cypher = generate_cypher(pg_schema, redis_pattern, redis_stats, json_schema)
-    out_file = REPO_ROOT / "knowledge_graph" / "phase3_db_schema_enrichment.cypher"
+    out_file = prof.cypher_dir / "phase3_db_schema_enrichment.cypher"
     out_file.write_text(cypher, encoding="utf-8")
     log(f"\nCypher saved to: {out_file}")
 
     if args.execute:
         log("\nExecuting against Memgraph...")
-        execute_on_memgraph(cypher)
+        execute_on_memgraph(cypher, prof.bolt_uri)
 
 
 if __name__ == "__main__":

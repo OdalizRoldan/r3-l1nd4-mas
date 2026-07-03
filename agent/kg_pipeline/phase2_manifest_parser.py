@@ -1,9 +1,15 @@
 """
 Phase 1 - Step 2: Kubernetes Manifest Parser
 =============================================
-Parses kubernetes-manifests/*.yaml using PyYAML to extract service
-dependencies declared via environment variables (*_SERVICE_ADDR, REDIS_ADDR,
-DB_HOST) and cross-validates them against the KNOWN_CALLS table from Step 1.
+Parses the system's kubernetes manifests using PyYAML to extract service
+dependencies declared via environment variables and cross-validates them
+against the curated ground-truth calls of the system profile.
+
+Generic parser: ALL system-specific knowledge (paths, host/deployment maps,
+env var conventions, ground truth) comes from the system profile
+(config/system_profile.yaml — spec 003). The cross-check table that used to be
+duplicated here (PHASE1_KNOWN_CALLS) is now derived from the same
+ground_truth.calls the fase 1 emits — single source of truth.
 
 Two sources of truth about the same system:
   - Step 1: proto + source code  → what services CAN talk to each other
@@ -15,21 +21,19 @@ Usage:
     python phase2_manifest_parser.py
     python phase2_manifest_parser.py --output json
     python phase2_manifest_parser.py --execute     # enrich Memgraph with k8s metadata
+    python phase2_manifest_parser.py --profile <ruta>
 """
 
-import re
 import json
 import argparse
-from pathlib import Path
 from dataclasses import dataclass
 
 import yaml  # pip install pyyaml
 
-# ---------------------------------------------------------------------------
-# Paths
-# ---------------------------------------------------------------------------
-REPO_ROOT      = Path(__file__).parent.parent.parent
-MANIFESTS_DIR  = REPO_ROOT / "infrastructure" / "k8s-cluster" / "kubernetes-manifests"
+try:
+    from .system_profile import SystemProfile, load_profile
+except ImportError:  # ejecucion standalone (sys.path[0] = kg_pipeline/)
+    from system_profile import SystemProfile, load_profile
 
 # ---------------------------------------------------------------------------
 # Data model
@@ -44,50 +48,6 @@ class K8sDependency:
     dep_type: str     # "grpc" | "redis" | "postgres"
 
 # ---------------------------------------------------------------------------
-# Canonical name mapping
-# k8s hostname  →  canonical service name (same as Phase 1 nodes)
-# ---------------------------------------------------------------------------
-HOST_TO_CANONICAL = {
-    "frontend":               "Frontend",
-    "checkoutservice":        "CheckoutService",
-    "productcatalogservice":  "ProductCatalogService",
-    "shippingservice":        "ShippingService",
-    "cartservice":            "CartService",
-    "currencyservice":        "CurrencyService",
-    "paymentservice":         "PaymentService",
-    "emailservice":           "EmailService",
-    "recommendationservice":  "RecommendationService",
-    "adservice":              "AdService",
-    # Infrastructure (non-service) targets
-    "redis-cart":             "Redis",
-    "postgres-checkout":      "PostgreSQL",
-}
-
-# Deployment metadata.name → canonical caller name
-DEPLOYMENT_TO_CANONICAL = {
-    "frontend":               "Frontend",
-    "checkoutservice":        "CheckoutService",
-    "productcatalogservice":  "ProductCatalogService",
-    "shippingservice":        "ShippingService",
-    "cartservice":            "CartService",
-    "currencyservice":        "CurrencyService",
-    "paymentservice":         "PaymentService",
-    "emailservice":           "EmailService",
-    "recommendationservice":  "RecommendationService",
-    "adservice":              "AdService",
-    "loadgenerator":          "LoadGenerator",
-}
-
-# Env vars that reveal a dependency but are NOT *_SERVICE_ADDR
-SPECIAL_ENV_VARS = {
-    "REDIS_ADDR":  ("redis-cart",       "redis"),
-    "DB_HOST":     ("postgres-checkout","postgres"),
-}
-
-# Env vars to skip (out of scope for this study)
-SKIP_ENV_VARS = {"SHOPPING_ASSISTANT_SERVICE_ADDR"}
-
-# ---------------------------------------------------------------------------
 # Parser
 # ---------------------------------------------------------------------------
 
@@ -99,9 +59,10 @@ def parse_host_port(value: str) -> tuple[str, int]:
     return host, port
 
 
-def extract_deps_from_deployment(name: str, env_vars: list[dict]) -> list[K8sDependency]:
+def extract_deps_from_deployment(prof: SystemProfile, name: str,
+                                 env_vars: list[dict]) -> list[K8sDependency]:
     """Given a deployment name and its env var list, return all K8sDependency."""
-    caller = DEPLOYMENT_TO_CANONICAL.get(name)
+    caller = prof.canonical_from_deployment(name)
     if not caller:
         return []
 
@@ -110,13 +71,13 @@ def extract_deps_from_deployment(name: str, env_vars: list[dict]) -> list[K8sDep
         ev_name  = ev.get("name", "")
         ev_value = ev.get("value", "") or ""
 
-        if ev_name in SKIP_ENV_VARS:
+        if ev_name in prof.skip_env_vars:
             continue
 
-        # Pattern 1: *_SERVICE_ADDR  (value = "hostname:port")
-        if ev_name.endswith("_SERVICE_ADDR") and ev_value:
+        # Pattern 1: dependency-revealing suffix  (value = "hostname:port")
+        if ev_name.endswith(prof.dep_env_var_suffix) and ev_value:
             host, port = parse_host_port(ev_value)
-            callee = HOST_TO_CANONICAL.get(host)
+            callee = prof.canonical_from_host(host)
             if callee:
                 deps.append(K8sDependency(
                     caller=caller, callee=callee,
@@ -124,14 +85,14 @@ def extract_deps_from_deployment(name: str, env_vars: list[dict]) -> list[K8sDep
                     dep_type="grpc"
                 ))
 
-        # Pattern 2: special env vars (REDIS_ADDR, DB_HOST)
-        elif ev_name in SPECIAL_ENV_VARS and ev_value:
-            default_host, dep_type = SPECIAL_ENV_VARS[ev_name]
+        # Pattern 2: special env vars (e.g. REDIS_ADDR, DB_HOST)
+        elif ev_name in prof.special_env_vars and ev_value:
+            default_host, dep_type = prof.special_env_vars[ev_name]
             # Use the actual value if it contains a host, else use the default
             host = ev_value.split(":")[0] if ev_value else default_host
             port_str = ev_value.split(":")[1] if ":" in ev_value else "0"
             port = int(port_str) if port_str.isdigit() else 0
-            callee = HOST_TO_CANONICAL.get(host, host)
+            callee = prof.canonical_from_host(host) or host
             deps.append(K8sDependency(
                 caller=caller, callee=callee,
                 env_var=ev_name, host=host, port=port,
@@ -141,14 +102,14 @@ def extract_deps_from_deployment(name: str, env_vars: list[dict]) -> list[K8sDep
     return deps
 
 
-def parse_manifests(manifests_dir: Path) -> list[K8sDependency]:
+def parse_manifests(prof: SystemProfile) -> list[K8sDependency]:
     """
     Iterate all YAML files, find Deployment documents, extract dependencies.
     Handles multi-document YAML files (separated by ---).
     """
     all_deps = []
 
-    for yaml_file in sorted(manifests_dir.glob("*.yaml")):
+    for yaml_file in sorted(prof.manifests_dir.glob("*.yaml")):
         if yaml_file.name == "kustomization.yaml":
             continue
 
@@ -171,41 +132,22 @@ def parse_manifests(manifests_dir: Path) -> list[K8sDependency]:
             )
             for container in containers:
                 env_vars = container.get("env", []) or []
-                deps = extract_deps_from_deployment(deployment_name, env_vars)
+                deps = extract_deps_from_deployment(prof, deployment_name, env_vars)
                 all_deps.extend(deps)
 
     return all_deps
 
 # ---------------------------------------------------------------------------
-# Cross-validation against Phase 1 KNOWN_CALLS
+# Cross-validation against the curated ground truth (profile)
 # ---------------------------------------------------------------------------
 
-# Imported from phase1 for cross-check (inline to avoid circular import)
-PHASE1_KNOWN_CALLS: list[tuple[str, str]] = [
-    ("Frontend",        "CurrencyService"),
-    ("Frontend",        "ProductCatalogService"),
-    ("Frontend",        "CartService"),
-    ("Frontend",        "ShippingService"),
-    ("Frontend",        "RecommendationService"),
-    ("Frontend",        "AdService"),
-    ("Frontend",        "CheckoutService"),
-    ("CheckoutService", "CartService"),
-    ("CheckoutService", "ProductCatalogService"),
-    ("CheckoutService", "CurrencyService"),
-    ("CheckoutService", "ShippingService"),
-    ("CheckoutService", "PaymentService"),
-    ("CheckoutService", "EmailService"),
-    ("RecommendationService", "ProductCatalogService"),
-]
-
-
-def cross_validate(k8s_deps: list[K8sDependency]) -> dict:
+def cross_validate(prof: SystemProfile, k8s_deps: list[K8sDependency]) -> dict:
     """
-    Compare k8s-declared gRPC dependencies against Phase 1 KNOWN_CALLS.
+    Compare k8s-declared gRPC dependencies against ground_truth.calls.
     Returns a dict with three sets: confirmed, only_in_k8s, only_in_phase1.
     """
     k8s_grpc_pairs  = {(d.caller, d.callee) for d in k8s_deps if d.dep_type == "grpc"}
-    phase1_pairs    = set(PHASE1_KNOWN_CALLS)
+    phase1_pairs    = {(c.caller, c.callee) for c in prof.calls}
 
     confirmed     = k8s_grpc_pairs & phase1_pairs
     only_in_k8s   = k8s_grpc_pairs - phase1_pairs
@@ -220,7 +162,7 @@ def cross_validate(k8s_deps: list[K8sDependency]) -> dict:
 # ---------------------------------------------------------------------------
 # Cypher enrichment
 # Adds k8s metadata (env_var, port, dep_type) to existing CALLS edges
-# and creates USES_DB edges for Redis and PostgreSQL
+# and creates USES_DB edges for the persistence engines
 # ---------------------------------------------------------------------------
 
 def generate_enrichment_cypher(deps: list[K8sDependency]) -> str:
@@ -242,7 +184,7 @@ def generate_enrichment_cypher(deps: list[K8sDependency]) -> str:
 
     lines.append("")
 
-    # Create USES_DB edges for Redis and PostgreSQL
+    # Create USES_DB edges for the persistence engines
     lines.append("// --- USES_DB edges (Redis, PostgreSQL) ---")
     for dep in deps:
         if dep.dep_type in ("redis", "postgres"):
@@ -257,14 +199,14 @@ def generate_enrichment_cypher(deps: list[K8sDependency]) -> str:
 # Execute against Memgraph
 # ---------------------------------------------------------------------------
 
-def execute_on_memgraph(cypher: str):
+def execute_on_memgraph(cypher: str, bolt_uri: str):
     try:
         from neo4j import GraphDatabase
     except ImportError:
         print("ERROR: pip install neo4j")
         return
 
-    driver = GraphDatabase.driver("bolt://localhost:7687", auth=("", ""))
+    driver = GraphDatabase.driver(bolt_uri, auth=("", ""))
     with driver.session() as session:
         for statement in cypher.split(";"):
             clean_lines = [l for l in statement.split("\n")
@@ -285,10 +227,14 @@ def main():
     parser.add_argument("--output",  choices=["table", "json"], default="table")
     parser.add_argument("--execute", action="store_true",
                         help="Enrich Memgraph with k8s metadata")
+    parser.add_argument("--profile", default=None,
+                        help="System profile YAML (default: config/system_profile.yaml)")
     args = parser.parse_args()
 
-    print(f"Scanning manifests in: {MANIFESTS_DIR}\n")
-    deps = parse_manifests(MANIFESTS_DIR)
+    prof = load_profile(args.profile)
+
+    print(f"Scanning manifests in: {prof.manifests_dir}\n")
+    deps = parse_manifests(prof)
 
     # ── Output ──────────────────────────────────────────────────────────────
     if args.output == "json":
@@ -315,7 +261,7 @@ def main():
                 print(f"{d.caller:<25} {d.dep_type.upper():<15} {d.env_var:<20} {d.host:<20} {d.port}")
 
     # ── Cross-validation ────────────────────────────────────────────────────
-    validation = cross_validate(deps)
+    validation = cross_validate(prof, deps)
 
     print(f"\n{'='*60}")
     print("CROSS-VALIDATION: K8s manifests vs Phase 1 (proto + source)")
@@ -341,13 +287,13 @@ def main():
 
     # ── Cypher ──────────────────────────────────────────────────────────────
     cypher = generate_enrichment_cypher(deps)
-    out_file = Path(__file__).parent.parent.parent / "knowledge_graph" / "phase2_k8s_enrichment.cypher"
+    out_file = prof.cypher_dir / "phase2_k8s_enrichment.cypher"
     out_file.write_text(cypher, encoding="utf-8")
     print(f"\nCypher saved to: {out_file}")
 
     if args.execute:
         print("\nExecuting against Memgraph...")
-        execute_on_memgraph(cypher)
+        execute_on_memgraph(cypher, prof.bolt_uri)
 
 
 if __name__ == "__main__":
