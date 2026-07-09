@@ -1,0 +1,101 @@
+# Tasks — 004 · Benchmark v2
+
+> **Fuente de verdad** de las tareas. Jira la espeja. ID = `BEN-NNN`. Cada tarea
+> lleva su **Done** verificable. Gobernado por `spec.md` / `plan.md`.
+> Spec aprobada con correcciones el 08-07-26 (D1-D4).
+
+**Leyenda:** `[ ]` pendiente · `[~]` en progreso · `[x]` hecho · `[!]` bloqueada.
+
+---
+
+## B-M0 — Prerequisito: KG base v2 (D4)
+
+- [x] **BEN-000** Corregir el parser de RpcMethod en `phase1_proto_parser.py`
+  (los `rpc ... {}` inline cortan el bloque de servicio en la primera `}`):
+  escaneo por balance de llaves en lugar de regex de bloque. Regenerar el KG
+  base (3 fases `--execute` en orden) y documentar el delta v1->v2.
+  **Done:** `parse_proto` devuelve 15/15 metodos; grafo regenerado 08-07-26:
+  73 nodos (v1: 67), EXPOSES 15 (v1: 9), CALLS intacto (20), resto identico;
+  `mas_smoke.py` ALL GREEN; delta anotado en el punteo del capitulo KG. ✓
+
+## B-M1 — Set de evaluacion v2 → **CA1, CA2**
+
+- [~] **BEN-001** Disenar e inyectar S6-S10 (plan §2): mecanismo por escenario,
+  captura de `observable_logs`, reversion verificada del cluster.
+  **Done:** 5 sets de logs capturados en una misma sesion + tabla
+  mecanismo/sintoma documentada + cluster restaurado (pods sanos).
+  *Avance 09-07: S10 completo (inyeccion real 14:52-15:01 UTC, hipotesis del
+  fallo silencioso CONFIRMADA: 109/109 checkouts OK con warnings de email;
+  capturas crudas en raw_captures/; revertido y verificado). Hallazgo previo:
+  el cluster llevaba 111 dias con redis-cart a 0 replicas (residuo de S1) —
+  restaurado antes de la sesion de capturas. Pendientes: S6-S9.*
+- [ ] **BEN-002** Curar ground truth de S6-S10 (RCA + blast radius verificado
+  contra el KG) y registrarlos en `FAULT_SCENARIOS` con sus 3 preguntas c/u.
+  **Done:** 15 entradas nuevas con referencia y expected_services.
+- [ ] **BEN-003** Definir controles S0a-S0d: logs sanos con ruido real +
+  preguntas con fraseo sintomatico + referencia "sin evidencia de fallo".
+  **Done:** 4 entradas; smoke de que el juez puntua bien un "no hay fallo".
+- [ ] **BEN-004** `agent/benchmark_v2_builder.py`: plantillas KG (~25) con ground
+  truth derivado por Cypher (plan §3) + referencias curadas de las segundas
+  preguntas S1-S5 + ensamblado y freeze de `experiments/eval_set_v2.json`.
+  **Done:** JSON congelado con ~54 queries etiquetadas; las 7 v1 identicas;
+  generador determinista re-ejecutable.
+- [ ] **BEN-005** Flag `--queryset {v1,v2}` en ambos runners cargando el set
+  congelado; default v1 byte-identico.
+  **Done:** `--queryset v2 --dry-run` lista las ~54; sin flag, conducta v1.
+
+## B-M2 — Corpus v2 → **CA3**
+
+- [ ] **BEN-006** Corpus RAG v2: coleccion nueva con chunks de S6-S10 + logs
+  sanos; v1 intacta.
+  **Done:** conteo de chunks v1 y v2 documentado; v1 sin cambios (verificado).
+- [ ] **BEN-007** Smoke end-to-end de 1 escenario nuevo (p. ej. S10) con RAG y
+  MAS sobre Sonnet, 1 rep, juez activo.
+  **Done:** ambos sistemas responden y el scoring (halluc/blast/judge) es sano.
+
+## B-M3 — Grid factorial base → **CA4**
+
+- [ ] **BEN-008a** Correr las 2 celdas Sonnet (RAG y MAS), ~54×3, T=0, juez
+  DeepSeek (background, MAS reanudable). Obligatorias (D2).
+  **Done:** 2 JSON completos en `experiments/`, sin items fallidos.
+- [ ] **BEN-008b** Celdas de modelos abiertos cuando haya proveedor (endpoint
+  local o Groq/Gemini): smoke de tool calls del modelo + 2 celdas por modelo.
+  **Done:** JSON sufijados por modelo anadidos; si ningun proveedor esta
+  disponible al cierre, se declara y el claim multi-modelo pasa a trabajo
+  futuro (D2).
+- [ ] **BEN-009** Registrar costo/tiempo por celda (tokens, duracion, tasa de
+  error de tool calls).
+  **Done:** tabla en bitacora + campos meta en cada JSON.
+
+## B-M4 — Condicion perturbada → **CA5**
+
+- [ ] **BEN-010** `rename_map` definitivo (alias plausibles) + `perturb_world.py`
+  (queries/logs/corpus) + verificacion de 0 ocurrencias de nombres originales en
+  el mundo perturbado.
+  **Done:** artefactos perturbados generados + verificacion automatica GREEN.
+- [ ] **BEN-011** Poblar KG perturbado (perfil spec 003, `--execute`), correr el
+  subset (~19 queries) con Sonnet (+ el mejor modelo abierto disponible, D2) en
+  ambas arquitecturas, restaurar el grafo base (pipeline con perfil default) y
+  verificar con `mas_smoke.py`.
+  **Done:** JSON perturbados por modelo/arquitectura + grafo base restaurado
+  (smoke GREEN).
+
+## B-M5 — Analisis y reporte → **CA6**
+
+- [ ] **BEN-012** `experiments/benchmark_v2_analysis.py`: stats pareadas por
+  modelo, Majority@3/Pass@3, FP-rate en controles, Δ base->perturbado, cortes
+  por nivel de tarea y tipo de fallo. Offline puro, seeds fijas.
+  **Done:** `comparison_v2.{json,md}` regenerables desde JSON congelados.
+- [ ] **BEN-013** Figuras v2: forest plot de Cliff's δ por modelo, FP en
+  controles, base-vs-perturbado, Majority@3 vs Pass@3.
+  **Done:** ≥4 figuras en `experiments/figures/`.
+- [ ] **BEN-014** Borrador de la seccion de robustez y generalizacion
+  (complementa `resultados.md`, decision D3).
+  **Done:** seccion escrita con interpretacion honesta (incl. casos donde el
+  MAS no gane).
+
+---
+
+*Invariantes recordatorios: `mas-v1.0` y resultados v1 intactos (RNF2/RNF3); el
+KG base se restaura tras la fase perturbada; todo analisis es offline sobre JSON
+congelados (RNF4).*

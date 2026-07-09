@@ -118,18 +118,68 @@ FAULT_SCENARIOS = [
     },
 ]
 
+# --------------------------------------------------------------------------- #
+# Escenarios v2 (spec 004, BEN-001/002). Lista SEPARADA: FAULT_SCENARIOS (v1)
+# define el set congelado de la evaluacion v1 y no debe crecer. El set v2 los
+# combina explicitamente (ALL_FAULT_SCENARIOS); el corpus v1 tampoco los indexa.
+# Procedencia (opcion B): fallo inyectado sobre el cluster real; logs destilados
+# de las capturas crudas archivadas en experiments/fault_scenarios/raw_captures/.
+# --------------------------------------------------------------------------- #
+
+FAULT_SCENARIOS_V2 = [
+    {
+        "scenario_id": "S10",
+        "scenario_name": "EmailService Down - Silent Partial Failure",
+        "injected_fault": "emailservice deployment scaled to 0 replicas",
+        "observable_logs": [
+            "[2026-07-09T14:58:10Z INFO]  checkoutservice: [PlaceOrder] user_id=\"a601bc3a\" user_currency=\"EUR\"",
+            "[2026-07-09T14:58:10Z INFO]  checkoutservice: payment went through (transaction_id: 804dc739-1454-499d-bab1-78ae94dab7a7)",
+            "[2026-07-09T14:58:10Z WARN]  checkoutservice: failed to send order confirmation to \"john56@example.org\": rpc error: code = Unavailable desc = dial tcp 10.99.105.243:5000: connect: connection refused",
+            "[2026-07-09T14:58:13Z INFO]  checkoutservice: payment went through (transaction_id: a06f25ef-20d5-43d6-b75d-f0c4cb56d2ba)",
+            "[2026-07-09T14:58:13Z WARN]  checkoutservice: failed to send order confirmation to \"alexander71@example.net\": rpc error: code = Unavailable desc = connection refused",
+            "[2026-07-09T14:59:31Z INFO]  loadgenerator: POST /cart/checkout — 109 requests, 0 failures (0.00%)",
+            "[2026-07-09T15:00:03Z WARN]  checkoutservice: failed to send order confirmation to \"anorris@example.com\": rpc error: code = Unavailable desc = connection refused",
+        ],
+        "ground_truth_rca": (
+            "EmailService is down (deployment scaled to 0 replicas) — CheckoutService's "
+            "SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes "
+            "anyway because the email call is best-effort (logged as warning). Orders "
+            "succeed; confirmation emails are silently lost."
+        ),
+        "ground_truth_blast_radius": [],
+        "ground_truth_note": (
+            "EmailService's only caller is CheckoutService, which tolerates the failure "
+            "(warning, not error). Zero functional cascade: 109/109 checkouts succeeded "
+            "during the fault window. Lost capability: order-confirmation notifications only."
+        ),
+        "provenance": (
+            "real injection 2026-07-09 14:52-15:01 UTC; logs distilled from "
+            "experiments/fault_scenarios/raw_captures/s10_*.log"
+        ),
+        "kg_reference_queries": [],
+        "evaluation_questions": [
+            "Los clientes completan sus compras con normalidad pero han dejado de recibir correos de confirmación. ¿Cuál es la causa raíz?",
+            "¿Qué funcionalidad se pierde y qué servicios siguen operando con normalidad mientras EmailService está caído?",
+            "¿Por qué el checkout sigue completando órdenes a pesar de que EmailService está caído?",
+        ],
+    },
+]
+
+ALL_FAULT_SCENARIOS = FAULT_SCENARIOS + FAULT_SCENARIOS_V2
+
 SCENARIO_FILENAMES = {
     "S1": "s1_redis_timeout.json",
     "S2": "s2_postgres_crashloop.json",
     "S3": "s3_catalog_overload.json",
     "S4": "s4_payment_unavailable.json",
     "S5": "s5_adservice_down.json",
+    "S10": "s10_emailservice_silent.json",
 }
 
 
 def write_fault_scenarios() -> None:
     SCENARIOS_DIR.mkdir(parents=True, exist_ok=True)
-    for scenario in FAULT_SCENARIOS:
+    for scenario in ALL_FAULT_SCENARIOS:
         path = SCENARIOS_DIR / SCENARIO_FILENAMES[scenario["scenario_id"]]
         if path.exists():
             print(f"  [SKIP]  {path.name}", file=sys.stderr)
