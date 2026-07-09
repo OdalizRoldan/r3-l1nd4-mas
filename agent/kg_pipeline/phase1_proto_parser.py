@@ -55,16 +55,31 @@ class CallEdge:
 # ---------------------------------------------------------------------------
 # Step 1: Parse the proto IDL (proto3 grammar — system-agnostic)
 # ---------------------------------------------------------------------------
-SERVICE_BLOCK_RE = re.compile(r'service\s+(\w+)\s*\{([^}]+)\}', re.DOTALL)
-RPC_RE           = re.compile(r'rpc\s+(\w+)\s*\((\w+)\)\s*returns\s*\((\w+)\)')
+SERVICE_HEADER_RE = re.compile(r'service\s+(\w+)\s*\{')
+RPC_RE            = re.compile(r'rpc\s+(\w+)\s*\((\w+)\)\s*returns\s*\((\w+)\)')
+
+
+def _service_blocks(text: str):
+    """Yield (name, body) per service, scanning to the BALANCED closing brace.
+    El regex de bloque anterior ([^}]+) cortaba en la primera '}': los rpc
+    declarados con '{}' inline dejaban fuera todos los metodos menos el primero
+    (BEN-000/D4 de spec 004 — el KG v1 quedo con 9 de 15 RpcMethod)."""
+    for m in SERVICE_HEADER_RE.finditer(text):
+        depth, i = 1, m.end()
+        while i < len(text) and depth:
+            if text[i] == "{":
+                depth += 1
+            elif text[i] == "}":
+                depth -= 1
+            i += 1
+        yield m.group(1), text[m.end():i - 1]
+
 
 def parse_proto(proto_path: Path) -> list[Service]:
     text = proto_path.read_text(encoding="utf-8")
     services = []
-    for match in SERVICE_BLOCK_RE.finditer(text):
-        svc_name = match.group(1)
-        svc_body = match.group(2)
-        methods  = [
+    for svc_name, svc_body in _service_blocks(text):
+        methods = [
             RpcMethod(m.group(1), m.group(2), m.group(3))
             for m in RPC_RE.finditer(svc_body)
         ]

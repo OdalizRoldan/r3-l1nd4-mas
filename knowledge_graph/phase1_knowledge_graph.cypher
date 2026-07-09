@@ -20,10 +20,16 @@ CREATE (:AdService {name: "AdService", language: "Java", port: 9555, db: ""});
 
 // --- RPC Method nodes ---
 MATCH (s {name: "CartService"}) CREATE (m:RpcMethod {name: "AddItem", request: "AddItemRequest", response: "Empty"}) CREATE (s)-[:EXPOSES]->(m);
+MATCH (s {name: "CartService"}) CREATE (m:RpcMethod {name: "GetCart", request: "GetCartRequest", response: "Cart"}) CREATE (s)-[:EXPOSES]->(m);
+MATCH (s {name: "CartService"}) CREATE (m:RpcMethod {name: "EmptyCart", request: "EmptyCartRequest", response: "Empty"}) CREATE (s)-[:EXPOSES]->(m);
 MATCH (s {name: "RecommendationService"}) CREATE (m:RpcMethod {name: "ListRecommendations", request: "ListRecommendationsRequest", response: "ListRecommendationsResponse"}) CREATE (s)-[:EXPOSES]->(m);
 MATCH (s {name: "ProductCatalogService"}) CREATE (m:RpcMethod {name: "ListProducts", request: "Empty", response: "ListProductsResponse"}) CREATE (s)-[:EXPOSES]->(m);
+MATCH (s {name: "ProductCatalogService"}) CREATE (m:RpcMethod {name: "GetProduct", request: "GetProductRequest", response: "Product"}) CREATE (s)-[:EXPOSES]->(m);
+MATCH (s {name: "ProductCatalogService"}) CREATE (m:RpcMethod {name: "SearchProducts", request: "SearchProductsRequest", response: "SearchProductsResponse"}) CREATE (s)-[:EXPOSES]->(m);
 MATCH (s {name: "ShippingService"}) CREATE (m:RpcMethod {name: "GetQuote", request: "GetQuoteRequest", response: "GetQuoteResponse"}) CREATE (s)-[:EXPOSES]->(m);
+MATCH (s {name: "ShippingService"}) CREATE (m:RpcMethod {name: "ShipOrder", request: "ShipOrderRequest", response: "ShipOrderResponse"}) CREATE (s)-[:EXPOSES]->(m);
 MATCH (s {name: "CurrencyService"}) CREATE (m:RpcMethod {name: "GetSupportedCurrencies", request: "Empty", response: "GetSupportedCurrenciesResponse"}) CREATE (s)-[:EXPOSES]->(m);
+MATCH (s {name: "CurrencyService"}) CREATE (m:RpcMethod {name: "Convert", request: "CurrencyConversionRequest", response: "Money"}) CREATE (s)-[:EXPOSES]->(m);
 MATCH (s {name: "PaymentService"}) CREATE (m:RpcMethod {name: "Charge", request: "ChargeRequest", response: "ChargeResponse"}) CREATE (s)-[:EXPOSES]->(m);
 MATCH (s {name: "EmailService"}) CREATE (m:RpcMethod {name: "SendOrderConfirmation", request: "SendOrderConfirmationRequest", response: "Empty"}) CREATE (s)-[:EXPOSES]->(m);
 MATCH (s {name: "CheckoutService"}) CREATE (m:RpcMethod {name: "PlaceOrder", request: "PlaceOrderRequest", response: "PlaceOrderResponse"}) CREATE (s)-[:EXPOSES]->(m);
