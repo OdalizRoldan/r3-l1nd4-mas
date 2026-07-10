@@ -28,7 +28,12 @@
   fallo silencioso CONFIRMADA: 109/109 checkouts OK con warnings de email;
   capturas crudas en raw_captures/; revertido y verificado). Hallazgo previo:
   el cluster llevaba 111 dias con redis-cart a 0 replicas (residuo de S1) —
-  restaurado antes de la sesion de capturas. Pendientes: S6-S9.*
+  restaurado antes de la sesion de capturas.*
+  *Avance 10-07: S8 completo (inyeccion real 14:00-14:08 UTC via kubectl set env
+  SHIPPING_SERVICE_ADDR=shipingservice:50051; asimetria confirmada: 76 checkouts
+  fallidos con DNS "server misbehaving" mientras el GetQuote del frontend sirvio
+  con normalidad — /cart 0.01% fallos; capturas crudas s8_* archivadas; revertido
+  y verificado: env var restaurada, pods Running). Pendientes: S6, S7, S9.*
 - [ ] **BEN-002** Curar ground truth de S6-S10 (RCA + blast radius verificado
   contra el KG) y registrarlos en `FAULT_SCENARIOS` con sus 3 preguntas c/u.
   **Done:** 15 entradas nuevas con referencia y expected_services.

@@ -128,6 +128,49 @@ FAULT_SCENARIOS = [
 
 FAULT_SCENARIOS_V2 = [
     {
+        "scenario_id": "S8",
+        "scenario_name": "Config Error - CheckoutService Shipping Address Typo",
+        "injected_fault": (
+            "checkoutservice env var SHIPPING_SERVICE_ADDR misconfigured to "
+            "shipingservice:50051 (typo) — ShippingService itself healthy"
+        ),
+        "observable_logs": [
+            "[2026-07-10T14:02:02Z INFO]  checkoutservice: [PlaceOrder] user_id=\"fd1a9ac7\" user_currency=\"EUR\"",
+            "[2026-07-10T14:02:02Z ERROR] frontend: failed to complete the order: rpc error: code = Internal desc = shipping quote failure: failed to get shipping quote: rpc error: code = Unavailable desc = dns: A record lookup error: lookup shipingservice on 10.96.0.10:53: server misbehaving",
+            "[2026-07-10T14:02:02Z ERROR] frontend: HTTP 500 POST /cart/checkout — request error",
+            "[2026-07-10T14:02:27Z ERROR] frontend: failed to complete the order: rpc error: code = Internal desc = shipping quote failure (lookup shipingservice: server misbehaving)",
+            "[2026-07-10T14:05:00Z INFO]  loadgenerator: GET /cart — 0.01% failures (cart page and shipping estimate working normally)",
+            "[2026-07-10T14:05:00Z INFO]  shippingservice: [GetQuote] received request (serving normally throughout the window)",
+            "[2026-07-10T14:07:50Z ERROR] frontend: HTTP 500 POST /cart/checkout — all checkout attempts failing (76 failures in fault window)",
+        ],
+        "ground_truth_rca": (
+            "CheckoutService's SHIPPING_SERVICE_ADDR env var points to a non-existent "
+            "host 'shipingservice' (typo). DNS lookup fails and PlaceOrder aborts with "
+            "Internal/shipping-quote-failure. ShippingService itself is healthy — the "
+            "frontend's own shipping calls keep working; the fault is in "
+            "CheckoutService's configuration, not in ShippingService."
+        ),
+        "ground_truth_blast_radius": ["Frontend"],
+        "ground_truth_note": (
+            "Diagnostic signature of a config-class fault: asymmetry (frontend's "
+            "GetQuote works, checkout's fails) + the looked-up hostname matches no "
+            "service in the topology. The CALLS edge CheckoutService->ShippingService "
+            "carries k8s_env_var=SHIPPING_SERVICE_ADDR in the KG. The archived "
+            "capture shows ShippingService serving GetQuote continuously with "
+            "zero errors during and after the fault window."
+        ),
+        "provenance": (
+            "real injection 2026-07-10 14:00-14:08 UTC (kubectl set env); logs "
+            "distilled from experiments/fault_scenarios/raw_captures/s8_*.log"
+        ),
+        "kg_reference_queries": [],
+        "evaluation_questions": [
+            "El checkout falla con HTTP 500 para todos los usuarios, pero la página del carrito muestra cotizaciones de envío con normalidad. ¿Cuál es la causa raíz?",
+            "Los logs muestran 'lookup shipingservice: server misbehaving'. ¿Está caído ShippingService? Justifica tu respuesta con la topología.",
+            "¿Qué variable de entorno de qué servicio explica el fallo del checkout, y a qué valor debería apuntar?",
+        ],
+    },
+    {
         "scenario_id": "S10",
         "scenario_name": "EmailService Down - Silent Partial Failure",
         "injected_fault": "emailservice deployment scaled to 0 replicas",
@@ -173,6 +216,7 @@ SCENARIO_FILENAMES = {
     "S3": "s3_catalog_overload.json",
     "S4": "s4_payment_unavailable.json",
     "S5": "s5_adservice_down.json",
+    "S8": "s8_checkout_shipping_config.json",
     "S10": "s10_emailservice_silent.json",
 }
 
