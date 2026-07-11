@@ -148,11 +148,58 @@
   Verificado con smoke de 3 casos (buena/alucinada/evasiva) contra DeepSeek
   antes y despues del fix, y con regresion contra una referencia S1 (con
   fallo real) para confirmar que el fix no rompe el scoring existente.
-- [ ] **BEN-004** `agent/benchmark_v2_builder.py`: plantillas KG (~25) con ground
+- [x] **BEN-004** `agent/benchmark_v2_builder.py`: plantillas KG (~25) con ground
   truth derivado por Cypher (plan §3) + referencias curadas de las segundas
   preguntas S1-S5 + ensamblado y freeze de `experiments/eval_set_v2.json`.
-  **Done:** JSON congelado con ~54 queries etiquetadas; las 7 v1 identicas;
-  generador determinista re-ejecutable.
+  **Done:** `experiments/eval_set_v2.json` congelado con **56 queries**
+  (27 plantillas KG + 10 de S1-S5 + 15 de S6-S10 + 4 controles) — 2 mas que
+  el estimado "~25"/"~54" del plan: la topologia real tiene 9 servicios con
+  fan-in no trivial (no 8: EmailService y AdService si tienen 1 llamador cada
+  uno en el grafo, aunque su impacto FUNCIONAL sea nulo per S5/S10 — ver nota
+  de diseno abajo) y se sumo una plantilla extra de call_chain para cubrir el
+  hallazgo real de S8 (Frontend tiene una ruta DIRECTA a ShippingService
+  ademas de la via CheckoutService). Desglose por categoria (incl. las 7 v1
+  dentro del conteo): blast_radius 9, call_chain 5, cross_db_traceability 4,
+  failure_domain 3, criticality_fanin 2, dependency_depth 2,
+  stateless_services 2 = 27.
+  **Decision de diseno importante:** las 8 plantillas NUEVAS de blast_radius
+  se redactaron como "¿qué servicios LLAMAN a X?" (hecho estructural, 100%
+  derivable del grafo) y NO como "¿qué servicios PIERDEN FUNCIONALIDAD si X
+  falla?" (frase de la v1 Q1, que solo es cierta por casualidad para
+  CartService). Para AdService y EmailService la segunda frase seria
+  **incorrecta por construccion**: S5 y S10 (ya verificados con inyeccion
+  real) muestran que sus unicos llamadores (Frontend, CheckoutService)
+  degradan con gracia y no pierden funcionalidad real. Mantener Q1 vieja
+  intacta (v1 congelada) pero con cuidado de no repetir su ambiguedad en las
+  nuevas.
+  Las 7 queries v1 (Q1-Q7) y las 5 de escenario v1 en uso (S1-S5) se
+  reutilizan **literalmente** (se llama a `rag_eval_runner.build_eval_items()`
+  en vez de reimplementarlas) — diff campo a campo confirma 0 diferencias.
+  Referencias curadas nuevas para las 5 segundas preguntas de S1-S5,
+  verificadas contra el KG (ej. S1-Q2 y S3-Q2 reusan los mismos
+  `ground_truth_blast_radius` ya curados; S2-Q2 deriva la misma columna/RPC
+  que la Q3 vieja; S5-Q2 verificado con Cypher que AdService no tiene
+  OWNS_DB/USES_DB).
+  Taxonomia `fault_type` (red/recurso/codigo/multi/ninguno) asignada a las 10
+  instancias de fallo: S1/S2/S4/S5/S7/S10=recurso, S3/S6=red, S8=codigo,
+  S9=multi (S3 y S6 comparten "red" a pesar de que ambos mecanismos son CPU,
+  porque el sintoma observable es degradacion de latencia sin caida dura, a
+  diferencia de S1/S2/S4/S5 que son caidas completas).
+  **Bug real encontrado y corregido durante la construccion:** varias
+  plantillas nuevas (rutas Frontend->ShippingService, hojas de
+  CheckoutService, profundidad Frontend->ProductCatalogService) devolvian
+  filas duplicadas porque el grafo tiene **aristas CALLS paralelas por
+  metodo RPC** (gotcha ya documentado en CLAUDE.md: CheckoutService->
+  ShippingService via GetQuote Y ShipOrder; CheckoutService->CartService via
+  GetCart Y EmptyCart; Frontend->ProductCatalogService via ListProducts Y
+  GetProduct) — sin `DISTINCT` en la proyeccion (no en el objeto `path`,
+  que es unico por arista), Cypher devuelve una fila por combinacion de
+  aristas. Corregido en las 3 plantillas afectadas; verificado que no
+  quedan duplicados en ningun `expected_services` de las 56 entradas.
+  Verificado determinismo: 2 corridas consecutivas producen
+  `experiments/eval_set_v2.json` byte-identico (diff vacio). v1 (`agent/
+  rag_eval_runner.py`, `agent/rag_corpus_builder.py`) sigue importando y
+  funcionando sin cambios.
 - [ ] **BEN-005** Flag `--queryset {v1,v2}` en ambos runners cargando el set
   congelado; default v1 byte-identico.
   **Done:** `--queryset v2 --dry-run` lista las ~54; sin flag, conducta v1.
