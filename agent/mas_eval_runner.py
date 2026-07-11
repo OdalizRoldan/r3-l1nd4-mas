@@ -27,6 +27,7 @@ Usage:
     uv run python agent/mas_eval_runner.py --no-counterfactual
     uv run python agent/mas_eval_runner.py --limit 1 --reps 1     # smoke
     uv run python agent/mas_eval_runner.py --provider local --model openai/gpt-oss-120b
+    uv run python agent/mas_eval_runner.py --queryset v2               # frozen ~56-question set (BEN-005)
 """
 
 from __future__ import annotations
@@ -43,7 +44,7 @@ for _stream in (sys.stdout, sys.stderr):
         _stream.reconfigure(encoding="utf-8")
 
 # Reuse the baseline's eval-set construction and aggregation (single source of truth).
-from rag_eval_runner import _aggregate, build_eval_items, overall_summary
+from rag_eval_runner import EVAL_SET_V2, _aggregate, build_eval_items, overall_summary
 
 from rag_agent.config import load_llm_config
 from rag_agent.evaluation import blast_radius_metrics, detect_hallucination, judge_rca
@@ -60,7 +61,10 @@ def mas_eval_item(item: dict, mas: MasAgent, judge_llm, kg: KGClient,
                   vocab: dict[str, str], reps: int, use_judge: bool) -> dict:
     """Same scoring as the baseline eval_item, but driving the MAS and capturing its
     extra provenance (tool calls, counterfactual verdict, specialists)."""
-    sid = item["id"] if item["kind"] == "scenario" else None
+    # v2 second/third questions are tagged e.g. "S1-Q2"/"S6-Q3" so each question keeps
+    # a unique item id; strip that suffix to get the scenario_id get_scenario_logs()
+    # actually looks up in ALL_FAULT_SCENARIOS (always the bare "S1".."S10").
+    sid = re.sub(r"-Q\d+$", "", item["id"]) if item["kind"] == "scenario" else None
     reps_out: list[dict] = []
     for r in range(reps):
         res = mas.diagnose(item["question"], scenario_id=sid)
@@ -111,7 +115,10 @@ def config_tag(args) -> str:
 def main() -> None:
     p = argparse.ArgumentParser(description="MAS-KG Evaluation Runner (Etapa 1)")
     p.add_argument("--reps", type=int, default=3, help="Repetitions per question (T=0)")
-    p.add_argument("--subset", choices=["all", "benchmark", "scenarios"], default="all")
+    p.add_argument("--subset", choices=["all", "benchmark", "scenarios", "controls"], default="all")
+    p.add_argument("--queryset", choices=["v1", "v2"], default="v1",
+                   help="v1 = original 12-question set (byte-identical, default); "
+                        "v2 = frozen ~56-question set from experiments/eval_set_v2.json (BEN-005)")
     p.add_argument("--limit", type=int, default=None, help="Evaluate only first N questions")
     p.add_argument("--no-judge", action="store_true", help="Skip the LLM-as-judge step")
     p.add_argument("--judge-provider", default=DEFAULT_JUDGE_PROVIDER,
@@ -137,11 +144,21 @@ def main() -> None:
               file=sys.stderr)
         kg.close()
         sys.exit(1)
-    items = build_eval_items(vocab)
+    if args.queryset == "v2":
+        if not EVAL_SET_V2.exists():
+            print(f"[FAIL] No existe {EVAL_SET_V2} — corre primero "
+                  f"agent/benchmark_v2_builder.py", file=sys.stderr)
+            kg.close()
+            sys.exit(1)
+        items = json.loads(EVAL_SET_V2.read_text(encoding="utf-8"))["items"]
+    else:
+        items = build_eval_items(vocab)
     if args.subset == "benchmark":
         items = [i for i in items if i["kind"] == "benchmark"]
     elif args.subset == "scenarios":
         items = [i for i in items if i["kind"] == "scenario"]
+    elif args.subset == "controls":
+        items = [i for i in items if i["kind"] == "control"]
     if args.limit:
         items = items[: args.limit]
 
@@ -177,12 +194,16 @@ def main() -> None:
 
     # --- Resumable checkpoint (MAS-043): one JSON line per completed item, so a crash or
     # network death does not lose finished work — re-run the SAME command to resume. ---
-    # A model/provider override gets its own suffixed file (and thus its own checkpoint):
-    # the frozen Sonnet artifacts mas_results*.json are never touched by grid runs.
-    model_suffix = ""
+    # A model/provider override and/or --queryset v2 get their own suffixed file (and
+    # thus their own checkpoint): the frozen Sonnet artifacts mas_results*.json are
+    # never touched by grid runs or v2 runs.
+    suffix_parts = []
+    if args.queryset == "v2":
+        suffix_parts.append("v2")
     if args.provider or args.model:
-        model_suffix = "__" + re.sub(r"[^A-Za-z0-9._-]+", "-",
-                                     f"{mas.provider}-{mas.model}")
+        suffix_parts.append(re.sub(r"[^A-Za-z0-9._-]+", "-",
+                                    f"{mas.provider}-{mas.model}"))
+    model_suffix = ("__" + "-".join(suffix_parts)) if suffix_parts else ""
     base = "mas_results" if tag == "full" else f"mas_results_{tag}"
     out = Path(args.out) if args.out else (
         REPO_ROOT / "experiments" / f"{base}{model_suffix}.json")
@@ -230,6 +251,7 @@ def main() -> None:
         "provider": mas.provider,
         "reps": args.reps,
         "subset": args.subset,
+        "queryset": args.queryset,
         "n_completed": len(results),
         "n_total": len(items),
         "failed_ids": failed,

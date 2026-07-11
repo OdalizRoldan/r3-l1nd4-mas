@@ -200,18 +200,68 @@
   `experiments/eval_set_v2.json` byte-identico (diff vacio). v1 (`agent/
   rag_eval_runner.py`, `agent/rag_corpus_builder.py`) sigue importando y
   funcionando sin cambios.
-- [ ] **BEN-005** Flag `--queryset {v1,v2}` en ambos runners cargando el set
+- [x] **BEN-005** Flag `--queryset {v1,v2}` en ambos runners cargando el set
   congelado; default v1 byte-identico.
-  **Done:** `--queryset v2 --dry-run` lista las ~54; sin flag, conducta v1.
+  **Done:** `--queryset v2 --dry-run` lista las 56 (`rag_eval_runner.py` y
+  `mas_eval_runner.py`, verificado en ambos); sin flag, conducta v1 intacta
+  (12 preguntas, mismo codepath `build_eval_items`). Tambien: `--subset`
+  gana la opcion `controls` (antes solo benchmark/scenarios) para poder
+  correr los S0a-d sueltos. Los archivos de salida (JSON + Markdown en
+  rag_eval_runner; JSON + checkpoint `.partial.jsonl` en mas_eval_runner)
+  llevan sufijo `__v2` cuando `--queryset v2` (componible con el sufijo de
+  `--provider/--model` del grid multi-modelo), asi ninguna corrida v2 pisa
+  los artefactos v1 congelados.
+  **Bug real encontrado y corregido en `mas_eval_runner.py`:** las preguntas
+  2a/3a de S1-S10 en v2 llevan ids como `S1-Q2`/`S6-Q3` (para que cada
+  pregunta tenga un id unico), pero `get_scenario_logs()` busca por el
+  `scenario_id` EXACTO (`S1`.."S10") en `ALL_FAULT_SCENARIOS` — pasar
+  `S1-Q2` tal cual habria hecho que el MAS NO recibiera los logs del fallo
+  para la 2a/3a pregunta de cada escenario (fallo silencioso: la busqueda
+  simplemente no encuentra coincidencia). Corregido extrayendo el
+  `scenario_id` base con regex (`re.sub(r"-Q\d+$", "", item["id"])`) antes de
+  llamar a `mas.diagnose()`; verificado que las 6 bases (S1,S6,S7,S8,S9,S10)
+  resuelven logs correctamente via `get_scenario_logs()`.
+  `rag_eval_runner.py` no tiene este problema (no usa `scenario_id` para
+  buscar logs, el RAG los recupera del corpus por similitud).
 
 ## B-M2 — Corpus v2 → **CA3**
 
-- [ ] **BEN-006** Corpus RAG v2: coleccion nueva con chunks de S6-S10 + logs
+- [x] **BEN-006** Corpus RAG v2: coleccion nueva con chunks de S6-S10 + logs
   sanos; v1 intacta.
-  **Done:** conteo de chunks v1 y v2 documentado; v1 sin cambios (verificado).
-- [ ] **BEN-007** Smoke end-to-end de 1 escenario nuevo (p. ej. S10) con RAG y
+  **Done:** coleccion nueva `rag_baseline_v2` (separada de `rag_baseline`,
+  mismo ChromaDB en `experiments/chroma_db`) con **72 chunks** = los 63 de v1
+  (proto 9, proto_rpc 15, proto_message 13, k8s_manifest 12, db_schema 5,
+  topology 4, fault_log 5 de S1-S5) + **9 nuevos**: `fault_log` de S6-S10 (5,
+  reutilizando `build_fault_log_chunks()` parametrizada con
+  `FAULT_SCENARIOS_V2`) + `healthy_log` de S0a-S0d (4, artifact_type nuevo
+  para distinguir logs de control de logs de fallo real en la recuperacion).
+  v1 verificada intacta (63 chunks, sin cambios) despues de construir v2.
+  `COLLECTION_NAME` parametrizado en `indexer.py`/`retriever.py`/
+  `RagBaselineAgent` (default = v1, sin romper nada existente);
+  `rag_corpus_builder.py` gana `--collection {v1,v2}` (default v1).
+  Hallazgo lateral (no bug): al reindexar v1 para verificar, se confirmo que
+  ya reflejaba el parser corregido de BEN-000 (`proto_rpc`=15, no 9) — la v1
+  "congelada" en Chroma ya habia sido reconstruida tras ese fix en su
+  momento; el conteo "9" que aparece en la tabla de tipos es solo el
+  artifact_type `proto` (resumen por servicio), no el total de chunks de
+  proto (37 = 9+13+15).
+- [x] **BEN-007** Smoke end-to-end de 1 escenario nuevo (p. ej. S10) con RAG y
   MAS sobre Sonnet, 1 rep, juez activo.
-  **Done:** ambos sistemas responden y el scoring (halluc/blast/judge) es sano.
+  **Done:** las 3 preguntas de S10 corridas contra RAG (coleccion
+  `rag_baseline_v2`) y MAS (MoE completo), Sonnet, juez DeepSeek activo.
+  Ambos sistemas responden sin errores; scoring completo y sano en las 6
+  corridas (halluc/F1/judge, sin NaN ni excepciones). MAS: 1.0/1.0/1.0,
+  contrafactual `confirmed` en las 3, identifica correctamente EmailService
+  y el mecanismo (connection refused, WARN no fatal en CheckoutService).
+  RAG: 0.1/0.9/0.9 — la Q1 puntuo bajo porque el retriever (k=5) trajo el
+  chunk sano de S0b (que por casualidad tambien contiene la frase "order
+  confirmation email sent") en vez del `fault_log` real de S10, y el agente
+  correctamente declaro "informacion insuficiente" en vez de alucinar —
+  el juez (ya corregido en BEN-003) puntuo el hedge como incorrecto
+  (root_cause_correct=false), tal como se espera. **No es un bug de la
+  integracion**: es la primera evidencia real de un riesgo de recuperacion
+  esperable en v2 (chunks de control y de fallo con frases superficialmente
+  similares) que vale la pena mencionar en el capitulo de robustez.
 
 ## B-M3 — Grid factorial base → **CA4**
 

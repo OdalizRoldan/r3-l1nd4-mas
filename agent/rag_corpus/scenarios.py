@@ -631,9 +631,11 @@ def write_fault_scenarios() -> None:
             print(f"  [WRITE] {path.name}", file=sys.stderr)
 
 
-def build_fault_log_chunks() -> list[Chunk]:
+def build_fault_log_chunks(scenarios: list[dict] = FAULT_SCENARIOS) -> list[Chunk]:
+    """v1 default (FAULT_SCENARIOS, S1-S5) is unchanged. Pass FAULT_SCENARIOS_V2
+    (S6-S10) to get the v2-only fault_log chunks -- see build_fault_log_chunks_v2()."""
     chunks = []
-    for scenario in FAULT_SCENARIOS:
+    for scenario in scenarios:
         sid  = scenario["scenario_id"]
         path = SCENARIOS_DIR / SCENARIO_FILENAMES[sid]
         data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else scenario
@@ -651,6 +653,39 @@ def build_fault_log_chunks() -> list[Chunk]:
                 "artifact_type": "fault_log",
                 "scenario_id": sid,
                 "source": SCENARIO_FILENAMES[sid],
+            },
+        ))
+    return chunks
+
+
+def build_fault_log_chunks_v2() -> list[Chunk]:
+    """S6-S10 only (real injections, BEN-001) -- v2 corpus addition, v1 untouched."""
+    return build_fault_log_chunks(FAULT_SCENARIOS_V2)
+
+
+def build_control_log_chunks() -> list[Chunk]:
+    """Healthy-system logs for S0a-S0d (BEN-003) -- v2 corpus addition.
+    Distinct artifact_type ("healthy_log") so the RAG can tell a control's
+    logs apart from an actual fault_log chunk at retrieval time."""
+    chunks = []
+    for scenario in CONTROL_SCENARIOS:
+        sid  = scenario["scenario_id"]
+        path = SCENARIOS_DIR / CONTROL_SCENARIO_FILENAMES[sid]
+        data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else scenario
+
+        log_text = "\n".join(data["observable_logs"])
+        chunks.append(Chunk(
+            id=f"healthy_log_{sid.lower()}",
+            text=(
+                f"Control {sid}: {data['scenario_name']}\n"
+                f"System status: healthy, no fault injected.\n\n"
+                f"Observed logs:\n{log_text}"
+            ),
+            metadata={
+                "service": "all",
+                "artifact_type": "healthy_log",
+                "scenario_id": sid,
+                "source": CONTROL_SCENARIO_FILENAMES[sid],
             },
         ))
     return chunks

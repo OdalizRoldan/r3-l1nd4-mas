@@ -23,6 +23,7 @@ Usage:
     uv run python agent/rag_eval_runner.py --limit 2 --reps 1   # smoke (2 questions)
     uv run python agent/rag_eval_runner.py --dry-run            # list questions, no API
     uv run python agent/rag_eval_runner.py --no-judge           # skip LLM judge
+    uv run python agent/rag_eval_runner.py --queryset v2        # frozen ~56-question set (BEN-005)
 """
 
 from __future__ import annotations
@@ -59,6 +60,7 @@ DEFAULT_JUDGE_PROVIDER = "deepseek"
 REPO_ROOT = Path(__file__).parent.parent
 OUT_JSON = REPO_ROOT / "experiments" / "rag_baseline_results.json"
 OUT_MD = REPO_ROOT / "experiments" / "rag_baseline_report.md"
+EVAL_SET_V2 = REPO_ROOT / "experiments" / "eval_set_v2.json"
 
 
 # --------------------------------------------------------------------------- #
@@ -344,7 +346,10 @@ def main() -> None:
     p = argparse.ArgumentParser(description="RAG Baseline Evaluation Runner — Etapa 2.3")
     p.add_argument("--reps", type=int, default=3, help="Repetitions per question (T=0)")
     p.add_argument("--k", type=int, default=DEFAULT_TOP_K, help="Top-k retrieval")
-    p.add_argument("--subset", choices=["all", "benchmark", "scenarios"], default="all")
+    p.add_argument("--subset", choices=["all", "benchmark", "scenarios", "controls"], default="all")
+    p.add_argument("--queryset", choices=["v1", "v2"], default="v1",
+                   help="v1 = original 12-question set (byte-identical, default); "
+                        "v2 = frozen ~56-question set from experiments/eval_set_v2.json (BEN-005)")
     p.add_argument("--limit", type=int, default=None, help="Evaluate only first N questions")
     p.add_argument("--no-judge", action="store_true", help="Skip the LLM-as-judge step")
     p.add_argument("--provider", default=None, help="Override the system-under-test provider")
@@ -359,17 +364,23 @@ def main() -> None:
                         "baseline frozen. Use after changing reporting logic.")
     args = p.parse_args()
 
-    # Rutas de salida: un override de provider/model sufija los archivos (mismo
-    # esquema que mas_eval_runner) para que las corridas del grid multi-modelo
-    # NUNCA pisen el baseline congelado. El sufijo usa los valores RESUELTOS de
-    # config/llm.yaml, asi --from-json con los mismos flags regenera el mismo
-    # archivo que produjo la corrida (no hay llamada a API, solo resolucion).
+    # Rutas de salida: un override de provider/model y/o --queryset v2 sufijan
+    # los archivos (mismo esquema que mas_eval_runner) para que las corridas
+    # del grid multi-modelo y del set v2 NUNCA pisen el baseline v1 congelado.
+    # El sufijo usa los valores RESUELTOS de config/llm.yaml, asi --from-json
+    # con los mismos flags regenera el mismo archivo que produjo la corrida
+    # (no hay llamada a API, solo resolucion).
     out_json, out_md = OUT_JSON, OUT_MD
+    suffix_parts = []
+    if args.queryset == "v2":
+        suffix_parts.append("v2")
     if args.provider or args.model:
         sut_cfg = load_llm_config(provider_override=args.provider,
                                   model_override=args.model, verbose=False)
-        suffix = "__" + re.sub(r"[^A-Za-z0-9._-]+", "-",
-                               f"{sut_cfg['provider']}-{sut_cfg['resolved_model']}")
+        suffix_parts.append(re.sub(r"[^A-Za-z0-9._-]+", "-",
+                                    f"{sut_cfg['provider']}-{sut_cfg['resolved_model']}"))
+    if suffix_parts:
+        suffix = "__" + "-".join(suffix_parts)
         out_json = OUT_JSON.with_name(OUT_JSON.stem + suffix + OUT_JSON.suffix)
         out_md = OUT_MD.with_name(OUT_MD.stem + suffix + OUT_MD.suffix)
 
@@ -398,12 +409,22 @@ def main() -> None:
 
     kg = KGClient()
     vocab = build_service_vocab(kg.service_names())
-    items = build_eval_items(vocab)
+
+    if args.queryset == "v2":
+        if not EVAL_SET_V2.exists():
+            print(f"[FAIL] No existe {EVAL_SET_V2} — corre primero "
+                  f"agent/benchmark_v2_builder.py", file=sys.stderr)
+            sys.exit(1)
+        items = json.loads(EVAL_SET_V2.read_text(encoding="utf-8"))["items"]
+    else:
+        items = build_eval_items(vocab)
 
     if args.subset == "benchmark":
         items = [i for i in items if i["kind"] == "benchmark"]
     elif args.subset == "scenarios":
         items = [i for i in items if i["kind"] == "scenario"]
+    elif args.subset == "controls":
+        items = [i for i in items if i["kind"] == "control"]
     if args.limit:
         items = items[: args.limit]
 
@@ -416,7 +437,8 @@ def main() -> None:
         return
 
     use_judge = not args.no_judge
-    agent = RagBaselineAgent(provider=args.provider, model=args.model)
+    collection = "rag_baseline_v2" if args.queryset == "v2" else None
+    agent = RagBaselineAgent(provider=args.provider, model=args.model, collection=collection)
 
     # Independent neutral grader (judge + claim extractor). Guard against
     # accidentally using the same model family as the system under test.
@@ -451,6 +473,7 @@ def main() -> None:
         "k": args.k,
         "reps": args.reps,
         "subset": args.subset,
+        "queryset": args.queryset,
         "judge": use_judge,
         "judge_model": judge_model if use_judge else None,
         "judge_provider": judge_cfg["provider"] if use_judge else None,

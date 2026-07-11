@@ -25,12 +25,16 @@ class RagBaselineAgent:
         provider: str | None = None,
         model: str | None = None,
         embed_model: str = DEFAULT_EMBED_MODEL,
+        collection: str | None = None,
         verbose: bool = True,
     ):
         cfg = load_llm_config(provider_override=provider, model_override=model, verbose=verbose)
         self.provider     = cfg["provider"]
         self.model        = cfg["resolved_model"]
-        self.retriever    = ChromaRetriever(embed_model=embed_model)
+        retriever_kwargs  = {"embed_model": embed_model}
+        if collection:
+            retriever_kwargs["collection_name"] = collection
+        self.retriever    = ChromaRetriever(**retriever_kwargs)
         self.llm          = create_llm_from_config(cfg)
         self.langsmith_on = cfg["tracing"]
 
