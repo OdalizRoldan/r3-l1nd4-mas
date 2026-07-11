@@ -1,0 +1,26 @@
+{
+  "scenario_id": "S7",
+  "scenario_name": "RecommendationService OOM - Silent Partial Failure",
+  "injected_fault": "recommendationservice deployment memory limit reduced 450Mi->28Mi (request 220Mi->20Mi), below the service's healthy steady-state RSS (~50MB) -> real OOMKilled loop",
+  "observable_logs": [
+    "[2026-07-11T00:17:18Z EVENT] kubelet: pod/recommendationservice container 'server' Last State Terminated, Reason=OOMKilled, ExitCode=137",
+    "[2026-07-11T00:22:01Z WARN]  frontend: failed to get product recommendations (path=/product/66VCHSJNUP): rpc error: code = Unavailable desc = connection refused",
+    "[2026-07-11T00:22:04Z WARN]  frontend: failed to get product recommendations (path=/cart): rpc error: code = Unavailable desc = connection refused",
+    "[2026-07-11T00:22:52Z INFO]  frontend: POST /cart/checkout took_ms=82 status=200 (order confirmation page renders with an empty recommendations section, ~5015 bytes vs ~6800 healthy)",
+    "[2026-07-11T00:23:58Z INFO]  frontend: POST /cart/checkout took_ms=86 status=200 (checkout keeps succeeding throughout the fault window)",
+    "[2026-07-11T00:23:26Z INFO]  kubectl: recommendationservice Endpoints has 0 ready addresses (Service has no healthy backend for the whole fault window)",
+    "[2026-07-11T00:09:47Z INFO]  recommendationservice: [Recv ListRecommendations] ... (pre-fault baseline, serving normally, RSS ~50.6MB)"
+  ],
+  "ground_truth_rca": "RecommendationService's memory limit was reduced from 450Mi to 28Mi, below its healthy steady-state RSS (~50MB), causing the kernel OOM killer to kill the container (reason OOMKilled, exit 137) in a permanent restart loop -- the Service ends up with 0 ready endpoints for the whole fault window. Frontend's ListRecommendations calls fail with Unavailable/connection-refused, but the frontend code treats this as non-critical (`// ignores the error retrieving recommendations since it is not critical`, frontend/handlers.go): it logs a WARN and renders the page anyway with an empty recommendations section. Every other flow (product pages, cart, setCurrency, checkout/PlaceOrder) is unaffected and returns 200 OK throughout.",
+  "ground_truth_blast_radius": [
+    "Frontend"
+  ],
+  "ground_truth_note": "Diagnostic signature of a resource-class fault with a tolerant caller: total loss of one backend (0/N ready endpoints, real OOMKilled -- not a probe-timeout kill) but zero HTTP-level impact anywhere, because the only caller (Frontend) treats the RPC as best-effort. The distinguishing evidence against a 'down but critical' fault (contrast with S5) is exactly this: no error status codes, no checkout impact, only WARN logs and a visibly smaller response body (missing recommendation cards). Important standing caveat discovered while designing this scenario (not part of the injected fault, disclosed for provenance): recommendationservice's own module-import chain (grpc + opentelemetry instrumentation) takes roughly 60-90s to complete under the manifest's own vanilla resource request/limit (100m/200m CPU), while its liveness/readiness probes have no initialDelaySeconds and a 1s timeout -- so under real contention this pod already crash-loops chronically at baseline (206+ historical restarts, all via plain SIGKILL/probe-timeout, not OOMKilled) independent of anything injected here. A temporary probe patch (initialDelaySeconds=100, timeoutSeconds=3) was applied only to obtain a stable baseline/fault window and was fully reverted afterward; the live cluster is back to the exact vanilla manifest (git-tracked, untouched), which means it can resume that pre-existing chronic instability on its own. This is a candidate fix for the maintainers of the manifest, tracked separately from BEN-001.",
+  "provenance": "real injection 2026-07-10 (first attempt 48Mi limit, ~00:10-00:16 UTC, insufficient -- RSS settled at ~49-50MB without triggering OOM, no symptom) and 2026-07-11 00:17-00:24 UTC (effective attempt, 28Mi limit, real OOMKilled); old healthy replica was scaled to 0 directly (`kubectl scale rs`) once the new pod stopped passing readiness, to force the Service to lose its last ready endpoint and make the fault user-visible (same confound as S6: default RollingUpdate keeps the old ready pod until the new one is Ready); reverted to vanilla resources/probes and verified against the git-tracked manifest; logs distilled from experiments/fault_scenarios/raw_captures/s7_*.log",
+  "kg_reference_queries": [],
+  "evaluation_questions": [
+    "Las páginas de producto muestran advertencias en los logs del frontend sobre fallos al obtener recomendaciones, pero el checkout completa órdenes con normalidad. ¿Cuál es la causa raíz?",
+    "¿RecommendationService está caído? Si es así, ¿por qué no se ve ningún error 5xx en las páginas del sitio?",
+    "¿Qué evidencia distingue este incidente de una caída que sí bloquea el checkout (por ejemplo, un servicio de pagos caído)?"
+  ]
+}

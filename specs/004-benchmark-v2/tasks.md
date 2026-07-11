@@ -33,7 +33,57 @@
   SHIPPING_SERVICE_ADDR=shipingservice:50051; asimetria confirmada: 76 checkouts
   fallidos con DNS "server misbehaving" mientras el GetQuote del frontend sirvio
   con normalidad — /cart 0.01% fallos; capturas crudas s8_* archivadas; revertido
-  y verificado: env var restaurada, pods Running). Pendientes: S6, S7, S9.*
+  y verificado: env var restaurada, pods Running).*
+  *Avance 10-07: S6 completo (currencyservice, latencia por CPU limit). Hallazgo
+  metodologico: el primer intento (kubectl patch CPU 200m->50m, 15:53-16:31 UTC)
+  no produjo sintoma observable — el pod nuevo nunca paso el liveness probe (grpc
+  timeout=1s) y Kubernetes siguio enrutando el 100% del trafico al replica viejo
+  sano (RollingUpdate no mata el pod disponible hasta que el nuevo esta Ready);
+  quedo 31 min en CrashLoopBackOff sin impacto real, evidencia archivada igual
+  para transparencia. Segundo intento con limite mas moderado (200m->100m,
+  request 100m->50m, 16:32-17:19 UTC) si funciono: latencia real y medible
+  (gaps de conversion 100-960ms vs 3-74ms sano; /product hasta 1319ms vs
+  561-931ms baseline; /cart/checkout hasta 4065ms por N+1 llamadas Convert
+  secuenciales en PlaceOrder) sin crash loop sostenido (solo near-misses de
+  probe). Capturas crudas s6_* archivadas; revertido a 100m/200m y verificado
+  (rollout exitoso, pods Running, latencia vuelta a rango sano). Destilado en
+  `experiments/fault_scenarios/s6_currencyservice_latency.json`. Pendientes:
+  S7, S9.*
+  *Avance 10/11-07: S7 completo (recommendationservice, OOM real). Hallazgo
+  critico independiente del fallo inyectado: el manifest VANILLA (git-tracked,
+  no tocado) ya es fragil en este cluster — el import de grpc+opentelemetry
+  tarda ~60-90s bajo el request/limit de CPU declarado (100m/200m), pero las
+  probes no tienen initialDelaySeconds y timeoutSeconds=1 por defecto, asi que
+  el pod entra en CrashLoopBackOff cronico (206+ reinicios historicos, por
+  timeout de probe, NO por OOM) de forma INTERMITENTE e independiente de
+  cualquier cosa que hagamos. Se parcheo temporalmente initialDelaySeconds=100/
+  timeoutSeconds=3 solo para obtener ventanas estables de baseline y fallo
+  controlado; revertido integramente despues (probes y recursos vuelven a
+  hacer diff vacio contra el manifest git-tracked). Fallo real: limite de
+  memoria 450Mi->28Mi (450Mi->48Mi no alcanzo — el pod se estabilizo por
+  debajo del limite tras el arranque, sin OOM) -> OOMKilled real confirmado
+  (exitCode 137, reason OOMKilled, distinto del SIGKILL por probe). Mismo
+  confound que S6 (RollingUpdate no retira el replica viejo sano hasta que el
+  nuevo esta Ready): se escalo el RS viejo a 0 con `kubectl scale rs` para
+  forzar 0 endpoints listos y hacer visible el fallo. Frontend absorbe el
+  fallo sin impacto HTTP (recommendations es best-effort en frontend/
+  handlers.go): solo WARN logs, checkout sigue en 200 OK. Capturas crudas
+  s7_* archivadas; destilado en
+  `experiments/fault_scenarios/s7_recommendationservice_oom.json`.
+  **Corregido 11-07:** decision del usuario fue arreglarlo. Se anadio
+  `initialDelaySeconds: 90` + `timeoutSeconds: 5` a ambas probes en las 4
+  fuentes del manifest (`kubernetes-manifests/recommendationservice.yaml`,
+  `kustomize/base/recommendationservice.yaml`,
+  `helm-chart/templates/recommendationservice.yaml`,
+  `release/kubernetes-manifests.yaml`) y se aplico al cluster live (rollout
+  exitoso al primer intento, 1/1 Running, 0 reinicios, recursos intactos
+  100m/200m CPU, 220Mi/450Mi mem). Es una desviacion deliberada del fork
+  upstream de Google, documentada aqui: no cambia el comportamiento
+  observable de la app, solo evita un falso crash-loop causado por un
+  timeout de probe demasiado agresivo para el tiempo de arranque real del
+  servicio. Deviations candidatas a anotar tambien en
+  `docs/planning/desviaciones_perfil.md`.
+  Pendiente: S9.*
 - [ ] **BEN-002** Curar ground truth de S6-S10 (RCA + blast radius verificado
   contra el KG) y registrarlos en `FAULT_SCENARIOS` con sus 3 preguntas c/u.
   **Done:** 15 entradas nuevas con referencia y expected_services.
