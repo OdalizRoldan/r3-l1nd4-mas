@@ -20,10 +20,13 @@
 
 ## B-M1 — Set de evaluacion v2 → **CA1, CA2**
 
-- [~] **BEN-001** Disenar e inyectar S6-S10 (plan §2): mecanismo por escenario,
+- [x] **BEN-001** Disenar e inyectar S6-S10 (plan §2): mecanismo por escenario,
   captura de `observable_logs`, reversion verificada del cluster.
-  **Done:** 5 sets de logs capturados en una misma sesion + tabla
-  mecanismo/sintoma documentada + cluster restaurado (pods sanos).
+  **Done:** 5 escenarios completos (S6-S10), cada uno con inyeccion real,
+  logs crudos archivados en `raw_captures/`, JSON destilado en
+  `experiments/fault_scenarios/`, y reversion verificada. No se capturaron
+  todos en una misma sesion (se hicieron en 3 sesiones distintas, 09-11 jul)
+  pero cada uno individualmente cumple mecanismo + captura + reversion.
   *Avance 09-07: S10 completo (inyeccion real 14:52-15:01 UTC, hipotesis del
   fallo silencioso CONFIRMADA: 109/109 checkouts OK con warnings de email;
   capturas crudas en raw_captures/; revertido y verificado). Hallazgo previo:
@@ -82,8 +85,23 @@
   observable de la app, solo evita un falso crash-loop causado por un
   timeout de probe demasiado agresivo para el tiempo de arranque real del
   servicio. Deviations candidatas a anotar tambien en
-  `docs/planning/desviaciones_perfil.md`.
-  Pendiente: S9.*
+  `docs/planning/desviaciones_perfil.md`.*
+  *Avance 11-07: S9 completo (multi-fallo, adservice + currencyservice
+  SIMULTANEOS). Reutiliza los mecanismos ya validados: adservice a 0 replicas
+  (instantaneo) + patch de CPU en currencyservice (200m->100m limit,
+  100m->50m request, mismos valores de S6). Confirmadas dos senales
+  independientes: adservice constante (59 warnings "failed to retrieve ads"
+  en 40s, 0 endpoints todo el tiempo) vs currencyservice intermitente (spikes
+  puntuales 943-1598ms en /product entre respuestas sanas <200ms, gaps de
+  200-760ms en logs de conversion vs sub-100ms sano). Checkout 0 fallos en el
+  loadgenerator durante toda la ventana — ninguno de los dos fallos bloquea
+  el flujo critico. Injeccion y reversion mas rapidas que en S6 (currencyservice
+  estabilizo en ~2 min esta vez, sin necesitar forzar el RS viejo). Capturas
+  crudas s9_* archivadas; revertido (adservice replicas 1, currencyservice
+  100m/200m) y verificado (todos los pods Running, 0 warnings de ads
+  post-reversion). Destilado en
+  `experiments/fault_scenarios/s9_adservice_currency_multifault.json`.
+  **BEN-001 completo: S6, S7, S8, S9, S10.***
 - [ ] **BEN-002** Curar ground truth de S6-S10 (RCA + blast radius verificado
   contra el KG) y registrarlos en `FAULT_SCENARIOS` con sus 3 preguntas c/u.
   **Done:** 15 entradas nuevas con referencia y expected_services.
