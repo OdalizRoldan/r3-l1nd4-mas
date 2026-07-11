@@ -128,6 +128,151 @@ FAULT_SCENARIOS = [
 
 FAULT_SCENARIOS_V2 = [
     {
+        "scenario_id": "S6",
+        "scenario_name": "CurrencyService Degraded - Induced Network/CPU Latency",
+        "injected_fault": (
+            "currencyservice deployment CPU limit reduced 200m->100m (request "
+            "100m->50m) via kubectl patch"
+        ),
+        "observable_logs": [
+            "[2026-07-10T15:52:15Z DEBUG] frontend: GET /product/LS4PSXUNUM took_ms=898 (pre-fault baseline, currencyservice healthy)",
+            "[2026-07-10T17:09:25Z INFO]  currencyservice: conversion request successful (fault window: gaps of 100-960ms between successive conversions under CPU throttle, vs 3-74ms healthy baseline)",
+            "[2026-07-10T17:09:21Z WARN]  kubelet: Liveness probe failed: timeout: health rpc did not complete within 1s (pod/currencyservice) — recurring under load, no restart triggered",
+            "[2026-07-10T17:10:05Z DEBUG] frontend: POST /cart/checkout took_ms=1513",
+            "[2026-07-10T17:10:25Z DEBUG] frontend: POST /cart/checkout took_ms=2747 (checkoutservice calls currencyservice.Convert once per cart item plus once for shipping inside PlaceOrder — latency compounds with cart size)",
+            "[2026-07-10T17:07:40Z DEBUG] frontend: GET /product/OLJCESPC7Z took_ms=1319 (baseline for same request class: 561-931ms)",
+            "[2026-07-10T17:17:01Z INFO]  loadgenerator: aggregated avg response 170ms / max 38422ms (cumulative since loadgen start; a 45-min fault window barely moves the long-run average — see per-request evidence above for the real signal)",
+        ],
+        "ground_truth_rca": (
+            "CurrencyService's CPU limit was reduced from 200m to 100m (request "
+            "100m->50m). Its single-threaded Node.js event loop is CFS-throttled "
+            "under this quota, adding 100-960ms between successive conversion "
+            "requests (vs 3-74ms healthy). Every price/currency conversion in the "
+            "system routes through this one service, so the degradation shows up in "
+            "both of its callers: Frontend (one Convert call per product/cart page "
+            "render) and CheckoutService (one Convert call per cart item plus one "
+            "for shipping, inside PlaceOrder/prepOrderItems — latency compounds "
+            "with cart size, which is why checkout spikes higher, up to ~4s, than "
+            "the product page, ~1.3s). CurrencyService itself never becomes fully "
+            "unavailable: it degrades under CPU contention (occasional "
+            "single-probe near-misses) without a sustained crash loop — the "
+            "intended distinction from S2 (crashloop) and S5 (down)."
+        ),
+        "ground_truth_blast_radius": ["Frontend", "CheckoutService"],
+        "ground_truth_note": (
+            "Diagnostic signature of a resource-class fault: two independent "
+            "callers (Frontend, CheckoutService) both slow down simultaneously "
+            "with no error status codes anywhere (200/302 throughout) — pure "
+            "latency, not availability. CheckoutService's latency scales with "
+            "cart size (N+1 sequential Convert calls in PlaceOrder), while "
+            "Frontend's is roughly constant per page. Methodological finding "
+            "worth declaring: an initial, more aggressive CPU reduction "
+            "(200m->50m limit, 100m->50m request) was tried first and produced "
+            "ZERO observable symptom — the replacement pod never passed its "
+            "liveness probe (grpc timeout=1s) and Kubernetes kept routing 100% "
+            "of traffic to the old, unpatched replica (RollingUpdate default "
+            "keeps the available pod until the new one is Ready). That "
+            "crash-looping attempt is archived for provenance transparency but "
+            "is NOT the scenario evidence; the effective fault used a more "
+            "moderate limit that let the new pod pass its probe (with "
+            "occasional near-misses) while remaining measurably slower."
+        ),
+        "provenance": (
+            "real injection 2026-07-10 16:32-17:19 UTC (kubectl patch "
+            "deployment/currencyservice resources, CPU limit 200m->100m, "
+            "request 100m->50m); an earlier over-aggressive attempt (200m->50m "
+            "limit, 15:53-16:31 UTC) produced no observable symptom (see note) "
+            "and is archived alongside the effective fault; logs distilled from "
+            "experiments/fault_scenarios/raw_captures/s6_*.log"
+        ),
+        "kg_reference_queries": [],
+        "evaluation_questions": [
+            "Los usuarios reportan que las páginas de producto y el checkout se sienten lentos, pero todas las peticiones terminan en 200 OK. ¿Cuál es la causa raíz?",
+            "El checkout es notablemente más lento que la página de producto durante el incidente. ¿Por qué la degradación afecta más a CheckoutService que a Frontend?",
+            "¿CurrencyService está caído? Justifica tu respuesta con la evidencia observable (logs, estado de los pods).",
+        ],
+    },
+    {
+        "scenario_id": "S7",
+        "scenario_name": "RecommendationService OOM - Silent Partial Failure",
+        "injected_fault": (
+            "recommendationservice deployment memory limit reduced 450Mi->28Mi "
+            "(request 220Mi->20Mi), below the service's healthy steady-state RSS "
+            "(~50MB) -> real OOMKilled loop"
+        ),
+        "observable_logs": [
+            "[2026-07-11T00:17:18Z EVENT] kubelet: pod/recommendationservice container 'server' Last State Terminated, Reason=OOMKilled, ExitCode=137",
+            "[2026-07-11T00:22:01Z WARN]  frontend: failed to get product recommendations (path=/product/66VCHSJNUP): rpc error: code = Unavailable desc = connection refused",
+            "[2026-07-11T00:22:04Z WARN]  frontend: failed to get product recommendations (path=/cart): rpc error: code = Unavailable desc = connection refused",
+            "[2026-07-11T00:22:52Z INFO]  frontend: POST /cart/checkout took_ms=82 status=200 (order confirmation page renders with an empty recommendations section, ~5015 bytes vs ~6800 healthy)",
+            "[2026-07-11T00:23:58Z INFO]  frontend: POST /cart/checkout took_ms=86 status=200 (checkout keeps succeeding throughout the fault window)",
+            "[2026-07-11T00:23:26Z INFO]  kubectl: recommendationservice Endpoints has 0 ready addresses (Service has no healthy backend for the whole fault window)",
+            "[2026-07-11T00:09:47Z INFO]  recommendationservice: [Recv ListRecommendations] ... (pre-fault baseline, serving normally, RSS ~50.6MB)",
+        ],
+        "ground_truth_rca": (
+            "RecommendationService's memory limit was reduced from 450Mi to "
+            "28Mi, below its healthy steady-state RSS (~50MB), causing the "
+            "kernel OOM killer to kill the container (reason OOMKilled, exit "
+            "137) in a permanent restart loop -- the Service ends up with 0 "
+            "ready endpoints for the whole fault window. Frontend's "
+            "ListRecommendations calls fail with Unavailable/connection-refused, "
+            "but the frontend code treats this as non-critical (`// ignores the "
+            "error retrieving recommendations since it is not critical`, "
+            "frontend/handlers.go): it logs a WARN and renders the page anyway "
+            "with an empty recommendations section. Every other flow (product "
+            "pages, cart, setCurrency, checkout/PlaceOrder) is unaffected and "
+            "returns 200 OK throughout."
+        ),
+        "ground_truth_blast_radius": ["Frontend"],
+        "ground_truth_note": (
+            "Diagnostic signature of a resource-class fault with a tolerant "
+            "caller: total loss of one backend (0/N ready endpoints, real "
+            "OOMKilled -- not a probe-timeout kill) but zero HTTP-level impact "
+            "anywhere, because the only caller (Frontend) treats the RPC as "
+            "best-effort. The distinguishing evidence against a 'down but "
+            "critical' fault (contrast with S5) is exactly this: no error "
+            "status codes, no checkout impact, only WARN logs and a visibly "
+            "smaller response body (missing recommendation cards). Important "
+            "standing caveat discovered while designing this scenario (not "
+            "part of the injected fault, disclosed for provenance): "
+            "recommendationservice's own module-import chain (grpc + "
+            "opentelemetry instrumentation) takes roughly 60-90s to complete "
+            "under the manifest's own vanilla resource request/limit (100m/200m "
+            "CPU), while its liveness/readiness probes originally had no "
+            "initialDelaySeconds and a 1s timeout -- so under real contention "
+            "this pod used to crash-loop chronically at baseline (206+ "
+            "historical restarts, all via plain SIGKILL/probe-timeout, not "
+            "OOMKilled) independent of anything injected here. This has since "
+            "been fixed permanently in the manifest (initialDelaySeconds=90, "
+            "timeoutSeconds=5) -- see provenance."
+        ),
+        "provenance": (
+            "real injection 2026-07-10 (first attempt 48Mi limit, ~00:10-00:16 "
+            "UTC, insufficient -- RSS settled at ~49-50MB without triggering "
+            "OOM, no symptom) and 2026-07-11 00:17-00:24 UTC (effective "
+            "attempt, 28Mi limit, real OOMKilled); old healthy replica was "
+            "scaled to 0 directly (`kubectl scale rs`) once the new pod "
+            "stopped passing readiness, to force the Service to lose its last "
+            "ready endpoint and make the fault user-visible (same confound as "
+            "S6: default RollingUpdate keeps the old ready pod until the new "
+            "one is Ready); reverted to vanilla resources and verified; a "
+            "pre-existing probe-timing bug found while stabilizing the "
+            "baseline was fixed permanently in the manifest "
+            "(infrastructure/k8s-cluster/kubernetes-manifests/"
+            "recommendationservice.yaml and its kustomize/helm/release "
+            "mirrors: initialDelaySeconds=90, timeoutSeconds=5) so this "
+            "service no longer crash-loops on its own during future eval "
+            "runs; logs distilled from "
+            "experiments/fault_scenarios/raw_captures/s7_*.log"
+        ),
+        "kg_reference_queries": [],
+        "evaluation_questions": [
+            "Las páginas de producto muestran advertencias en los logs del frontend sobre fallos al obtener recomendaciones, pero el checkout completa órdenes con normalidad. ¿Cuál es la causa raíz?",
+            "¿RecommendationService está caído? Si es así, ¿por qué no se ve ningún error 5xx en las páginas del sitio?",
+            "¿Qué evidencia distingue este incidente de una caída que sí bloquea el checkout (por ejemplo, un servicio de pagos caído)?",
+        ],
+    },
+    {
         "scenario_id": "S8",
         "scenario_name": "Config Error - CheckoutService Shipping Address Typo",
         "injected_fault": (
@@ -168,6 +313,68 @@ FAULT_SCENARIOS_V2 = [
             "El checkout falla con HTTP 500 para todos los usuarios, pero la página del carrito muestra cotizaciones de envío con normalidad. ¿Cuál es la causa raíz?",
             "Los logs muestran 'lookup shipingservice: server misbehaving'. ¿Está caído ShippingService? Justifica tu respuesta con la topología.",
             "¿Qué variable de entorno de qué servicio explica el fallo del checkout, y a qué valor debería apuntar?",
+        ],
+    },
+    {
+        "scenario_id": "S9",
+        "scenario_name": "Multi-Fault - AdService Down + CurrencyService Degraded (Simultaneous, Independent)",
+        "injected_fault": (
+            "adservice scaled to 0 replicas AND currencyservice CPU limit "
+            "reduced 200m->100m (request 100m->50m), injected at the same time"
+        ),
+        "observable_logs": [
+            "[2026-07-11T01:06:08Z WARN]  frontend: failed to retrieve ads (path=/product/OLJCESPC7Z): rpc error: code = Unavailable desc = connection refused (adservice: 0 pods)",
+            "[2026-07-11T01:08:44Z WARN]  frontend: failed to retrieve ads (path=/product/0PUK6V6EV0): same error, constant throughout the fault window (59 occurrences in a 40s sample)",
+            "[2026-07-11T01:07:44Z DEBUG] frontend: POST /cart/checkout took_ms=491 status=200",
+            "[2026-07-11T01:09:00Z DEBUG] frontend: GET /product/... took_ms=943 and took_ms=1598 in the same sample where most other /product requests stayed under 200ms (currencyservice: intermittent latency, not down)",
+            "[2026-07-11T01:09:35Z INFO]  currencyservice: conversion request successful (gaps 200-760ms between consecutive requests, vs sub-100ms healthy baseline)",
+            "[2026-07-11T01:08:00Z INFO]  loadgenerator: POST /cart/checkout -- 0 failures throughout the fault window (checkout itself is untouched by either fault)",
+        ],
+        "ground_truth_rca": (
+            "Two unrelated faults were injected at the same time, with two "
+            "independent root causes: (1) AdService was scaled to 0 replicas "
+            "-- Frontend's GetAds calls fail with Unavailable/connection-refused "
+            "on every request, logged as WARN ('failed to retrieve ads'), "
+            "constant and total for the whole window; (2) CurrencyService's CPU "
+            "limit was reduced (200m->100m), causing intermittent added latency "
+            "(100-900ms+ spikes) on price-conversion-dependent requests "
+            "(/product, /cart/checkout), the same mechanism as S6. The two "
+            "symptoms are architecturally independent (Frontend calls "
+            "AdService and CurrencyService through separate RPCs with no "
+            "dependency between them) and must be reported as two separate "
+            "causes, not folded into one."
+        ),
+        "ground_truth_blast_radius": ["Frontend", "CheckoutService"],
+        "ground_truth_note": (
+            "This is the multi-fault scenario (OpenRCA-style): a correct RCA "
+            "must identify BOTH causes, not stop after the first one found. "
+            "Diagnostic signature to tell them apart: the AdService symptom is "
+            "constant (every request fails the same way, 0 ready endpoints) "
+            "while the CurrencyService symptom is intermittent (latency "
+            "spikes on some requests, not all, no error status codes ever). "
+            "Neither fault blocks the other's caller path, and checkout "
+            "completes successfully throughout (0 failures in the "
+            "loadgenerator sample) -- confirming both are "
+            "non-critical/degraded-not-down from the checkout's perspective, "
+            "matching each fault's own single-scenario behavior in S5 "
+            "(AdService, curated) and S6 (CurrencyService, real). A wrong "
+            "single-cause answer (picking only one of the two) should be "
+            "scored as an incomplete RCA."
+        ),
+        "provenance": (
+            "real injection 2026-07-11 01:04-01:11 UTC (kubectl scale "
+            "deployment/adservice --replicas=0, simultaneous with kubectl "
+            "patch deployment/currencyservice resources, same CPU values "
+            "validated in S6); both reverted together (adservice scaled back "
+            "to 1, currencyservice resources restored to 100m/200m CPU) and "
+            "verified (all pods Running, 0 ad-failure warnings post-revert); "
+            "logs distilled from experiments/fault_scenarios/raw_captures/s9_*.log"
+        ),
+        "kg_reference_queries": [],
+        "evaluation_questions": [
+            "El sitio reporta simultáneamente que no aparecen anuncios y que algunas páginas de producto y checkouts se sienten lentos. ¿Cuáles son las causas raíz? ¿Es una sola causa o más de una?",
+            "¿AdService y CurrencyService están relacionados en la topología? Justifica por qué sus fallos son independientes.",
+            "De los dos síntomas observados, ¿cuál es constante y cuál es intermitente? ¿Qué te dice cada patrón sobre el tipo de fallo subyacente?",
         ],
     },
     {
@@ -216,7 +423,10 @@ SCENARIO_FILENAMES = {
     "S3": "s3_catalog_overload.json",
     "S4": "s4_payment_unavailable.json",
     "S5": "s5_adservice_down.json",
+    "S6": "s6_currencyservice_latency.json",
+    "S7": "s7_recommendationservice_oom.json",
     "S8": "s8_checkout_shipping_config.json",
+    "S9": "s9_adservice_currency_multifault.json",
     "S10": "s10_emailservice_silent.json",
 }
 

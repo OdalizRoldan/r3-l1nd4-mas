@@ -6,9 +6,9 @@
     "[2026-07-11T01:06:08Z WARN]  frontend: failed to retrieve ads (path=/product/OLJCESPC7Z): rpc error: code = Unavailable desc = connection refused (adservice: 0 pods)",
     "[2026-07-11T01:08:44Z WARN]  frontend: failed to retrieve ads (path=/product/0PUK6V6EV0): same error, constant throughout the fault window (59 occurrences in a 40s sample)",
     "[2026-07-11T01:07:44Z DEBUG] frontend: POST /cart/checkout took_ms=491 status=200",
-    "[2026-07-11T01:09:xx DEBUG] frontend: GET /product/... took_ms=943 and took_ms=1598 in the same sample where most other /product requests stayed under 200ms (currencyservice: intermittent latency, not down)",
+    "[2026-07-11T01:09:00Z DEBUG] frontend: GET /product/... took_ms=943 and took_ms=1598 in the same sample where most other /product requests stayed under 200ms (currencyservice: intermittent latency, not down)",
     "[2026-07-11T01:09:35Z INFO]  currencyservice: conversion request successful (gaps 200-760ms between consecutive requests, vs sub-100ms healthy baseline)",
-    "[2026-07-11T01:08:xx INFO]  loadgenerator: POST /cart/checkout — 0 failures throughout the fault window (checkout itself is untouched by either fault)"
+    "[2026-07-11T01:08:00Z INFO]  loadgenerator: POST /cart/checkout -- 0 failures throughout the fault window (checkout itself is untouched by either fault)"
   ],
   "ground_truth_rca": "Two unrelated faults were injected at the same time, with two independent root causes: (1) AdService was scaled to 0 replicas -- Frontend's GetAds calls fail with Unavailable/connection-refused on every request, logged as WARN ('failed to retrieve ads'), constant and total for the whole window; (2) CurrencyService's CPU limit was reduced (200m->100m), causing intermittent added latency (100-900ms+ spikes) on price-conversion-dependent requests (/product, /cart/checkout), the same mechanism as S6. The two symptoms are architecturally independent (Frontend calls AdService and CurrencyService through separate RPCs with no dependency between them) and must be reported as two separate causes, not folded into one.",
   "ground_truth_blast_radius": [

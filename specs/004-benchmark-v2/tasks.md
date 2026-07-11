@@ -102,9 +102,24 @@
   post-reversion). Destilado en
   `experiments/fault_scenarios/s9_adservice_currency_multifault.json`.
   **BEN-001 completo: S6, S7, S8, S9, S10.***
-- [ ] **BEN-002** Curar ground truth de S6-S10 (RCA + blast radius verificado
+- [x] **BEN-002** Curar ground truth de S6-S10 (RCA + blast radius verificado
   contra el KG) y registrarlos en `FAULT_SCENARIOS` con sus 3 preguntas c/u.
-  **Done:** 15 entradas nuevas con referencia y expected_services.
+  **Done:** S6, S7, S9 anadidos a `FAULT_SCENARIOS_V2` en
+  `agent/rag_corpus/scenarios.py` (S8, S10 ya estaban de sesiones previas);
+  blast radius de los 3 verificado contra el KG real via Cypher
+  (`MATCH (a)-[:CALLS]->(b) WHERE ...`): CurrencyService <- [Frontend,
+  CheckoutService] (2 aristas CALLS de Frontend + 1 de CheckoutService),
+  AdService <- [Frontend], RecommendationService <- [Frontend] — coincide
+  exactamente con lo ya curado en los JSON destilados. `SCENARIO_FILENAMES`
+  actualizado con las 3 entradas nuevas. Verificado programaticamente:
+  `ALL_FAULT_SCENARIOS` = 10 escenarios (S1-S10), los 5 de V2 con exactamente
+  3 `evaluation_questions` cada uno = 15 preguntas nuevas, y diff campo-por-
+  campo entre `FAULT_SCENARIOS_V2` y cada JSON en `experiments/fault_scenarios/`
+  da 0 diferencias (se corrigieron dos inconsistencias menores encontradas en
+  el propio JSON de S9: timestamps placeholder "01:09:xx"/"01:08:xx" sin
+  completar, y el provenance/nota de S7 que aun describia el fix de probes
+  como "candidato" en vez de ya aplicado). `write_fault_scenarios()` corre
+  limpio: 10/10 SKIP (ningun archivo se sobreescribe).
 - [ ] **BEN-003** Definir controles S0a-S0d: logs sanos con ruido real +
   preguntas con fraseo sintomatico + referencia "sin evidencia de fallo".
   **Done:** 4 entradas; smoke de que el juez puntua bien un "no hay fallo".
