@@ -120,9 +120,34 @@
   completar, y el provenance/nota de S7 que aun describia el fix de probes
   como "candidato" en vez de ya aplicado). `write_fault_scenarios()` corre
   limpio: 10/10 SKIP (ningun archivo se sobreescribe).
-- [ ] **BEN-003** Definir controles S0a-S0d: logs sanos con ruido real +
+- [x] **BEN-003** Definir controles S0a-S0d: logs sanos con ruido real +
   preguntas con fraseo sintomatico + referencia "sin evidencia de fallo".
-  **Done:** 4 entradas; smoke de que el juez puntua bien un "no hay fallo".
+  **Done:** 4 controles registrados en `CONTROL_SCENARIOS`
+  (`agent/rag_corpus/scenarios.py`) + JSON en `experiments/fault_scenarios/`,
+  cada uno pareado con un escenario de fallo real ya existente y el MISMO
+  fraseo sintomatico: S0a~S1 (CartService/Redis), S0b~S2 (CheckoutService/
+  PostgreSQL, capturas nuevas 2026-07-11 02:48 UTC del cluster sano),
+  S0c~S7 (RecommendationService, reusa el baseline ya capturado antes de
+  inyectar S7) y S0d~S6 (CurrencyService, reusa el baseline de S6). Ruido real
+  incluido (tasas de fallo de fondo del loadgenerator 0.01-2.35% acumuladas,
+  declaradas explicitamente como ruido normal, no como sintoma). Diff
+  campo-por-campo Python vs JSON = 0 (se corrigieron 3 inconsistencias
+  menores de guion largo "—" vs "--"). 1 pregunta por control (no 3, a
+  diferencia de los escenarios de fallo) = 4 preguntas nuevas, coincide con
+  el desglose de `plan.md` (54 = 25 KG + 10 S1-S5 + 15 S6-S10 + 4 S0a-d).
+  **Hallazgo critico del smoke del juez** (`agent/rag_agent/evaluation.py`,
+  `judge_rca`/`_JUDGE_SYS`): con el prompt original, una respuesta evasiva
+  ("no tengo suficiente informacion") puntuaba **1.0/1.0** contra una
+  referencia de "sin fallo" — exactamente igual que una respuesta que
+  confirma la salud del sistema citando evidencia real. Esto premiaba
+  esquivar la pregunta en vez de verificar. Corregido anadiendo una regla
+  explicita al prompt del juez: una respuesta evasiva debe puntuar
+  root_cause_correct=false y completeness=0 SIEMPRE, sin importar si la
+  referencia declara fallo o no-fallo — solo cuenta como correcta una
+  confirmacion de salud que cite la misma evidencia que la referencia.
+  Verificado con smoke de 3 casos (buena/alucinada/evasiva) contra DeepSeek
+  antes y despues del fix, y con regresion contra una referencia S1 (con
+  fallo real) para confirmar que el fix no rompe el scoring existente.
 - [ ] **BEN-004** `agent/benchmark_v2_builder.py`: plantillas KG (~25) con ground
   truth derivado por Cypher (plan §3) + referencias curadas de las segundas
   preguntas S1-S5 + ensamblado y freeze de `experiments/eval_set_v2.json`.

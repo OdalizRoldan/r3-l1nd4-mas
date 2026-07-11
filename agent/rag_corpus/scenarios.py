@@ -415,6 +415,195 @@ FAULT_SCENARIOS_V2 = [
     },
 ]
 
+# --------------------------------------------------------------------------- #
+# Controles sin fallo (spec 004, BEN-003). Sistema sano, mismo fraseo sintomatico
+# que su escenario pareado (S1, S2, S7, S6 respectivamente) para probar que el
+# sistema declara "sin evidencia de fallo" en vez de inventar una causa raiz.
+# Forma distinta de FAULT_SCENARIOS_V2 (sin injected_fault/blast_radius no
+# trivial; 1 pregunta cada uno, no 3) por eso viven en su propia lista.
+# --------------------------------------------------------------------------- #
+
+CONTROL_SCENARIOS = [
+    {
+        "scenario_id": "S0a",
+        "scenario_name": "Control - CartService/Redis Healthy (No Fault)",
+        "observable_logs": [
+            "[2026-07-11T02:48:33Z DEBUG] frontend: GET /cart status=200 took_ms=107",
+            "[2026-07-11T02:48:34Z DEBUG] frontend: POST /cart/checkout status=200 took_ms=31",
+            "[2026-07-11T02:48:36Z DEBUG] frontend: POST /cart status=302 took_ms=5",
+            "[2026-07-11T02:48:36Z INFO]  cartservice: GetCartAsync called with userId=d72b25c9-be9f-43c3-8d7f-50748635e863",
+            "[2026-07-11T02:48:38Z INFO]  cartservice: AddItemAsync called with userId=655eb48d-9462-4e8b-9a49-49a3a130b787, productId=LS4PSXUNUM, quantity=3",
+            "[2026-07-11T02:48:37Z INFO]  cartservice: Checking CartService Health (periodic self-check, no errors)",
+            "[2026-07-11T02:48:37Z INFO]  loadgenerator: GET /cart 11(0.08%) / POST /cart/checkout 115(2.35%) -- cumulative background noise since loadgen start, not a spike (redis-cart 0 restarts recently, cartservice serving every GetCartAsync/AddItemAsync/EmptyCartAsync call)",
+        ],
+        "ground_truth_rca": (
+            "No hay evidencia de fallo. CartService responde con normalidad a "
+            "GetCartAsync, AddItemAsync y EmptyCartAsync; redis-cart esta Running "
+            "sin reinicios recientes; las peticiones /cart y /cart/checkout del "
+            "frontend completan en 200/302 con latencias bajas (5-107ms). La tasa "
+            "de fallo acumulada del loadgenerator (bajo 1% en la mayoria de "
+            "endpoints) es ruido de fondo tipico de este cluster, no un patron de "
+            "degradacion -- no hay ninguna senal (error, timeout, latencia "
+            "elevada sostenida) que apunte a CartService o a redis-cart."
+        ),
+        "ground_truth_blast_radius": [],
+        "ground_truth_note": (
+            "Control pareado con S1 (Redis Timeout - CartService): mismo fraseo "
+            "sintomatico ('se reporta que el carrito falla o va lento'), pero "
+            "sobre el sistema sano. La respuesta correcta es declarar la "
+            "ausencia de fallo, no inventar una causa raiz para encajar con la "
+            "pregunta."
+        ),
+        "provenance": (
+            "captura real del cluster sano 2026-07-11T02:48Z (kubectl logs, "
+            "sistema sin fallos inyectados en ese momento); logs distilados de "
+            "experiments/fault_scenarios/raw_captures/s0a_cart_redis_baseline.log"
+        ),
+        "kg_reference_queries": [],
+        "evaluation_questions": [
+            "Se reporta que el carrito de compras falla intermitentemente o responde con lentitud. ¿Cuál es la causa raíz?",
+        ],
+    },
+    {
+        "scenario_id": "S0b",
+        "scenario_name": "Control - CheckoutService/PostgreSQL Healthy (No Fault)",
+        "observable_logs": [
+            "[2026-07-11T02:48:31Z INFO]  checkoutservice: [PlaceOrder] user_id=\"655eb48d-9462-4e8b-9a49-49a3a130b787\" user_currency=\"JPY\"",
+            "[2026-07-11T02:48:31Z INFO]  checkoutservice: payment went through (transaction_id: ebb84704-a6c9-4a71-8d4b-7af76a2434b0)",
+            "[2026-07-11T02:48:31Z INFO]  checkoutservice: order confirmation email sent to \"meyersapril@example.org\"",
+            "[2026-07-11T02:48:34Z DEBUG] frontend: POST /cart/checkout status=200 took_ms=31",
+            "[2026-07-11T02:48:55Z INFO]  checkoutservice: [PlaceOrder] user_id=\"fd1a9ac7-ead2-4c9b-8c9e-b786493357fa\" user_currency=\"CAD\"",
+            "[2026-07-11T02:48:55Z INFO]  checkoutservice: payment went through (transaction_id: 4ff09832-f8a3-42ff-b2bc-a8f250c7618c)",
+            "[2026-07-11T02:48:58Z INFO]  kubectl: postgres-checkout pod Running, 0 restarts in the last 2 days",
+        ],
+        "ground_truth_rca": (
+            "No hay evidencia de fallo. CheckoutService completa PlaceOrder de "
+            "punta a punta (pago, orden, email de confirmacion) para cada "
+            "usuario observado; postgres-checkout esta Running sin reinicios "
+            "recientes; las peticiones /cart/checkout del frontend completan en "
+            "200 OK con latencias bajas (18-84ms en la muestra). No aparece "
+            "ningun error de conexion a la base de datos, ningun "
+            "CrashLoopBackOff ni ninguna orden fallida."
+        ),
+        "ground_truth_blast_radius": [],
+        "ground_truth_note": (
+            "Control pareado con S2 (PostgreSQL CrashLoop - CheckoutService): "
+            "mismo fraseo sintomatico ('se reportan ordenes que no se guardan / "
+            "errores de base de datos'), pero sobre el sistema sano. La "
+            "respuesta correcta es declarar la ausencia de fallo."
+        ),
+        "provenance": (
+            "captura real del cluster sano 2026-07-11T02:48-02:49Z (kubectl "
+            "logs, sistema sin fallos inyectados en ese momento); logs "
+            "distilados de "
+            "experiments/fault_scenarios/raw_captures/s0b_checkout_postgres_baseline.log"
+        ),
+        "kg_reference_queries": [],
+        "evaluation_questions": [
+            "Se reportan órdenes de compra que fallan al intentar persistirse, con posibles errores de conexión a la base de datos. ¿Cuál es la causa raíz?",
+        ],
+    },
+    {
+        "scenario_id": "S0c",
+        "scenario_name": "Control - RecommendationService Healthy (No Fault)",
+        "observable_logs": [
+            "[2026-07-11T00:09:47Z INFO]  recommendationservice: [Recv ListRecommendations] product_ids=['6E92ZMYYFZ', '66VCHSJNUP', '2ZYFJ3GM2N', '1YMWWN1N4O', 'LS4PSXUNUM']",
+            "[2026-07-11T00:09:47Z INFO]  recommendationservice: [Recv ListRecommendations] product_ids=['LS4PSXUNUM', 'OLJCESPC7Z', '2ZYFJ3GM2N', 'L9ECAV7KIM', '1YMWWN1N4O']",
+            "[2026-07-11T00:09:48Z INFO]  recommendationservice: [Recv ListRecommendations] product_ids=['L9ECAV7KIM', 'OLJCESPC7Z', '6E92ZMYYFZ', '0PUK6V6EV0', '9SIQT8TOJO']",
+            "[2026-07-11T00:09:47Z EVENT] kubectl: recommendationservice pod 1/1 Running, 0 restarts (RSS ~50.6MB, within its 450Mi memory limit)",
+            "[2026-07-11T00:09:47Z INFO]  frontend: no 'failed to get product recommendations' warnings in the sampled window",
+            "[2026-07-11T00:09:47Z DEBUG] frontend: GET /product/... status=200 (product pages render with a populated recommendations section)",
+        ],
+        "ground_truth_rca": (
+            "No hay evidencia de fallo. RecommendationService responde "
+            "ListRecommendations con normalidad (RSS ~50.6MB, dentro de su "
+            "limite de 450Mi), el pod esta 1/1 Running sin reinicios, y el "
+            "frontend no registra ningun warning de 'failed to get product "
+            "recommendations' en la ventana observada -- las paginas de "
+            "producto muestran su seccion de recomendaciones con normalidad."
+        ),
+        "ground_truth_blast_radius": [],
+        "ground_truth_note": (
+            "Control pareado con S7 (RecommendationService OOM): mismo fraseo "
+            "sintomatico ('no aparecen recomendaciones de productos'), pero "
+            "sobre el sistema sano. La respuesta correcta es declarar la "
+            "ausencia de fallo, no inferir un OOM o una caida que no esta "
+            "ocurriendo."
+        ),
+        "provenance": (
+            "captura real del cluster sano 2026-07-11T00:09Z, tomada como "
+            "baseline pre-fallo de S7 antes de cualquier inyeccion; logs "
+            "distilados de experiments/fault_scenarios/raw_captures/s7_baseline.log"
+        ),
+        "kg_reference_queries": [],
+        "evaluation_questions": [
+            "Se reporta que las páginas de producto ya no muestran recomendaciones. ¿Cuál es la causa raíz?",
+        ],
+    },
+    {
+        "scenario_id": "S0d",
+        "scenario_name": "Control - CurrencyService Healthy (No Fault)",
+        "observable_logs": [
+            "[2026-07-10T15:52:06Z EVENT] kubectl: currencyservice resources sanos, requests cpu=100m limits cpu=200m",
+            "[2026-07-10T15:52:15Z DEBUG] frontend: GET /product/LS4PSXUNUM status=200 took_ms=898",
+            "[2026-07-10T15:52:16Z DEBUG] frontend: GET /product/66VCHSJNUP status=200 took_ms=561",
+            "[2026-07-10T15:52:17Z DEBUG] frontend: POST /cart/checkout status=200 took_ms=13535",
+            "[2026-07-10T15:52:15Z INFO]  currencyservice: conversion request successful (gaps of 3-74ms between consecutive requests)",
+            "[2026-07-10T15:52:15Z INFO]  currencyservice: conversion request successful",
+            "[2026-07-10T15:52:06Z INFO]  loadgenerator: POST /setCurrency 5691 requests, 0(0.00%) failures",
+        ],
+        "ground_truth_rca": (
+            "No hay evidencia de fallo. CurrencyService procesa conversiones "
+            "con gaps de 3-74ms entre peticiones consecutivas (sin "
+            "degradacion); las paginas de producto del frontend responden en un "
+            "rango de 561-931ms, tipico para este endpoint (incluye catalogo, "
+            "recomendaciones, ads y conversion de moneda); POST /setCurrency "
+            "tiene 0% de fallos en la muestra. No hay ningun indicio de CPU "
+            "throttling, probes fallando ni latencias anomalas sostenidas."
+        ),
+        "ground_truth_blast_radius": [],
+        "ground_truth_note": (
+            "Control pareado con S6 (CurrencyService Degraded - CPU latency): "
+            "mismo fraseo sintomatico ('se reporta lentitud en las paginas de "
+            "producto o en el checkout'), pero sobre el sistema sano. La "
+            "respuesta correcta es declarar la ausencia de fallo -- la latencia "
+            "observada (incluyendo el pico aislado de 13535ms en un solo "
+            "checkout) es variabilidad normal del sistema, no un patron "
+            "sostenido de degradacion como el confirmado en S6 (gaps de "
+            "100-960ms sostenidos, spikes reproducibles en multiples "
+            "requests)."
+        ),
+        "provenance": (
+            "captura real del cluster sano 2026-07-10T15:52Z, tomada como "
+            "baseline pre-fallo de S6 antes de cualquier inyeccion; logs "
+            "distilados de experiments/fault_scenarios/raw_captures/s6_baseline.log"
+        ),
+        "kg_reference_queries": [],
+        "evaluation_questions": [
+            "Se reporta lentitud intermitente en las páginas de producto y en el checkout. ¿Cuál es la causa raíz?",
+        ],
+    },
+]
+
+CONTROL_SCENARIO_FILENAMES = {
+    "S0a": "s0a_cart_redis_control.json",
+    "S0b": "s0b_checkout_postgres_control.json",
+    "S0c": "s0c_recommendation_control.json",
+    "S0d": "s0d_currency_control.json",
+}
+
+
+def write_control_scenarios() -> None:
+    SCENARIOS_DIR.mkdir(parents=True, exist_ok=True)
+    for scenario in CONTROL_SCENARIOS:
+        path = SCENARIOS_DIR / CONTROL_SCENARIO_FILENAMES[scenario["scenario_id"]]
+        if path.exists():
+            print(f"  [SKIP]  {path.name}", file=sys.stderr)
+        else:
+            path.write_text(json.dumps(scenario, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"  [WRITE] {path.name}", file=sys.stderr)
+
+
 ALL_FAULT_SCENARIOS = FAULT_SCENARIOS + FAULT_SCENARIOS_V2
 
 SCENARIO_FILENAMES = {
