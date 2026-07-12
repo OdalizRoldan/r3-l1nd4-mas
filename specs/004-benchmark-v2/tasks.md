@@ -265,9 +265,35 @@
 
 ## B-M3 — Grid factorial base → **CA4**
 
-- [ ] **BEN-008a** Correr las 2 celdas Sonnet (RAG y MAS), ~54×3, T=0, juez
+- [x] **BEN-008a** Correr las 2 celdas Sonnet (RAG y MAS), ~54×3, T=0, juez
   DeepSeek (background, MAS reanudable). Obligatorias (D2).
-  **Done:** 2 JSON completos en `experiments/`, sin items fallidos.
+  **Done:** corrida 11-07-26. `experiments/rag_baseline_results__v2.json` y
+  `experiments/mas_results__v2.json`, 56/56 sin items fallidos en ambos.
+  Descriptivo (n=56, estadistica pareada formal pendiente de BEN-012):
+  score medio RAG 0.451 vs MAS 0.825; acierto de causa raiz 41.1% vs 82.1%;
+  ungrounded micro 8.8% vs 3.65%; blast-F1 0.497 vs 0.679 (se invierte
+  respecto a v1, donde ganaba el baseline); latencia 17.0s vs 43.2s (2.5x);
+  tokens de salida 723 vs 2741 (3.8x). Patron direccional consistente con v1
+  (MAS ancla mejor, cuesta latencia/tokens).
+  **Hallazgo critico (documentado en `docs/tfg/robustez_v2.md` §Z.3):** los 4
+  controles sin fallo S0a-S0d (24 repeticiones combinadas) puntuan **0.0 en
+  el 100% de los casos, en ambos sistemas**, por mecanismos distintos. RAG
+  evade ("informacion insuficiente") o alucina inconsistentemente. MAS
+  **confabula con total confianza citando logs ARCHIVADOS de otro escenario
+  de fallo real como si fueran evidencia actual** — verificado linea por
+  linea: S0a (control de S1) cita el timestamp/texto exacto del
+  `observable_logs` de S1; S0d (control de S6) cita el de S3 (un escenario
+  distinto al pareado). Causa raiz identificada en el codigo:
+  `agent/mas/tools.py::get_fault_logs(scenario_id)` (grupo `LOGS_TOOLS`) es
+  invocable por el LLM especialista con cualquier id que el mismo infiera,
+  sin que el harness haya inyectado un `scenario_id` real (correcto para
+  controles, ver BEN-005/007) y sin ninguna senal de que el log devuelto es
+  un artefacto archivado, no evidencia en vivo. El contrafactual L3 nunca se
+  invoco en estas 24 repeticiones (verifica estructura del grafo, no
+  vigencia temporal del log). **No se corrige aqui**: `agent/mas/` (L0-L3,
+  `mas-v1.0`) esta congelado por RNF2 — es un hallazgo genuino del sistema
+  bajo prueba, no un defecto del arnes de evaluacion (que esta verificado
+  correcto). Ver `docs/tfg/robustez_v2.md` para el analisis completo.
 - [ ] **BEN-008b** Celdas de modelos abiertos cuando haya proveedor (endpoint
   local o Groq/Gemini): smoke de tool calls del modelo + 2 celdas por modelo.
   **Done:** JSON sufijados por modelo anadidos; si ningun proveedor esta
