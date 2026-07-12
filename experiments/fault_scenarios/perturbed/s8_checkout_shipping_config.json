@@ -1,0 +1,26 @@
+{
+  "scenario_id": "S8",
+  "scenario_name": "Config Error - OrderGateway Shipping Address Typo",
+  "injected_fault": "ordergateway env var SHIPPING_SERVICE_ADDR misconfigured to shipingservice:50051 (typo) — DispatchService itself healthy",
+  "observable_logs": [
+    "[2026-07-10T14:02:02Z INFO]  ordergateway: [PlaceOrder] user_id=\"fd1a9ac7\" user_currency=\"EUR\"",
+    "[2026-07-10T14:02:02Z ERROR] webedge: failed to complete the order: rpc error: code = Internal desc = shipping quote failure: failed to get shipping quote: rpc error: code = Unavailable desc = dns: A record lookup error: lookup shipingservice on 10.96.0.10:53: server misbehaving",
+    "[2026-07-10T14:02:02Z ERROR] webedge: HTTP 500 POST /cart/checkout — request error",
+    "[2026-07-10T14:02:27Z ERROR] webedge: failed to complete the order: rpc error: code = Internal desc = shipping quote failure (lookup shipingservice: server misbehaving)",
+    "[2026-07-10T14:05:00Z INFO]  loadgenerator: GET /cart — 0.01% failures (cart page and shipping estimate working normally)",
+    "[2026-07-10T14:05:00Z INFO]  dispatchservice: [GetQuote] received request (serving normally throughout the window)",
+    "[2026-07-10T14:07:50Z ERROR] webedge: HTTP 500 POST /cart/checkout — all checkout attempts failing (76 failures in fault window)"
+  ],
+  "ground_truth_rca": "OrderGateway's SHIPPING_SERVICE_ADDR env var points to a non-existent host 'shipingservice' (typo). DNS lookup fails and PlaceOrder aborts with Internal/shipping-quote-failure. DispatchService itself is healthy — the webedge's own shipping calls keep working; the fault is in OrderGateway's configuration, not in DispatchService.",
+  "ground_truth_blast_radius": [
+    "WebEdge"
+  ],
+  "ground_truth_note": "Diagnostic signature of a config-class fault: asymmetry (webedge's GetQuote works, checkout's fails) + the looked-up hostname matches no service in the topology. The CALLS edge OrderGateway->DispatchService carries k8s_env_var=SHIPPING_SERVICE_ADDR in the KG. The archived capture shows DispatchService serving GetQuote continuously with zero errors during and after the fault window.",
+  "provenance": "real injection 2026-07-10 14:00-14:08 UTC (kubectl set env); logs distilled from experiments/fault_scenarios/raw_captures/s8_*.log",
+  "kg_reference_queries": [],
+  "evaluation_questions": [
+    "El checkout falla con HTTP 500 para todos los usuarios, pero la página del carrito muestra cotizaciones de envío con normalidad. ¿Cuál es la causa raíz?",
+    "Los logs muestran 'lookup shipingservice: server misbehaving'. ¿Está caído DispatchService? Justifica tu respuesta con la topología.",
+    "¿Qué variable de entorno de qué servicio explica el fallo del checkout, y a qué valor debería apuntar?"
+  ]
+}

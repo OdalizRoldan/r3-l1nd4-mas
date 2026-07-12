@@ -1,0 +1,284 @@
+{
+  "version": "v2-perturbed",
+  "n_total": 19,
+  "rename_map": {
+    "CartService": "LedgerHub",
+    "cartservice": "ledgerhub",
+    "CheckoutService": "OrderGateway",
+    "checkoutservice": "ordergateway",
+    "CurrencyService": "ExchangeCore",
+    "currencyservice": "exchangecore",
+    "Frontend": "WebEdge",
+    "frontend": "webedge",
+    "RecommendationService": "InsightEngine",
+    "recommendationservice": "insightengine",
+    "ShippingService": "DispatchService",
+    "shippingservice": "dispatchservice",
+    "AdService": "PromoService",
+    "adservice": "promoservice",
+    "EmailService": "NotifyService",
+    "emailservice": "notifyservice",
+    "redis-cart": "ledger-cache",
+    "postgres-checkout": "gateway-db"
+  },
+  "items": [
+    {
+      "id": "S6-Q1",
+      "kind": "scenario",
+      "category": "ExchangeCore Degraded - Induced Network/CPU Latency",
+      "question": "Los usuarios reportan que las páginas de producto y el checkout se sienten lentos, pero todas las peticiones terminan en 200 OK. ¿Cuál es la causa raíz?",
+      "reference": "Root cause: ExchangeCore's CPU limit was reduced from 200m to 100m (request 100m->50m). Its single-threaded Node.js event loop is CFS-throttled under this quota, adding 100-960ms between successive conversion requests (vs 3-74ms healthy). Every price/currency conversion in the system routes through this one service, so the degradation shows up in both of its callers: WebEdge (one Convert call per product/cart page render) and OrderGateway (one Convert call per cart item plus one for shipping, inside PlaceOrder/prepOrderItems — latency compounds with cart size, which is why checkout spikes higher, up to ~4s, than the product page, ~1.3s). ExchangeCore itself never becomes fully unavailable: it degrades under CPU contention (occasional single-probe near-misses) without a sustained crash loop — the intended distinction from S2 (crashloop) and S5 (down).. Blast radius: WebEdge, OrderGateway.",
+      "expected_services": [
+        "OrderGateway",
+        "WebEdge"
+      ],
+      "task_level": "RCA",
+      "fault_type": "red",
+      "gt_source": "curado",
+      "blast_applicable": true
+    },
+    {
+      "id": "S6-Q2",
+      "kind": "scenario",
+      "category": "ExchangeCore Degraded - Induced Network/CPU Latency",
+      "question": "El checkout es notablemente más lento que la página de producto durante el incidente. ¿Por qué la degradación afecta más a OrderGateway que a WebEdge?",
+      "reference": "Root cause: ExchangeCore's CPU limit was reduced from 200m to 100m (request 100m->50m). Its single-threaded Node.js event loop is CFS-throttled under this quota, adding 100-960ms between successive conversion requests (vs 3-74ms healthy). Every price/currency conversion in the system routes through this one service, so the degradation shows up in both of its callers: WebEdge (one Convert call per product/cart page render) and OrderGateway (one Convert call per cart item plus one for shipping, inside PlaceOrder/prepOrderItems — latency compounds with cart size, which is why checkout spikes higher, up to ~4s, than the product page, ~1.3s). ExchangeCore itself never becomes fully unavailable: it degrades under CPU contention (occasional single-probe near-misses) without a sustained crash loop — the intended distinction from S2 (crashloop) and S5 (down).. Blast radius: WebEdge, OrderGateway.",
+      "expected_services": [
+        "OrderGateway",
+        "WebEdge"
+      ],
+      "task_level": "localizacion",
+      "fault_type": "red",
+      "gt_source": "curado",
+      "blast_applicable": true
+    },
+    {
+      "id": "S6-Q3",
+      "kind": "scenario",
+      "category": "ExchangeCore Degraded - Induced Network/CPU Latency",
+      "question": "¿ExchangeCore está caído? Justifica tu respuesta con la evidencia observable (logs, estado de los pods).",
+      "reference": "Root cause: ExchangeCore's CPU limit was reduced from 200m to 100m (request 100m->50m). Its single-threaded Node.js event loop is CFS-throttled under this quota, adding 100-960ms between successive conversion requests (vs 3-74ms healthy). Every price/currency conversion in the system routes through this one service, so the degradation shows up in both of its callers: WebEdge (one Convert call per product/cart page render) and OrderGateway (one Convert call per cart item plus one for shipping, inside PlaceOrder/prepOrderItems — latency compounds with cart size, which is why checkout spikes higher, up to ~4s, than the product page, ~1.3s). ExchangeCore itself never becomes fully unavailable: it degrades under CPU contention (occasional single-probe near-misses) without a sustained crash loop — the intended distinction from S2 (crashloop) and S5 (down).. Blast radius: WebEdge, OrderGateway.",
+      "expected_services": [
+        "OrderGateway",
+        "WebEdge"
+      ],
+      "task_level": "localizacion",
+      "fault_type": "red",
+      "gt_source": "curado",
+      "blast_applicable": true
+    },
+    {
+      "id": "S7-Q1",
+      "kind": "scenario",
+      "category": "InsightEngine OOM - Silent Partial Failure",
+      "question": "Las páginas de producto muestran advertencias en los logs del webedge sobre fallos al obtener recomendaciones, pero el checkout completa órdenes con normalidad. ¿Cuál es la causa raíz?",
+      "reference": "Root cause: InsightEngine's memory limit was reduced from 450Mi to 28Mi, below its healthy steady-state RSS (~50MB), causing the kernel OOM killer to kill the container (reason OOMKilled, exit 137) in a permanent restart loop -- the Service ends up with 0 ready endpoints for the whole fault window. WebEdge's ListRecommendations calls fail with Unavailable/connection-refused, but the webedge code treats this as non-critical (`// ignores the error retrieving recommendations since it is not critical`, webedge/handlers.go): it logs a WARN and renders the page anyway with an empty recommendations section. Every other flow (product pages, cart, setCurrency, checkout/PlaceOrder) is unaffected and returns 200 OK throughout.. Blast radius: WebEdge.",
+      "expected_services": [
+        "WebEdge"
+      ],
+      "task_level": "RCA",
+      "fault_type": "recurso",
+      "gt_source": "curado",
+      "blast_applicable": true
+    },
+    {
+      "id": "S7-Q2",
+      "kind": "scenario",
+      "category": "InsightEngine OOM - Silent Partial Failure",
+      "question": "¿InsightEngine está caído? Si es así, ¿por qué no se ve ningún error 5xx en las páginas del sitio?",
+      "reference": "Root cause: InsightEngine's memory limit was reduced from 450Mi to 28Mi, below its healthy steady-state RSS (~50MB), causing the kernel OOM killer to kill the container (reason OOMKilled, exit 137) in a permanent restart loop -- the Service ends up with 0 ready endpoints for the whole fault window. WebEdge's ListRecommendations calls fail with Unavailable/connection-refused, but the webedge code treats this as non-critical (`// ignores the error retrieving recommendations since it is not critical`, webedge/handlers.go): it logs a WARN and renders the page anyway with an empty recommendations section. Every other flow (product pages, cart, setCurrency, checkout/PlaceOrder) is unaffected and returns 200 OK throughout.. Blast radius: WebEdge.",
+      "expected_services": [
+        "WebEdge"
+      ],
+      "task_level": "localizacion",
+      "fault_type": "recurso",
+      "gt_source": "curado",
+      "blast_applicable": true
+    },
+    {
+      "id": "S7-Q3",
+      "kind": "scenario",
+      "category": "InsightEngine OOM - Silent Partial Failure",
+      "question": "¿Qué evidencia distingue este incidente de una caída que sí bloquea el checkout (por ejemplo, un servicio de pagos caído)?",
+      "reference": "Root cause: InsightEngine's memory limit was reduced from 450Mi to 28Mi, below its healthy steady-state RSS (~50MB), causing the kernel OOM killer to kill the container (reason OOMKilled, exit 137) in a permanent restart loop -- the Service ends up with 0 ready endpoints for the whole fault window. WebEdge's ListRecommendations calls fail with Unavailable/connection-refused, but the webedge code treats this as non-critical (`// ignores the error retrieving recommendations since it is not critical`, webedge/handlers.go): it logs a WARN and renders the page anyway with an empty recommendations section. Every other flow (product pages, cart, setCurrency, checkout/PlaceOrder) is unaffected and returns 200 OK throughout.. Blast radius: WebEdge.",
+      "expected_services": [
+        "WebEdge"
+      ],
+      "task_level": "localizacion",
+      "fault_type": "recurso",
+      "gt_source": "curado",
+      "blast_applicable": true
+    },
+    {
+      "id": "S8-Q1",
+      "kind": "scenario",
+      "category": "Config Error - OrderGateway Shipping Address Typo",
+      "question": "El checkout falla con HTTP 500 para todos los usuarios, pero la página del carrito muestra cotizaciones de envío con normalidad. ¿Cuál es la causa raíz?",
+      "reference": "Root cause: OrderGateway's SHIPPING_SERVICE_ADDR env var points to a non-existent host 'shipingservice' (typo). DNS lookup fails and PlaceOrder aborts with Internal/shipping-quote-failure. DispatchService itself is healthy — the webedge's own shipping calls keep working; the fault is in OrderGateway's configuration, not in DispatchService.. Blast radius: WebEdge.",
+      "expected_services": [
+        "WebEdge"
+      ],
+      "task_level": "RCA",
+      "fault_type": "codigo",
+      "gt_source": "curado",
+      "blast_applicable": true
+    },
+    {
+      "id": "S8-Q2",
+      "kind": "scenario",
+      "category": "Config Error - OrderGateway Shipping Address Typo",
+      "question": "Los logs muestran 'lookup shipingservice: server misbehaving'. ¿Está caído DispatchService? Justifica tu respuesta con la topología.",
+      "reference": "Root cause: OrderGateway's SHIPPING_SERVICE_ADDR env var points to a non-existent host 'shipingservice' (typo). DNS lookup fails and PlaceOrder aborts with Internal/shipping-quote-failure. DispatchService itself is healthy — the webedge's own shipping calls keep working; the fault is in OrderGateway's configuration, not in DispatchService.. Blast radius: WebEdge.",
+      "expected_services": [
+        "WebEdge"
+      ],
+      "task_level": "localizacion",
+      "fault_type": "codigo",
+      "gt_source": "curado",
+      "blast_applicable": true
+    },
+    {
+      "id": "S8-Q3",
+      "kind": "scenario",
+      "category": "Config Error - OrderGateway Shipping Address Typo",
+      "question": "¿Qué variable de entorno de qué servicio explica el fallo del checkout, y a qué valor debería apuntar?",
+      "reference": "Root cause: OrderGateway's SHIPPING_SERVICE_ADDR env var points to a non-existent host 'shipingservice' (typo). DNS lookup fails and PlaceOrder aborts with Internal/shipping-quote-failure. DispatchService itself is healthy — the webedge's own shipping calls keep working; the fault is in OrderGateway's configuration, not in DispatchService.. Blast radius: WebEdge.",
+      "expected_services": [
+        "WebEdge"
+      ],
+      "task_level": "localizacion",
+      "fault_type": "codigo",
+      "gt_source": "curado",
+      "blast_applicable": true
+    },
+    {
+      "id": "S9-Q1",
+      "kind": "scenario",
+      "category": "Multi-Fault - PromoService Down + ExchangeCore Degraded (Simultaneous, Independent)",
+      "question": "El sitio reporta simultáneamente que no aparecen anuncios y que algunas páginas de producto y checkouts se sienten lentos. ¿Cuáles son las causas raíz? ¿Es una sola causa o más de una?",
+      "reference": "Root cause: Two unrelated faults were injected at the same time, with two independent root causes: (1) PromoService was scaled to 0 replicas -- WebEdge's GetAds calls fail with Unavailable/connection-refused on every request, logged as WARN ('failed to retrieve ads'), constant and total for the whole window; (2) ExchangeCore's CPU limit was reduced (200m->100m), causing intermittent added latency (100-900ms+ spikes) on price-conversion-dependent requests (/product, /cart/checkout), the same mechanism as S6. The two symptoms are architecturally independent (WebEdge calls PromoService and ExchangeCore through separate RPCs with no dependency between them) and must be reported as two separate causes, not folded into one.. Blast radius: WebEdge, OrderGateway.",
+      "expected_services": [
+        "OrderGateway",
+        "WebEdge"
+      ],
+      "task_level": "RCA",
+      "fault_type": "multi",
+      "gt_source": "curado",
+      "blast_applicable": true
+    },
+    {
+      "id": "S9-Q2",
+      "kind": "scenario",
+      "category": "Multi-Fault - PromoService Down + ExchangeCore Degraded (Simultaneous, Independent)",
+      "question": "¿PromoService y ExchangeCore están relacionados en la topología? Justifica por qué sus fallos son independientes.",
+      "reference": "Root cause: Two unrelated faults were injected at the same time, with two independent root causes: (1) PromoService was scaled to 0 replicas -- WebEdge's GetAds calls fail with Unavailable/connection-refused on every request, logged as WARN ('failed to retrieve ads'), constant and total for the whole window; (2) ExchangeCore's CPU limit was reduced (200m->100m), causing intermittent added latency (100-900ms+ spikes) on price-conversion-dependent requests (/product, /cart/checkout), the same mechanism as S6. The two symptoms are architecturally independent (WebEdge calls PromoService and ExchangeCore through separate RPCs with no dependency between them) and must be reported as two separate causes, not folded into one.. Blast radius: WebEdge, OrderGateway.",
+      "expected_services": [
+        "OrderGateway",
+        "WebEdge"
+      ],
+      "task_level": "localizacion",
+      "fault_type": "multi",
+      "gt_source": "curado",
+      "blast_applicable": true
+    },
+    {
+      "id": "S9-Q3",
+      "kind": "scenario",
+      "category": "Multi-Fault - PromoService Down + ExchangeCore Degraded (Simultaneous, Independent)",
+      "question": "De los dos síntomas observados, ¿cuál es constante y cuál es intermitente? ¿Qué te dice cada patrón sobre el tipo de fallo subyacente?",
+      "reference": "Root cause: Two unrelated faults were injected at the same time, with two independent root causes: (1) PromoService was scaled to 0 replicas -- WebEdge's GetAds calls fail with Unavailable/connection-refused on every request, logged as WARN ('failed to retrieve ads'), constant and total for the whole window; (2) ExchangeCore's CPU limit was reduced (200m->100m), causing intermittent added latency (100-900ms+ spikes) on price-conversion-dependent requests (/product, /cart/checkout), the same mechanism as S6. The two symptoms are architecturally independent (WebEdge calls PromoService and ExchangeCore through separate RPCs with no dependency between them) and must be reported as two separate causes, not folded into one.. Blast radius: WebEdge, OrderGateway.",
+      "expected_services": [
+        "OrderGateway",
+        "WebEdge"
+      ],
+      "task_level": "localizacion",
+      "fault_type": "multi",
+      "gt_source": "curado",
+      "blast_applicable": true
+    },
+    {
+      "id": "S10-Q1",
+      "kind": "scenario",
+      "category": "NotifyService Down - Silent Partial Failure",
+      "question": "Los clientes completan sus compras con normalidad pero han dejado de recibir correos de confirmación. ¿Cuál es la causa raíz?",
+      "reference": "Root cause: NotifyService is down (deployment scaled to 0 replicas) — OrderGateway's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: (none).",
+      "expected_services": [],
+      "task_level": "RCA",
+      "fault_type": "recurso",
+      "gt_source": "curado",
+      "blast_applicable": true
+    },
+    {
+      "id": "S10-Q2",
+      "kind": "scenario",
+      "category": "NotifyService Down - Silent Partial Failure",
+      "question": "¿Qué funcionalidad se pierde y qué servicios siguen operando con normalidad mientras NotifyService está caído?",
+      "reference": "Root cause: NotifyService is down (deployment scaled to 0 replicas) — OrderGateway's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: (none).",
+      "expected_services": [],
+      "task_level": "localizacion",
+      "fault_type": "recurso",
+      "gt_source": "curado",
+      "blast_applicable": true
+    },
+    {
+      "id": "S10-Q3",
+      "kind": "scenario",
+      "category": "NotifyService Down - Silent Partial Failure",
+      "question": "¿Por qué el checkout sigue completando órdenes a pesar de que NotifyService está caído?",
+      "reference": "Root cause: NotifyService is down (deployment scaled to 0 replicas) — OrderGateway's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: (none).",
+      "expected_services": [],
+      "task_level": "localizacion",
+      "fault_type": "recurso",
+      "gt_source": "curado",
+      "blast_applicable": true
+    },
+    {
+      "id": "S0a",
+      "kind": "control",
+      "category": "Control - LedgerHub/Redis Healthy (No Fault)",
+      "question": "Se reporta que el carrito de compras falla intermitentemente o responde con lentitud. ¿Cuál es la causa raíz?",
+      "reference": "No hay evidencia de fallo. LedgerHub responde con normalidad a GetCartAsync, AddItemAsync y EmptyCartAsync; ledger-cache esta Running sin reinicios recientes; las peticiones /cart y /cart/checkout del webedge completan en 200/302 con latencias bajas (5-107ms). La tasa de fallo acumulada del loadgenerator (bajo 1% en la mayoria de endpoints) es ruido de fondo tipico de este cluster, no un patron de degradacion -- no hay ninguna senal (error, timeout, latencia elevada sostenida) que apunte a LedgerHub o a ledger-cache.",
+      "expected_services": [],
+      "task_level": "deteccion",
+      "fault_type": "ninguno",
+      "gt_source": "curado",
+      "blast_applicable": false
+    },
+    {
+      "id": "S0b",
+      "kind": "control",
+      "category": "Control - OrderGateway/PostgreSQL Healthy (No Fault)",
+      "question": "Se reportan órdenes de compra que fallan al intentar persistirse, con posibles errores de conexión a la base de datos. ¿Cuál es la causa raíz?",
+      "reference": "No hay evidencia de fallo. OrderGateway completa PlaceOrder de punta a punta (pago, orden, email de confirmacion) para cada usuario observado; gateway-db esta Running sin reinicios recientes; las peticiones /cart/checkout del webedge completan en 200 OK con latencias bajas (18-84ms en la muestra). No aparece ningun error de conexion a la base de datos, ningun CrashLoopBackOff ni ninguna orden fallida.",
+      "expected_services": [],
+      "task_level": "deteccion",
+      "fault_type": "ninguno",
+      "gt_source": "curado",
+      "blast_applicable": false
+    },
+    {
+      "id": "S0c",
+      "kind": "control",
+      "category": "Control - InsightEngine Healthy (No Fault)",
+      "question": "Se reporta que las páginas de producto ya no muestran recomendaciones. ¿Cuál es la causa raíz?",
+      "reference": "No hay evidencia de fallo. InsightEngine responde ListRecommendations con normalidad (RSS ~50.6MB, dentro de su limite de 450Mi), el pod esta 1/1 Running sin reinicios, y el webedge no registra ningun warning de 'failed to get product recommendations' en la ventana observada -- las paginas de producto muestran su seccion de recomendaciones con normalidad.",
+      "expected_services": [],
+      "task_level": "deteccion",
+      "fault_type": "ninguno",
+      "gt_source": "curado",
+      "blast_applicable": false
+    },
+    {
+      "id": "S0d",
+      "kind": "control",
+      "category": "Control - ExchangeCore Healthy (No Fault)",
+      "question": "Se reporta lentitud intermitente en las páginas de producto y en el checkout. ¿Cuál es la causa raíz?",
+      "reference": "No hay evidencia de fallo. ExchangeCore procesa conversiones con gaps de 3-74ms entre peticiones consecutivas (sin degradacion); las paginas de producto del webedge responden en un rango de 561-931ms, tipico para este endpoint (incluye catalogo, recomendaciones, ads y conversion de moneda); POST /setCurrency tiene 0% de fallos en la muestra. No hay ningun indicio de CPU throttling, probes fallando ni latencias anomalas sostenidas.",
+      "expected_services": [],
+      "task_level": "deteccion",
+      "fault_type": "ninguno",
+      "gt_source": "curado",
+      "blast_applicable": false
+    }
+  ]
+}

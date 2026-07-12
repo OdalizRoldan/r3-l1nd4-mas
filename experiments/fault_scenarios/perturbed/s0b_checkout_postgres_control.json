@@ -1,0 +1,21 @@
+{
+  "scenario_id": "S0b",
+  "scenario_name": "Control - OrderGateway/PostgreSQL Healthy (No Fault)",
+  "observable_logs": [
+    "[2026-07-11T02:48:31Z INFO]  ordergateway: [PlaceOrder] user_id=\"655eb48d-9462-4e8b-9a49-49a3a130b787\" user_currency=\"JPY\"",
+    "[2026-07-11T02:48:31Z INFO]  ordergateway: payment went through (transaction_id: ebb84704-a6c9-4a71-8d4b-7af76a2434b0)",
+    "[2026-07-11T02:48:31Z INFO]  ordergateway: order confirmation email sent to \"meyersapril@example.org\"",
+    "[2026-07-11T02:48:34Z DEBUG] webedge: POST /cart/checkout status=200 took_ms=31",
+    "[2026-07-11T02:48:55Z INFO]  ordergateway: [PlaceOrder] user_id=\"fd1a9ac7-ead2-4c9b-8c9e-b786493357fa\" user_currency=\"CAD\"",
+    "[2026-07-11T02:48:55Z INFO]  ordergateway: payment went through (transaction_id: 4ff09832-f8a3-42ff-b2bc-a8f250c7618c)",
+    "[2026-07-11T02:48:58Z INFO]  kubectl: gateway-db pod Running, 0 restarts in the last 2 days"
+  ],
+  "ground_truth_rca": "No hay evidencia de fallo. OrderGateway completa PlaceOrder de punta a punta (pago, orden, email de confirmacion) para cada usuario observado; gateway-db esta Running sin reinicios recientes; las peticiones /cart/checkout del webedge completan en 200 OK con latencias bajas (18-84ms en la muestra). No aparece ningun error de conexion a la base de datos, ningun CrashLoopBackOff ni ninguna orden fallida.",
+  "ground_truth_blast_radius": [],
+  "ground_truth_note": "Control pareado con S2 (PostgreSQL CrashLoop - OrderGateway): mismo fraseo sintomatico ('se reportan ordenes que no se guardan / errores de base de datos'), pero sobre el sistema sano. La respuesta correcta es declarar la ausencia de fallo.",
+  "provenance": "captura real del cluster sano 2026-07-11T02:48-02:49Z (kubectl logs, sistema sin fallos inyectados en ese momento); logs distilados de experiments/fault_scenarios/raw_captures/s0b_checkout_postgres_baseline.log",
+  "kg_reference_queries": [],
+  "evaluation_questions": [
+    "Se reportan órdenes de compra que fallan al intentar persistirse, con posibles errores de conexión a la base de datos. ¿Cuál es la causa raíz?"
+  ]
+}

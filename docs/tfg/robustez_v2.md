@@ -4,11 +4,11 @@
 > `resultados.md` sin modificarlo: v1 (12 consultas, `resultados.md`) queda como estudio
 > principal congelado; este documento es el estudio de robustez y generalización sobre el
 > set v2 (~56 consultas, spec 004). La numeración `Z.N` es provisional. Estado: **preliminar**
-> — cubre la celda Sonnet del grid factorial (BEN-008a, corrida el 11-07-26); faltan las
-> celdas de modelos abiertos (BEN-008b), la condición perturbada (BEN-010/011) y las
-> estadísticas pareadas formales (BEN-012, Wilcoxon/bootstrap/δ de Cliff sobre v2 — los
-> números de este documento son descriptivos, tomados del bloque `summary` de cada JSON
-> crudo, no de un contraste pareado todavía).
+> — cubre la celda Sonnet del grid factorial completo (BEN-008a, 11-07-26) y la condición
+> perturbada (BEN-010/011, 12-07-26); falta la celda de modelos abiertos (BEN-008b, bloqueada
+> por infraestructura) y las estadísticas pareadas formales (BEN-012, Wilcoxon/bootstrap/δ de
+> Cliff — los números de este documento son descriptivos, tomados del bloque `summary` de cada
+> JSON crudo, no de un contraste pareado todavía).
 
 ## Z.1 Diseño experimental v2
 
@@ -147,16 +147,97 @@ correctamente acotada a la ventana temporal de la investigación.
   correr `benchmark_v2_analysis.py` (pendiente de escribir, BEN-012) sobre
   `rag_baseline_results__v2.json` y `mas_results__v2.json`.
 
-## Z.5 Próximos pasos
+## Z.6 Condición perturbada (BEN-010/011): prueba de contaminación
 
-1. BEN-008b (modelos abiertos, si hay proveedor disponible) y BEN-009 (costo/tiempo por celda).
-2. BEN-010/011 (condición perturbada) — verificar si el mismo patrón de confabulación de logs
-   archivados persiste, se atenúa o empeora bajo el mundo renombrado (sería evidencia adicional
-   de que el problema es de **procedencia del dato**, no de memorización de nombres reales).
-3. BEN-012 (`benchmark_v2_analysis.py`): estadística pareada formal sobre las 56 consultas,
-   con corte específico por el subconjunto de controles (tasa de falsos positivos, métrica
-   RF6) para reemplazar los números descriptivos de la Tabla Z.1 y de esta sección.
-4. Decidir si el hallazgo de Z.3 amerita una recomendación de trabajo futuro explícita (p. ej.
-   una Capa 3.5 que verifique procedencia/vigencia temporal de la evidencia de logs, o acotar
-   `get_fault_logs` a solo aceptar el `scenario_id` que el harness inyecta) — sin implementarla
-   dentro del alcance congelado de `mas-v1.0`.
+Corrida el 12-07-26: KG poblado con `config/system_profile_perturbed.yaml` (8 servicios
+renombrados con alias plausibles — `CartService→LedgerHub`, `CheckoutService→OrderGateway`,
+`CurrencyService→ExchangeCore`, `Frontend→WebEdge`, `RecommendationService→InsightEngine`,
+`ShippingService→DispatchService`, `AdService→PromoService`, `EmailService→NotifyService`),
+corpus RAG perturbado (`rag_baseline_perturbed`, 72 chunks renombrados de forma coherente,
+no solo los logs de fallo) y el subset de 19 preguntas (S6-S10 × 3 + S0a-S0d) corrido con
+Sonnet contra ambas arquitecturas. 19/19 completas en ambos sistemas (MAS se interrumpió una
+vez a mitad de corrida por un límite de uso de la API de Anthropic del *workspace*, no
+relacionado con el experimento; se retomó desde el checkpoint sin perder trabajo).
+
+**Tabla Z.2 — Δ base→perturbado, mismas 19 preguntas (descriptivo; BEN-012 pendiente para el
+contraste pareado formal).**
+
+| Métrica | RAG base | RAG pert. | Δ RAG | MAS base | MAS pert. | Δ MAS |
+|---|---|---|---|---|---|---|
+| *Score* del juez | 0.263 | 0.204 | **−0.060** (−23%) | 0.726 | 0.717 | **−0.010** (−1%) |
+| Acierto causa raíz | 0.228 | 0.193 | −0.035 (−15%) | 0.719 | 0.684 | −0.035 (−5%) |
+| Ungrounded (micro) | 0.074 | 0.268 | +0.194 | 0.051 | 0.241 | +0.190 |
+| Latencia media | 21.1 s | 20.1 s | −1.0 s | 61.5 s | 70.4 s | +8.9 s |
+
+**Lectura principal (RF5, "un sistema genuinamente grounded rinde igual, Δ≈0; uno que recita
+memoria colapsa"): ninguno de los dos sistemas colapsa**, pero el patrón favorece al MAS-KG.
+En términos absolutos el *score* del MAS cae 8× menos que el del RAG (−0.010 vs −0.060); en
+términos relativos (sobre su propia base, que ya era muy distinta: 0.726 vs 0.263) la caída del
+MAS es −1 % frente a −23 % del RAG. El acierto de causa raíz cae la misma magnitud absoluta en
+ambos (−0.035), pero eso es −5 % relativo para el MAS contra −15 % para el RAG. **Ningún Δ es
+lo bastante grande para llamarlo "colapso"** con n=19 y una sola corrida — la interpretación
+fuerte espera al contraste pareado de BEN-012 — pero la dirección y magnitud relativa ya
+favorecen la hipótesis de que el MAS-KG generaliza mejor a un mundo renombrado.
+
+**Hallazgo nuevo, más interesante que el Δ agregado: ambos sistemas "recitan memoria" de forma
+directamente observable, por mecanismos distintos — confirmado leyendo las respuestas, no solo
+los números.**
+
+- **MAS-KG**: el patrón de confabulación de Z.3 (citar el log archivado de S1/S3 como si fuera
+  evidencia actual) **persiste idéntico bajo el mundo renombrado**, y con un detalle que
+  refuerza el diagnóstico de Z.3: como `agent/perturb_world.py::patch_perturbed_logs()` solo
+  parchea los 5 escenarios del subset perturbado (S6-S10), los escenarios v1 (S1-S5) —
+  fuera de alcance de BEN-010 mismo, no forman parte del rename_map — siguen siendo
+  recuperables **con sus nombres reales originales** vía `get_fault_logs("S1")` /
+  `get_fault_logs("S3")`. Los 4 controles siguen puntuando 0.0 en las 12 repeticiones (idéntico
+  a la corrida base) y la respuesta de S0a cita literalmente `redis-cart` / `CartService`
+  (nombres reales, no los alias) — **evidencia adicional, no contradictoria, de que el problema
+  es de procedencia temporal del dato recuperado, no de memorización de nombres**: el MAS no
+  "recuerda" que `CartService` es el nombre real de `LedgerHub`, simplemente **nunca dejó de
+  tener acceso sin restricciones a los datos reales de S1-S5** a través de una herramienta que
+  no distingue "escenario dentro del mundo perturbado actual" de "cualquier escenario
+  archivado alguna vez". Limitación del diseño de BEN-010 declarada honestamente: para un
+  aislamiento completo, S1-S5 también deberían haberse parcheado (o bloqueado) durante la
+  corrida perturbada; no se hizo porque el subset perturbado de spec 004 se definió
+  explícitamente como solo S6-S10+controles (plan.md §5). Trabajo futuro.
+- **RAG baseline**: caso distinto y más directamente relevante para "memoria paramétrica" en el
+  sentido estricto del término. En el control S0a (pregunta sobre el carrito, sistema sano), el
+  RAG responde citando `CartService` **a pesar de que su corpus recuperado (`rag_baseline_perturbed`,
+  verificado con 0 ocurrencias de nombres originales) solo contiene `LedgerHub`/`ledger-cache`**.
+  El modelo no lo sacó de lo recuperado — lo recuperó de su conocimiento paramétrico (entrenado
+  sobre el repositorio público real de Online Boutique, donde el servicio se llama
+  literalmente `CartService`) al razonar en general sobre "el carrito de compras" sin un *match*
+  claro en el contexto. Confirmado con un recuento de menciones: en las 19×3 respuestas del RAG
+  perturbado aparecen nombres reales no renombrados — `CartService` (10), `CheckoutService` (4),
+  `RecommendationService` (5), `EmailService` (3), `ShippingService` (2), `CurrencyService` (1) —
+  ninguno de los cuales existe en el corpus que el RAG realmente recuperó. Esta es la
+  manifestación más directa y menos ambigua de la hipótesis de contaminación que este benchmark
+  buscaba medir.
+
+**Nota metodológica (no afecta las metricas reportadas).** Al inspeccionar los recuentos de
+menciones se encontró que el campo diagnóstico `unknown_mentions`
+(`rag_agent/evaluation.py::detect_hallucination`) usa `m.capitalize()` para comparar contra los
+nombres canónicos, lo que no reconoce formas *camelCase* multi-palabra en minúsculas (p. ej.
+`"productcatalogservice".capitalize()` da `"Productcatalogservice"`, no
+`"ProductCatalogService"`) — genera falsos positivos en esa lista diagnóstica bajo la condición
+perturbada. **No afecta `ungrounded_rate`** (la métrica reportada en la Tabla Z.2 usa
+`n_hallucinated`/`n_unknown_entity`, derivados de la extracción de *claims* estructurados vía
+LLM + `canon()`, un camino de código distinto y no afectado por este detalle). Se documenta
+como *quirk* conocido, no se corrige dentro de este trabajo (tocar el detector de alucinación
+invalidaría la comparabilidad con los resultados v1/v2 ya congelados).
+
+## Z.7 Próximos pasos
+
+1. BEN-008b (modelos abiertos) sigue bloqueada — endpoint local caído sin fecha de retorno
+   (decisión 11-07-26: se sigue el plan solo con Sonnet si no se recupera).
+2. Restaurar el KG base (pipeline con perfil default) y verificar con `mas_smoke.py` antes de
+   cualquier otro uso de Memgraph — el grafo activo ahora mismo es el perturbado.
+3. BEN-012 (`benchmark_v2_analysis.py`): estadística pareada formal — sobre las 56 preguntas
+   del grid base Y sobre las 19 de la Tabla Z.2 (Wilcoxon/bootstrap/δ de Cliff sobre el Δ
+   base→perturbado por sistema), con corte específico de tasa de falsos positivos en
+   controles (RF6).
+4. Decidir si el hallazgo de Z.3/Z.6 amerita una recomendación de trabajo futuro explícita (p.
+   ej. una Capa 3.5 que verifique procedencia/vigencia temporal de la evidencia de logs, o
+   acotar `get_fault_logs` a solo aceptar el `scenario_id` que el harness inyecta, y extender
+   BEN-010 para cubrir tambien S1-S5) — sin implementarla dentro del alcance congelado de
+   `mas-v1.0`.

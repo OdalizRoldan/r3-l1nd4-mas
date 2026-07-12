@@ -61,6 +61,8 @@ REPO_ROOT = Path(__file__).parent.parent
 OUT_JSON = REPO_ROOT / "experiments" / "rag_baseline_results.json"
 OUT_MD = REPO_ROOT / "experiments" / "rag_baseline_report.md"
 EVAL_SET_V2 = REPO_ROOT / "experiments" / "eval_set_v2.json"
+EVAL_SET_V2_PERTURBED = REPO_ROOT / "experiments" / "eval_set_v2_perturbed.json"
+COLLECTION_PERTURBED = "rag_baseline_perturbed"
 
 
 # --------------------------------------------------------------------------- #
@@ -350,6 +352,11 @@ def main() -> None:
     p.add_argument("--queryset", choices=["v1", "v2"], default="v1",
                    help="v1 = original 12-question set (byte-identical, default); "
                         "v2 = frozen ~56-question set from experiments/eval_set_v2.json (BEN-005)")
+    p.add_argument("--perturbed", action="store_true",
+                   help="BEN-011: run the ~19-item perturbed subset "
+                        "(experiments/eval_set_v2_perturbed.json) against the "
+                        "'rag_baseline_perturbed' collection instead of --queryset. "
+                        "Contamination test (grounding vs memorized topology).")
     p.add_argument("--limit", type=int, default=None, help="Evaluate only first N questions")
     p.add_argument("--no-judge", action="store_true", help="Skip the LLM-as-judge step")
     p.add_argument("--provider", default=None, help="Override the system-under-test provider")
@@ -372,7 +379,9 @@ def main() -> None:
     # (no hay llamada a API, solo resolucion).
     out_json, out_md = OUT_JSON, OUT_MD
     suffix_parts = []
-    if args.queryset == "v2":
+    if args.perturbed:
+        suffix_parts.append("perturbed")
+    elif args.queryset == "v2":
         suffix_parts.append("v2")
     if args.provider or args.model:
         sut_cfg = load_llm_config(provider_override=args.provider,
@@ -410,7 +419,13 @@ def main() -> None:
     kg = KGClient()
     vocab = build_service_vocab(kg.service_names())
 
-    if args.queryset == "v2":
+    if args.perturbed:
+        if not EVAL_SET_V2_PERTURBED.exists():
+            print(f"[FAIL] No existe {EVAL_SET_V2_PERTURBED} — corre primero "
+                  f"agent/perturb_world.py", file=sys.stderr)
+            sys.exit(1)
+        items = json.loads(EVAL_SET_V2_PERTURBED.read_text(encoding="utf-8"))["items"]
+    elif args.queryset == "v2":
         if not EVAL_SET_V2.exists():
             print(f"[FAIL] No existe {EVAL_SET_V2} — corre primero "
                   f"agent/benchmark_v2_builder.py", file=sys.stderr)
@@ -437,7 +452,12 @@ def main() -> None:
         return
 
     use_judge = not args.no_judge
-    collection = "rag_baseline_v2" if args.queryset == "v2" else None
+    if args.perturbed:
+        collection = COLLECTION_PERTURBED
+    elif args.queryset == "v2":
+        collection = "rag_baseline_v2"
+    else:
+        collection = None
     agent = RagBaselineAgent(provider=args.provider, model=args.model, collection=collection)
 
     # Independent neutral grader (judge + claim extractor). Guard against
@@ -474,6 +494,8 @@ def main() -> None:
         "reps": args.reps,
         "subset": args.subset,
         "queryset": args.queryset,
+        "perturbed": args.perturbed,
+        "collection": collection or "rag_baseline",
         "judge": use_judge,
         "judge_model": judge_model if use_judge else None,
         "judge_provider": judge_cfg["provider"] if use_judge else None,

@@ -1,0 +1,195 @@
+# ============================================================================
+# System Profile — Online Boutique, PERTURBADO (spec 004, BEN-010/011)
+# ============================================================================
+# Copia de system_profile.yaml para la prueba de contaminacion por perturbacion
+# de topologia (mide grounding-vs-memoria: el agente razona sobre el KG o
+# recita topologia memorizada de su training data?). Unica diferencia real:
+# `rename_map` (al final) y `output.cypher_dir` (para no pisar el KG base).
+# Alias elegidos para los 8 servicios que aparecen en el subset perturbado
+# (S6-S10 + S0a-S0d, ver agent/perturb_world.py) — nombres plausibles de
+# microservicio, nunca "ServiceA" (docs/kg/system_profile_contract.md §5).
+#
+# Uso: uv run python agent/kg_pipeline/phase1_proto_parser.py --profile config/system_profile_perturbed.yaml --execute
+# (y fases 2-3 en orden). NUNCA correr sin --profile explicito: el default es
+# el perfil real.
+
+profile_version: 1
+
+system:
+  name: online-boutique
+  repo_path: infrastructure/k8s-cluster      # relativo a la raiz del repo
+  proto_file: protos/demo.proto              # relativo a repo_path
+  src_dir: src                               # relativo a repo_path
+  manifests_dir: kubernetes-manifests        # relativo a repo_path
+
+conventions:
+  client_patterns:
+    go: 'pb\.New(\w+ServiceClient)\('
+    python: 'demo_pb2_grpc\.(\w+ServiceStub)\('
+  client_suffixes: [Client, Stub]
+  dep_env_var_suffix: _SERVICE_ADDR
+  special_env_vars:
+    REDIS_ADDR: {default_host: redis-cart, dep_type: redis}
+    DB_HOST: {default_host: postgres-checkout, dep_type: postgres}
+  skip_env_vars: [SHOPPING_ASSISTANT_SERVICE_ADDR]
+
+services:
+  Frontend:
+    {src_dir: frontend, k8s_host: frontend, deployment: frontend,
+     language: Go, port: 8080, db: null}
+  CartService:
+    {src_dir: cartservice, k8s_host: cartservice, deployment: cartservice,
+     language: "C#", port: 7070, db: Redis}
+  ProductCatalogService:
+    {src_dir: productcatalogservice, k8s_host: productcatalogservice,
+     deployment: productcatalogservice, language: Go, port: 3550, db: JSON}
+  CurrencyService:
+    {src_dir: currencyservice, k8s_host: currencyservice, deployment: currencyservice,
+     language: Node.js, port: 7000, db: null}
+  PaymentService:
+    {src_dir: paymentservice, k8s_host: paymentservice, deployment: paymentservice,
+     language: Node.js, port: 50051, db: null}
+  ShippingService:
+    {src_dir: shippingservice, k8s_host: shippingservice, deployment: shippingservice,
+     language: Go, port: 50051, db: null}
+  EmailService:
+    {src_dir: emailservice, k8s_host: emailservice, deployment: emailservice,
+     language: Python, port: 8080, db: null}
+  CheckoutService:
+    {src_dir: checkoutservice, k8s_host: checkoutservice, deployment: checkoutservice,
+     language: Go, port: 5050, db: PostgreSQL}
+  RecommendationService:
+    {src_dir: recommendationservice, k8s_host: recommendationservice,
+     deployment: recommendationservice, language: Python, port: 8080, db: null}
+  AdService:
+    {src_dir: adservice, k8s_host: adservice, deployment: adservice,
+     language: Java, port: 9555, db: null}
+
+non_graph_workloads:
+  loadgenerator: LoadGenerator
+
+infrastructure:
+  redis-cart: {engine: Redis}
+  postgres-checkout: {engine: PostgreSQL}
+
+ground_truth:
+  calls:
+    - {caller: Frontend, callee: CurrencyService,
+       methods: [GetSupportedCurrencies, Convert]}
+    - {caller: Frontend, callee: ProductCatalogService,
+       methods: [ListProducts, GetProduct]}
+    - {caller: Frontend, callee: CartService,
+       methods: [GetCart, EmptyCart, AddItem]}
+    - {caller: Frontend, callee: ShippingService, methods: [GetQuote]}
+    - {caller: Frontend, callee: RecommendationService, methods: [ListRecommendations]}
+    - {caller: Frontend, callee: AdService, methods: [GetAds]}
+    - {caller: Frontend, callee: CheckoutService, methods: [PlaceOrder]}
+    - {caller: CheckoutService, callee: CartService, methods: [GetCart, EmptyCart]}
+    - {caller: CheckoutService, callee: ProductCatalogService, methods: [GetProduct]}
+    - {caller: CheckoutService, callee: CurrencyService, methods: [Convert]}
+    - {caller: CheckoutService, callee: ShippingService, methods: [GetQuote, ShipOrder]}
+    - {caller: CheckoutService, callee: PaymentService, methods: [Charge]}
+    - {caller: CheckoutService, callee: EmailService, methods: [SendOrderConfirmation]}
+    - {caller: RecommendationService, callee: ProductCatalogService, methods: [ListProducts]}
+
+persistence:
+  postgres:
+    database: checkout_transactions
+    connection: {host: localhost, port: 5432, user: admin_db, password: secretpassword}
+    evidence: src/checkoutservice/main.go
+    inferred_tables:
+      - name: orders
+        columns:
+          - {name: order_id, data_type: UUID, nullable: false, is_primary_key: true,
+             note: "uuid.NewUUID() from PlaceOrder"}
+          - {name: user_id, data_type: VARCHAR(128), nullable: false,
+             note: "req.UserId"}
+          - {name: email, data_type: VARCHAR(256), nullable: false,
+             note: "req.Email — used by sendOrderConfirmation"}
+          - {name: user_currency, data_type: VARCHAR(3), nullable: false,
+             note: "req.UserCurrency — ISO-4217 code"}
+          - {name: transaction_id, data_type: VARCHAR(128), nullable: false,
+             note: "PaymentService.Charge response — txID"}
+          - {name: shipping_tracking_id, data_type: VARCHAR(128), nullable: false,
+             note: "ShippingService.ShipOrder response"}
+          - {name: total_currency_code, data_type: VARCHAR(3), nullable: false,
+             note: "pb.Money.CurrencyCode of total"}
+          - {name: total_units, data_type: BIGINT, nullable: false,
+             note: "pb.Money.Units of total — whole amount"}
+          - {name: total_nanos, data_type: INTEGER, nullable: false,
+             note: "pb.Money.Nanos of total — fractional part"}
+          - {name: shipping_currency_code, data_type: VARCHAR(3), nullable: false,
+             note: "shippingCostLocalized.CurrencyCode"}
+          - {name: shipping_units, data_type: BIGINT, nullable: false,
+             note: "shippingCostLocalized.Units"}
+          - {name: shipping_nanos, data_type: INTEGER, nullable: false,
+             note: "shippingCostLocalized.Nanos"}
+          - {name: created_at, data_type: TIMESTAMPTZ, nullable: false,
+             note: "order creation timestamp"}
+      - name: order_items
+        columns:
+          - {name: id, data_type: BIGSERIAL, nullable: false, is_primary_key: true}
+          - {name: order_id, data_type: UUID, nullable: false, is_foreign_key: true,
+             references: orders.order_id, note: "FK to orders"}
+          - {name: product_id, data_type: VARCHAR(64), nullable: false,
+             note: "pb.CartItem.ProductId"}
+          - {name: quantity, data_type: INTEGER, nullable: false,
+             note: "pb.CartItem.Quantity"}
+          - {name: cost_currency_code, data_type: VARCHAR(3), nullable: false,
+             note: "converted price currency — convertCurrency()"}
+          - {name: cost_units, data_type: BIGINT, nullable: false,
+             note: "pb.Money.Units of item price"}
+          - {name: cost_nanos, data_type: INTEGER, nullable: false,
+             note: "pb.Money.Nanos of item price"}
+      - name: shipping_addresses
+        columns:
+          - {name: id, data_type: BIGSERIAL, nullable: false, is_primary_key: true}
+          - {name: order_id, data_type: UUID, nullable: false, is_foreign_key: true,
+             references: orders.order_id, note: "FK to orders"}
+          - {name: street_address, data_type: VARCHAR(256), nullable: true,
+             note: "pb.Address.StreetAddress"}
+          - {name: city, data_type: VARCHAR(128), nullable: true,
+             note: "pb.Address.City"}
+          - {name: state, data_type: VARCHAR(128), nullable: true,
+             note: "pb.Address.State"}
+          - {name: country, data_type: VARCHAR(64), nullable: true,
+             note: "pb.Address.Country"}
+          - {name: zip_code, data_type: VARCHAR(16), nullable: true,
+             note: "pb.Address.ZipCode"}
+  redis:
+    evidence: src/cartservice/src/cartstore/RedisCartStore.cs
+    key_pattern:
+      pattern: "<user_id>"
+      key_type: string
+      value_encoding: protobuf
+      value_proto_type: hipstershop.Cart
+      ttl: none
+      certainty: inferred
+      value_fields:
+        - {field: user_id, proto_type: string, note: "Cart owner"}
+        - field: items
+          proto_type: repeated CartItem
+          nested:
+            - {field: product_id, proto_type: string, note: "ProductCatalogService id"}
+            - {field: quantity, proto_type: int32, note: "item count"}
+  json:
+    source_file: src/productcatalogservice/products.json   # relativo a repo_path
+
+memgraph:
+  bolt_uri: bolt://localhost:7687
+
+output:
+  cypher_dir: knowledge_graph_perturbed    # separado del KG base (relativo a la raiz)
+
+# canonico -> alias (BEN-010). Solo los 8 servicios presentes en el subset
+# perturbado (S6-S10 + S0a-S0d); el resto de la topologia queda con nombre
+# real (no aparece en ese subset, no necesita perturbarse).
+rename_map:
+  CartService: LedgerHub
+  CheckoutService: OrderGateway
+  CurrencyService: ExchangeCore
+  Frontend: WebEdge
+  RecommendationService: InsightEngine
+  ShippingService: DispatchService
+  AdService: PromoService
+  EmailService: NotifyService

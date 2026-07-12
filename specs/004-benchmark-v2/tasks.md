@@ -294,11 +294,20 @@
   `mas-v1.0`) esta congelado por RNF2 — es un hallazgo genuino del sistema
   bajo prueba, no un defecto del arnes de evaluacion (que esta verificado
   correcto). Ver `docs/tfg/robustez_v2.md` para el analisis completo.
-- [ ] **BEN-008b** Celdas de modelos abiertos cuando haya proveedor (endpoint
+- [!] **BEN-008b** Celdas de modelos abiertos cuando haya proveedor (endpoint
   local o Groq/Gemini): smoke de tool calls del modelo + 2 celdas por modelo.
   **Done:** JSON sufijados por modelo anadidos; si ningun proveedor esta
   disponible al cierre, se declara y el claim multi-modelo pasa a trabajo
   futuro (D2).
+  **Bloqueada 11-07-26:** el endpoint local (caido desde 08-07) no se pudo
+  reparar; decision de la usuaria (11-07-26) es no esperarlo mas y seguir el
+  plan con lo que ya se tiene. Se activa el fallback previsto en D2: el
+  reclamo "aporta la arquitectura, no el modelo" pasa a trabajo futuro (el
+  smoke de tool calling de los 3 modelos, 03-07, ya quedo validado y
+  documentado — ver bitacora dia 8 — como evidencia de que el grid era
+  tecnicamente viable, solo bloqueado por disponibilidad de infraestructura).
+  El benchmark v2 cierra Sonnet-only si el acceso no se recupera; B-M4/B-M5
+  proceden solo con Sonnet.
 - [x] **BEN-009** Registrar costo/tiempo por celda (tokens, duracion, tasa de
   error de tool calls).
   **Done:** tabla en `docs/bitacora/9_sabado_11-07-26.md` §8 + campo
@@ -316,16 +325,99 @@
 
 ## B-M4 — Condicion perturbada → **CA5**
 
-- [ ] **BEN-010** `rename_map` definitivo (alias plausibles) + `perturb_world.py`
+- [x] **BEN-010** `rename_map` definitivo (alias plausibles) + `perturb_world.py`
   (queries/logs/corpus) + verificacion de 0 ocurrencias de nombres originales en
   el mundo perturbado.
-  **Done:** artefactos perturbados generados + verificacion automatica GREEN.
-- [ ] **BEN-011** Poblar KG perturbado (perfil spec 003, `--execute`), correr el
+  **Done:** `config/system_profile_perturbed.yaml` (copia + `rename_map` de 8
+  servicios presentes en el subset perturbado: CartService->LedgerHub,
+  CheckoutService->OrderGateway, CurrencyService->ExchangeCore,
+  Frontend->WebEdge, RecommendationService->InsightEngine,
+  ShippingService->DispatchService, AdService->PromoService,
+  EmailService->NotifyService; alias plausibles, ninguno "ServiceA"). El
+  perfil solo renombra el nombre canonico (confirmado leyendo
+  `system_profile.py`: hosts/deployments/src_dir NO se renombran, son del
+  repo real) asi que `agent/perturb_world.py` (nuevo) construye su propio
+  mapa de superficie (18 entradas: 8 PascalCase + 8 forma k8s minuscula + 2
+  hosts de infra `redis-cart`/`postgres-checkout` -> `ledger-cache`/
+  `gateway-db`, unicos ligados 1:1 a un servicio renombrado) y renombra
+  textualmente los 3 artefactos que el perfil NO cubre (contrato spec 003
+  §5.4): el subset de 19 items de `eval_set_v2.json` (los unicos con
+  inyeccion real: S6-S10 x3 + S0a-S0d x1) -> `eval_set_v2_perturbed.json`;
+  los 9 JSON de escenario/control -> `experiments/fault_scenarios/perturbed/`;
+  y el corpus RAG **completo** (72 chunks: proto/k8s/db_schema/topology/
+  fault_log/healthy_log, no solo los logs de fallo, para que el mundo sea
+  coherente) -> coleccion Chroma nueva `rag_baseline_perturbed`. Verificacion
+  automatica (`verify_no_leaks`) confirma 0 ocurrencias de los nombres
+  originales en los 3 artefactos: GREEN. Nota: los `id` internos de los
+  chunks (p. ej. `proto_cartservice`) conservan el nombre original a
+  proposito -- son solo claves de upsert en ChromaDB, nunca se muestran al
+  LLM (`rag_agent/prompts.py::format_user_message` solo usa `.text`,
+  etiquetado generico "[chunk N]"), asi que no constituyen una fuga real.
+- [x] **BEN-011** Poblar KG perturbado (perfil spec 003, `--execute`), correr el
   subset (~19 queries) con Sonnet (+ el mejor modelo abierto disponible, D2) en
   ambas arquitecturas, restaurar el grafo base (pipeline con perfil default) y
   verificar con `mas_smoke.py`.
   **Done:** JSON perturbados por modelo/arquitectura + grafo base restaurado
   (smoke GREEN).
+  **Nota 11-07-26:** dado BEN-008b bloqueada (endpoint local sin arreglo),
+  probablemente esto corre Sonnet-only, no "Sonnet + el mejor abierto" — a
+  revisar si el endpoint no vuelve antes de llegar a este punto.
+  *Avance 11-07-26 (parte 1 de 4, a pedido de la usuaria — pausa antes de la
+  corrida paga): KG perturbado poblado y verificado. Las 3 fases corrieron
+  limpio con `--profile config/system_profile_perturbed.yaml --execute`
+  (creado `knowledge_graph_perturbed/` para el output de Cypher, no existia).
+  Verificado contra Memgraph: 73 nodos (identico al base), 20 aristas CALLS
+  (identico al base), fan-in por servicio identico al base salvo el nombre
+  (ProductCatalogService=3 sin cambio; DispatchService/ExchangeCore/
+  LedgerHub=2 c/u, antes Shipping/Currency/CartService; el resto=1 c/u) —
+  confirma que la perturbacion es puramente de nombres, la topologia real no
+  se toco. 0 ocurrencias de los 8 nombres originales en el grafo (query
+  directa).
+  *Avance 11-07-26 (parte 2 de 4, wiring): `--perturbed` anadido a
+  `rag_eval_runner.py` y `mas_eval_runner.py`. RAG: carga
+  `eval_set_v2_perturbed.json` (19 items) y apunta la coleccion Chroma a
+  `rag_baseline_perturbed`; el detector de alucinacion ya usa el KG activo
+  (que ahora es el perturbado) sin cambios, tal como preveia plan.md §5.3.
+  MAS: carga el mismo subset perturbado y llama a la nueva
+  `patch_perturbed_logs()`, que sustituye el dict `mas.log_tools._BY_ID` con
+  los 5 JSON de escenario renombrados (`experiments/fault_scenarios/
+  perturbed/`) ANTES de correr — sin tocar ninguna linea de `agent/mas/`
+  (RNF2): es un swap de datos desde el harness, no un cambio de logica.
+  Verificado end-to-end: `get_scenario_logs("S6")` devuelve
+  `"webedge... exchangecore healthy"` en vez del texto original. Regresion
+  verificada: v1 (12 items) y v2 (56 items) siguen intactos en ambos
+  runners, todo importa limpio.
+  *Avance 12-07-26 (parte 3 de 4, corrida real): 19x3 preguntas corridas por
+  la usuaria en RAG (19/19 limpio) y MAS (se corto una vez a los 3/19 por
+  limite de uso de la API de Anthropic del workspace -- "regain access on
+  2026-08-01", no relacionado al experimento; retomada desde el checkpoint
+  sin perder trabajo, termino 19/19). Resultado (ver
+  `docs/tfg/robustez_v2.md` §Z.6 para el analisis completo): ningun sistema
+  colapsa (Δ score RAG=-0.060/-23%, MAS=-0.010/-1%; Δ causa raiz ambos
+  -0.035 absoluto pero -15% RAG vs -5% MAS relativo) -- direccion favorece
+  al MAS. Hallazgo nuevo mas fuerte que el Δ agregado: **ambos sistemas
+  "recitan memoria" de forma directamente observable en las respuestas**.
+  MAS repite el patron de Z.3 identico (cita S1/S3 archivados con SUS
+  NOMBRES REALES, ya que `patch_perturbed_logs()` solo cubre S6-S10, fuera
+  de alcance de BEN-010 — limitacion de diseno declarada, no oculta). RAG
+  es el caso mas limpio: en el control S0a cita literalmente `CartService`
+  aunque su corpus recuperado (`rag_baseline_perturbed`, verificado 0
+  ocurrencias de nombres originales) solo tiene `LedgerHub` -- el nombre
+  sale de conocimiento parametrico (entrenamiento sobre el repo publico
+  real), no de lo recuperado. Confirmado con conteo: 25 menciones de
+  nombres reales no renombrados en las respuestas del RAG perturbado
+  (CartService x10, RecommendationService x5, CheckoutService x4,
+  EmailService x3, ShippingService x2, CurrencyService x1). Hallazgo lateral
+  (quirk, no bug de scoring): `unknown_mentions` en
+  `rag_agent/evaluation.py::detect_hallucination` usa `.capitalize()` que no
+  reconoce camelCase multi-palabra en minuscula -- solo afecta esa lista
+  diagnostica, NO la metrica `ungrounded_rate` reportada (via
+  n_hallucinated/n_unknown_entity, camino de codigo distinto); no se corrige
+  para no invalidar comparabilidad con v1/v2 ya congelados.
+  *Avance 12-07-26 (parte 4 de 4, cierre): grafo base restaurado (3 fases
+  `--profile` default `--execute`) y verificado: 73 nodos, los 10 nombres
+  reales de vuelta. `mas_smoke.py`: **ALL GREEN** (8/8 checks). BEN-011
+  completo.*
 
 ## B-M5 — Analisis y reporte → **CA6**
 

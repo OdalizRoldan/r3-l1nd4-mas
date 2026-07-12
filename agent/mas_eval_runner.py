@@ -44,17 +44,41 @@ for _stream in (sys.stdout, sys.stderr):
         _stream.reconfigure(encoding="utf-8")
 
 # Reuse the baseline's eval-set construction and aggregation (single source of truth).
-from rag_eval_runner import EVAL_SET_V2, _aggregate, build_eval_items, overall_summary
+from rag_eval_runner import (
+    EVAL_SET_V2,
+    EVAL_SET_V2_PERTURBED,
+    _aggregate,
+    build_eval_items,
+    overall_summary,
+)
 
 from rag_agent.config import load_llm_config
 from rag_agent.evaluation import blast_radius_metrics, detect_hallucination, judge_rca
 from rag_agent.kg_client import KGClient, build_service_vocab
 from rag_agent.llm import create_llm_from_config
 
+import mas.log_tools as log_tools
 from mas.agent import MasAgent
 
 DEFAULT_JUDGE_PROVIDER = "deepseek"
 REPO_ROOT = Path(__file__).parent.parent
+PERTURBED_SCENARIOS_DIR = REPO_ROOT / "experiments" / "fault_scenarios" / "perturbed"
+
+
+def patch_perturbed_logs() -> None:
+    """BEN-011: make get_fault_logs()/get_scenario_logs() return the RENAMED
+    observable_logs for S6-S10 during a --perturbed run, without touching
+    agent/mas/log_tools.py (frozen L0, RNF2) -- this only swaps the DATA the
+    tool's module-level lookup dict reads, from the harness, at runtime."""
+    patched = []
+    for fname in PERTURBED_SCENARIOS_DIR.glob("s*.json"):
+        data = json.loads(fname.read_text(encoding="utf-8"))
+        sid = data.get("scenario_id")
+        if sid and sid in log_tools._BY_ID:
+            log_tools._BY_ID[sid] = data
+            patched.append(sid)
+    print(f"[perturbed] parcheados get_scenario_logs() para: {sorted(patched)}",
+          file=sys.stderr)
 
 
 def mas_eval_item(item: dict, mas: MasAgent, judge_llm, kg: KGClient,
@@ -119,6 +143,12 @@ def main() -> None:
     p.add_argument("--queryset", choices=["v1", "v2"], default="v1",
                    help="v1 = original 12-question set (byte-identical, default); "
                         "v2 = frozen ~56-question set from experiments/eval_set_v2.json (BEN-005)")
+    p.add_argument("--perturbed", action="store_true",
+                   help="BEN-011: run the ~19-item perturbed subset "
+                        "(experiments/eval_set_v2_perturbed.json) against the LIVE "
+                        "perturbed KG (populate it first with "
+                        "config/system_profile_perturbed.yaml --execute) and patch "
+                        "get_scenario_logs() to return renamed logs. Contamination test.")
     p.add_argument("--limit", type=int, default=None, help="Evaluate only first N questions")
     p.add_argument("--no-judge", action="store_true", help="Skip the LLM-as-judge step")
     p.add_argument("--judge-provider", default=DEFAULT_JUDGE_PROVIDER,
@@ -144,7 +174,15 @@ def main() -> None:
               file=sys.stderr)
         kg.close()
         sys.exit(1)
-    if args.queryset == "v2":
+    if args.perturbed:
+        if not EVAL_SET_V2_PERTURBED.exists():
+            print(f"[FAIL] No existe {EVAL_SET_V2_PERTURBED} — corre primero "
+                  f"agent/perturb_world.py", file=sys.stderr)
+            kg.close()
+            sys.exit(1)
+        items = json.loads(EVAL_SET_V2_PERTURBED.read_text(encoding="utf-8"))["items"]
+        patch_perturbed_logs()
+    elif args.queryset == "v2":
         if not EVAL_SET_V2.exists():
             print(f"[FAIL] No existe {EVAL_SET_V2} — corre primero "
                   f"agent/benchmark_v2_builder.py", file=sys.stderr)
@@ -198,7 +236,9 @@ def main() -> None:
     # thus their own checkpoint): the frozen Sonnet artifacts mas_results*.json are
     # never touched by grid runs or v2 runs.
     suffix_parts = []
-    if args.queryset == "v2":
+    if args.perturbed:
+        suffix_parts.append("perturbed")
+    elif args.queryset == "v2":
         suffix_parts.append("v2")
     if args.provider or args.model:
         suffix_parts.append(re.sub(r"[^A-Za-z0-9._-]+", "-",
@@ -252,6 +292,7 @@ def main() -> None:
         "reps": args.reps,
         "subset": args.subset,
         "queryset": args.queryset,
+        "perturbed": args.perturbed,
         "n_completed": len(results),
         "n_total": len(items),
         "failed_ids": failed,
