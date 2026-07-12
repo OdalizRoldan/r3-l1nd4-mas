@@ -421,17 +421,46 @@
 
 ## B-M5 — Analisis y reporte → **CA6**
 
-- [ ] **BEN-012** `experiments/benchmark_v2_analysis.py`: stats pareadas por
+- [x] **BEN-012** `experiments/benchmark_v2_analysis.py`: stats pareadas por
   modelo, Majority@3/Pass@3, FP-rate en controles, Δ base->perturbado, cortes
   por nivel de tarea y tipo de fallo. Offline puro, seeds fijas.
   **Done:** `comparison_v2.{json,md}` regenerables desde JSON congelados.
-- [ ] **BEN-013** Figuras v2: forest plot de Cliff's δ por modelo, FP en
+  Reutiliza las primitivas de `agent/mas_vs_baseline.py` (Wilcoxon/bootstrap/
+  Cliff's δ/McNemar, misma semilla) copiadas deliberadamente (patron de
+  `mas_vs_baseline_figures.py`: los scripts de `experiments/` no importan de
+  `agent/`). Selftest 6/6 GREEN. Resultado real (n=56, Sonnet): **el efecto
+  central de la tesis pasa a ser estadisticamente significativo con este n**
+  (no lo era en v1 con n=12) — score juez Δ=+0.374 IC95%[0.257,0.490]
+  p=0.0000 δ=0.50; blast-F1 Δ=+0.182 p=0.015 δ=0.30; causa raiz McNemar
+  23/56 vs 47/56 p=0.0000; latencia/tokens tambien p=0.0000 (costo
+  significativo, igual que v1). Majority@3/Pass@3: RAG 41%/46%, MAS 84%/88%.
+  FP-rate en controles: **100% ambos sistemas** (formaliza el hallazgo de
+  Z.3). Δ base->perturbado con Wilcoxon/CI95%/δ formal: ningun Δ de
+  score/causa-raiz es significativo para ninguno de los dos sistemas (no
+  colapsan), pero el aumento de *ungrounded_rate* SI es significativo en
+  ambos (RAG p=0.0205, MAS p=0.0283) y el aumento de latencia/tokens del MAS
+  bajo perturbacion tambien (p=0.018/0.011) — el MAS explora mas bajo el
+  mundo renombrado. Cortes por task_level/fault_type: el MAS gana en TODAS
+  las categorias, mas marcado en "red" (RAG 20% vs MAS 100% acierto) y
+  "codigo" (33% vs 100%).
+- [x] **BEN-013** Figuras v2: forest plot de Cliff's δ por modelo, FP en
   controles, base-vs-perturbado, Majority@3 vs Pass@3.
-  **Done:** ≥4 figuras en `experiments/figures/`.
-- [ ] **BEN-014** Borrador de la seccion de robustez y generalizacion
+  **Done:** 4 figuras en `experiments/figures/` (`fig6_v2_cliffs_delta.png`,
+  `fig7_v2_fp_controls.png`, `fig8_v2_perturbation.png`,
+  `fig9_v2_majority_pass.png`), generadas por
+  `experiments/benchmark_v2_figures.py` desde `comparison_v2.json` (mismo
+  patron offline que `mas_vs_baseline_figures.py`, misma paleta). El forest
+  plot es de un solo modelo (Sonnet) por BEN-008b bloqueada, declarado en el
+  titulo de la figura.
+- [x] **BEN-014** Borrador de la seccion de robustez y generalizacion
   (complementa `resultados.md`, decision D3).
-  **Done:** seccion escrita con interpretacion honesta (incl. casos donde el
-  MAS no gane).
+  **Done:** `docs/tfg/robustez_v2.md` (Z.1-Z.7) actualizado con las
+  estadisticas formales de BEN-012 (ya no solo descriptivas). Interpretacion
+  honesta incluida: el MAS no gana en alucinacion micro (practicamente
+  empatado con RAG), el aumento de tokens/latencia bajo perturbacion es
+  significativo para el MAS (no es gratis explorar mas), y el hallazgo de
+  Z.3/Z.6 (ambos sistemas fallan controles al 100%, MAS confabula con logs
+  archivados) se mantiene como limite declarado, no oculto.
 
 ---
 

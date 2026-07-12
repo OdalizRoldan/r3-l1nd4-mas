@@ -3,12 +3,13 @@
 > **Borrador de la sección de robustez** (BEN-014, spec 004, decisión D3). Complementa
 > `resultados.md` sin modificarlo: v1 (12 consultas, `resultados.md`) queda como estudio
 > principal congelado; este documento es el estudio de robustez y generalización sobre el
-> set v2 (~56 consultas, spec 004). La numeración `Z.N` es provisional. Estado: **preliminar**
-> — cubre la celda Sonnet del grid factorial completo (BEN-008a, 11-07-26) y la condición
-> perturbada (BEN-010/011, 12-07-26); falta la celda de modelos abiertos (BEN-008b, bloqueada
-> por infraestructura) y las estadísticas pareadas formales (BEN-012, Wilcoxon/bootstrap/δ de
-> Cliff — los números de este documento son descriptivos, tomados del bloque `summary` de cada
-> JSON crudo, no de un contraste pareado todavía).
+> set v2 (~56 consultas, spec 004). La numeración `Z.N` es provisional. Estado: cubre la celda
+> Sonnet del grid factorial completo (BEN-008a, 11-07-26), la condición perturbada (BEN-010/011,
+> 12-07-26) y el análisis estadístico pareado formal (BEN-012, 12-07-26 —
+> `experiments/benchmark_v2_analysis.py`, Wilcoxon/bootstrap IC95%/δ de Cliff/McNemar, misma
+> metodología y semilla que `agent/mas_vs_baseline.py` de v1) y sus figuras (BEN-013,
+> `experiments/figures/fig{6..9}_v2_*.png`). Falta únicamente la celda de modelos abiertos
+> (BEN-008b, bloqueada por infraestructura — ver nota en tasks.md).
 
 ## Z.1 Diseño experimental v2
 
@@ -26,35 +27,65 @@ escenario de fallo real ya existente (S0a~S1, S0b~S2, S0c~S7, S0d~S6).
 Corrida BEN-008a (11-07-26): las 2 celdas obligatorias de Sonnet (RAG y MAS-KG full), 56×3
 repeticiones, juez activo, `--queryset v2`. Ambas completaron 56/56 sin ítems fallidos.
 
-## Z.2 Resultado principal (descriptivo, Sonnet)
+## Z.2 Resultado principal (estadística formal, Sonnet, n=56)
 
-**Tabla Z.1 — RAG baseline vs MAS-KG (n=56, valores descriptivos del bloque `summary` de cada
-JSON; estadística pareada formal pendiente de BEN-012).**
+**Tabla Z.1 — RAG baseline vs MAS-KG, pareado por pregunta (BEN-012: Wilcoxon signed-rank +
+bootstrap IC95% de 10 000 remuestreos, semilla fija + δ de Cliff; McNemar exacto para causa
+raíz). Ver `experiments/comparison_v2.md` para el detalle completo y
+`experiments/figures/fig6_v2_cliffs_delta.png` para el forest plot.**
 
-| Métrica | RAG baseline | MAS-KG (full) | Lectura |
-|---|---|---|---|
-| *Score* del juez (media) | 0.451 | **0.825** | MAS casi duplica al baseline |
-| Acierto de causa raíz | 41.1 % | **82.1 %** | MAS duplica exacto al baseline |
-| Alucinación estructural (micro) | 0.76 % | 0.81 % | equivalentes, ambos muy bajos |
-| Tasa *ungrounded* (micro) | 8.8 % | **3.65 %** | MAS ~2.4× menos afirmaciones sin anclar |
-| Blast-radius F1 (media) | 0.497 | **0.679** | MAS mejor (a diferencia de v1, donde el baseline ganaba) |
-| Latencia media | 17.0 s | 43.2 s | MAS 2.5× más lento |
-| *Tokens* de salida (media) | 723 | 2 741 | MAS ~3.8× más *tokens* |
+| Métrica | RAG | MAS-KG | Δ (MAS−RAG) | IC95% Δ | Wilcoxon p | δ de Cliff | Dirección |
+|---|---|---|---|---|---|---|---|
+| *Score* del juez | 0.451 | **0.825** | +0.374 | [0.257, 0.490] | **<0.0001** | 0.50 | ↑ mejor |
+| Blast-radius F1 (n=37) | 0.497 | **0.679** | +0.182 | [0.055, 0.310] | **0.015** | 0.30 | ↑ mejor |
+| Sin *grounding* (macro) | 0.060 | 0.032 | −0.029 | [−0.064, 0.004] | 0.145 | −0.07 | ↓ mejor (n.s.) |
+| Latencia | 17.0 s | 43.2 s | +26.1 s | [20.6, 32.3] s | **<0.0001** | 0.73 | ↓ mejor |
+| *Tokens* de salida | 723 | 2 741 | +2 018 | [1 609, 2 458] | **<0.0001** | 0.74 | ↓ mejor |
+| Acierto causa raíz (McNemar) | 23/56 | **47/56** | — | — | **<0.0001** | — | ↑ mejor |
+| *Tokens* totales / consulta | 1 850 | 16 565 | — | (ratio 8.96×) | — | — | ↓ mejor |
 
-El patrón direccional coincide con v1 (`resultados.md` §Y.2/Y.5): el MAS-KG ancla mejor
-(mayor *score*, mayor acierto de causa raíz, menor tasa *ungrounded*) a un costo claro de
-latencia y *tokens*. Dos diferencias frente a v1 que vale la pena señalar sin sobre-
-interpretar (pendiente de contraste formal con n=56 en BEN-012):
+**A diferencia de v1 (n=12, donde ninguna mejora de calidad alcanzaba significancia — sólo el
+costo la alcanzaba), con n=56 el efecto central de la tesis SÍ es estadísticamente
+significativo**: *score* del juez, blast-F1 y acierto de causa raíz tienen p<0.05 (los dos
+primeros con bootstrap IC95% que excluye 0; McNemar p<0.0001 en el tercero). La única métrica
+de calidad que sigue sin alcanzar significancia es la tasa *ungrounded* macro (p=0.145) — el
+MAS es direccionalmente mejor pero el efecto es pequeño (δ=−0.07) y ruidoso entre preguntas. El
+costo (latencia, *tokens*) es, igual que en v1, significativo y de tamaño de efecto grande
+(δ≈0.73-0.74).
 
-- **Blast-radius F1 invierte a favor del MAS** (0.679 vs 0.497; en v1 el baseline ganaba
-  nominalmente, 0.630 vs 0.579). El set v2 añade 8 plantillas nuevas de `blast_radius`
-  formuladas como hecho estructural puro ("¿qué servicios llaman a X?", BEN-004) — exactamente
-  el tipo de pregunta que favorece a un sistema con herramientas deterministas sobre el grafo
-  frente a uno que recupera texto por similitud.
+**Majority@3 / Pass@3 (EoG) y tasa de falsos positivos en controles** (BEN-012;
+`experiments/figures/fig9_v2_majority_pass.png`, `fig7_v2_fp_controls.png`):
+
+| | RAG | MAS-KG |
+|---|---|---|
+| Majority@3 (≥2/3 reps aciertan) | 41.1 % | **83.9 %** |
+| Pass@3 (≥1/3 reps aciertan) | 46.4 % | **87.5 %** |
+| Falsos positivos en S0a–S0d (RF6) | 100 % | 100 % |
+
+La brecha Majority@3 vs Pass@3 es similar en ambos sistemas (~5pp), es decir, ninguno depende
+fuertemente de "acertar por suerte" en una sola repetición — la ganancia del MAS es consistente
+entre repeticiones, no un artefacto de varianza. La tasa de falsos positivos en los controles es
+igual de mala en ambos (100 %) — ver Z.3.
+
+Dos diferencias frente a v1 que vale la pena señalar sin sobre-interpretar:
+
+- **Blast-radius F1 invierte a favor del MAS** (0.679 vs 0.497, ahora significativo p=0.015;
+  en v1 el baseline ganaba nominalmente y sin significancia, 0.630 vs 0.579). El set v2 añade 8
+  plantillas nuevas de `blast_radius` formuladas como hecho estructural puro ("¿qué servicios
+  llaman a X?", BEN-004) — exactamente el tipo de pregunta que favorece a un sistema con
+  herramientas deterministas sobre el grafo frente a uno que recupera texto por similitud.
 - **El acierto de causa raíz del RAG cae fuerte frente a v1** (41 % vs 58 % en v1, 7/12). El
   set v2 es más exigente: incluye preguntas de configuración muy específicas (p. ej. S8-Q3,
   "¿qué variable de entorno...") y, sobre todo, los 4 controles sin fallo — ver Z.3, donde
-  **ambos** sistemas colapsan.
+  **ambos** sistemas fallan por completo.
+
+**Cortes por nivel de tarea y tipo de fallo** (`experiments/comparison_v2.md`, tablas
+completas): el MAS-KG gana en **todas** las categorías de `fault_type`, más marcado en "red"
+(RAG 20 % vs MAS 100 % de acierto) y "codigo" (33 % vs 100 %) — precisamente los escenarios de
+inyección real más nuevos (S6, S8) donde el RAG no tiene un patrón textual claro que recuperar.
+En `task_level`, la brecha es más ancha en "RCA" (RAG 40 % vs MAS 96.7 %) que en "localizacion"
+(45.2 % vs 86.5 %) — consistente con la hipótesis de que el razonamiento multi-salto es donde
+el anclaje estructural del MAS aporta más.
 
 ## Z.3 Hallazgo crítico: ambos sistemas fallan los controles sin fallo, por mecanismos distintos
 
@@ -147,7 +178,7 @@ correctamente acotada a la ventana temporal de la investigación.
   correr `benchmark_v2_analysis.py` (pendiente de escribir, BEN-012) sobre
   `rag_baseline_results__v2.json` y `mas_results__v2.json`.
 
-## Z.6 Condición perturbada (BEN-010/011): prueba de contaminación
+## Z.5 Condición perturbada (BEN-010/011): prueba de contaminación
 
 Corrida el 12-07-26: KG poblado con `config/system_profile_perturbed.yaml` (8 servicios
 renombrados con alias plausibles — `CartService→LedgerHub`, `CheckoutService→OrderGateway`,
@@ -159,25 +190,36 @@ Sonnet contra ambas arquitecturas. 19/19 completas en ambos sistemas (MAS se int
 vez a mitad de corrida por un límite de uso de la API de Anthropic del *workspace*, no
 relacionado con el experimento; se retomó desde el checkpoint sin perder trabajo).
 
-**Tabla Z.2 — Δ base→perturbado, mismas 19 preguntas (descriptivo; BEN-012 pendiente para el
-contraste pareado formal).**
+**Tabla Z.2 — Δ base→perturbado, mismas 19 preguntas, pareado (BEN-012: Wilcoxon + bootstrap
+IC95% + δ de Cliff, misma metodología que Z.1; ver `experiments/comparison_v2.md` y
+`experiments/figures/fig8_v2_perturbation.png`).**
 
-| Métrica | RAG base | RAG pert. | Δ RAG | MAS base | MAS pert. | Δ MAS |
+| Métrica | RAG base→pert. | Δ RAG | Wilcoxon p (RAG) | MAS base→pert. | Δ MAS | Wilcoxon p (MAS) |
 |---|---|---|---|---|---|---|
-| *Score* del juez | 0.263 | 0.204 | **−0.060** (−23%) | 0.726 | 0.717 | **−0.010** (−1%) |
-| Acierto causa raíz | 0.228 | 0.193 | −0.035 (−15%) | 0.719 | 0.684 | −0.035 (−5%) |
-| Ungrounded (micro) | 0.074 | 0.268 | +0.194 | 0.051 | 0.241 | +0.190 |
-| Latencia media | 21.1 s | 20.1 s | −1.0 s | 61.5 s | 70.4 s | +8.9 s |
+| *Score* del juez | 0.263→0.204 | −0.060 (−23%) | 0.424 (n.s.) | 0.726→0.717 | −0.010 (−1%) | 1.000 (n.s.) |
+| Acierto causa raíz (McNemar) | 4/19→3/19 | — | 1.000 (n.s.) | 14/19→13/19 | — | 1.000 (n.s.) |
+| Blast-F1 (n=15) | 0.422→0.416 | −0.006 | 0.875 (n.s.) | 0.659→0.733 | +0.074 | 0.293 (n.s.) |
+| Sin *grounding* (macro) | 0.069→0.232 | **+0.162** | **0.021** | 0.047→0.197 | **+0.150** | **0.028** |
+| Latencia media | 21.1 s→20.1 s | −1.0 s | 0.210 (n.s.) | 61.5 s→70.4 s | **+8.9 s** | **0.018** |
+| *Tokens* de salida | 938→913 | −25 | 0.753 (n.s.) | 4 170→4 834 | **+664** | **0.011** |
 
 **Lectura principal (RF5, "un sistema genuinamente grounded rinde igual, Δ≈0; uno que recita
-memoria colapsa"): ninguno de los dos sistemas colapsa**, pero el patrón favorece al MAS-KG.
-En términos absolutos el *score* del MAS cae 8× menos que el del RAG (−0.010 vs −0.060); en
+memoria colapsa"): con n=19, ningún Δ de *score*, causa raíz o blast-F1 alcanza significancia
+en ninguno de los dos sistemas — no hay evidencia estadística de colapso para ninguno.** En
+términos absolutos el *score* del MAS cae 8× menos que el del RAG (−0.010 vs −0.060); en
 términos relativos (sobre su propia base, que ya era muy distinta: 0.726 vs 0.263) la caída del
-MAS es −1 % frente a −23 % del RAG. El acierto de causa raíz cae la misma magnitud absoluta en
-ambos (−0.035), pero eso es −5 % relativo para el MAS contra −15 % para el RAG. **Ningún Δ es
-lo bastante grande para llamarlo "colapso"** con n=19 y una sola corrida — la interpretación
-fuerte espera al contraste pareado de BEN-012 — pero la dirección y magnitud relativa ya
-favorecen la hipótesis de que el MAS-KG generaliza mejor a un mundo renombrado.
+MAS es −1 % frente a −23 % del RAG — pero ninguna de las dos caídas es distinguible de ruido
+con este n. **Lo que SÍ es significativo en ambos sistemas, con la misma metodología, es el
+aumento de la tasa *ungrounded*** (RAG p=0.021, MAS p=0.028) — cuantifica exactamente el
+fenómeno cualitativo de Z.6: bajo el mundo renombrado, ambos sistemas producen más afirmaciones
+que no resuelven a una entidad válida del grafo perturbado (en parte porque, como se documenta
+abajo, ambos mencionan ocasionalmente nombres reales que ya no existen en ese grafo). **Y solo
+en el MAS**, el aumento de latencia (p=0.018) y *tokens* (p=0.011) también es significativo —
+el MAS invierte más cómputo (más pasos de herramienta) cuando el mundo no coincide con nombres
+que pueda reconocer de un vistazo, un costo mensurable de operar en un dominio no memorizado que
+el RAG, al no tener un mecanismo de exploración iterativa, no paga de la misma forma. La
+dirección general de los Δ no significativos (score, causa raíz) ya
+favorece la hipótesis de que el MAS-KG generaliza mejor a un mundo renombrado.
 
 **Hallazgo nuevo, más interesante que el Δ agregado: ambos sistemas "recitan memoria" de forma
 directamente observable, por mecanismos distintos — confirmado leyendo las respuestas, no solo
@@ -226,18 +268,60 @@ LLM + `canon()`, un camino de código distinto y no afectado por este detalle). 
 como *quirk* conocido, no se corrige dentro de este trabajo (tocar el detector de alucinación
 invalidaría la comparabilidad con los resultados v1/v2 ya congelados).
 
+## Z.6 Recomendación de trabajo futuro: cerrar la fuga de `get_fault_logs`
+
+Diagnóstico preciso del mecanismo (verificado leyendo `mas/specialists.py` y `mas/agent.py`,
+no solo inferido de los resultados): el prompt del especialista de logs instruye
+literalmente *"Call get_fault_logs(scenario_id) for the scenario under investigation"*. Cuando
+hay un fallo real, el `scenario_id` viene incrustado en el prompt de investigación
+(`"[Fault scenario under investigation: S6]..."`) y el especialista lo lee correctamente. En un
+control (sin fallo), ese prefijo no existe — pero el especialista sigue instruido a "llamar la
+tool para el escenario bajo investigación", así que **se ve forzado a adivinar un id** a partir
+del fraseo de la pregunta. La tool (`get_fault_logs` en `mas/tools.py`) no valida nada: acepta
+cualquier string que el LLM le pase y devuelve lo que encuentre en `ALL_FAULT_SCENARIOS`, sin
+noción de "esto es un escenario fuera de la ventana de investigación actual".
+
+Tres correcciones posibles, de más barata/menos confiable a más robusta:
+
+1. **Ajustar el prompt** del especialista de logs para que explícitamente NO llame la tool si
+   no hay `scenario_id` en el contexto de investigación. Costo mínimo (una línea de prompt),
+   pero es una instrucción más que el LLM podría no seguir siempre — no es una garantía dura,
+   solo reduce la probabilidad.
+2. **(recomendada)** Hacer que la tool misma valide contra el `scenario_id` *real* que el
+   harness ya inyectó — `build_tools()`/`build_orchestrator()` lo reciben en su *closure*, así
+   que `get_fault_logs` puede comparar el id que el LLM pide contra ese valor y devolver
+   vacío/rechazo si no coincide (o si no hay ninguno activo), en vez de buscar en `_BY_ID` a
+   ciegas. Es un cambio de **código de la tool**, determinista, no depende de que el LLM "se
+   porte bien" — corrige un descuido de diseño (la tool nunca tuvo la restricción que su propio
+   nombre implica), no le enseña nada nuevo al sistema.
+3. **Más ambiciosa**: extender la Capa 3 (contrafactual) para verificar no solo la estructura
+   del grafo sino la **procedencia** del log citado por el especialista — cruzarlo contra el
+   `logs` real que el orquestador ya recibe pre-cargado del harness (usado hoy solo para
+   verificar la hipótesis, no para auditar lo que dijo el especialista de logs). Convertiría el
+   contrafactual de "solo estructural" a "estructural + temporal", cerrando exactamente el
+   punto ciego descrito en Z.3.
+
+Ninguna de las tres se implementa en este trabajo: las tres tocan `agent/mas/` (Capas 0/3),
+fuera de alcance por el núcleo congelado `mas-v1.0` (RNF2, spec 004). Se declaran como
+recomendación concreta de trabajo futuro, no como corrección pendiente de este benchmark.
+Complementaria: extender BEN-010 para que `perturb_world.py`/`patch_perturbed_logs()` cubran
+también S1-S5 (hoy fuera de alcance del subset perturbado por diseño, plan.md §5), de forma que
+una repetición futura de BEN-011 no tenga esta fuga específica incluso sin tocar `agent/mas/`.
+
 ## Z.7 Próximos pasos
 
-1. BEN-008b (modelos abiertos) sigue bloqueada — endpoint local caído sin fecha de retorno
-   (decisión 11-07-26: se sigue el plan solo con Sonnet si no se recupera).
-2. Restaurar el KG base (pipeline con perfil default) y verificar con `mas_smoke.py` antes de
-   cualquier otro uso de Memgraph — el grafo activo ahora mismo es el perturbado.
-3. BEN-012 (`benchmark_v2_analysis.py`): estadística pareada formal — sobre las 56 preguntas
-   del grid base Y sobre las 19 de la Tabla Z.2 (Wilcoxon/bootstrap/δ de Cliff sobre el Δ
-   base→perturbado por sistema), con corte específico de tasa de falsos positivos en
-   controles (RF6).
-4. Decidir si el hallazgo de Z.3/Z.6 amerita una recomendación de trabajo futuro explícita (p.
-   ej. una Capa 3.5 que verifique procedencia/vigencia temporal de la evidencia de logs, o
-   acotar `get_fault_logs` a solo aceptar el `scenario_id` que el harness inyecta, y extender
-   BEN-010 para cubrir tambien S1-S5) — sin implementarla dentro del alcance congelado de
-   `mas-v1.0`.
+BEN-012, BEN-013 y BEN-014 completos (12-07-26) — este documento ya incluye la estadística
+pareada formal, las 4 figuras y una interpretación honesta (incl. dónde el MAS no gana:
+alucinación micro sin diferencia significativa, costo de tokens/latencia significativo tanto en
+el grid base como bajo perturbación, y el 100% de falsos positivos en controles compartido por
+ambos sistemas). Lo que queda:
+
+1. **BEN-008b** (modelos abiertos) sigue bloqueada — endpoint local caído sin fecha de retorno
+   (decisión 11-07-26: se sigue el plan solo con Sonnet si no se recupera). Si el acceso
+   vuelve antes del cierre, repetir BEN-008a/BEN-011 para ese modelo y añadir una fila al
+   forest plot de la Fig. 6 (hoy de un solo punto).
+2. Acoplar la numeración `Z.N` (provisional) al capítulo final y decidir si este documento se
+   fusiona con `resultados.md` como una sección más o queda como capítulo de robustez separado
+   (decisión editorial, no técnica).
+3. La recomendación de trabajo futuro de Z.6 (cerrar la fuga de `get_fault_logs`) queda
+   redactada y lista para la sección de trabajo futuro del documento final del TFG.
