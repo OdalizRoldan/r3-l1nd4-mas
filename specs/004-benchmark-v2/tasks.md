@@ -299,9 +299,20 @@
   **Done:** JSON sufijados por modelo anadidos; si ningun proveedor esta
   disponible al cierre, se declara y el claim multi-modelo pasa a trabajo
   futuro (D2).
-- [ ] **BEN-009** Registrar costo/tiempo por celda (tokens, duracion, tasa de
+- [x] **BEN-009** Registrar costo/tiempo por celda (tokens, duracion, tasa de
   error de tool calls).
-  **Done:** tabla en bitacora + campos meta en cada JSON.
+  **Done:** tabla en `docs/bitacora/9_sabado_11-07-26.md` §8 + campo
+  `meta.cost_time` anadido a ambos JSON (post-proceso offline, sin re-llamar
+  a la API). RAG: 1h09m59s de pared (timestamps de filesystem de
+  `rag_v2_run.log`), 310757 tokens totales (189303 in / 121454 out), sin
+  tool calls (no aplica). MAS: 2h11m21s de pared, 2782995 tokens totales
+  (2322472 in / 460523 out, ~9x mas que RAG, dominado por el contexto
+  acumulado de cada tool call), 1801 tool calls totales (10.7/rep).
+  Tasa de error de tool calls: 0 ocurrencias de "tool failed" (el string que
+  `agent/mas/tools.py::safe()` embebe ante una excepcion) en
+  `mas_v2_run.log` — no es una tasa medida a nivel de ledger (esa traza no
+  se persiste en el JSON de resultados), es la mejor evidencia disponible de
+  que no hubo fallos de tool calling en las 168 repeticiones de la corrida.
 
 ## B-M4 — Condicion perturbada → **CA5**
 

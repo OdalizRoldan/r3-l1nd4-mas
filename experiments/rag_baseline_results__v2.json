@@ -11,7 +11,19 @@
     "judge_model": "deepseek-chat",
     "judge_provider": "deepseek",
     "corpus_chunks": 72,
-    "bolt": "bolt://localhost:7687"
+    "bolt": "bolt://localhost:7687",
+    "cost_time": {
+      "wall_clock_s": 4199.23,
+      "wall_clock_hms": "1h09m59s",
+      "source": "filesystem birth/modify timestamps of experiments/rag_v2_run.log (BEN-009)",
+      "input_tokens_total": 189303,
+      "output_tokens_total": 121454,
+      "total_tokens": 310757,
+      "n_reps": 168,
+      "s_per_rep_wallclock": 25.0,
+      "tool_call_errors_observed": null,
+      "note": "RAG no usa tool calls (retrieval + 1 llamada LLM por rep)."
+    }
   },
   "summary": {
     "n_questions": 56,

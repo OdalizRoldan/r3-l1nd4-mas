@@ -17,7 +17,21 @@
     "judge": true,
     "judge_model": "deepseek-chat",
     "judge_provider": "deepseek",
-    "bolt": "bolt://localhost:7687"
+    "bolt": "bolt://localhost:7687",
+    "cost_time": {
+      "wall_clock_s": 7880.67,
+      "wall_clock_hms": "2h11m21s",
+      "source": "filesystem birth/modify timestamps of experiments/mas_v2_run.log (BEN-009)",
+      "input_tokens_total": 2322472,
+      "output_tokens_total": 460523,
+      "total_tokens": 2782995,
+      "n_reps": 168,
+      "s_per_rep_wallclock": 46.91,
+      "n_tool_calls_total": 1801,
+      "n_tool_calls_mean_per_rep": 10.72,
+      "tool_call_errors_observed": 0,
+      "note": "0 ocurrencias de \"tool failed\" (el string que agent/mas/tools.py::safe() embebe en el resultado de una tool ante una excepcion) en experiments/mas_v2_run.log. No es una tasa medida a nivel de ledger (esa traza no se persiste en este JSON), es la mejor evidencia disponible de que no hubo fallos de tool calling en esta corrida."
+    }
   },
   "summary": {
     "n_questions": 56,
