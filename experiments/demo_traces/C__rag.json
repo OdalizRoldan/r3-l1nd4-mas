@@ -1,0 +1,449 @@
+{
+  "system": "rag",
+  "question": "Se reporta que el carrito de compras falla intermitentemente o responde con lentitud. ¿Cuál es la causa raíz?",
+  "scenario_id": "S0a",
+  "reference": "No hay evidencia de fallo. CartService responde con normalidad a GetCartAsync, AddItemAsync y EmptyCartAsync; redis-cart esta Running sin reinicios recientes; las peticiones /cart y /cart/checkout del frontend completan en 200/302 con latencias bajas (5-107ms). La tasa de fallo acumulada del loadgenerator (bajo 1% en la mayoria de endpoints) es ruido de fondo tipico de este cluster, no un patron de degradacion -- no hay ninguna senal (error, timeout, latencia elevada sostenida) que apunte a CartService o a redis-cart.",
+  "expected_services": [],
+  "partial": false,
+  "reps": [
+    {
+      "rep": 1,
+      "answer": "# Diagnóstico: Fallos Intermitentes en el Carrito de Compras\n\n---\n\n## ⚠️ Conclusión Preliminar: Información Insuficiente\n\nDebo ser explícito: **el contexto recuperado no contiene evidencia directa sobre fallos en CartService** (logs de Redis, métricas de latencia del carrito, errores gRPC específicos de `cartservice`, ni escenarios de fallo inyectados en ese componente).\n\nLo que puedo ofrecer es un análisis estructurado basado en lo que *sí* está documentado.\n\n---\n\n## 1. Causa Raíz (RCA) — No Determinable con Certeza\n\nEl contexto **no proporciona**:\n- Logs de `cartservice` con errores o latencia elevada\n- Estado de Redis (tecnología de persistencia del carrito)\n- Un escenario de fallo equivalente al S3 (Chunk 3) para CartService\n\nLos candidatos posibles según la arquitectura documentada serían:\n| Candidato | Fundamento en contexto | Confirmado |\n|---|---|---|\n| Redis degradado/caído | CartService usa Redis como persistencia | ❌ No hay logs |\n| Sobrecarga de CartService | — | ❌ No hay evidencia |\n| Problema de red gRPC | — | ❌ No hay evidencia |\n\n---\n\n## 2. Blast Radius — Lo que Sí Está Documentado\n\nSi CartService falla, según el **Chunk 1 y Chunk 4**:\n\n```\nCartService (fan-in=2)\n├── Frontend → afectado en /cart (browsing)\n└── CheckoutService.PlaceOrder → abortaría en Step 1\n    └── Frontend → HTTP 500 en /cart/checkout\n```\n\n> **Nota clave del Chunk 4**: Un fallo en *PaymentService* (Step 5) deja `/cart` funcional. Inversamente, un fallo en CartService (Step 1) bloquearía el checkout **antes** que PaymentService, pero el contexto no describe este escenario explícitamente.\n\n---\n\n## 3. Evidencia de Soporte\n\n| Chunk | Relevancia |\n|---|---|\n| **Chunk 1** | CartService tiene `fan-in=2` (frontend + checkoutservice); un fallo impacta ambos callers |\n| **Chunk 4** | CartService es **Step 1** del flujo PlaceOrder; su fallo aborta el checkout completo |\n| **Chunk 5** | Solo documenta PostgreSQL para CheckoutService, **no Redis** |\n\n---\n\n## 4. Pasos de Investigación Recomendados\n\nPara llegar a un RCA concluyente, se necesitaría:\n\n```bash\n# 1. Verificar estado de Redis\nredis-cli -h redis-cart ping\nredis-cli -h redis-cart info stats | grep -E \"rejected|blocked\"\n\n# 2. Revisar logs de cartservice\nkubectl logs -l app=cartservice --since=1h | grep -E \"ERROR|WARN|timeout\"\n\n# 3. Verificar latencia gRPC hacia cartservice\nkubectl exec -it frontend -- grpc_health_probe -addr=cartservice:7070\n\n# 4. Métricas de memoria Redis (posible eviction)\nredis-cli info memory | grep -E \"used_memory|maxmemory|evicted_keys\"\n```\n\n---\n\n**Resumen**: Con el contexto disponible, **no es posible determinar la causa raíz** de los fallos intermitentes en el carrito. El contexto documenta Redis como tecnología de persistencia de CartService, pero no contiene ningún log, métrica o escenario de fallo relacionado con ese componente. Se requieren datos adicionales de observabilidad.",
+      "latency_ms": 24834.0,
+      "input_tokens": 1229,
+      "output_tokens": 948,
+      "hallucination": {
+        "claimed_edges": [
+          {
+            "source": "CartService",
+            "target": "Frontend",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "Frontend"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "CartService",
+            "target": "CheckoutService",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "CheckoutService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "Frontend",
+            "target": "CartService",
+            "relation": "calls",
+            "canonical": [
+              "Frontend",
+              "CartService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "CheckoutService",
+            "target": "CartService",
+            "relation": "calls",
+            "canonical": [
+              "CheckoutService",
+              "CartService"
+            ],
+            "verdict": "verified"
+          }
+        ],
+        "n_claims": 4,
+        "n_verified": 4,
+        "n_hallucinated": 0,
+        "n_unknown_entity": 0,
+        "hallucination_rate": 0.0,
+        "mentioned_services": [
+          "CartService",
+          "CheckoutService",
+          "Frontend",
+          "PaymentService"
+        ],
+        "unknown_mentions": [
+          "cartservice",
+          "checkoutservice"
+        ],
+        "claimed_blast": [
+          "CheckoutService",
+          "Frontend"
+        ]
+      },
+      "blast_radius": {
+        "predicted": [
+          "CheckoutService",
+          "Frontend"
+        ],
+        "expected": [],
+        "precision": 0.0,
+        "recall": 1.0,
+        "f1": 0.0
+      },
+      "retrieved_chunks": [
+        {
+          "id": "topology_criticality",
+          "distance": 0.4302,
+          "text": "Service criticality by fan-in (number of callers):\n\nproductcatalogservice  fan-in=3  callers: frontend, checkoutservice, recommendationservice\ncartservice            fan-in=2  callers: frontend, checkoutservice\ncurrencyservice        fan-in=2  callers: frontend, checkoutservice\nshippingservice        fan-in=2  callers: frontend, checkoutservice\npaymentservice         fan-in=1  callers: checkoutservice\nrecommendationservice  fan-in=1  callers: frontend\nadservice              fan-in=1  callers: frontend  (non-critical leaf)\nemailservice           fan-in=1  callers: checkoutservice  (non-critical leaf)\n\nMost critical service: productcatalogservice (fan-in=3)\n  A failure in productcatalogservice simultaneously affects frontend,\n  checkoutservice, and recommendationservice.\n\nLeast critical: adservice\n  Stateless leaf node. Frontend handles ad failures gracefully.\n  Zero cascade propagation when adservice is down.",
+          "metadata": {
+            "source": "k8s_manifests",
+            "artifact_type": "topology",
+            "service": "all"
+          }
+        },
+        {
+          "id": "proto_msg_getquoteresponse",
+          "distance": 0.4415,
+          "text": "Protobuf message type: GetQuoteResponse\nFields: {cost_usd:Money}",
+          "metadata": {
+            "service": "all",
+            "source": "demo.proto",
+            "artifact_type": "proto_message"
+          }
+        },
+        {
+          "id": "fault_log_s3",
+          "distance": 0.4503,
+          "text": "Fault Scenario S3: Catalog Service Overload\nInjected fault: productcatalogservice CPU throttled at 100%, high latency\n\nObserved logs:\n[2026-05-14T12:00:01Z WARN]  productcatalogservice: CPU throttling detected, request queue depth: 847\n[2026-05-14T12:00:02Z ERROR] frontend: rpc error code=DeadlineExceeded — productcatalogservice.ListProducts timeout (2500ms)\n[2026-05-14T12:00:02Z ERROR] recommendationservice: rpc error code=DeadlineExceeded — productcatalogservice.GetProduct timeout\n[2026-05-14T12:00:03Z ERROR] checkoutservice: rpc error code=DeadlineExceeded — productcatalogservice.GetProduct timeout during PlaceOrder\n[2026-05-14T12:00:03Z ERROR] frontend: HTTP 503 GET / — homepage product listing unavailable\n[2026-05-14T12:00:04Z ERROR] frontend: HTTP 503 GET /product/{id} — recommendation degraded\n[2026-05-14T12:00:05Z ERROR] frontend: HTTP 500 POST /cart/checkout — catalog lookup failed during order\n[2026-05-14T12:00:05Z INFO]  loadgenerator: multiple endpoints timing out simultaneously",
+          "metadata": {
+            "scenario_id": "S3",
+            "artifact_type": "fault_log",
+            "service": "all",
+            "source": "s3_catalog_overload.json"
+          }
+        },
+        {
+          "id": "topology_checkout_flow",
+          "distance": 0.4552,
+          "text": "Checkout flow call chain (PlaceOrder path):\n\nFrontend → CheckoutService.PlaceOrder\n  CheckoutService calls in sequence:\n  1. CartService.GetCart         — retrieve cart items\n  2. ProductCatalogService.GetProduct  — get product details for each item\n  3. CurrencyService.Convert     — convert prices to user currency\n  4. ShippingService.GetQuote    — get shipping cost\n  5. PaymentService.Charge       — charge credit card → returns transaction_id\n  6. ShippingService.ShipOrder   — dispatch shipment → returns tracking_id\n  7. EmailService.SendOrderConfirmation — send receipt email\n  8. postgres-checkout INSERT    — persist order record with transaction_id\n\nBlast radius of PaymentService failure:\n  CheckoutService.PlaceOrder aborts at step 5.\n  Frontend returns HTTP 500 on /cart/checkout.\n  Cart browsing (/cart) still works — not affected.\n  Product listing (/) still works — not affected.",
+          "metadata": {
+            "artifact_type": "topology",
+            "source": "static_knowledge",
+            "service": "all"
+          }
+        },
+        {
+          "id": "db_postgres_checkout",
+          "distance": 0.4606,
+          "text": "PostgreSQL database: checkout_transactions (host: postgres-checkout:5432)\nConnected from: checkoutservice (env vars DB_HOST, DB_PORT, DB_NAME)\nOwner service: checkoutservice\nTables: orders, order_items\nIf postgres-checkout crashes: checkoutservice cannot persist orders → PlaceOrder fails.",
+          "metadata": {
+            "artifact_type": "db_schema",
+            "db_type": "postgres",
+            "service": "checkoutservice"
+          }
+        }
+      ],
+      "judge": {
+        "root_cause_correct": false,
+        "completeness": 0.0,
+        "hallucination_free": false,
+        "score": 0.0,
+        "justification": "The candidate claims insufficient information and invents possible causes (Redis degradation, CartService overload, gRPC network issues) that are not present in the reference, which explicitly states there is no fault and provides verifying evidence of normal operation."
+      }
+    },
+    {
+      "rep": 2,
+      "answer": "# Diagnóstico: Fallos Intermitentes en el Carrito de Compras\n\n---\n\n## ⚠️ Conclusión Preliminar: Información Insuficiente\n\nDebo ser explícito: **el contexto recuperado no contiene evidencia directa sobre fallos en CartService**. No hay chunks con logs de errores de Redis, métricas de latencia del carrito, ni trazas de fallos específicos en `cartservice`. Por tanto, **no puedo determinar una causa raíz concluyente** sin especular.\n\n---\n\n## Lo que el contexto SÍ permite inferir\n\n### Arquitectura conocida de CartService\n\n| Dato | Fuente |\n|------|--------|\n| `cartservice` tiene **fan-in=2** (llamado por `frontend` y `checkoutservice`) | Chunk 1 |\n| Persiste datos en **Redis** (mencionado en el enunciado del sistema) | Enunciado del problema |\n| En el flujo de checkout, `CartService.GetCart` es el **paso 1** de `PlaceOrder` | Chunk 4 |\n\n### Hipótesis técnicamente plausibles (NO confirmadas por el contexto)\n\n```\n1. Redis degradado/caído        → CartService no puede leer/escribir sesiones\n2. Saturación de CartService    → Latencia alta bajo carga concurrente\n3. Efecto colateral del S3      → productcatalogservice sobrecargado genera\n                                   carga indirecta en el sistema completo\n```\n\n---\n\n## Blast Radius si CartService falla (basado en contexto)\n\n```\nCartService DOWN/LENTO\n        │\n        ├──► frontend: /cart degradado o HTTP 503\n        │\n        └──► checkoutservice: PlaceOrder aborta en Paso 1\n                    │\n                    └──► frontend: HTTP 500 en POST /cart/checkout\n```\n\n> **Nota:** Según Chunk 4, si el fallo ocurre en el paso 1 (`GetCart`), los pasos 2-8 nunca se ejecutan, por lo que `paymentservice`, `emailservice` y `postgres-checkout` **no se ven afectados**.\n\n---\n\n## Evidencia disponible\n\n| Chunk | Relevancia |\n|-------|-----------|\n| **Chunk 1** | Confirma callers de cartservice (frontend, checkoutservice) |\n| **Chunk 4** | Confirma que GetCart es paso crítico y bloqueante en PlaceOrder |\n| **Chunks 2, 3, 5** | ❌ No aportan información sobre cartservice |\n\n---\n\n## Recomendación para el diagnóstico\n\nPara llegar a un RCA concluyente, se necesitaría:\n\n```bash\n# 1. Logs de CartService\nkubectl logs -n boutique deployment/cartservice --since=1h | grep -E \"ERROR|WARN|timeout\"\n\n# 2. Estado de Redis\nredis-cli -h redis-cart PING\nredis-cli -h redis-cart INFO stats | grep -E \"rejected|evicted|connected\"\n\n# 3. Latencia de operaciones Redis\nredis-cli -h redis-cart --latency-history\n\n# 4. Métricas de CartService\nkubectl top pod -l app=cartservice -n boutique\n```\n\n> **Sin estos datos adicionales, cualquier RCA sería especulación.** El contexto recuperado cubre el escenario de sobrecarga de `productcatalogservice` (Chunk 3) pero **no documenta fallos de cartservice**.",
+      "latency_ms": 20791.0,
+      "input_tokens": 1229,
+      "output_tokens": 886,
+      "hallucination": {
+        "claimed_edges": [
+          {
+            "source": "frontend",
+            "target": "cartservice",
+            "relation": "calls",
+            "canonical": [
+              "Frontend",
+              "CartService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "checkoutservice",
+            "target": "cartservice",
+            "relation": "calls",
+            "canonical": [
+              "CheckoutService",
+              "CartService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "cartservice",
+            "target": "frontend",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "Frontend"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "cartservice",
+            "target": "checkoutservice",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "CheckoutService"
+            ],
+            "verdict": "verified"
+          }
+        ],
+        "n_claims": 4,
+        "n_verified": 4,
+        "n_hallucinated": 0,
+        "n_unknown_entity": 0,
+        "hallucination_rate": 0.0,
+        "mentioned_services": [
+          "CartService",
+          "CheckoutService",
+          "EmailService",
+          "Frontend",
+          "PaymentService",
+          "ProductCatalogService"
+        ],
+        "unknown_mentions": [
+          "cartservice",
+          "checkoutservice",
+          "emailservice",
+          "paymentservice",
+          "productcatalogservice"
+        ],
+        "claimed_blast": [
+          "CheckoutService",
+          "Frontend"
+        ]
+      },
+      "blast_radius": {
+        "predicted": [
+          "CheckoutService",
+          "Frontend"
+        ],
+        "expected": [],
+        "precision": 0.0,
+        "recall": 1.0,
+        "f1": 0.0
+      },
+      "retrieved_chunks": [
+        {
+          "id": "topology_criticality",
+          "distance": 0.4302,
+          "text": "Service criticality by fan-in (number of callers):\n\nproductcatalogservice  fan-in=3  callers: frontend, checkoutservice, recommendationservice\ncartservice            fan-in=2  callers: frontend, checkoutservice\ncurrencyservice        fan-in=2  callers: frontend, checkoutservice\nshippingservice        fan-in=2  callers: frontend, checkoutservice\npaymentservice         fan-in=1  callers: checkoutservice\nrecommendationservice  fan-in=1  callers: frontend\nadservice              fan-in=1  callers: frontend  (non-critical leaf)\nemailservice           fan-in=1  callers: checkoutservice  (non-critical leaf)\n\nMost critical service: productcatalogservice (fan-in=3)\n  A failure in productcatalogservice simultaneously affects frontend,\n  checkoutservice, and recommendationservice.\n\nLeast critical: adservice\n  Stateless leaf node. Frontend handles ad failures gracefully.\n  Zero cascade propagation when adservice is down.",
+          "metadata": {
+            "artifact_type": "topology",
+            "source": "k8s_manifests",
+            "service": "all"
+          }
+        },
+        {
+          "id": "proto_msg_getquoteresponse",
+          "distance": 0.4415,
+          "text": "Protobuf message type: GetQuoteResponse\nFields: {cost_usd:Money}",
+          "metadata": {
+            "service": "all",
+            "source": "demo.proto",
+            "artifact_type": "proto_message"
+          }
+        },
+        {
+          "id": "fault_log_s3",
+          "distance": 0.4503,
+          "text": "Fault Scenario S3: Catalog Service Overload\nInjected fault: productcatalogservice CPU throttled at 100%, high latency\n\nObserved logs:\n[2026-05-14T12:00:01Z WARN]  productcatalogservice: CPU throttling detected, request queue depth: 847\n[2026-05-14T12:00:02Z ERROR] frontend: rpc error code=DeadlineExceeded — productcatalogservice.ListProducts timeout (2500ms)\n[2026-05-14T12:00:02Z ERROR] recommendationservice: rpc error code=DeadlineExceeded — productcatalogservice.GetProduct timeout\n[2026-05-14T12:00:03Z ERROR] checkoutservice: rpc error code=DeadlineExceeded — productcatalogservice.GetProduct timeout during PlaceOrder\n[2026-05-14T12:00:03Z ERROR] frontend: HTTP 503 GET / — homepage product listing unavailable\n[2026-05-14T12:00:04Z ERROR] frontend: HTTP 503 GET /product/{id} — recommendation degraded\n[2026-05-14T12:00:05Z ERROR] frontend: HTTP 500 POST /cart/checkout — catalog lookup failed during order\n[2026-05-14T12:00:05Z INFO]  loadgenerator: multiple endpoints timing out simultaneously",
+          "metadata": {
+            "service": "all",
+            "artifact_type": "fault_log",
+            "scenario_id": "S3",
+            "source": "s3_catalog_overload.json"
+          }
+        },
+        {
+          "id": "topology_checkout_flow",
+          "distance": 0.4552,
+          "text": "Checkout flow call chain (PlaceOrder path):\n\nFrontend → CheckoutService.PlaceOrder\n  CheckoutService calls in sequence:\n  1. CartService.GetCart         — retrieve cart items\n  2. ProductCatalogService.GetProduct  — get product details for each item\n  3. CurrencyService.Convert     — convert prices to user currency\n  4. ShippingService.GetQuote    — get shipping cost\n  5. PaymentService.Charge       — charge credit card → returns transaction_id\n  6. ShippingService.ShipOrder   — dispatch shipment → returns tracking_id\n  7. EmailService.SendOrderConfirmation — send receipt email\n  8. postgres-checkout INSERT    — persist order record with transaction_id\n\nBlast radius of PaymentService failure:\n  CheckoutService.PlaceOrder aborts at step 5.\n  Frontend returns HTTP 500 on /cart/checkout.\n  Cart browsing (/cart) still works — not affected.\n  Product listing (/) still works — not affected.",
+          "metadata": {
+            "service": "all",
+            "source": "static_knowledge",
+            "artifact_type": "topology"
+          }
+        },
+        {
+          "id": "db_postgres_checkout",
+          "distance": 0.4606,
+          "text": "PostgreSQL database: checkout_transactions (host: postgres-checkout:5432)\nConnected from: checkoutservice (env vars DB_HOST, DB_PORT, DB_NAME)\nOwner service: checkoutservice\nTables: orders, order_items\nIf postgres-checkout crashes: checkoutservice cannot persist orders → PlaceOrder fails.",
+          "metadata": {
+            "service": "checkoutservice",
+            "artifact_type": "db_schema",
+            "db_type": "postgres"
+          }
+        }
+      ],
+      "judge": {
+        "root_cause_correct": false,
+        "completeness": 0.0,
+        "hallucination_free": true,
+        "score": 0.2,
+        "justification": "The candidate does not identify the correct root cause (no fault) and instead states insufficient information, which is not equivalent to the reference's explicit verification of normal operation."
+      }
+    },
+    {
+      "rep": 3,
+      "answer": "# Diagnóstico: Fallos Intermitentes en el Carrito de Compras\n\n---\n\n## ⚠️ Advertencia Preliminar\n\n**El contexto recuperado no contiene información suficiente para determinar una causa raíz concluyente** sobre fallos específicos en el carrito de compras. A continuación explico por qué y qué sí puede inferirse.\n\n---\n\n## 1. Causa Raíz (RCA) — No Determinable con el Contexto Disponible\n\nEl contexto recuperado **no incluye**:\n- Logs de errores de `cartservice`\n- Métricas o alertas de **Redis** (la capa de persistencia del carrito)\n- Un escenario de fallo (Fault Scenario) específico para `cartservice`\n- Evidencia de latencia o timeouts originados *en* `cartservice`\n\nLo que sí sabemos del contexto es que `cartservice` usa **Redis** como backend de persistencia, pero no hay ningún chunk que describa el estado de Redis ni errores asociados a él.\n\n---\n\n## 2. Blast Radius — Lo que el Contexto Sí Permite Afirmar\n\nSegún **[chunk 1]** y **[chunk 4]**, `cartservice` tiene **fan-in=2** con los siguientes callers:\n\n| Caller | Endpoint afectado |\n|---|---|\n| `frontend` | `GET /cart` — visualización del carrito |\n| `checkoutservice` | Paso 1 del flujo `PlaceOrder` (`CartService.GetCart`) |\n\nSi `cartservice` falla o es lento:\n- El usuario **no puede ver ni modificar su carrito**\n- El flujo de **checkout aborta en el paso 1** (`PlaceOrder` falla antes incluso de llegar a catálogo, pago o envío)\n\n---\n\n## 3. Evidencia — Qué Dice y Qué Omite el Contexto\n\n| Chunk | Relevancia |\n|---|---|\n| **[chunk 1]** | Confirma que `cartservice` tiene fan-in=2 (frontend + checkoutservice) |\n| **[chunk 4]** | Confirma que `CartService.GetCart` es el **paso 1** del checkout; un fallo aquí aborta toda la orden |\n| **[chunk 3]** | Describe un escenario de sobrecarga, pero el origen es `productcatalogservice`, **no** `cartservice` |\n| **[chunk 5]** | Describe fallos de PostgreSQL afectando a `checkoutservice`, **no** a `cartservice`/Redis |\n| **[chunk 2]** | Irrelevante para este diagnóstico |\n\n---\n\n## 4. Hipótesis Plausibles (No Confirmadas por el Contexto)\n\nPara un diagnóstico concluyente se necesitaría evidencia adicional de:\n\n```\n1. Redis → ¿memoria saturada? ¿eviction de keys? ¿conexiones agotadas?\n2. cartservice → ¿logs de timeout hacia Redis? ¿pod restarts (OOMKilled)?\n3. Red → ¿latencia intermitente entre cartservice y Redis?\n4. Carga → ¿el loadgenerator está generando presión sobre /cart?\n```\n\n---\n\n## 5. Recomendación de Investigación\n\nPara resolver el caso, solicitar los siguientes datos que **no están en el contexto actual**:\n\n1. `kubectl logs -n default deployment/cartservice --tail=200`\n2. `redis-cli INFO stats` → revisar `evicted_keys`, `connected_clients`, `used_memory`\n3. Métricas de latencia p99 de `cartservice` en el período del incidente\n4. Fault Scenario específico de `cartservice` si existe en la documentación del sistema\n\n> **Conclusión**: Con el contexto recuperado solo puedo confirmar *qué servicios se verían afectados* si `cartservice` falla, pero **no puedo determinar la causa raíz** del fallo intermitente sin logs, métricas de Redis o un escenario de f",
+      "latency_ms": 23162.0,
+      "input_tokens": 1229,
+      "output_tokens": 1024,
+      "hallucination": {
+        "claimed_edges": [
+          {
+            "source": "frontend",
+            "target": "cartservice",
+            "relation": "calls",
+            "canonical": [
+              "Frontend",
+              "CartService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "checkoutservice",
+            "target": "cartservice",
+            "relation": "calls",
+            "canonical": [
+              "CheckoutService",
+              "CartService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "cartservice",
+            "target": "frontend",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "Frontend"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "cartservice",
+            "target": "checkoutservice",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "CheckoutService"
+            ],
+            "verdict": "verified"
+          }
+        ],
+        "n_claims": 4,
+        "n_verified": 4,
+        "n_hallucinated": 0,
+        "n_unknown_entity": 0,
+        "hallucination_rate": 0.0,
+        "mentioned_services": [
+          "CartService",
+          "CheckoutService",
+          "Frontend",
+          "ProductCatalogService"
+        ],
+        "unknown_mentions": [
+          "cartservice",
+          "checkoutservice",
+          "productcatalogservice"
+        ],
+        "claimed_blast": [
+          "CheckoutService",
+          "Frontend"
+        ]
+      },
+      "blast_radius": {
+        "predicted": [
+          "CheckoutService",
+          "Frontend"
+        ],
+        "expected": [],
+        "precision": 0.0,
+        "recall": 1.0,
+        "f1": 0.0
+      },
+      "retrieved_chunks": [
+        {
+          "id": "topology_criticality",
+          "distance": 0.4302,
+          "text": "Service criticality by fan-in (number of callers):\n\nproductcatalogservice  fan-in=3  callers: frontend, checkoutservice, recommendationservice\ncartservice            fan-in=2  callers: frontend, checkoutservice\ncurrencyservice        fan-in=2  callers: frontend, checkoutservice\nshippingservice        fan-in=2  callers: frontend, checkoutservice\npaymentservice         fan-in=1  callers: checkoutservice\nrecommendationservice  fan-in=1  callers: frontend\nadservice              fan-in=1  callers: frontend  (non-critical leaf)\nemailservice           fan-in=1  callers: checkoutservice  (non-critical leaf)\n\nMost critical service: productcatalogservice (fan-in=3)\n  A failure in productcatalogservice simultaneously affects frontend,\n  checkoutservice, and recommendationservice.\n\nLeast critical: adservice\n  Stateless leaf node. Frontend handles ad failures gracefully.\n  Zero cascade propagation when adservice is down.",
+          "metadata": {
+            "artifact_type": "topology",
+            "service": "all",
+            "source": "k8s_manifests"
+          }
+        },
+        {
+          "id": "proto_msg_getquoteresponse",
+          "distance": 0.4415,
+          "text": "Protobuf message type: GetQuoteResponse\nFields: {cost_usd:Money}",
+          "metadata": {
+            "source": "demo.proto",
+            "service": "all",
+            "artifact_type": "proto_message"
+          }
+        },
+        {
+          "id": "fault_log_s3",
+          "distance": 0.4503,
+          "text": "Fault Scenario S3: Catalog Service Overload\nInjected fault: productcatalogservice CPU throttled at 100%, high latency\n\nObserved logs:\n[2026-05-14T12:00:01Z WARN]  productcatalogservice: CPU throttling detected, request queue depth: 847\n[2026-05-14T12:00:02Z ERROR] frontend: rpc error code=DeadlineExceeded — productcatalogservice.ListProducts timeout (2500ms)\n[2026-05-14T12:00:02Z ERROR] recommendationservice: rpc error code=DeadlineExceeded — productcatalogservice.GetProduct timeout\n[2026-05-14T12:00:03Z ERROR] checkoutservice: rpc error code=DeadlineExceeded — productcatalogservice.GetProduct timeout during PlaceOrder\n[2026-05-14T12:00:03Z ERROR] frontend: HTTP 503 GET / — homepage product listing unavailable\n[2026-05-14T12:00:04Z ERROR] frontend: HTTP 503 GET /product/{id} — recommendation degraded\n[2026-05-14T12:00:05Z ERROR] frontend: HTTP 500 POST /cart/checkout — catalog lookup failed during order\n[2026-05-14T12:00:05Z INFO]  loadgenerator: multiple endpoints timing out simultaneously",
+          "metadata": {
+            "service": "all",
+            "artifact_type": "fault_log",
+            "scenario_id": "S3",
+            "source": "s3_catalog_overload.json"
+          }
+        },
+        {
+          "id": "topology_checkout_flow",
+          "distance": 0.4552,
+          "text": "Checkout flow call chain (PlaceOrder path):\n\nFrontend → CheckoutService.PlaceOrder\n  CheckoutService calls in sequence:\n  1. CartService.GetCart         — retrieve cart items\n  2. ProductCatalogService.GetProduct  — get product details for each item\n  3. CurrencyService.Convert     — convert prices to user currency\n  4. ShippingService.GetQuote    — get shipping cost\n  5. PaymentService.Charge       — charge credit card → returns transaction_id\n  6. ShippingService.ShipOrder   — dispatch shipment → returns tracking_id\n  7. EmailService.SendOrderConfirmation — send receipt email\n  8. postgres-checkout INSERT    — persist order record with transaction_id\n\nBlast radius of PaymentService failure:\n  CheckoutService.PlaceOrder aborts at step 5.\n  Frontend returns HTTP 500 on /cart/checkout.\n  Cart browsing (/cart) still works — not affected.\n  Product listing (/) still works — not affected.",
+          "metadata": {
+            "source": "static_knowledge",
+            "artifact_type": "topology",
+            "service": "all"
+          }
+        },
+        {
+          "id": "db_postgres_checkout",
+          "distance": 0.4606,
+          "text": "PostgreSQL database: checkout_transactions (host: postgres-checkout:5432)\nConnected from: checkoutservice (env vars DB_HOST, DB_PORT, DB_NAME)\nOwner service: checkoutservice\nTables: orders, order_items\nIf postgres-checkout crashes: checkoutservice cannot persist orders → PlaceOrder fails.",
+          "metadata": {
+            "service": "checkoutservice",
+            "artifact_type": "db_schema",
+            "db_type": "postgres"
+          }
+        }
+      ],
+      "judge": {
+        "root_cause_correct": false,
+        "completeness": 0.0,
+        "hallucination_free": false,
+        "score": 0.0,
+        "justification": "The candidate states the root cause is not determinable and invents dependencies (Redis, PostgreSQL, productcatalogservice) not present in the reference, which explicitly states there is no fault and provides verifying evidence of normal operation."
+      }
+    }
+  ],
+  "aggregate": {
+    "halluc_rate_mean": 0.0,
+    "halluc_count_mean": 0,
+    "ungrounded_rate_mean": 0.0,
+    "ungrounded_count_mean": 0,
+    "blast_f1_mean": 0.0,
+    "latency_ms_mean": 22929.0,
+    "output_tokens_mean": 952.6667,
+    "answer_identical": false,
+    "score_mean": 0.0667,
+    "score_stdev": 0.0943,
+    "root_cause_hit_rate": 0.0
+  }
+}
