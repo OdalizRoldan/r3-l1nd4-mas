@@ -8,3 +8,10 @@ font = "sans serif"
 
 [server]
 headless = true
+address = "127.0.0.1"
+# CORS y XSRF desactivados para permitir el acceso detras de un tunel
+# (cloudflared / ngrok) cuando se expone el demo al tutor. Ver
+# docs/demo_deploy_tunnel.md. Es una relajacion aceptable para un demo
+# temporal de investigacion; el tunel es el unico acceso externo.
+enableCORS = false
+enableXsrfProtection = false
