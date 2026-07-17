@@ -29,8 +29,8 @@ import pandas as pd
 import streamlit as st
 
 from demo_common import (
-    REPO_ROOT, agg_context_lines, comparison_bar_df, extra_metrics, load_comparison,
-    load_trace, run_reps,
+    REPO_ROOT, agg_context_lines, check_ollama_ready, comparison_bar_df, extra_metrics,
+    load_comparison, load_trace, run_reps,
 )
 from demo_scenarios import DemoScenario, ORDER, SCENARIOS
 
@@ -197,6 +197,10 @@ def execute(sc: DemoScenario | None, question: str, mode: str) -> None:
                       f"record_demo_traces.py --only {sc.key}` para regenerarla.")
             return
     else:
+        ollama_ok, ollama_msg = check_ollama_ready()
+        if not ollama_ok:
+            st.error(f"No se puede correr en vivo -- {ollama_msg}")
+            return
         pair = run_live_both(question, scenario_id, reference, expected, collection)
 
     st.session_state.history.append({

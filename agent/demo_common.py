@@ -14,12 +14,46 @@ import json
 from pathlib import Path
 
 import pandas as pd
+import requests
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TRACES_DIR = REPO_ROOT / "experiments" / "demo_traces"
 COMPARISON_V2_PATH = REPO_ROOT / "experiments" / "comparison_v2.json"
 
 DEFAULT_JUDGE_PROVIDER = "deepseek"
+OLLAMA_BASE_URL = "http://localhost:11434"
+
+
+def check_ollama_ready(base_url: str = OLLAMA_BASE_URL, model: str | None = None) -> tuple[bool, str]:
+    """Verifica que Ollama este arriba y tenga el modelo de embeddings
+    descargado -- el RAG baseline lo llama para embeber cada query
+    (`rag_corpus/embeddings.py:OllamaEmbeddingFunction`, separado del LLM de
+    generacion). Sin esto, Ollama caido revienta con un ConnectionError crudo
+    varias capas abajo (visto en sesion real, 15-jul-2026) en vez de un error
+    accionable en la UI -- llamar ANTES de correr en vivo, no dejar que
+    truene dentro del hilo de `run_reps`."""
+    if model is None:
+        from rag_agent.config import DEFAULT_EMBED_MODEL
+        model = DEFAULT_EMBED_MODEL
+
+    try:
+        resp = requests.get(f"{base_url}/api/tags", timeout=2)
+        resp.raise_for_status()
+    except requests.exceptions.RequestException:
+        return False, (
+            f"Ollama no responde en {base_url}. El RAG baseline necesita Ollama "
+            "corriendo para embeber las consultas (modelo de embeddings, "
+            "independiente del LLM de generación). Arráncalo con `ollama serve` "
+            "o abre la app de Ollama, y vuelve a intentar."
+        )
+
+    names = [m.get("name", "") for m in resp.json().get("models", [])]
+    if not any(n.split(":")[0] == model for n in names):
+        return False, (
+            f"Ollama está corriendo pero el modelo de embeddings '{model}' no "
+            f"está descargado. Corre `ollama pull {model}` y vuelve a intentar."
+        )
+    return True, ""
 
 # --------------------------------------------------------------------------- #
 # Singletons perezosos (funcionan tanto desde Streamlit como desde un script
