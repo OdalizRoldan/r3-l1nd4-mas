@@ -179,6 +179,10 @@ Path `infrastructure/k8s-cluster/` → `OdalizRoldan/microservices-demo-thesis` 
 ## Documentation & bitácora
 
 - `docs/tfg/` — thesis chapters (`diseno_mas_moe.md`, `resultados.md`).
+- `docs/tfg/latex/` — LaTeX mirror of the UPB thesis document (formal
+  writing, kept in sync with `docs/tfg/PROYECTO DE GRADO_Plantilla-
+  Avance.docx.pdf`); see its `README.md` for the chapter map and the
+  `borrador` convention for Claude-proposed prose pending review.
 - `docs/kg/phase{1,2,3}_*_explained.md` — technical docs per extractor (Spanish).
 - `docs/rag-evaluation/` — baseline iteration analyses.
 - `docs/bitacora/` — daily logs, one per session, named `N_weekday_DD-MM-YY.md`.
