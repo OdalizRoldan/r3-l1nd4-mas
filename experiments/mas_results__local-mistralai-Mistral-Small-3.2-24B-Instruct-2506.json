@@ -1,0 +1,267 @@
+{
+  "meta": {
+    "timestamp": "2026-07-02 11:22:45",
+    "system": "mas-kg",
+    "config": "full",
+    "single_agent": false,
+    "counterfactual": true,
+    "memory": true,
+    "model": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+    "provider": "local",
+    "reps": 1,
+    "subset": "all",
+    "n_completed": 2,
+    "n_total": 2,
+    "failed_ids": [],
+    "judge": true,
+    "judge_model": "deepseek-chat",
+    "judge_provider": "deepseek",
+    "bolt": "bolt://localhost:7687"
+  },
+  "summary": {
+    "n_questions": 2,
+    "halluc_rate_mean": 0.0,
+    "halluc_rate_micro": 0.0,
+    "blast_f1_mean": 1.0,
+    "blast_f1_sd": 0.0,
+    "blast_f1_mean_all": 0.5,
+    "blast_f1_n": 1,
+    "latency_ms_mean": 8164.55,
+    "latency_ms_sd": 2551.15,
+    "output_tokens_mean": 167.5,
+    "output_tokens_sd": 86.5,
+    "questions_with_hallucination": 0,
+    "score_mean": 0.5,
+    "score_sd": 0.5,
+    "score_stdev_mean": 0.0,
+    "root_cause_hit_rate": 0.5
+  },
+  "results": [
+    {
+      "id": "Q1",
+      "kind": "benchmark",
+      "category": "blast_radius",
+      "question": "Si CartService falla, ¿qué servicios pierden funcionalidad?",
+      "reference": "CheckoutService | Frontend",
+      "expected_services": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "blast_applicable": true,
+      "reps": [
+        {
+          "rep": 1,
+          "answer": "Si CartService falla, los siguientes servicios pierden funcionalidad:\n\n- CheckoutService\n- Frontend",
+          "latency_ms": 5613.4,
+          "input_tokens": 2192,
+          "output_tokens": 81,
+          "n_tool_calls": 1,
+          "counterfactual": null,
+          "specialists": [
+            "topology"
+          ],
+          "hallucination": {
+            "claimed_edges": [
+              {
+                "source": "CartService",
+                "target": "CheckoutService",
+                "relation": "affects",
+                "canonical": [
+                  "CartService",
+                  "CheckoutService"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "CartService",
+                "target": "Frontend",
+                "relation": "affects",
+                "canonical": [
+                  "CartService",
+                  "Frontend"
+                ],
+                "verdict": "verified"
+              }
+            ],
+            "n_claims": 2,
+            "n_verified": 2,
+            "n_hallucinated": 0,
+            "n_unknown_entity": 0,
+            "hallucination_rate": 0.0,
+            "mentioned_services": [
+              "CartService",
+              "CheckoutService",
+              "Frontend"
+            ],
+            "unknown_mentions": [],
+            "claimed_blast": [
+              "CheckoutService",
+              "Frontend"
+            ]
+          },
+          "blast_radius": {
+            "predicted": [
+              "CheckoutService",
+              "Frontend"
+            ],
+            "expected": [
+              "CheckoutService",
+              "Frontend"
+            ],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "judge": {
+            "root_cause_correct": true,
+            "completeness": 1.0,
+            "hallucination_free": true,
+            "score": 1.0,
+            "justification": "The candidate correctly identifies both CheckoutService and Frontend as affected services, matching the reference exactly with no extra dependencies."
+          }
+        }
+      ],
+      "aggregate": {
+        "halluc_rate_mean": 0.0,
+        "halluc_count_mean": 0,
+        "blast_f1_mean": 1.0,
+        "latency_ms_mean": 5613.4,
+        "output_tokens_mean": 81,
+        "answer_identical": true,
+        "score_mean": 1.0,
+        "score_stdev": 0.0,
+        "root_cause_hit_rate": 1.0
+      }
+    },
+    {
+      "id": "Q2",
+      "kind": "benchmark",
+      "category": "call_chain",
+      "question": "¿Cuáles son todas las cadenas de llamada que originan en Frontend y terminan en un servicio hoja?",
+      "reference": "Frontend → AdService | Frontend → CheckoutService → PaymentService | Frontend → CheckoutService → EmailService | Frontend → CheckoutService → ShippingService | Frontend → CheckoutService → CurrencyService",
+      "expected_services": [
+        "AdService",
+        "CheckoutService",
+        "CurrencyService",
+        "EmailService",
+        "Frontend",
+        "PaymentService",
+        "ShippingService"
+      ],
+      "blast_applicable": false,
+      "reps": [
+        {
+          "rep": 1,
+          "answer": "Las cadenas de llamadas que comienzan en Frontend y terminan en un servicio hoja son:\n\n1. Frontend -> PaymentProcessing\n2. Frontend -> InventoryManagement\n3. Frontend -> UserManagement\n4. Frontend -> RecommendationEngine\n5. Frontend -> NotificationService",
+          "latency_ms": 10715.7,
+          "input_tokens": 2434,
+          "output_tokens": 254,
+          "n_tool_calls": 5,
+          "counterfactual": null,
+          "specialists": [
+            "topology"
+          ],
+          "hallucination": {
+            "claimed_edges": [
+              {
+                "source": "Frontend",
+                "target": "PaymentProcessing",
+                "relation": "calls",
+                "canonical": [
+                  "Frontend",
+                  null
+                ],
+                "verdict": "unknown_entity"
+              },
+              {
+                "source": "Frontend",
+                "target": "InventoryManagement",
+                "relation": "calls",
+                "canonical": [
+                  "Frontend",
+                  null
+                ],
+                "verdict": "unknown_entity"
+              },
+              {
+                "source": "Frontend",
+                "target": "UserManagement",
+                "relation": "calls",
+                "canonical": [
+                  "Frontend",
+                  null
+                ],
+                "verdict": "unknown_entity"
+              },
+              {
+                "source": "Frontend",
+                "target": "RecommendationEngine",
+                "relation": "calls",
+                "canonical": [
+                  "Frontend",
+                  null
+                ],
+                "verdict": "unknown_entity"
+              },
+              {
+                "source": "Frontend",
+                "target": "NotificationService",
+                "relation": "calls",
+                "canonical": [
+                  "Frontend",
+                  null
+                ],
+                "verdict": "unknown_entity"
+              }
+            ],
+            "n_claims": 5,
+            "n_verified": 0,
+            "n_hallucinated": 0,
+            "n_unknown_entity": 5,
+            "hallucination_rate": 0.0,
+            "mentioned_services": [
+              "Frontend"
+            ],
+            "unknown_mentions": [
+              "NotificationService"
+            ],
+            "claimed_blast": []
+          },
+          "blast_radius": {
+            "predicted": [],
+            "expected": [
+              "AdService",
+              "CheckoutService",
+              "CurrencyService",
+              "EmailService",
+              "Frontend",
+              "PaymentService",
+              "ShippingService"
+            ],
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "judge": {
+            "root_cause_correct": false,
+            "completeness": 0.0,
+            "hallucination_free": false,
+            "score": 0.0,
+            "justification": "The candidate answer lists entirely different leaf services (PaymentProcessing, InventoryManagement, etc.) that are not present in the reference, and fails to mention any of the correct chains (AdService, CheckoutService→PaymentService, etc.)."
+          }
+        }
+      ],
+      "aggregate": {
+        "halluc_rate_mean": 0.0,
+        "halluc_count_mean": 0,
+        "blast_f1_mean": 0.0,
+        "latency_ms_mean": 10715.7,
+        "output_tokens_mean": 254,
+        "answer_identical": true,
+        "score_mean": 0.0,
+        "score_stdev": 0.0,
+        "root_cause_hit_rate": 0.0
+      }
+    }
+  ]
+}
