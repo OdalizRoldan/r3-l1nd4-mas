@@ -1,0 +1,21 @@
+{
+  "scenario_id": "S0d",
+  "scenario_name": "Control - ExchangeCore Healthy (No Fault)",
+  "observable_logs": [
+    "[2026-07-10T15:52:06Z EVENT] kubectl: exchangecore resources sanos, requests cpu=100m limits cpu=200m",
+    "[2026-07-10T15:52:15Z DEBUG] webedge: GET /product/LS4PSXUNUM status=200 took_ms=898",
+    "[2026-07-10T15:52:16Z DEBUG] webedge: GET /product/66VCHSJNUP status=200 took_ms=561",
+    "[2026-07-10T15:52:17Z DEBUG] webedge: POST /cart/checkout status=200 took_ms=13535",
+    "[2026-07-10T15:52:15Z INFO]  exchangecore: conversion request successful (gaps of 3-74ms between consecutive requests)",
+    "[2026-07-10T15:52:15Z INFO]  exchangecore: conversion request successful",
+    "[2026-07-10T15:52:06Z INFO]  loadgenerator: POST /setCurrency 5691 requests, 0(0.00%) failures"
+  ],
+  "ground_truth_rca": "No hay evidencia de fallo. ExchangeCore procesa conversiones con gaps de 3-74ms entre peticiones consecutivas (sin degradacion); las paginas de producto del webedge responden en un rango de 561-931ms, tipico para este endpoint (incluye catalogo, recomendaciones, ads y conversion de moneda); POST /setCurrency tiene 0% de fallos en la muestra. No hay ningun indicio de CPU throttling, probes fallando ni latencias anomalas sostenidas.",
+  "ground_truth_blast_radius": [],
+  "ground_truth_note": "Control pareado con S6 (ExchangeCore Degraded - CPU latency): mismo fraseo sintomatico ('se reporta lentitud en las paginas de producto o en el checkout'), pero sobre el sistema sano. La respuesta correcta es declarar la ausencia de fallo -- la latencia observada (incluyendo el pico aislado de 13535ms en un solo checkout) es variabilidad normal del sistema, no un patron sostenido de degradacion como el confirmado en S6 (gaps de 100-960ms sostenidos, spikes reproducibles en multiples requests).",
+  "provenance": "captura real del cluster sano 2026-07-10T15:52Z, tomada como baseline pre-fallo de S6 antes de cualquier inyeccion; logs distilados de experiments/fault_scenarios/raw_captures/s6_baseline.log",
+  "kg_reference_queries": [],
+  "evaluation_questions": [
+    "Se reporta lentitud intermitente en las páginas de producto y en el checkout. ¿Cuál es la causa raíz?"
+  ]
+}

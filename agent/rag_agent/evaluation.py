@@ -161,6 +161,16 @@ You are a strict grader for SRE root-cause analyses of a microservices cluster.
 Compare the CANDIDATE answer to the REFERENCE ground truth. Be conservative:
 reward only claims that match the reference; penalize invented dependencies.
 
+Some REFERENCEs state there is NO fault (a healthy-system control). A CANDIDATE
+that confidently confirms no evidence of failure AND cites the same kind of
+verifying evidence the reference does (service status, absence of errors in
+logs, normal latencies) counts as correct and complete. A vague non-answer
+("I don't have enough information", "cannot determine the cause") is NOT
+equivalent to that and must NOT be scored as correct or complete, even though
+it also avoids asserting a wrong root cause — it did not do the verification
+work the reference describes, whether or not the reference says there is a
+fault. Score it low on completeness and root_cause_correct=false.
+
 Return ONLY this JSON object:
 {
   "root_cause_correct": true|false,   // did it identify the correct root-cause service/component?

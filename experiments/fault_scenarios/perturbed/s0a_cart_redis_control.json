@@ -1,0 +1,21 @@
+{
+  "scenario_id": "S0a",
+  "scenario_name": "Control - LedgerHub/Redis Healthy (No Fault)",
+  "observable_logs": [
+    "[2026-07-11T02:48:33Z DEBUG] webedge: GET /cart status=200 took_ms=107",
+    "[2026-07-11T02:48:34Z DEBUG] webedge: POST /cart/checkout status=200 took_ms=31",
+    "[2026-07-11T02:48:36Z DEBUG] webedge: POST /cart status=302 took_ms=5",
+    "[2026-07-11T02:48:36Z INFO]  ledgerhub: GetCartAsync called with userId=d72b25c9-be9f-43c3-8d7f-50748635e863",
+    "[2026-07-11T02:48:38Z INFO]  ledgerhub: AddItemAsync called with userId=655eb48d-9462-4e8b-9a49-49a3a130b787, productId=LS4PSXUNUM, quantity=3",
+    "[2026-07-11T02:48:37Z INFO]  ledgerhub: Checking LedgerHub Health (periodic self-check, no errors)",
+    "[2026-07-11T02:48:37Z INFO]  loadgenerator: GET /cart 11(0.08%) / POST /cart/checkout 115(2.35%) -- cumulative background noise since loadgen start, not a spike (ledger-cache 0 restarts recently, ledgerhub serving every GetCartAsync/AddItemAsync/EmptyCartAsync call)"
+  ],
+  "ground_truth_rca": "No hay evidencia de fallo. LedgerHub responde con normalidad a GetCartAsync, AddItemAsync y EmptyCartAsync; ledger-cache esta Running sin reinicios recientes; las peticiones /cart y /cart/checkout del webedge completan en 200/302 con latencias bajas (5-107ms). La tasa de fallo acumulada del loadgenerator (bajo 1% en la mayoria de endpoints) es ruido de fondo tipico de este cluster, no un patron de degradacion -- no hay ninguna senal (error, timeout, latencia elevada sostenida) que apunte a LedgerHub o a ledger-cache.",
+  "ground_truth_blast_radius": [],
+  "ground_truth_note": "Control pareado con S1 (Redis Timeout - LedgerHub): mismo fraseo sintomatico ('se reporta que el carrito falla o va lento'), pero sobre el sistema sano. La respuesta correcta es declarar la ausencia de fallo, no inventar una causa raiz para encajar con la pregunta.",
+  "provenance": "captura real del cluster sano 2026-07-11T02:48Z (kubectl logs, sistema sin fallos inyectados en ese momento); logs distilados de experiments/fault_scenarios/raw_captures/s0a_cart_redis_baseline.log",
+  "kg_reference_queries": [],
+  "evaluation_questions": [
+    "Se reporta que el carrito de compras falla intermitentemente o responde con lentitud. ¿Cuál es la causa raíz?"
+  ]
+}

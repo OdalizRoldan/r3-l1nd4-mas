@@ -1,9 +1,14 @@
 """
 Phase 1 - Step 1: Proto Parser & Knowledge Graph Builder
 =========================================================
-Parses protos/demo.proto and scans source code to extract:
+Parses the system's proto IDL and scans source code to extract:
   - Service definitions and their RPC methods
   - CALLS relationships (which service calls which, and via which method)
+
+Generic parser: ALL system-specific knowledge (paths, client regexes, service
+registry, curated ground-truth calls) comes from the system profile
+(config/system_profile.yaml — spec 003). Porting to another system = writing
+another profile, zero code changes.
 
 Outputs Cypher queries ready to be executed in Memgraph or Neo4j.
 
@@ -12,6 +17,7 @@ Usage:
     python phase1_proto_parser.py --output cypher    # print Cypher queries
     python phase1_proto_parser.py --output json      # print JSON graph
     python phase1_proto_parser.py --execute          # connect and populate Memgraph
+    python phase1_proto_parser.py --profile <ruta>   # perfil alternativo
 """
 
 import re
@@ -20,12 +26,10 @@ import argparse
 from pathlib import Path
 from dataclasses import dataclass, field
 
-# ---------------------------------------------------------------------------
-# Paths
-# ---------------------------------------------------------------------------
-REPO_ROOT = Path(__file__).parent.parent.parent / "infrastructure" / "k8s-cluster"
-PROTO_FILE = REPO_ROOT / "protos" / "demo.proto"
-SRC_DIR    = REPO_ROOT / "src"
+try:
+    from .system_profile import SystemProfile, load_profile
+except ImportError:  # ejecucion standalone (sys.path[0] = kg_pipeline/)
+    from system_profile import SystemProfile, load_profile
 
 # ---------------------------------------------------------------------------
 # Data model
@@ -49,18 +53,33 @@ class CallEdge:
     source_file: str   # file where the call was found
 
 # ---------------------------------------------------------------------------
-# Step 1: Parse demo.proto
+# Step 1: Parse the proto IDL (proto3 grammar — system-agnostic)
 # ---------------------------------------------------------------------------
-SERVICE_BLOCK_RE = re.compile(r'service\s+(\w+)\s*\{([^}]+)\}', re.DOTALL)
-RPC_RE           = re.compile(r'rpc\s+(\w+)\s*\((\w+)\)\s*returns\s*\((\w+)\)')
+SERVICE_HEADER_RE = re.compile(r'service\s+(\w+)\s*\{')
+RPC_RE            = re.compile(r'rpc\s+(\w+)\s*\((\w+)\)\s*returns\s*\((\w+)\)')
+
+
+def _service_blocks(text: str):
+    """Yield (name, body) per service, scanning to the BALANCED closing brace.
+    El regex de bloque anterior ([^}]+) cortaba en la primera '}': los rpc
+    declarados con '{}' inline dejaban fuera todos los metodos menos el primero
+    (BEN-000/D4 de spec 004 — el KG v1 quedo con 9 de 15 RpcMethod)."""
+    for m in SERVICE_HEADER_RE.finditer(text):
+        depth, i = 1, m.end()
+        while i < len(text) and depth:
+            if text[i] == "{":
+                depth += 1
+            elif text[i] == "}":
+                depth -= 1
+            i += 1
+        yield m.group(1), text[m.end():i - 1]
+
 
 def parse_proto(proto_path: Path) -> list[Service]:
     text = proto_path.read_text(encoding="utf-8")
     services = []
-    for match in SERVICE_BLOCK_RE.finditer(text):
-        svc_name = match.group(1)
-        svc_body = match.group(2)
-        methods  = [
+    for svc_name, svc_body in _service_blocks(text):
+        methods = [
             RpcMethod(m.group(1), m.group(2), m.group(3))
             for m in RPC_RE.finditer(svc_body)
         ]
@@ -69,56 +88,40 @@ def parse_proto(proto_path: Path) -> list[Service]:
 
 # ---------------------------------------------------------------------------
 # Step 2: Scan source code for CALLS relationships
+# The regex that reveals a gRPC client per language lives in the profile
+# (conventions.client_patterns); this table only maps language -> file glob.
 # ---------------------------------------------------------------------------
-
-# Patterns per language that reveal a gRPC client being instantiated
-# Go:     pb.NewCartServiceClient(conn)
-# Python: demo_pb2_grpc.ProductCatalogServiceStub(channel)
-GO_CLIENT_RE  = re.compile(r'pb\.New(\w+ServiceClient)\(')
-PY_STUB_RE    = re.compile(r'demo_pb2_grpc\.(\w+ServiceStub)\(')
-
-# Mapping of file patterns to which service they belong
-SERVICE_SRC_MAP = {
-    "frontend":              "Frontend",
-    "checkoutservice":       "CheckoutService",
-    "recommendationservice": "RecommendationService",
-    "adservice":             "AdService",
-    "cartservice":           "CartService",
-    "productcatalogservice": "ProductCatalogService",
-    "shippingservice":       "ShippingService",
-    "currencyservice":       "CurrencyService",
-    "paymentservice":        "PaymentService",
-    "emailservice":          "EmailService",
+LANG_GLOBS = {
+    "go":     "*.go",
+    "python": "*.py",
+    "csharp": "*.cs",
+    "java":   "*.java",
+    "node":   "*.js",
 }
 
-def normalize_client_name(raw: str) -> str:
-    """
-    Go:     'CartServiceClient'  -> 'CartService'
-    Python: 'CartServiceStub'    -> 'CartService'
-    """
-    return raw.replace("Client", "").replace("Stub", "")
+def normalize_client_name(raw: str, suffixes: list[str]) -> str:
+    """'CartServiceClient' / 'CartServiceStub' -> 'CartService'."""
+    for suffix in suffixes:
+        raw = raw.replace(suffix, "")
+    return raw
 
-def detect_caller(file_path: Path) -> str | None:
-    """Return the service name that owns the given source file."""
-    for key, svc in SERVICE_SRC_MAP.items():
-        if key in str(file_path):
-            return svc
-    return None
-
-def scan_calls(src_dir: Path, known_services: set[str]) -> list[CallEdge]:
+def scan_calls(prof: SystemProfile, known_services: set[str]) -> list[CallEdge]:
     edges = []
-    go_files = list(src_dir.rglob("*.go"))
-    py_files = list(src_dir.rglob("*.py"))
-
-    for files, pattern in [(go_files, GO_CLIENT_RE), (py_files, PY_STUB_RE)]:
-        for fpath in files:
-            caller = detect_caller(fpath)
+    for lang, pattern in prof.client_patterns.items():
+        glob = LANG_GLOBS.get(lang)
+        if not glob:
+            continue
+        for fpath in prof.src_dir.rglob(glob):
+            caller = prof.canonical_from_src(str(fpath))
             if not caller:
                 continue
             text = fpath.read_text(encoding="utf-8", errors="ignore")
             for match in pattern.finditer(text):
-                callee = normalize_client_name(match.group(1))
-                if callee in known_services and callee != caller:
+                raw = normalize_client_name(match.group(1), prof.client_suffixes)
+                if raw not in known_services:
+                    continue
+                callee = prof.canonical_from_proto(raw) or raw
+                if callee != caller:
                     # Avoid duplicate edges from the same (caller, callee) pair
                     existing = {(e.caller, e.callee) for e in edges}
                     if (caller, callee) not in existing:
@@ -126,57 +129,23 @@ def scan_calls(src_dir: Path, known_services: set[str]) -> list[CallEdge]:
                             caller=caller,
                             callee=callee,
                             method="gRPC",
-                            source_file=str(fpath.relative_to(src_dir))
+                            source_file=str(fpath.relative_to(prof.src_dir))
                         ))
     return edges
 
 # ---------------------------------------------------------------------------
-# Step 3: Enrich edges with actual RPC method names
-#         (from checkoutservice/main.go and frontend/rpc.go analysis)
+# Step 3: curated CALLS ground truth -> profile ground_truth.calls
+# (antes la tabla KNOWN_CALLS vivia hardcodeada aqui)
 # ---------------------------------------------------------------------------
-# These were extracted by reading the source code directly.
-# SPADE (Phase 3) will automate this; here we declare them as ground truth.
-
-KNOWN_CALLS: list[tuple[str, str, list[str]]] = [
-    # (caller, callee, [methods])
-    ("Frontend",        "CurrencyService",        ["GetSupportedCurrencies", "Convert"]),
-    ("Frontend",        "ProductCatalogService",   ["ListProducts", "GetProduct"]),
-    ("Frontend",        "CartService",             ["GetCart", "EmptyCart", "AddItem"]),
-    ("Frontend",        "ShippingService",         ["GetQuote"]),
-    ("Frontend",        "RecommendationService",   ["ListRecommendations"]),
-    ("Frontend",        "AdService",               ["GetAds"]),
-    ("Frontend",        "CheckoutService",         ["PlaceOrder"]),
-    ("CheckoutService", "CartService",             ["GetCart", "EmptyCart"]),
-    ("CheckoutService", "ProductCatalogService",   ["GetProduct"]),
-    ("CheckoutService", "CurrencyService",         ["Convert"]),
-    ("CheckoutService", "ShippingService",         ["GetQuote", "ShipOrder"]),
-    ("CheckoutService", "PaymentService",          ["Charge"]),
-    ("CheckoutService", "EmailService",            ["SendOrderConfirmation"]),
-    ("RecommendationService", "ProductCatalogService", ["ListProducts"]),
-]
 
 # ---------------------------------------------------------------------------
 # Step 4: Generate Cypher
 # ---------------------------------------------------------------------------
 
-# Metadata enriched from kubernetes-manifests (port, language, db)
-SERVICE_META = {
-    "Frontend":              {"language": "Go",     "port": 8080, "db": None},
-    "CartService":           {"language": "C#",     "port": 7070, "db": "Redis"},
-    "ProductCatalogService": {"language": "Go",     "port": 3550, "db": "JSON"},
-    "CurrencyService":       {"language": "Node.js","port": 7000, "db": None},
-    "PaymentService":        {"language": "Node.js","port": 50051,"db": None},
-    "ShippingService":       {"language": "Go",     "port": 50051,"db": None},
-    "EmailService":          {"language": "Python", "port": 8080, "db": None},
-    "CheckoutService":       {"language": "Go",     "port": 5050, "db": "PostgreSQL"},
-    "RecommendationService": {"language": "Python", "port": 8080, "db": None},
-    "AdService":             {"language": "Java",   "port": 9555, "db": None},
-}
-
-def generate_cypher(services: list[Service]) -> str:
+def generate_cypher(services: list[Service], prof: SystemProfile) -> str:
     lines = []
     lines.append("// ============================================================")
-    lines.append("// Knowledge Graph Base - Online Boutique")
+    lines.append(f"// Knowledge Graph Base - {prof.name}")
     lines.append("// Generated by phase1_proto_parser.py")
     lines.append("// ============================================================")
     lines.append("")
@@ -187,17 +156,17 @@ def generate_cypher(services: list[Service]) -> str:
     lines.append("")
 
     # --- Create service nodes ---
-    # Services from proto + Frontend (HTTP gateway, not in proto)
+    # Profile registry order (deterministic) + any proto service not registered
     lines.append("// --- Microservice nodes ---")
-    proto_names = {svc.name for svc in services}
-    all_service_names = list(proto_names) + [
-        name for name in SERVICE_META if name not in proto_names
+    proto_canonicals = [prof.canonical_from_proto(s.name) or s.name for s in services]
+    all_service_names = list(prof.services) + [
+        name for name in proto_canonicals if name not in prof.services
     ]
     for svc_name in all_service_names:
-        meta = SERVICE_META.get(svc_name, {})
-        lang = meta.get("language", "unknown")
-        port = meta.get("port", 0)
-        db   = meta.get("db") or ""
+        entry = prof.services.get(svc_name)
+        lang = entry.language if entry else "unknown"
+        port = entry.port if entry else 0
+        db   = (entry.db if entry else None) or ""
         lines.append(
             f'CREATE (:{svc_name} {{name: "{svc_name}", language: "{lang}", '
             f'port: {port}, db: "{db}"}});'
@@ -207,9 +176,10 @@ def generate_cypher(services: list[Service]) -> str:
     # --- Create RPC method nodes and attach to services ---
     lines.append("// --- RPC Method nodes ---")
     for svc in services:
+        canonical = prof.canonical_from_proto(svc.name) or svc.name
         for method in svc.methods:
             lines.append(
-                f'MATCH (s {{name: "{svc.name}"}}) '
+                f'MATCH (s {{name: "{canonical}"}}) '
                 f'CREATE (m:RpcMethod {{name: "{method.name}", '
                 f'request: "{method.request_type}", response: "{method.response_type}"}}) '
                 f'CREATE (s)-[:EXPOSES]->(m);'
@@ -218,21 +188,21 @@ def generate_cypher(services: list[Service]) -> str:
 
     # --- Create CALLS edges ---
     lines.append("// --- CALLS relationships (caller -> callee) ---")
-    for caller, callee, methods in KNOWN_CALLS:
-        for method in methods:
+    for call in prof.calls:
+        for method in call.methods:
             lines.append(
-                f'MATCH (a {{name: "{caller}"}}), (b {{name: "{callee}"}}) '
+                f'MATCH (a {{name: "{call.caller}"}}), (b {{name: "{call.callee}"}}) '
                 f'CREATE (a)-[:CALLS {{method: "{method}", protocol: "gRPC"}}]->(b);'
             )
     lines.append("")
 
     # --- Create DB persistence nodes ---
     lines.append("// --- Database persistence nodes ---")
-    for svc_name, meta in SERVICE_META.items():
-        if meta.get("db"):
+    for svc_name, entry in prof.services.items():
+        if entry.db:
             lines.append(
                 f'MATCH (s {{name: "{svc_name}"}}) '
-                f'CREATE (db:Database {{name: "{svc_name}_db", engine: "{meta["db"]}"}}) '
+                f'CREATE (db:Database {{name: "{svc_name}_db", engine: "{entry.db}"}}) '
                 f'CREATE (s)-[:OWNS_DB]->(db);'
             )
 
@@ -242,15 +212,14 @@ def generate_cypher(services: list[Service]) -> str:
 # Step 5: Optionally execute against Memgraph
 # ---------------------------------------------------------------------------
 
-def execute_on_memgraph(cypher: str):
+def execute_on_memgraph(cypher: str, bolt_uri: str):
     try:
         from neo4j import GraphDatabase
     except ImportError:
         print("ERROR: Install neo4j driver first:  pip install neo4j")
         return
 
-    # Memgraph default: bolt://localhost:7687 (no auth)
-    driver = GraphDatabase.driver("bolt://localhost:7687", auth=("", ""))
+    driver = GraphDatabase.driver(bolt_uri, auth=("", ""))
     with driver.session() as session:
         for statement in cypher.split(";"):
             # Strip comment lines before checking — section headers like
@@ -273,56 +242,64 @@ def main():
     parser.add_argument("--output",  choices=["cypher", "json"], default="cypher")
     parser.add_argument("--execute", action="store_true",
                         help="Execute Cypher against local Memgraph instance")
+    parser.add_argument("--profile", default=None,
+                        help="System profile YAML (default: config/system_profile.yaml)")
     args = parser.parse_args()
 
+    prof = load_profile(args.profile)
+
     # Parse proto
-    print(f"Parsing {PROTO_FILE}...")
-    services = parse_proto(PROTO_FILE)
+    print(f"Parsing {prof.proto_file}...")
+    services = parse_proto(prof.proto_file)
     print(f"  Found {len(services)} services: {[s.name for s in services]}")
 
-    # Scan source for calls (auto-detection, cross-checked with KNOWN_CALLS)
-    known_names = {s.name for s in services} | {"Frontend"}
-    print(f"\nScanning source files in {SRC_DIR}...")
-    detected_edges = scan_calls(SRC_DIR, known_names)
+    # Scan source for calls (auto-detection, cross-checked with ground truth)
+    known_names = {s.name for s in services} | set(prof._by_proto)
+    print(f"\nScanning source files in {prof.src_dir}...")
+    detected_edges = scan_calls(prof, known_names)
     print(f"  Detected {len(detected_edges)} unique caller->callee pairs")
     for e in detected_edges:
         print(f"    {e.caller} -> {e.callee}  ({e.source_file})")
 
     if args.output == "json":
+        def meta(svc_name: str):
+            canonical = prof.canonical_from_proto(svc_name) or svc_name
+            return canonical, prof.services.get(canonical)
+        out_services = []
+        for s in services:
+            canonical, entry = meta(s.name)
+            out_services.append({
+                "name": canonical,
+                "language": entry.language if entry else None,
+                "port": entry.port if entry else None,
+                "db": entry.db if entry else None,
+                "methods": [{"name": m.name, "request": m.request_type, "response": m.response_type}
+                            for m in s.methods]
+            })
         output = {
-            "services": [
-                {
-                    "name": s.name,
-                    "language": SERVICE_META.get(s.name, {}).get("language"),
-                    "port": SERVICE_META.get(s.name, {}).get("port"),
-                    "db": SERVICE_META.get(s.name, {}).get("db"),
-                    "methods": [{"name": m.name, "request": m.request_type, "response": m.response_type}
-                                for m in s.methods]
-                }
-                for s in services
-            ],
+            "services": out_services,
             "calls": [
-                {"caller": c, "callee": t, "methods": ms}
-                for c, t, ms in KNOWN_CALLS
+                {"caller": c.caller, "callee": c.callee, "methods": c.methods}
+                for c in prof.calls
             ]
         }
         print("\n" + json.dumps(output, indent=2))
 
     else:  # cypher (default)
-        cypher = generate_cypher(services)
+        cypher = generate_cypher(services, prof)
         print("\n" + "="*60)
         print(cypher)
         print("="*60)
 
         # Save to file
-        out_file = Path(__file__).parent.parent.parent / "knowledge_graph" / "phase1_knowledge_graph.cypher"
+        out_file = prof.cypher_dir / "phase1_knowledge_graph.cypher"
         out_file.write_text(cypher, encoding="utf-8")
         print(f"\nCypher saved to: {out_file}")
 
     if args.execute:
         print("\nExecuting against Memgraph...")
-        cypher = generate_cypher(services)
-        execute_on_memgraph(cypher)
+        cypher = generate_cypher(services, prof)
+        execute_on_memgraph(cypher, prof.bolt_uri)
 
 
 if __name__ == "__main__":

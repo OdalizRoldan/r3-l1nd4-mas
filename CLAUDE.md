@@ -1,163 +1,198 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code (claude.ai/code) when working in this repository.
 
-## Project Overview
+## Project overview
 
-Research thesis: **SRE AI Agent with Knowledge Graph for Kubernetes Microservices**. The goal is to build an AI agent that reasons about a heterogeneous microservices cluster (Online Boutique) using a structured Knowledge Graph in Memgraph rather than raw `kubectl` output.
+Research thesis: an **SRE AI agent that reasons over a Knowledge Graph** (Memgraph)
+instead of raw `kubectl` output, to do Root-Cause Analysis on a heterogeneous
+microservices cluster. The thesis compares a **vector-RAG baseline** (control)
+against the proposed **Multi-Agent System (MAS-KG)** under strict fairness.
 
-The cluster under study is a fork of Google's microservices-demo, mounted as a git submodule at `infrastructure/k8s-cluster/` pointing to the `research/thesis` branch. That branch adds a PostgreSQL deployment to `checkoutservice`, creating three distinct persistence technologies: Redis (CartService), PostgreSQL (CheckoutService), JSON file (ProductCatalogService).
-
----
+The cluster is a fork of Google's `microservices-demo`, mounted as a submodule at
+`infrastructure/k8s-cluster/` @ branch `research/thesis`. That branch adds a
+PostgreSQL deployment to `checkoutservice`, giving three persistence technologies:
+**Redis** (CartService), **PostgreSQL** (CheckoutService), **JSON file**
+(ProductCatalogService) — so cross-database traceability can be tested.
 
 ## Spec-Driven Development (SDD)
 
-This repo follows lightweight **Spec-Driven Development**: engineering work is specced
-before it is coded.
+Engineering is specced before it is coded.
 
-- **`specs/constitution.md`** — project-wide invariants (hypothesis, fairness rules, KG
-  gotchas, scope discipline). **Read it before implementing anything.**
+- **`specs/constitution.md`** — project-wide invariants (hypothesis, fairness rules,
+  KG gotchas, scope discipline). **Read it before implementing anything.**
 - **`specs/NNN-name/`** — one folder per feature: `spec.md` (WHAT/WHY + acceptance
   criteria), `plan.md` (HOW), `tasks.md` (ordered, verifiable tasks).
-- **`tasks.md` is the source of truth for tasks** — Jira mirrors it, not the reverse.
-  Mark `[x]` and reference the commit as tasks land.
-- **Active feature:** `specs/001-mas-etapa1/` — the MAS-KG (Objetivo 3).
-- Scope and deviations from the approved profile:
-  `docs/planning/{alcance_y_delimitacion,desviaciones_perfil}.md`.
+- **`tasks.md` is the source of truth** — mark `[x]` and reference the commit as
+  tasks land; Jira mirrors it, not the reverse.
+- **Features:** `001-mas-etapa1/` (the MAS-KG, frozen `mas-v1.0`) and
+  `002-evaluacion/` (the comparison, done). Scope/deviations from the approved
+  profile: `docs/planning/{alcance_y_delimitacion,desviaciones_perfil}.md`.
 
----
+## Environment & entry points
+
+Dependencies are managed by `uv` (`pyproject.toml` / `uv.lock`); prefix commands
+with `uv run`. Secrets in `.env` (`ANTHROPIC_API_KEY` for the system,
+`DEEPSEEK_API_KEY` for the judge). The CLIs live at the `agent/` root:
+
+| Script | Purpose |
+|---|---|
+| `kg_pipeline/phase{1,2,3}_*.py` | Build the KG (see below) |
+| `rag_corpus_builder.py` | Build the ChromaDB corpus (baseline) |
+| `rag_eval_runner.py` | RAG evaluation (`--from-json` regenerates the report offline) |
+| `mas_eval_runner.py` | MAS evaluation; resumable; ablation flags (see MAS section) |
+| `mas_vs_baseline.py` | Paired stats: Wilcoxon / bootstrap CI / Cliff's δ / McNemar |
+| `experiments/mas_vs_baseline_figures.py` | The 5 result figures, from frozen JSON |
+
+The stats and figure scripts are **pure post-processing** — they read frozen JSON
+only, never call the API/KG. Pre-RAG experiments are archived in `legacy/`.
 
 ## Memgraph (Docker)
 
-The Knowledge Graph lives in a local Memgraph instance. The canonical stack is defined in `infrastructure/memgraph/docker-compose.yml` — **use only this; do not run ad-hoc `docker run` containers** (multiple Memgraphs all bind `:7687` and collide).
+The KG lives in a local Memgraph. The canonical stack is
+`infrastructure/memgraph/docker-compose.yml` — **use only this; never run ad-hoc
+`docker run`** (multiple Memgraphs all bind `:7687` and collide).
 
-- **Engine:** `memgraph/memgraph-mage` (Memgraph 3.10.1 + MAGE graph algorithms). Chosen over the deprecated `memgraph/memgraph-platform` bundle: current, ~half the size, and ships betweenness/pagerank/community algorithms the MAS will use.
-- **Topology:** one DB container (`memgraph`) + one Lab UI container (`memgraph-lab`).
+- **Engine:** `memgraph/memgraph-mage` (Memgraph 3.10.1 + MAGE algorithms).
+- **Topology:** one DB container + one Lab UI container.
 
 ```bash
 cd infrastructure/memgraph
-docker compose up -d     # start DB (Bolt :7687) + Lab UI (http://localhost:3000)
-docker compose down      # stop; the graph snapshot persists in the named volume
+docker compose up -d     # DB (Bolt :7687, no auth) + Lab UI (http://localhost:3000)
+docker compose down      # stop; graph snapshot persists in the named volume
 docker compose down -v   # stop AND wipe the graph volume
 ```
 
-- **Bolt** `localhost:7687` (no auth) — phase scripts and agents connect here.
-- **Lab UI** `http://localhost:3000` — visual KG explorer (auto-connects to the DB).
-- Snapshots are enabled (`--storage-snapshot-on-exit`, `--data-recovery-on-startup`), so the graph survives `docker compose down`. To rebuild from scratch, re-run the three phase scripts with `--execute` in order (Phase 1 clears the graph first).
+Snapshots are enabled (`--storage-snapshot-on-exit`, `--data-recovery-on-startup`),
+so the graph **survives `docker compose down` and Docker restarts** — recovered
+automatically on startup. Only `down -v` wipes it. To rebuild from scratch, re-run
+the three phase scripts with `--execute` in order.
 
----
+## Knowledge Graph pipeline
 
-## Running the Agent Scripts
+Built incrementally; extractors in `agent/kg_pipeline/`:
 
-Dependencies are managed by `uv` (`pyproject.toml` / `uv.lock`); prefix commands
-with `uv run`. The KG extractors live in `agent/kg_pipeline/` and share a common
-interface:
+| Phase | Script | Adds |
+|---|---|---|
+| 1 | `phase1_proto_parser.py` | Service, RpcMethod nodes; CALLS/EXPOSES/OWNS_DB edges |
+| 2 | `phase2_manifest_parser.py` | Enriches CALLS with k8s metadata; USES_DB edges |
+| 3 | `phase3_db_schema_extractor.py` | SchemaTable/Column, RedisKeyPattern, SchemaField |
 
-```bash
-# Default: print results as table to stdout
-uv run python agent/kg_pipeline/phase1_proto_parser.py
-uv run python agent/kg_pipeline/phase2_manifest_parser.py
-uv run python agent/kg_pipeline/phase3_db_schema_extractor.py
+**Run order matters.** Phase 1 clears the graph (`MATCH (n) DETACH DELETE n`);
+phases 2-3 use `MERGE` to enrich, so they must run after Phase 1. Each script:
+prints a table by default, `--output json` for structured output (progress to
+stderr), `--execute` to write to Memgraph. Phase 3 accepts `--pg-host/--redis-host`
+etc. for live DB introspection.
 
-# Output structured JSON (progress goes to stderr)
-uv run python agent/kg_pipeline/phaseN_*.py --output json
+**System profile (spec 003).** The extractors are generic parsers: ALL
+system-specific knowledge (paths, client regexes, service registry, curated
+ground-truth calls, inferred DB schemas) lives in `config/system_profile.yaml`,
+loaded by `agent/kg_pipeline/system_profile.py` (fail-fast validation;
+`--selftest`). Each phase accepts `--profile <yaml>` (default: that file).
+`rename_map` in a profile copy generates perturbed KGs (benchmark v2
+contamination test). Contract & porting guide:
+`docs/kg/system_profile_contract.md`.
 
-# Execute Cypher against local Memgraph (Bolt on localhost:7687, no auth)
-uv run python agent/kg_pipeline/phaseN_*.py --execute
-```
-
-Phase 3 also accepts connection overrides for live DB introspection:
-```bash
-uv run python agent/kg_pipeline/phase3_db_schema_extractor.py \
-  --pg-host 127.0.0.1 --pg-port 5432 \
-  --redis-host 127.0.0.1 --redis-port 6379
-```
-
-The RAG baseline entry points live at the `agent/` root:
-`rag_corpus_builder.py` (build the ChromaDB corpus), `rag_baseline_agent.py`
-(smoke-test the agent), and `rag_eval_runner.py` (full evaluation; `--from-json`
-regenerates the report offline). Pre-RAG experiments are archived in `legacy/`.
-
----
-
-## Knowledge Graph Architecture
-
-The graph is built incrementally across three phases, each adding a layer. The
-extractor scripts live in `agent/kg_pipeline/`:
-
-| Phase | Script | Cypher output | What it adds |
-|---|---|---|---|
-| 1 | `kg_pipeline/phase1_proto_parser.py` | `knowledge_graph/phase1_knowledge_graph.cypher` | Service nodes, RpcMethod nodes, CALLS/EXPOSES/OWNS_DB edges |
-| 2 | `kg_pipeline/phase2_manifest_parser.py` | `knowledge_graph/phase2_k8s_enrichment.cypher` | Enriches CALLS edges with k8s metadata; adds USES_DB edges |
-| 3 | `kg_pipeline/phase3_db_schema_extractor.py` | `knowledge_graph/phase3_db_schema_enrichment.cypher` | SchemaTable, SchemaColumn, RedisKeyPattern, SchemaField nodes |
-
-**Run order matters.** Phase 1 clears the graph (`MATCH (n) DETACH DELETE n`) and rebuilds from scratch. Phases 2 and 3 use `MERGE` to enrich — they must run after Phase 1. Always run Phase 1 first when repopulating Memgraph.
-
-**Memgraph runs in RAM but persists via snapshots.** The compose stack enables `--storage-snapshot-on-exit`, `--storage-snapshot-interval-sec=300`, and `--data-recovery-on-startup`, storing snapshots in the `memgraph_data` named volume. The graph therefore **survives container/Docker restarts and `docker compose down`** — it is recovered automatically on startup. It is only wiped by `docker compose down -v` (or removing the volume). To rebuild from scratch, re-run all three phase scripts with `--execute` in order (Phase 1 clears the graph first).
-
-### Graph node/relationship taxonomy
+### Taxonomy & gotchas
 
 ```
 Service         -[:CALLS {method, k8s_env_var, k8s_port}]->  Service
-Service         -[:EXPOSES]->                                  RpcMethod
-Service         -[:OWNS_DB | :USES_DB]->                      Database
-Database        -[:HAS_TABLE]->                                SchemaTable
-SchemaTable     -[:HAS_COLUMN]->                               SchemaColumn
-Database        -[:HAS_SCHEMA]->                               RedisKeyPattern
-RedisKeyPattern -[:HAS_FIELD]->                                SchemaField
-Database        -[:HAS_FIELD]->                                SchemaField  (JSON)
-SchemaField     -[:HAS_FIELD]->                                SchemaField  (nested)
+Service         -[:EXPOSES]-> RpcMethod
+Service         -[:OWNS_DB | :USES_DB]-> Database
+Database        -[:HAS_TABLE]-> SchemaTable -[:HAS_COLUMN]-> SchemaColumn
+Database        -[:HAS_SCHEMA]-> RedisKeyPattern -[:HAS_FIELD]-> SchemaField
+Database        -[:HAS_FIELD]-> SchemaField -[:HAS_FIELD]-> SchemaField  (JSON, nested)
 ```
 
-**Service node labeling (gotcha):** there is **no generic `:Service` label**. Each service is a node whose **label is its PascalCase name** (`:CheckoutService`, `:PaymentService`, `:Frontend`, …) and which also carries a `name` property of the same value. Match services by the `name` property, not by a `:Service` label:
+- **No generic `:Service` label.** Each service node's label *is* its PascalCase
+  name (`:CheckoutService`, `:Frontend`, …) and it carries a matching `name`
+  property. Match by `name`, not by a `:Service` label:
+  ```cypher
+  MATCH (a {name: "CheckoutService"})-[:CALLS]->(b) RETURN b.name   // correct
+  MATCH (a:Service)-[:CALLS]->(b)                    RETURN b.name   // returns nothing
+  ```
+- **`CALLS` is one edge per RPC method** — parallel CALLS edges can exist between
+  the same pair (e.g. CheckoutService→ShippingService via `GetQuote` and
+  `ShipOrder`). Agent/RAG answers use lowercase k8s names (`checkoutservice`);
+  normalize case when matching mentions against KG nodes.
+- **`certainty` flag** on Phase 3 nodes: `live | inferred | static`. PostgreSQL and
+  Redis schemas are `inferred` (the PG DB has no DDL applied yet — the Go code
+  doesn't write to it by design; Redis values are protobuf blobs).
 
-```cypher
-MATCH (a {name: "CheckoutService"})-[:CALLS]->(b)  RETURN b.name   // correct
-MATCH (a:Service)-[:CALLS]->(b)                     RETURN b.name   // returns nothing
-```
+### Cypher generation conventions
 
-Note also that `CALLS` is **one edge per RPC method**, so multiple parallel `CALLS` edges can exist between the same service pair (e.g. CheckoutService→ShippingService via both `GetQuote` and `ShipOrder`). The RAG/agent answers refer to services in lowercase k8s form (`checkoutservice`); normalize case when matching mentions against KG node names.
+- Each statement is **fully autonomous** (no variable sharing) — `execute_on_memgraph`
+  splits on `;` and runs each independently.
+- PostgreSQL `SchemaColumn` nodes carry `table` as a discriminator to avoid `MERGE`
+  collisions between same-named columns in different tables (e.g. `order_id` in both
+  `orders` and `order_items`).
+- `execute_on_memgraph` strips `//` comment lines before executing (block comments
+  prepended to a statement were being silently dropped).
 
-### `certainty` flag
+## MAS-KG architecture (`agent/mas/`)
 
-Phase 3 nodes carry `certainty: "live" | "inferred" | "static"`. PostgreSQL and Redis schemas are `inferred` because: the PostgreSQL DB has no DDL applied yet (the Go code doesn't write to it — by design for Phase 1), and Redis values are protobuf blobs not inspectable via keyspace scan alone.
+Four layers; L0 and L3 are **deterministic (no LLM)**, L1 and L2 are **agentic**.
+Design rationale: **separate facts from reasoning** — structural facts come only
+from deterministic KG tools, so the LLM cannot invent topology.
 
----
+- **L0** (`kg_tools.py`, `log_tools.py`) — deterministic Cypher tools that cite the
+  query they ran.
+- **L1** (`navigator.py`, `agent.py`) — KG-navigator ReAct agent. Also the
+  `--single-agent` ablation.
+- **L2** (`specialists.py`, `orchestrator.py`, `memory.py`) — Mixture-of-Experts by
+  signal modality (topology / logs / persistence, after TrioXpert) + orchestrator +
+  working memory of `Finding`s.
+- **L3** (`counterfactual.py`) — deterministic counterfactual validation (wired as
+  the `verify_root_cause` tool); confirms real causes and rejects false hypotheses.
 
-## Cypher Generation Conventions
+**Ablation flags** on `mas_eval_runner.py`: `--single-agent` (no MoE),
+`--no-counterfactual` (no L3), `--no-memory` (no Finding store). The runner is
+**resumable** (per-question JSONL checkpoint; `--fresh` ignores it).
 
-- Each generated statement is **fully autonomous** — no variable sharing across statements. This is required because `execute_on_memgraph` splits on `;` and runs each statement independently.
-- PostgreSQL `SchemaColumn` nodes carry `table` as a discriminator property to prevent `MERGE` collisions between same-named columns in different tables (e.g., `order_id` exists in both `orders` and `order_items`).
-- The `execute_on_memgraph` helper (duplicated in all phase scripts) strips `//` comment lines before executing to avoid the bug where block comments prepended to statements caused them to be silently dropped.
+## Evaluation (Objetivo 4)
 
----
+Both systems answer the **same 12 queries × 3 reps at T=0** and are compared
+paired-by-question. Fairness invariants (constitution §3): same LLM (Sonnet 4.6,
+T=0), same frozen artifacts, same judge (DeepSeek), aggregated tokens.
+
+- Raw results: `experiments/{rag_baseline_results,mas_results,mas_results_<ablation>}.json`.
+- Stats: `mas_vs_baseline.py` → `comparison*.{json,md}`. Continuous metrics use
+  Wilcoxon + bootstrap CI95% (seed-fixed, reproducible) + Cliff's δ; root-cause hit
+  (binary) uses exact McNemar.
+- Figures: `mas_vs_baseline_figures.py` → `experiments/figures/fig{1..5}_*.png`.
+
+**Headline:** MAS cuts structural hallucination ~8× (micro 4.57%→0.57%), solves 5/5
+scenarios (root-cause 7/12→10/12), at 2.7× latency / 9.9× tokens (the only
+statistically significant Δ). Ablations: the counterfactual is the hallucination
+guardrail; the MoE does not pay for itself on this set. See `docs/tfg/resultados.md`.
 
 ## Submodule
 
 ```bash
-# After cloning
-git submodule update --init --recursive
-# The submodule points to OdalizRoldan/microservices-demo-thesis @ research/thesis
+git submodule update --init --recursive   # after cloning
 ```
 
-The submodule path is `infrastructure/k8s-cluster/`. Phase scripts (in `agent/kg_pipeline/`) derive paths from `Path(__file__).parent.parent.parent / "infrastructure" / "k8s-cluster"`.
+Path `infrastructure/k8s-cluster/` → `OdalizRoldan/microservices-demo-thesis` @
+`research/thesis`. Phase scripts derive paths from
+`Path(__file__).parent.parent.parent / "infrastructure" / "k8s-cluster"`.
 
----
+## Documentation & bitácora
 
-## Documentation & Bitácora
-
-- `docs/phase{1,2,3}_*_explained.md` — detailed technical docs per script (in Spanish)
-- `docs/bitacora/` — daily work logs; one file per session, named `N_weekday_DD-MM-YY.md`
-
-When a session ends, write a bitácora entry that covers: what was accomplished, bugs found and fixed, and next steps.
-
----
+- `docs/tfg/` — thesis chapters (`diseno_mas_moe.md`, `resultados.md`).
+- `docs/tfg/latex/` — LaTeX mirror of the UPB thesis document (formal
+  writing, kept in sync with `docs/tfg/PROYECTO DE GRADO_Plantilla-
+  Avance.docx.pdf`); see its `README.md` for the chapter map and the
+  `borrador` convention for Claude-proposed prose pending review.
+- `docs/kg/phase{1,2,3}_*_explained.md` — technical docs per extractor (Spanish).
+- `docs/rag-evaluation/` — baseline iteration analyses.
+- `docs/bitacora/` — daily logs, one per session, named `N_weekday_DD-MM-YY.md`.
+  When a session ends, write an entry covering what was accomplished, bugs found and
+  fixed, and next steps.
 
 ## Conventional Commits
 
-This repo follows [Conventional Commits](https://www.conventionalcommits.org/):
 ```
-feat(phase1): step 3 - heterogeneous DB schema extractor
+feat(mas): L3 counterfactual validation as verify_root_cause tool
 fix: strip comment lines before executing Cypher statements
-docs: update phase1/2 docs with bug fixes
+docs(eval): results chapter + comparison figures
 ```

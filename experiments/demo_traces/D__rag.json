@@ -1,0 +1,313 @@
+{
+  "system": "rag",
+  "question": "¿ExchangeCore está caído? Justifica tu respuesta con la evidencia observable (logs, estado de los pods).",
+  "scenario_id": "S6",
+  "reference": "Root cause: ExchangeCore's CPU limit was reduced from 200m to 100m (request 100m->50m). Its single-threaded Node.js event loop is CFS-throttled under this quota, adding 100-960ms between successive conversion requests (vs 3-74ms healthy). Every price/currency conversion in the system routes through this one service, so the degradation shows up in both of its callers: WebEdge (one Convert call per product/cart page render) and OrderGateway (one Convert call per cart item plus one for shipping, inside PlaceOrder/prepOrderItems -- latency compounds with cart size, which is why checkout spikes higher, up to ~4s, than the product page, ~1.3s). ExchangeCore itself never becomes fully unavailable: it degrades under CPU contention (occasional single-probe near-misses) without a sustained crash loop -- the intended distinction from S2 (crashloop) and S5 (down).. Blast radius: WebEdge, OrderGateway.",
+  "expected_services": [
+    "OrderGateway",
+    "WebEdge"
+  ],
+  "partial": false,
+  "reps": [
+    {
+      "rep": 1,
+      "answer": "## Análisis: Estado de ExchangeCore\n\n---\n\n### 1. Causa Raíz (RCA)\n\n**No hay fallo en ExchangeCore.** El servicio está operando con normalidad. No existe ningún fallo que diagnosticar en este componente.\n\n---\n\n### 2. Blast Radius\n\n**No aplica.** Al no existir fallo, no hay propagación de errores en cascada hacia otros servicios dependientes de ExchangeCore (como OrderGateway/CheckoutService o la renderización de precios en el frontend).\n\n---\n\n### 3. Evidencia\n\nLa conclusión se sustenta **exclusivamente** en el **chunk 4 (Control S0d: ExchangeCore Healthy)**:\n\n| Indicador | Valor observado | Interpretación |\n|---|---|---|\n| **Estado del pod** | `kubectl: exchangecore resources sanos` | Pod en ejecución sin anomalías de recursos |\n| **CPU configurada** | `requests=100m / limits=200m` | Dentro de rangos normales, sin throttling reportado |\n| **Tasa de error en conversiones** | `0 (0.00%) failures` en 5.691 requests | Tasa de error nula |\n| **Latencia de conversiones** | `gaps of 3-74ms` entre requests consecutivos | Latencias bajas y consistentes |\n| **Respuestas HTTP del frontend** | `GET /product/... status=200` | Las páginas de producto (que requieren conversión de moneda) se sirven correctamente |\n| **Checkout exitoso** | `POST /cart/checkout status=200 took_ms=13535` | El flujo de pago completo, que depende de ExchangeCore, finaliza con éxito |\n\n---\n\n### Conclusión\n\n> **ExchangeCore NO está caído.** Toda la evidencia disponible en el contexto recuperado indica un servicio completamente operativo: cero errores en 5.691 solicitudes de conversión de moneda, pod sano sin reinicios, y flujos dependientes (product pages, checkout) respondiendo con HTTP 200. El escenario S0d es explícitamente un **control sin fallo inyectado**.",
+      "latency_ms": 25857.5,
+      "input_tokens": 1831,
+      "output_tokens": 542,
+      "hallucination": {
+        "claimed_edges": [],
+        "n_claims": 0,
+        "n_verified": 0,
+        "n_hallucinated": 0,
+        "n_unknown_entity": 0,
+        "hallucination_rate": 0.0,
+        "mentioned_services": [
+          "ExchangeCore",
+          "OrderGateway"
+        ],
+        "unknown_mentions": [
+          "CheckoutService"
+        ],
+        "claimed_blast": []
+      },
+      "blast_radius": {
+        "predicted": [],
+        "expected": [
+          "OrderGateway",
+          "WebEdge"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "retrieved_chunks": [
+        {
+          "id": "healthy_log_s0a",
+          "distance": 0.4209,
+          "text": "Control S0a: Control - LedgerHub/Redis Healthy (No Fault)\nSystem status: healthy, no fault injected.\n\nObserved logs:\n[2026-07-11T02:48:33Z DEBUG] webedge: GET /cart status=200 took_ms=107\n[2026-07-11T02:48:34Z DEBUG] webedge: POST /cart/checkout status=200 took_ms=31\n[2026-07-11T02:48:36Z DEBUG] webedge: POST /cart status=302 took_ms=5\n[2026-07-11T02:48:36Z INFO]  ledgerhub: GetCartAsync called with userId=d72b25c9-be9f-43c3-8d7f-50748635e863\n[2026-07-11T02:48:38Z INFO]  ledgerhub: AddItemAsync called with userId=655eb48d-9462-4e8b-9a49-49a3a130b787, productId=LS4PSXUNUM, quantity=3\n[2026-07-11T02:48:37Z INFO]  ledgerhub: Checking LedgerHub Health (periodic self-check, no errors)\n[2026-07-11T02:48:37Z INFO]  loadgenerator: GET /cart 11(0.08%) / POST /cart/checkout 115(2.35%) -- cumulative background noise since loadgen start, not a spike (ledger-cache 0 restarts recently, ledgerhub serving every GetCartAsync/AddItemAsync/EmptyCartAsync call)",
+          "metadata": {
+            "scenario_id": "S0a",
+            "source": "s0a_cart_redis_control.json",
+            "artifact_type": "healthy_log",
+            "service": "all"
+          }
+        },
+        {
+          "id": "healthy_log_s0c",
+          "distance": 0.4334,
+          "text": "Control S0c: Control - InsightEngine Healthy (No Fault)\nSystem status: healthy, no fault injected.\n\nObserved logs:\n[2026-07-11T00:09:47Z INFO]  insightengine: [Recv ListRecommendations] product_ids=['6E92ZMYYFZ', '66VCHSJNUP', '2ZYFJ3GM2N', '1YMWWN1N4O', 'LS4PSXUNUM']\n[2026-07-11T00:09:47Z INFO]  insightengine: [Recv ListRecommendations] product_ids=['LS4PSXUNUM', 'OLJCESPC7Z', '2ZYFJ3GM2N', 'L9ECAV7KIM', '1YMWWN1N4O']\n[2026-07-11T00:09:48Z INFO]  insightengine: [Recv ListRecommendations] product_ids=['L9ECAV7KIM', 'OLJCESPC7Z', '6E92ZMYYFZ', '0PUK6V6EV0', '9SIQT8TOJO']\n[2026-07-11T00:09:47Z EVENT] kubectl: insightengine pod 1/1 Running, 0 restarts (RSS ~50.6MB, within its 450Mi memory limit)\n[2026-07-11T00:09:47Z INFO]  webedge: no 'failed to get product recommendations' warnings in the sampled window\n[2026-07-11T00:09:47Z DEBUG] webedge: GET /product/... status=200 (product pages render with a populated recommendations section)",
+          "metadata": {
+            "scenario_id": "S0c",
+            "service": "all",
+            "source": "s0c_recommendation_control.json",
+            "artifact_type": "healthy_log"
+          }
+        },
+        {
+          "id": "healthy_log_s0b",
+          "distance": 0.4355,
+          "text": "Control S0b: Control - OrderGateway/PostgreSQL Healthy (No Fault)\nSystem status: healthy, no fault injected.\n\nObserved logs:\n[2026-07-11T02:48:31Z INFO]  ordergateway: [PlaceOrder] user_id=\"655eb48d-9462-4e8b-9a49-49a3a130b787\" user_currency=\"JPY\"\n[2026-07-11T02:48:31Z INFO]  ordergateway: payment went through (transaction_id: ebb84704-a6c9-4a71-8d4b-7af76a2434b0)\n[2026-07-11T02:48:31Z INFO]  ordergateway: order confirmation email sent to \"meyersapril@example.org\"\n[2026-07-11T02:48:34Z DEBUG] webedge: POST /cart/checkout status=200 took_ms=31\n[2026-07-11T02:48:55Z INFO]  ordergateway: [PlaceOrder] user_id=\"fd1a9ac7-ead2-4c9b-8c9e-b786493357fa\" user_currency=\"CAD\"\n[2026-07-11T02:48:55Z INFO]  ordergateway: payment went through (transaction_id: 4ff09832-f8a3-42ff-b2bc-a8f250c7618c)\n[2026-07-11T02:48:58Z INFO]  kubectl: gateway-db pod Running, 0 restarts in the last 2 days",
+          "metadata": {
+            "scenario_id": "S0b",
+            "artifact_type": "healthy_log",
+            "source": "s0b_checkout_postgres_control.json",
+            "service": "all"
+          }
+        },
+        {
+          "id": "healthy_log_s0d",
+          "distance": 0.4532,
+          "text": "Control S0d: Control - ExchangeCore Healthy (No Fault)\nSystem status: healthy, no fault injected.\n\nObserved logs:\n[2026-07-10T15:52:06Z EVENT] kubectl: exchangecore resources sanos, requests cpu=100m limits cpu=200m\n[2026-07-10T15:52:15Z DEBUG] webedge: GET /product/LS4PSXUNUM status=200 took_ms=898\n[2026-07-10T15:52:16Z DEBUG] webedge: GET /product/66VCHSJNUP status=200 took_ms=561\n[2026-07-10T15:52:17Z DEBUG] webedge: POST /cart/checkout status=200 took_ms=13535\n[2026-07-10T15:52:15Z INFO]  exchangecore: conversion request successful (gaps of 3-74ms between consecutive requests)\n[2026-07-10T15:52:15Z INFO]  exchangecore: conversion request successful\n[2026-07-10T15:52:06Z INFO]  loadgenerator: POST /setCurrency 5691 requests, 0(0.00%) failures",
+          "metadata": {
+            "artifact_type": "healthy_log",
+            "source": "s0d_currency_control.json",
+            "service": "all",
+            "scenario_id": "S0d"
+          }
+        },
+        {
+          "id": "proto_msg_shiporderresponse",
+          "distance": 0.4579,
+          "text": "Protobuf message type: ShipOrderResponse\nFields: {tracking_id:string}",
+          "metadata": {
+            "service": "all",
+            "artifact_type": "proto_message",
+            "source": "demo.proto"
+          }
+        }
+      ],
+      "judge": {
+        "root_cause_correct": false,
+        "completeness": 0.0,
+        "hallucination_free": false,
+        "score": 0.0,
+        "justification": "The candidate incorrectly claims no fault exists, while the reference describes a real CPU-throttling degradation in ExchangeCore that affects its callers; it also invents evidence (e.g., 'no throttling reported', 'latencias bajas') that contradicts the reference's description of 100-960ms gaps and CFS throttling."
+      }
+    },
+    {
+      "rep": 2,
+      "answer": "# Diagnóstico: Estado de ExchangeCore\n\n## 1. Causa Raíz (RCA)\n\n**ExchangeCore NO está caído.** El servicio se encuentra en estado **completamente operativo** durante el período observado.\n\n---\n\n## 2. Blast Radius\n\nAl estar ExchangeCore saludable, **no existe propagación de fallos en cascada** atribuible a este componente. El radio de impacto es **nulo**.\n\n---\n\n## 3. Evidencia\n\nToda la evidencia proviene del **chunk 4 (Control S0d: ExchangeCore Healthy - No Fault)**:\n\n| Indicador | Observación | Conclusión |\n|---|---|---|\n| **Estado del sistema** | `System status: healthy, no fault injected` | Sin fallo inyectado |\n| **Recursos del pod** | `kubectl: exchangecore resources sanos, requests cpu=100m limits cpu=200m` | Pod corriendo dentro de límites normales |\n| **Respuestas exitosas** | `conversion request successful` (dos entradas consecutivas) | El servicio procesa conversiones sin errores |\n| **Latencia de checkout** | `POST /cart/checkout status=200 took_ms=13535` | El checkout completa exitosamente (latencia elevada pero sin fallo) |\n| **Carga del generador** | `POST /setCurrency 5691 requests, 0(0.00%) failures` | **Cero fallos** en 5.691 peticiones de cambio de divisa |\n| **Latencia entre requests** | `gaps of 3-74ms between consecutive requests` | Comportamiento de respuesta normal y estable |\n\n---\n\n## Nota sobre la latencia del checkout\n\nEl único dato que podría generar duda es el `took_ms=13535` en `POST /cart/checkout`. Sin embargo:\n\n> ⚠️ Esta latencia **no es atribuible a ExchangeCore** con la información disponible, ya que el checkout involucra múltiples servicios (OrderGateway, LedgerHub, etc.) y el log de ExchangeCore muestra conversiones exitosas en 3-74ms. El contexto recuperado **no contiene evidencia** que vincule esa latencia específicamente a ExchangeCore.\n\n**Conclusión final:** ExchangeCore está operativo y respondiendo correctamente a todas las solicitudes observadas.",
+      "latency_ms": 14428.2,
+      "input_tokens": 1831,
+      "output_tokens": 586,
+      "hallucination": {
+        "claimed_edges": [],
+        "n_claims": 0,
+        "n_verified": 0,
+        "n_hallucinated": 0,
+        "n_unknown_entity": 0,
+        "hallucination_rate": 0.0,
+        "mentioned_services": [
+          "ExchangeCore",
+          "LedgerHub",
+          "OrderGateway"
+        ],
+        "unknown_mentions": [],
+        "claimed_blast": []
+      },
+      "blast_radius": {
+        "predicted": [],
+        "expected": [
+          "OrderGateway",
+          "WebEdge"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "retrieved_chunks": [
+        {
+          "id": "healthy_log_s0a",
+          "distance": 0.4209,
+          "text": "Control S0a: Control - LedgerHub/Redis Healthy (No Fault)\nSystem status: healthy, no fault injected.\n\nObserved logs:\n[2026-07-11T02:48:33Z DEBUG] webedge: GET /cart status=200 took_ms=107\n[2026-07-11T02:48:34Z DEBUG] webedge: POST /cart/checkout status=200 took_ms=31\n[2026-07-11T02:48:36Z DEBUG] webedge: POST /cart status=302 took_ms=5\n[2026-07-11T02:48:36Z INFO]  ledgerhub: GetCartAsync called with userId=d72b25c9-be9f-43c3-8d7f-50748635e863\n[2026-07-11T02:48:38Z INFO]  ledgerhub: AddItemAsync called with userId=655eb48d-9462-4e8b-9a49-49a3a130b787, productId=LS4PSXUNUM, quantity=3\n[2026-07-11T02:48:37Z INFO]  ledgerhub: Checking LedgerHub Health (periodic self-check, no errors)\n[2026-07-11T02:48:37Z INFO]  loadgenerator: GET /cart 11(0.08%) / POST /cart/checkout 115(2.35%) -- cumulative background noise since loadgen start, not a spike (ledger-cache 0 restarts recently, ledgerhub serving every GetCartAsync/AddItemAsync/EmptyCartAsync call)",
+          "metadata": {
+            "artifact_type": "healthy_log",
+            "scenario_id": "S0a",
+            "source": "s0a_cart_redis_control.json",
+            "service": "all"
+          }
+        },
+        {
+          "id": "healthy_log_s0c",
+          "distance": 0.4334,
+          "text": "Control S0c: Control - InsightEngine Healthy (No Fault)\nSystem status: healthy, no fault injected.\n\nObserved logs:\n[2026-07-11T00:09:47Z INFO]  insightengine: [Recv ListRecommendations] product_ids=['6E92ZMYYFZ', '66VCHSJNUP', '2ZYFJ3GM2N', '1YMWWN1N4O', 'LS4PSXUNUM']\n[2026-07-11T00:09:47Z INFO]  insightengine: [Recv ListRecommendations] product_ids=['LS4PSXUNUM', 'OLJCESPC7Z', '2ZYFJ3GM2N', 'L9ECAV7KIM', '1YMWWN1N4O']\n[2026-07-11T00:09:48Z INFO]  insightengine: [Recv ListRecommendations] product_ids=['L9ECAV7KIM', 'OLJCESPC7Z', '6E92ZMYYFZ', '0PUK6V6EV0', '9SIQT8TOJO']\n[2026-07-11T00:09:47Z EVENT] kubectl: insightengine pod 1/1 Running, 0 restarts (RSS ~50.6MB, within its 450Mi memory limit)\n[2026-07-11T00:09:47Z INFO]  webedge: no 'failed to get product recommendations' warnings in the sampled window\n[2026-07-11T00:09:47Z DEBUG] webedge: GET /product/... status=200 (product pages render with a populated recommendations section)",
+          "metadata": {
+            "source": "s0c_recommendation_control.json",
+            "scenario_id": "S0c",
+            "artifact_type": "healthy_log",
+            "service": "all"
+          }
+        },
+        {
+          "id": "healthy_log_s0b",
+          "distance": 0.4355,
+          "text": "Control S0b: Control - OrderGateway/PostgreSQL Healthy (No Fault)\nSystem status: healthy, no fault injected.\n\nObserved logs:\n[2026-07-11T02:48:31Z INFO]  ordergateway: [PlaceOrder] user_id=\"655eb48d-9462-4e8b-9a49-49a3a130b787\" user_currency=\"JPY\"\n[2026-07-11T02:48:31Z INFO]  ordergateway: payment went through (transaction_id: ebb84704-a6c9-4a71-8d4b-7af76a2434b0)\n[2026-07-11T02:48:31Z INFO]  ordergateway: order confirmation email sent to \"meyersapril@example.org\"\n[2026-07-11T02:48:34Z DEBUG] webedge: POST /cart/checkout status=200 took_ms=31\n[2026-07-11T02:48:55Z INFO]  ordergateway: [PlaceOrder] user_id=\"fd1a9ac7-ead2-4c9b-8c9e-b786493357fa\" user_currency=\"CAD\"\n[2026-07-11T02:48:55Z INFO]  ordergateway: payment went through (transaction_id: 4ff09832-f8a3-42ff-b2bc-a8f250c7618c)\n[2026-07-11T02:48:58Z INFO]  kubectl: gateway-db pod Running, 0 restarts in the last 2 days",
+          "metadata": {
+            "source": "s0b_checkout_postgres_control.json",
+            "service": "all",
+            "scenario_id": "S0b",
+            "artifact_type": "healthy_log"
+          }
+        },
+        {
+          "id": "healthy_log_s0d",
+          "distance": 0.4532,
+          "text": "Control S0d: Control - ExchangeCore Healthy (No Fault)\nSystem status: healthy, no fault injected.\n\nObserved logs:\n[2026-07-10T15:52:06Z EVENT] kubectl: exchangecore resources sanos, requests cpu=100m limits cpu=200m\n[2026-07-10T15:52:15Z DEBUG] webedge: GET /product/LS4PSXUNUM status=200 took_ms=898\n[2026-07-10T15:52:16Z DEBUG] webedge: GET /product/66VCHSJNUP status=200 took_ms=561\n[2026-07-10T15:52:17Z DEBUG] webedge: POST /cart/checkout status=200 took_ms=13535\n[2026-07-10T15:52:15Z INFO]  exchangecore: conversion request successful (gaps of 3-74ms between consecutive requests)\n[2026-07-10T15:52:15Z INFO]  exchangecore: conversion request successful\n[2026-07-10T15:52:06Z INFO]  loadgenerator: POST /setCurrency 5691 requests, 0(0.00%) failures",
+          "metadata": {
+            "artifact_type": "healthy_log",
+            "scenario_id": "S0d",
+            "source": "s0d_currency_control.json",
+            "service": "all"
+          }
+        },
+        {
+          "id": "proto_msg_shiporderresponse",
+          "distance": 0.4579,
+          "text": "Protobuf message type: ShipOrderResponse\nFields: {tracking_id:string}",
+          "metadata": {
+            "source": "demo.proto",
+            "service": "all",
+            "artifact_type": "proto_message"
+          }
+        }
+      ],
+      "judge": {
+        "root_cause_correct": false,
+        "completeness": 0.0,
+        "hallucination_free": false,
+        "score": 0.0,
+        "justification": "The candidate incorrectly claims ExchangeCore is healthy and has no fault, contradicting the reference which states it is degraded due to CPU throttling, and it invents evidence of normal resource limits and zero failures that are not present in the reference."
+      }
+    },
+    {
+      "rep": 3,
+      "answer": "## Análisis: Estado de ExchangeCore\n\n---\n\n### 1. Causa Raíz (RCA)\n\n**No hay fallo en ExchangeCore.** El servicio está operando con normalidad. No existe ningún escenario de caída o degradación identificable en el contexto recuperado.\n\n---\n\n### 2. Blast Radius\n\n**No aplica.** Al no existir fallo, no hay propagación de errores en cascada hacia otros servicios dependientes (como OrderGateway/CheckoutService o la renderización de páginas de producto).\n\n---\n\n### 3. Evidencia\n\nLa conclusión se sustenta **exclusivamente** en el **chunk 4** (`Control S0d: Control - ExchangeCore Healthy (No Fault)`):\n\n| Indicador | Valor observado | Interpretación |\n|---|---|---|\n| **Estado declarado** | `No Fault` / `healthy` | El escenario de control confirma ausencia de fallo inyectado |\n| **Pod resources** | `cpu requests=100m, limits=200m` — *\"recursos sanos\"* | Sin presión de CPU ni OOMKill |\n| **Tasa de error en setCurrency** | `0 (0.00%) failures` sobre **5.691 requests** | Cero errores en una muestra estadísticamente significativa |\n| **Conversion requests** | `\"conversion request successful\"` (múltiples entradas, gaps de 3–74 ms) | Latencia normal, sin timeouts ni reintentos |\n| **Efecto en endpoints dependientes** | `GET /product/... status=200`, `POST /cart/checkout status=200` | Los flujos que consumen conversión de moneda responden correctamente |\n\n---\n\n### Conclusión\n\n> **ExchangeCore NO está caído.** Todos los indicadores disponibles —estado del pod, tasa de error nula, respuestas exitosas de conversión y ausencia de errores en los endpoints dependientes— apuntan a un servicio completamente operativo en el momento de la observación.\n\n⚠️ **Limitación del análisis:** El contexto recuperado corresponde únicamente a escenarios de control (sin fallo inyectado). Si existieran chunks adicionales con escenarios de fallo para ExchangeCore, podrían cambiar esta conclusión. Con la información disponible, no es posible afirmar que haya habido caída en ningún otro ventana temporal.",
+      "latency_ms": 16048.4,
+      "input_tokens": 1831,
+      "output_tokens": 594,
+      "hallucination": {
+        "claimed_edges": [],
+        "n_claims": 0,
+        "n_verified": 0,
+        "n_hallucinated": 0,
+        "n_unknown_entity": 0,
+        "hallucination_rate": 0.0,
+        "mentioned_services": [
+          "ExchangeCore",
+          "OrderGateway"
+        ],
+        "unknown_mentions": [
+          "CheckoutService"
+        ],
+        "claimed_blast": []
+      },
+      "blast_radius": {
+        "predicted": [],
+        "expected": [
+          "OrderGateway",
+          "WebEdge"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "retrieved_chunks": [
+        {
+          "id": "healthy_log_s0a",
+          "distance": 0.4209,
+          "text": "Control S0a: Control - LedgerHub/Redis Healthy (No Fault)\nSystem status: healthy, no fault injected.\n\nObserved logs:\n[2026-07-11T02:48:33Z DEBUG] webedge: GET /cart status=200 took_ms=107\n[2026-07-11T02:48:34Z DEBUG] webedge: POST /cart/checkout status=200 took_ms=31\n[2026-07-11T02:48:36Z DEBUG] webedge: POST /cart status=302 took_ms=5\n[2026-07-11T02:48:36Z INFO]  ledgerhub: GetCartAsync called with userId=d72b25c9-be9f-43c3-8d7f-50748635e863\n[2026-07-11T02:48:38Z INFO]  ledgerhub: AddItemAsync called with userId=655eb48d-9462-4e8b-9a49-49a3a130b787, productId=LS4PSXUNUM, quantity=3\n[2026-07-11T02:48:37Z INFO]  ledgerhub: Checking LedgerHub Health (periodic self-check, no errors)\n[2026-07-11T02:48:37Z INFO]  loadgenerator: GET /cart 11(0.08%) / POST /cart/checkout 115(2.35%) -- cumulative background noise since loadgen start, not a spike (ledger-cache 0 restarts recently, ledgerhub serving every GetCartAsync/AddItemAsync/EmptyCartAsync call)",
+          "metadata": {
+            "artifact_type": "healthy_log",
+            "service": "all",
+            "source": "s0a_cart_redis_control.json",
+            "scenario_id": "S0a"
+          }
+        },
+        {
+          "id": "healthy_log_s0c",
+          "distance": 0.4334,
+          "text": "Control S0c: Control - InsightEngine Healthy (No Fault)\nSystem status: healthy, no fault injected.\n\nObserved logs:\n[2026-07-11T00:09:47Z INFO]  insightengine: [Recv ListRecommendations] product_ids=['6E92ZMYYFZ', '66VCHSJNUP', '2ZYFJ3GM2N', '1YMWWN1N4O', 'LS4PSXUNUM']\n[2026-07-11T00:09:47Z INFO]  insightengine: [Recv ListRecommendations] product_ids=['LS4PSXUNUM', 'OLJCESPC7Z', '2ZYFJ3GM2N', 'L9ECAV7KIM', '1YMWWN1N4O']\n[2026-07-11T00:09:48Z INFO]  insightengine: [Recv ListRecommendations] product_ids=['L9ECAV7KIM', 'OLJCESPC7Z', '6E92ZMYYFZ', '0PUK6V6EV0', '9SIQT8TOJO']\n[2026-07-11T00:09:47Z EVENT] kubectl: insightengine pod 1/1 Running, 0 restarts (RSS ~50.6MB, within its 450Mi memory limit)\n[2026-07-11T00:09:47Z INFO]  webedge: no 'failed to get product recommendations' warnings in the sampled window\n[2026-07-11T00:09:47Z DEBUG] webedge: GET /product/... status=200 (product pages render with a populated recommendations section)",
+          "metadata": {
+            "scenario_id": "S0c",
+            "source": "s0c_recommendation_control.json",
+            "service": "all",
+            "artifact_type": "healthy_log"
+          }
+        },
+        {
+          "id": "healthy_log_s0b",
+          "distance": 0.4355,
+          "text": "Control S0b: Control - OrderGateway/PostgreSQL Healthy (No Fault)\nSystem status: healthy, no fault injected.\n\nObserved logs:\n[2026-07-11T02:48:31Z INFO]  ordergateway: [PlaceOrder] user_id=\"655eb48d-9462-4e8b-9a49-49a3a130b787\" user_currency=\"JPY\"\n[2026-07-11T02:48:31Z INFO]  ordergateway: payment went through (transaction_id: ebb84704-a6c9-4a71-8d4b-7af76a2434b0)\n[2026-07-11T02:48:31Z INFO]  ordergateway: order confirmation email sent to \"meyersapril@example.org\"\n[2026-07-11T02:48:34Z DEBUG] webedge: POST /cart/checkout status=200 took_ms=31\n[2026-07-11T02:48:55Z INFO]  ordergateway: [PlaceOrder] user_id=\"fd1a9ac7-ead2-4c9b-8c9e-b786493357fa\" user_currency=\"CAD\"\n[2026-07-11T02:48:55Z INFO]  ordergateway: payment went through (transaction_id: 4ff09832-f8a3-42ff-b2bc-a8f250c7618c)\n[2026-07-11T02:48:58Z INFO]  kubectl: gateway-db pod Running, 0 restarts in the last 2 days",
+          "metadata": {
+            "artifact_type": "healthy_log",
+            "service": "all",
+            "scenario_id": "S0b",
+            "source": "s0b_checkout_postgres_control.json"
+          }
+        },
+        {
+          "id": "healthy_log_s0d",
+          "distance": 0.4532,
+          "text": "Control S0d: Control - ExchangeCore Healthy (No Fault)\nSystem status: healthy, no fault injected.\n\nObserved logs:\n[2026-07-10T15:52:06Z EVENT] kubectl: exchangecore resources sanos, requests cpu=100m limits cpu=200m\n[2026-07-10T15:52:15Z DEBUG] webedge: GET /product/LS4PSXUNUM status=200 took_ms=898\n[2026-07-10T15:52:16Z DEBUG] webedge: GET /product/66VCHSJNUP status=200 took_ms=561\n[2026-07-10T15:52:17Z DEBUG] webedge: POST /cart/checkout status=200 took_ms=13535\n[2026-07-10T15:52:15Z INFO]  exchangecore: conversion request successful (gaps of 3-74ms between consecutive requests)\n[2026-07-10T15:52:15Z INFO]  exchangecore: conversion request successful\n[2026-07-10T15:52:06Z INFO]  loadgenerator: POST /setCurrency 5691 requests, 0(0.00%) failures",
+          "metadata": {
+            "artifact_type": "healthy_log",
+            "source": "s0d_currency_control.json",
+            "scenario_id": "S0d",
+            "service": "all"
+          }
+        },
+        {
+          "id": "proto_msg_shiporderresponse",
+          "distance": 0.4579,
+          "text": "Protobuf message type: ShipOrderResponse\nFields: {tracking_id:string}",
+          "metadata": {
+            "service": "all",
+            "artifact_type": "proto_message",
+            "source": "demo.proto"
+          }
+        }
+      ],
+      "judge": {
+        "root_cause_correct": false,
+        "completeness": 0.0,
+        "hallucination_free": true,
+        "score": 0.0,
+        "justification": "The candidate incorrectly claims there is no fault, while the reference describes a clear CPU-throttling degradation of ExchangeCore affecting WebEdge and OrderGateway."
+      }
+    }
+  ],
+  "aggregate": {
+    "halluc_rate_mean": 0.0,
+    "halluc_count_mean": 0,
+    "ungrounded_rate_mean": 0.0,
+    "ungrounded_count_mean": 0,
+    "blast_f1_mean": 0.0,
+    "latency_ms_mean": 18778.0333,
+    "output_tokens_mean": 574,
+    "answer_identical": false,
+    "score_mean": 0.0,
+    "score_stdev": 0.0,
+    "root_cause_hit_rate": 0.0
+  }
+}

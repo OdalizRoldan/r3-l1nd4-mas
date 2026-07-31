@@ -17,6 +17,20 @@ experiments/*.partial.jsonl
 experiments/mas_findings.jsonl
 *.log
 
+# LaTeX build artifacts (docs/tfg/latex/) -- *.log already ignored above
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+
 # OS
 .DS_Store
 Thumbs.db

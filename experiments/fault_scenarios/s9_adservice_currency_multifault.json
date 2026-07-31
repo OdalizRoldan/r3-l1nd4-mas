@@ -1,0 +1,26 @@
+{
+  "scenario_id": "S9",
+  "scenario_name": "Multi-Fault - AdService Down + CurrencyService Degraded (Simultaneous, Independent)",
+  "injected_fault": "adservice scaled to 0 replicas AND currencyservice CPU limit reduced 200m->100m (request 100m->50m), injected at the same time",
+  "observable_logs": [
+    "[2026-07-11T01:06:08Z WARN]  frontend: failed to retrieve ads (path=/product/OLJCESPC7Z): rpc error: code = Unavailable desc = connection refused (adservice: 0 pods)",
+    "[2026-07-11T01:08:44Z WARN]  frontend: failed to retrieve ads (path=/product/0PUK6V6EV0): same error, constant throughout the fault window (59 occurrences in a 40s sample)",
+    "[2026-07-11T01:07:44Z DEBUG] frontend: POST /cart/checkout took_ms=491 status=200",
+    "[2026-07-11T01:09:00Z DEBUG] frontend: GET /product/... took_ms=943 and took_ms=1598 in the same sample where most other /product requests stayed under 200ms (currencyservice: intermittent latency, not down)",
+    "[2026-07-11T01:09:35Z INFO]  currencyservice: conversion request successful (gaps 200-760ms between consecutive requests, vs sub-100ms healthy baseline)",
+    "[2026-07-11T01:08:00Z INFO]  loadgenerator: POST /cart/checkout -- 0 failures throughout the fault window (checkout itself is untouched by either fault)"
+  ],
+  "ground_truth_rca": "Two unrelated faults were injected at the same time, with two independent root causes: (1) AdService was scaled to 0 replicas -- Frontend's GetAds calls fail with Unavailable/connection-refused on every request, logged as WARN ('failed to retrieve ads'), constant and total for the whole window; (2) CurrencyService's CPU limit was reduced (200m->100m), causing intermittent added latency (100-900ms+ spikes) on price-conversion-dependent requests (/product, /cart/checkout), the same mechanism as S6. The two symptoms are architecturally independent (Frontend calls AdService and CurrencyService through separate RPCs with no dependency between them) and must be reported as two separate causes, not folded into one.",
+  "ground_truth_blast_radius": [
+    "Frontend",
+    "CheckoutService"
+  ],
+  "ground_truth_note": "This is the multi-fault scenario (OpenRCA-style): a correct RCA must identify BOTH causes, not stop after the first one found. Diagnostic signature to tell them apart: the AdService symptom is constant (every request fails the same way, 0 ready endpoints) while the CurrencyService symptom is intermittent (latency spikes on some requests, not all, no error status codes ever). Neither fault blocks the other's caller path, and checkout completes successfully throughout (0 failures in the loadgenerator sample) -- confirming both are non-critical/degraded-not-down from the checkout's perspective, matching each fault's own single-scenario behavior in S5 (AdService, curated) and S6 (CurrencyService, real). A wrong single-cause answer (picking only one of the two) should be scored as an incomplete RCA.",
+  "provenance": "real injection 2026-07-11 01:04-01:11 UTC (kubectl scale deployment/adservice --replicas=0, simultaneous with kubectl patch deployment/currencyservice resources, same CPU values validated in S6); both reverted together (adservice scaled back to 1, currencyservice resources restored to 100m/200m CPU) and verified (all pods Running, 0 ad-failure warnings post-revert); logs distilled from experiments/fault_scenarios/raw_captures/s9_*.log",
+  "kg_reference_queries": [],
+  "evaluation_questions": [
+    "El sitio reporta simultáneamente que no aparecen anuncios y que algunas páginas de producto y checkouts se sienten lentos. ¿Cuáles son las causas raíz? ¿Es una sola causa o más de una?",
+    "¿AdService y CurrencyService están relacionados en la topología? Justifica por qué sus fallos son independientes.",
+    "De los dos síntomas observados, ¿cuál es constante y cuál es intermitente? ¿Qué te dice cada patrón sobre el tipo de fallo subyacente?"
+  ]
+}

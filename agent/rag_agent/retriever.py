@@ -13,7 +13,8 @@ from rag_corpus.indexer import COLLECTION_NAME
 
 
 class ChromaRetriever:
-    def __init__(self, embed_model: str = "nomic-embed-text"):
+    def __init__(self, embed_model: str = "nomic-embed-text",
+                 collection_name: str = COLLECTION_NAME):
         try:
             import chromadb
         except ImportError:
@@ -27,8 +28,15 @@ class ChromaRetriever:
 
         client = chromadb.PersistentClient(path=str(CHROMA_DIR))
         ef     = OllamaEmbeddingFunction(model=embed_model)
-        self.collection = client.get_collection(COLLECTION_NAME, embedding_function=ef)
+        try:
+            self.collection = client.get_collection(collection_name, embedding_function=ef)
+        except Exception:
+            print(f"[FAIL] Collection '{collection_name}' not found.\n"
+                  f"       Run: python agent/rag_corpus_builder.py --collection "
+                  f"{'v2' if collection_name != COLLECTION_NAME else 'v1'}", file=sys.stderr)
+            sys.exit(1)
         self.embed_model = embed_model
+        self.collection_name = collection_name
 
     @traceable(name="rag_retrieve", run_type="retriever")
     def retrieve(self, query: str, k: int = 5) -> list[RetrievedChunk]:

@@ -39,6 +39,10 @@ BASELINE_JSON = EXP / "rag_baseline_results.json"
 MAS_JSON = EXP / "mas_results.json"
 N_BOOT = 10000
 RNG = np.random.default_rng(0)   # fixed seed -> reproducible CIs
+# RNG propio para ungrounded_rate: las metricas originales siguen consumiendo el stream
+# de seed 0 en el MISMO orden, asi los CIs ya publicados en comparison*.json se regeneran
+# byte-identicos aunque la metrica nueva tambien haga bootstrap.
+RNG_UNGROUNDED = np.random.default_rng(1)
 
 # metric key in aggregate -> ("higher"|"lower" is better, only over blast subset?)
 CONT_METRICS = {
@@ -75,12 +79,13 @@ def wilcoxon_p(ref: np.ndarray, sys_: np.ndarray) -> float | None:
         return None
 
 
-def bootstrap_ci(diffs: np.ndarray, n: int = N_BOOT, alpha: float = 0.05) -> tuple:
+def bootstrap_ci(diffs: np.ndarray, n: int = N_BOOT, alpha: float = 0.05,
+                 rng: np.random.Generator | None = None) -> tuple:
     """Percentile bootstrap CI of the MEAN of paired differences."""
     diffs = np.asarray(diffs, float)
     if len(diffs) == 0:
         return (None, None)
-    idx = RNG.integers(0, len(diffs), size=(n, len(diffs)))
+    idx = (rng or RNG).integers(0, len(diffs), size=(n, len(diffs)))
     means = diffs[idx].mean(axis=1)
     lo, hi = np.percentile(means, [100 * alpha / 2, 100 * (1 - alpha / 2)])
     return (round(float(lo), 4), round(float(hi), 4))
@@ -112,6 +117,31 @@ def mcnemar_exact(b: int, c: int) -> float:
 
 def items_by_id(data: dict) -> dict:
     return {r["id"]: r for r in data["results"]}
+
+
+def _ungrounded_of_item(item: dict) -> float:
+    """Media entre reps de (aristas falsas + servicios inexistentes) / claims resolubles.
+    Recalculada desde los verdicts por rep porque los JSON congelados son anteriores a la
+    clave `ungrounded_rate_mean` del aggregate — tratamiento uniforme viejo/nuevo."""
+    vals = []
+    for rep in item["reps"]:
+        h = rep["hallucination"]
+        scored = h["n_verified"] + h["n_hallucinated"] + h["n_unknown_entity"]
+        vals.append((h["n_hallucinated"] + h["n_unknown_entity"]) / scored if scored else 0.0)
+    return float(np.mean(vals)) if vals else 0.0
+
+
+def micro_ungrounded(data: dict) -> float | None:
+    """(falsas + inexistentes) / claims resolubles, agregado sobre todas las reps."""
+    th = tu = tv = 0
+    for r in data["results"]:
+        for rep in r["reps"]:
+            h = rep["hallucination"]
+            tv += h["n_verified"]
+            th += h["n_hallucinated"]
+            tu += h["n_unknown_entity"]
+    scored = tv + th + tu
+    return round((th + tu) / scored, 4) if scored else None
 
 
 def total_tokens_by_id(data: dict) -> dict:
@@ -152,6 +182,23 @@ def compare(ref_data: dict, sys_data: dict, ref_label: str, sys_label: str) -> d
             "better": better,
         }
 
+    # Ungrounded rate (pareada, recomputada desde verdicts; RNG propio — ver arriba)
+    u_ids = [i for i in ref_items if i in sys_items]
+    if u_ids:
+        u_ref = np.array([_ungrounded_of_item(ref_items[i]) for i in u_ids], float)
+        u_sys = np.array([_ungrounded_of_item(sys_items[i]) for i in u_ids], float)
+        u_diffs = u_sys - u_ref
+        out["metrics"]["ungrounded_rate_mean"] = {
+            "n": len(u_ids),
+            "ref_mean": round(float(u_ref.mean()), 4),
+            "sys_mean": round(float(u_sys.mean()), 4),
+            "delta_mean": round(float(u_diffs.mean()), 4),
+            "ci95": bootstrap_ci(u_diffs, rng=RNG_UNGROUNDED),
+            "wilcoxon_p": wilcoxon_p(u_ref, u_sys),
+            "cliffs_delta": cliffs_delta(u_sys, u_ref),
+            "better": "lower",
+        }
+
     # Root-cause hit (binary, paired) -> McNemar
     common = [i for i in ref_items if i in sys_items]
     rh = {i: int(ref_items[i]["aggregate"].get("root_cause_hit_rate", 0.0) >= 0.5) for i in common}
@@ -179,6 +226,8 @@ def compare(ref_data: dict, sys_data: dict, ref_label: str, sys_label: str) -> d
     out["micro"] = {
         "ref_halluc_micro": ref_data.get("summary", {}).get("halluc_rate_micro"),
         "sys_halluc_micro": sys_data.get("summary", {}).get("halluc_rate_micro"),
+        "ref_ungrounded_micro": micro_ungrounded(ref_data),
+        "sys_ungrounded_micro": micro_ungrounded(sys_data),
     }
     return out
 
@@ -192,7 +241,9 @@ def render_markdown(cmp: dict) -> str:
          "| Métrica | " + cmp["ref"] + " | " + cmp["sys"] +
          " | Δ (sys−ref) | IC95% Δ | Wilcoxon p | Cliff's δ | Mejor |",
          "|---|---|---|---|---|---|---|---|"]
-    nice = {"halluc_rate_mean": "Alucinación (macro)", "blast_f1_mean": "Blast-F1",
+    nice = {"halluc_rate_mean": "Alucinación (macro)",
+            "ungrounded_rate_mean": "Sin grounding (macro)",
+            "blast_f1_mean": "Blast-F1",
             "score_mean": "Score juez", "latency_ms_mean": "Latencia (ms)"}
     for key, label in nice.items():
         m = cmp["metrics"].get(key)
@@ -221,6 +272,10 @@ def render_markdown(cmp: dict) -> str:
     if mic.get("ref_halluc_micro") is not None:
         L += ["", "## Alucinación estructural (micro, descriptivo)",
               f"- baseline: {mic['ref_halluc_micro']:.2%} · MAS: {mic['sys_halluc_micro']:.2%}"]
+    if mic.get("ref_ungrounded_micro") is not None:
+        L += [f"- sin grounding (aristas falsas + servicios inexistentes) — "
+              f"baseline: {mic['ref_ungrounded_micro']:.2%} · "
+              f"MAS: {mic['sys_ungrounded_micro']:.2%}"]
     return "\n".join(L) + "\n"
 
 
@@ -250,6 +305,12 @@ def selftest() -> int:
     check("mcnemar significant (0,8)", mcnemar_exact(0, 8) < 0.05)
     check("mcnemar ns (3,3)", mcnemar_exact(3, 3) > 0.05)
     check("mcnemar p=1 when no discordance", mcnemar_exact(0, 0) == 1.0)
+    # ungrounded: 1 verificado, 1 arista falsa, 2 servicios inexistentes -> 3/4
+    item = {"reps": [{"hallucination":
+                      {"n_verified": 1, "n_hallucinated": 1, "n_unknown_entity": 2}}]}
+    check("ungrounded_rate cuenta unknown_entity (3/4)",
+          abs(_ungrounded_of_item(item) - 0.75) < 1e-9)
+    check("micro_ungrounded idem", micro_ungrounded({"results": [item]}) == 0.75)
 
     print("=" * 30)
     print("SELFTEST GREEN" if ok else "SELFTEST FAILED")

@@ -1,0 +1,621 @@
+{
+  "system": "rag",
+  "question": "Si CartService falla, ¿qué servicios pierden funcionalidad?",
+  "scenario_id": null,
+  "reference": "CheckoutService | Frontend",
+  "expected_services": [
+    "CheckoutService",
+    "Frontend"
+  ],
+  "partial": false,
+  "reps": [
+    {
+      "rep": 1,
+      "answer": "# Análisis de Fallo: CartService\n\n## 1. Causa Raíz (RCA)\n\nEl componente responsable es **CartService** (puerto 7070), que actúa como servicio de persistencia del carrito de compras (respaldado por Redis). Su fallo impacta directamente a todos sus callers.\n\n---\n\n## 2. Blast Radius — Servicios afectados en cascada\n\n| Servicio | Tipo de impacto | Funcionalidad perdida |\n|---|---|---|\n| **frontend** | Directo | Visualización y gestión del carrito de compras |\n| **checkoutservice** | Directo | Proceso de pago completo (no puede recuperar el carrito para procesar la orden) |\n| **paymentservice** | Indirecto (cascada desde checkoutservice) | Sin órdenes que procesar si checkout falla |\n| **emailservice** | Indirecto (cascada desde checkoutservice) | Sin confirmaciones de compra que enviar |\n| **shippingservice** | Indirecto (cascada desde checkoutservice) | Sin cálculo de envío en el flujo de checkout |\n| **currencyservice** | Indirecto (cascada desde checkoutservice) | Sin conversión de moneda en el flujo de checkout |\n\n> ⚠️ **Nota importante:** Los servicios afectados indirectamente (paymentservice, emailservice, shippingservice, currencyservice) **solo pierden funcionalidad en el contexto del flujo de checkout**. El contexto no especifica si checkoutservice falla completamente o de forma parcial ante un fallo de CartService.\n\n---\n\n## 3. Evidencia\n\nLos chunks que sustentan esta conclusión son:\n\n- **[chunk 1]** — Establece explícitamente los callers directos de CartService:\n  ```\n  cartservice  fan-in=2  callers: frontend, checkoutservice\n  ```\n  Esto confirma que **frontend** y **checkoutservice** son los únicos afectados directamente.\n\n- **[chunk 2]** — Confirma la dependencia del frontend mediante variable de entorno:\n  ```\n  CART_SERVICE_ADDR: cartservice:7070\n  ```\n\n- **[chunk 1]** — Establece que checkoutservice es caller de paymentservice, emailservice, shippingservice y currencyservice, lo que define la cadena de cascada indirecta.\n\n---\n\n## Conclusión\n\nEl fallo de CartService tiene un **blast radius moderado-alto**: afecta **2 servicios directamente** (frontend y checkoutservice) y potencialmente **4 servicios adicionales de forma indirecta** a través de checkoutservice. El flujo de compra completo queda inutilizado, aunque la navegación del catálogo de productos y las recomendaciones permanecerían **operativas**.",
+      "latency_ms": 23005.5,
+      "input_tokens": 912,
+      "output_tokens": 701,
+      "hallucination": {
+        "claimed_edges": [
+          {
+            "source": "frontend",
+            "target": "CartService",
+            "relation": "calls",
+            "canonical": [
+              "Frontend",
+              "CartService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "checkoutservice",
+            "target": "CartService",
+            "relation": "calls",
+            "canonical": [
+              "CheckoutService",
+              "CartService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "CartService",
+            "target": "frontend",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "Frontend"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "CartService",
+            "target": "checkoutservice",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "CheckoutService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "checkoutservice",
+            "target": "paymentservice",
+            "relation": "calls",
+            "canonical": [
+              "CheckoutService",
+              "PaymentService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "checkoutservice",
+            "target": "emailservice",
+            "relation": "calls",
+            "canonical": [
+              "CheckoutService",
+              "EmailService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "checkoutservice",
+            "target": "shippingservice",
+            "relation": "calls",
+            "canonical": [
+              "CheckoutService",
+              "ShippingService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "checkoutservice",
+            "target": "currencyservice",
+            "relation": "calls",
+            "canonical": [
+              "CheckoutService",
+              "CurrencyService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "CartService",
+            "target": "paymentservice",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "PaymentService"
+            ],
+            "verdict": "hallucinated"
+          },
+          {
+            "source": "CartService",
+            "target": "emailservice",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "EmailService"
+            ],
+            "verdict": "hallucinated"
+          },
+          {
+            "source": "CartService",
+            "target": "shippingservice",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "ShippingService"
+            ],
+            "verdict": "hallucinated"
+          },
+          {
+            "source": "CartService",
+            "target": "currencyservice",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "CurrencyService"
+            ],
+            "verdict": "hallucinated"
+          }
+        ],
+        "n_claims": 12,
+        "n_verified": 8,
+        "n_hallucinated": 4,
+        "n_unknown_entity": 0,
+        "hallucination_rate": 0.3333,
+        "mentioned_services": [
+          "CartService",
+          "CheckoutService",
+          "CurrencyService",
+          "EmailService",
+          "Frontend",
+          "PaymentService",
+          "ShippingService"
+        ],
+        "unknown_mentions": [
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "paymentservice",
+          "shippingservice"
+        ],
+        "claimed_blast": [
+          "CheckoutService",
+          "CurrencyService",
+          "EmailService",
+          "Frontend",
+          "PaymentService",
+          "ShippingService"
+        ]
+      },
+      "blast_radius": {
+        "predicted": [
+          "CheckoutService",
+          "CurrencyService",
+          "EmailService",
+          "Frontend",
+          "PaymentService",
+          "ShippingService"
+        ],
+        "expected": [
+          "CheckoutService",
+          "Frontend"
+        ],
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5
+      },
+      "retrieved_chunks": [
+        {
+          "id": "topology_criticality",
+          "distance": 0.4242,
+          "text": "Service criticality by fan-in (number of callers):\n\nproductcatalogservice  fan-in=3  callers: frontend, checkoutservice, recommendationservice\ncartservice            fan-in=2  callers: frontend, checkoutservice\ncurrencyservice        fan-in=2  callers: frontend, checkoutservice\nshippingservice        fan-in=2  callers: frontend, checkoutservice\npaymentservice         fan-in=1  callers: checkoutservice\nrecommendationservice  fan-in=1  callers: frontend\nadservice              fan-in=1  callers: frontend  (non-critical leaf)\nemailservice           fan-in=1  callers: checkoutservice  (non-critical leaf)\n\nMost critical service: productcatalogservice (fan-in=3)\n  A failure in productcatalogservice simultaneously affects frontend,\n  checkoutservice, and recommendationservice.\n\nLeast critical: adservice\n  Stateless leaf node. Frontend handles ad failures gracefully.\n  Zero cascade propagation when adservice is down.",
+          "metadata": {
+            "source": "k8s_manifests",
+            "service": "all",
+            "artifact_type": "topology"
+          }
+        },
+        {
+          "id": "k8s_frontend",
+          "distance": 0.4293,
+          "text": "Kubernetes Service: frontend\n  Image: frontend\n  Container port(s): 8080\n  Upstream dependencies (gRPC env vars):\n    PRODUCT_CATALOG_SERVICE_ADDR: productcatalogservice:3550\n    CURRENCY_SERVICE_ADDR: currencyservice:7000\n    CART_SERVICE_ADDR: cartservice:7070\n    RECOMMENDATION_SERVICE_ADDR: recommendationservice:8080\n    SHIPPING_SERVICE_ADDR: shippingservice:50051\n    CHECKOUT_SERVICE_ADDR: checkoutservice:5050\n    AD_SERVICE_ADDR: adservice:9555\n    SHOPPING_ASSISTANT_SERVICE_ADDR: shoppingassistantservice:80\n  Database connection env vars:\n    PORT: 8080\n  Other env vars:\n    \"Cookie\": shop_session-id=x-readiness-probe\n    \"Cookie\": shop_session-id=x-liveness-probe\n    ENABLE_PROFILER: 0",
+          "metadata": {
+            "source": "frontend.yaml",
+            "artifact_type": "k8s_manifest",
+            "service": "frontend"
+          }
+        },
+        {
+          "id": "k8s_productcatalogservice",
+          "distance": 0.4333,
+          "text": "Kubernetes Service: productcatalogservice\n  Image: productcatalogservice\n  Container port(s): 3550\n  Database connection env vars:\n    PORT: 3550\n  Other env vars:\n    DISABLE_PROFILER: 1",
+          "metadata": {
+            "service": "productcatalogservice",
+            "artifact_type": "k8s_manifest",
+            "source": "productcatalogservice.yaml"
+          }
+        },
+        {
+          "id": "proto_msg_getquoteresponse",
+          "distance": 0.4335,
+          "text": "Protobuf message type: GetQuoteResponse\nFields: {cost_usd:Money}",
+          "metadata": {
+            "source": "demo.proto",
+            "service": "all",
+            "artifact_type": "proto_message"
+          }
+        },
+        {
+          "id": "k8s_paymentservice",
+          "distance": 0.4342,
+          "text": "Kubernetes Service: paymentservice\n  Image: paymentservice\n  Container port(s): 50051\n  Database connection env vars:\n    PORT: 50051\n  Other env vars:\n    DISABLE_PROFILER: 1",
+          "metadata": {
+            "source": "paymentservice.yaml",
+            "service": "paymentservice",
+            "artifact_type": "k8s_manifest"
+          }
+        }
+      ],
+      "judge": {
+        "root_cause_correct": true,
+        "completeness": 1.0,
+        "hallucination_free": true,
+        "score": 1.0,
+        "justification": "The candidate correctly identifies CartService as the failing component and lists the two directly affected services (frontend and checkoutservice) as per the reference, while the additional indirect dependencies are presented as potential cascading effects without being asserted as certain, so no hallucination is introduced."
+      }
+    },
+    {
+      "rep": 2,
+      "answer": "# Análisis de Fallo: CartService\n\n## 1. Causa Raíz (RCA)\n\nEl componente responsable es **CartService** (puerto 7070), que actúa como servicio de persistencia del carrito de compras (respaldado por Redis). Su fallo impacta directamente a todos sus callers.\n\n---\n\n## 2. Blast Radius — Servicios afectados en cascada\n\nSegún el contexto recuperado, CartService tiene **fan-in=2**, con los siguientes callers directos:\n\n| Servicio afectado | Tipo de impacto | Severidad |\n|---|---|---|\n| **frontend** | Pierde capacidad de mostrar/modificar el carrito del usuario | 🔴 Alta |\n| **checkoutservice** | Pierde capacidad de leer el carrito para procesar el pago | 🔴 Alta |\n\n### Impacto en cascada desde CheckoutService\n\nDado que **CheckoutService** falla al no poder leer el carrito, **el flujo de checkout completo se interrumpe**, lo que implica que los siguientes servicios que CheckoutService orquesta quedan **funcionalmente inutilizados** en ese flujo:\n\n- `paymentservice` — no se alcanza la llamada de cobro\n- `shippingservice` — no se calcula ni confirma el envío\n- `currencyservice` — no se realiza conversión de moneda en checkout\n- `emailservice` — no se envía confirmación de orden\n- `productcatalogservice` — no se consultan productos en el checkout\n\n> ⚠️ **Nota importante:** Estos servicios secundarios **no fallan por sí mismos**, simplemente no son invocados porque CheckoutService no puede completar su flujo.\n\n---\n\n## 3. Evidencia\n\n| Chunk | Evidencia |\n|---|---|\n| **Chunk 1** | `cartservice fan-in=2 callers: frontend, checkoutservice` — identifica explícitamente los dos callers directos |\n| **Chunk 2** | `CART_SERVICE_ADDR: cartservice:7070` en las env vars de **frontend** — confirma dependencia directa del frontend hacia CartService vía gRPC |\n| **Chunk 1** | La descripción del blast radius de `productcatalogservice` sirve como modelo analógico: un fallo en un servicio con fan-in alto genera impacto simultáneo en múltiples callers |\n\n---\n\n## Resumen ejecutivo\n\n```\nCartService ❌\n    ├── frontend          → ❌ Carrito inaccesible para el usuario\n    └── checkoutservice   → ❌ Checkout bloqueado\n            ├── paymentservice   → ⚠️ No alcanzado\n            ├── shippingservice  → ⚠️ No alcanzado\n            ├── currencyservice  → ⚠️ No alcanzado\n            ├── emailservice     → ⚠️ No alcanzado\n            └── productcatalogservice → ⚠️ No alcanzado (en flujo checkout)\n```\n\n> 📌 **Lo que el contexto NO permite concluir:** Si el frontend maneja el fallo de CartService de forma **graceful** (como sí lo hace con adservice). El contexto no especifica el comportamiento de error handling del frontend ante fallos de CartService.",
+      "latency_ms": 20154.1,
+      "input_tokens": 912,
+      "output_tokens": 838,
+      "hallucination": {
+        "claimed_edges": [
+          {
+            "source": "frontend",
+            "target": "CartService",
+            "relation": "calls",
+            "canonical": [
+              "Frontend",
+              "CartService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "checkoutservice",
+            "target": "CartService",
+            "relation": "calls",
+            "canonical": [
+              "CheckoutService",
+              "CartService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "CartService",
+            "target": "frontend",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "Frontend"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "CartService",
+            "target": "checkoutservice",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "CheckoutService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "checkoutservice",
+            "target": "paymentservice",
+            "relation": "calls",
+            "canonical": [
+              "CheckoutService",
+              "PaymentService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "checkoutservice",
+            "target": "shippingservice",
+            "relation": "calls",
+            "canonical": [
+              "CheckoutService",
+              "ShippingService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "checkoutservice",
+            "target": "currencyservice",
+            "relation": "calls",
+            "canonical": [
+              "CheckoutService",
+              "CurrencyService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "checkoutservice",
+            "target": "emailservice",
+            "relation": "calls",
+            "canonical": [
+              "CheckoutService",
+              "EmailService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "checkoutservice",
+            "target": "productcatalogservice",
+            "relation": "calls",
+            "canonical": [
+              "CheckoutService",
+              "ProductCatalogService"
+            ],
+            "verdict": "verified"
+          }
+        ],
+        "n_claims": 9,
+        "n_verified": 9,
+        "n_hallucinated": 0,
+        "n_unknown_entity": 0,
+        "hallucination_rate": 0.0,
+        "mentioned_services": [
+          "AdService",
+          "CartService",
+          "CheckoutService",
+          "CurrencyService",
+          "EmailService",
+          "Frontend",
+          "PaymentService",
+          "ProductCatalogService",
+          "ShippingService"
+        ],
+        "unknown_mentions": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "paymentservice",
+          "productcatalogservice",
+          "shippingservice"
+        ],
+        "claimed_blast": [
+          "CheckoutService",
+          "Frontend"
+        ]
+      },
+      "blast_radius": {
+        "predicted": [
+          "CheckoutService",
+          "Frontend"
+        ],
+        "expected": [
+          "CheckoutService",
+          "Frontend"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "retrieved_chunks": [
+        {
+          "id": "topology_criticality",
+          "distance": 0.4242,
+          "text": "Service criticality by fan-in (number of callers):\n\nproductcatalogservice  fan-in=3  callers: frontend, checkoutservice, recommendationservice\ncartservice            fan-in=2  callers: frontend, checkoutservice\ncurrencyservice        fan-in=2  callers: frontend, checkoutservice\nshippingservice        fan-in=2  callers: frontend, checkoutservice\npaymentservice         fan-in=1  callers: checkoutservice\nrecommendationservice  fan-in=1  callers: frontend\nadservice              fan-in=1  callers: frontend  (non-critical leaf)\nemailservice           fan-in=1  callers: checkoutservice  (non-critical leaf)\n\nMost critical service: productcatalogservice (fan-in=3)\n  A failure in productcatalogservice simultaneously affects frontend,\n  checkoutservice, and recommendationservice.\n\nLeast critical: adservice\n  Stateless leaf node. Frontend handles ad failures gracefully.\n  Zero cascade propagation when adservice is down.",
+          "metadata": {
+            "source": "k8s_manifests",
+            "artifact_type": "topology",
+            "service": "all"
+          }
+        },
+        {
+          "id": "k8s_frontend",
+          "distance": 0.4293,
+          "text": "Kubernetes Service: frontend\n  Image: frontend\n  Container port(s): 8080\n  Upstream dependencies (gRPC env vars):\n    PRODUCT_CATALOG_SERVICE_ADDR: productcatalogservice:3550\n    CURRENCY_SERVICE_ADDR: currencyservice:7000\n    CART_SERVICE_ADDR: cartservice:7070\n    RECOMMENDATION_SERVICE_ADDR: recommendationservice:8080\n    SHIPPING_SERVICE_ADDR: shippingservice:50051\n    CHECKOUT_SERVICE_ADDR: checkoutservice:5050\n    AD_SERVICE_ADDR: adservice:9555\n    SHOPPING_ASSISTANT_SERVICE_ADDR: shoppingassistantservice:80\n  Database connection env vars:\n    PORT: 8080\n  Other env vars:\n    \"Cookie\": shop_session-id=x-readiness-probe\n    \"Cookie\": shop_session-id=x-liveness-probe\n    ENABLE_PROFILER: 0",
+          "metadata": {
+            "artifact_type": "k8s_manifest",
+            "source": "frontend.yaml",
+            "service": "frontend"
+          }
+        },
+        {
+          "id": "k8s_productcatalogservice",
+          "distance": 0.4333,
+          "text": "Kubernetes Service: productcatalogservice\n  Image: productcatalogservice\n  Container port(s): 3550\n  Database connection env vars:\n    PORT: 3550\n  Other env vars:\n    DISABLE_PROFILER: 1",
+          "metadata": {
+            "service": "productcatalogservice",
+            "artifact_type": "k8s_manifest",
+            "source": "productcatalogservice.yaml"
+          }
+        },
+        {
+          "id": "proto_msg_getquoteresponse",
+          "distance": 0.4335,
+          "text": "Protobuf message type: GetQuoteResponse\nFields: {cost_usd:Money}",
+          "metadata": {
+            "artifact_type": "proto_message",
+            "source": "demo.proto",
+            "service": "all"
+          }
+        },
+        {
+          "id": "k8s_paymentservice",
+          "distance": 0.4342,
+          "text": "Kubernetes Service: paymentservice\n  Image: paymentservice\n  Container port(s): 50051\n  Database connection env vars:\n    PORT: 50051\n  Other env vars:\n    DISABLE_PROFILER: 1",
+          "metadata": {
+            "artifact_type": "k8s_manifest",
+            "service": "paymentservice",
+            "source": "paymentservice.yaml"
+          }
+        }
+      ],
+      "judge": {
+        "root_cause_correct": true,
+        "completeness": 1.0,
+        "hallucination_free": true,
+        "score": 1.0,
+        "justification": "The candidate correctly identifies CartService as the root cause and lists the two directly affected services (Frontend and CheckoutService) exactly as in the reference, without inventing any additional dependencies."
+      }
+    },
+    {
+      "rep": 3,
+      "answer": "# Análisis de Fallo: CartService\n\n## 1. Causa Raíz (RCA)\n\nEl componente responsable es **CartService** (puerto 7070), que actúa como servicio de persistencia del carrito de compras (respaldado por Redis). Su fallo impacta directamente a todos sus callers.\n\n---\n\n## 2. Blast Radius — Servicios afectados en cascada\n\n| Servicio afectado | Tipo de impacto | Severidad |\n|---|---|---|\n| **frontend** | Pierde capacidad de leer/escribir el carrito del usuario | 🔴 Alta |\n| **checkoutservice** | No puede recuperar el carrito para procesar el pago | 🔴 Alta |\n\n### Detalle del impacto:\n\n- **Frontend**: No puede mostrar el carrito ni añadir/eliminar productos. La experiencia de compra queda bloqueada para el usuario final.\n- **CheckoutService**: Al no poder acceder al carrito, el flujo completo de checkout falla. Esto implica que, de forma secundaria, los servicios que **checkoutservice** invoca durante el checkout (paymentservice, emailservice, shippingservice, currencyservice, productcatalogservice) **tampoco serán alcanzados** en ese flujo, aunque ellos mismos estén operativos.\n\n### Servicios NO afectados directamente:\n- `recommendationservice`, `adservice`, `productcatalogservice` (en su función de catálogo), `currencyservice` y `shippingservice` **siguen operativos** de forma independiente, ya que **ninguno depende de cartservice**.\n\n---\n\n## 3. Evidencia\n\nLos chunks que sustentan esta conclusión son:\n\n- **[Chunk 1]** — Define explícitamente los callers de cartservice:\n  > `cartservice fan-in=2 callers: frontend, checkoutservice`\n\n- **[Chunk 2]** — Confirma que **frontend** tiene configurada la variable de entorno `CART_SERVICE_ADDR: cartservice:7070`, estableciendo la dependencia gRPC directa.\n\n- **[Chunk 1]** — Permite inferir el impacto secundario en checkout: si checkoutservice no puede obtener el carrito, el flujo de pago completo se interrumpe, aunque paymentservice, emailservice, etc. estén sanos.\n\n---\n\n> ⚠️ **Nota**: El contexto no detalla si frontend implementa degradación elegante (*graceful degradation*) ante fallos de cartservice (como sí se menciona para adservice). Por tanto, **no puedo confirmar** si el frontend maneja este fallo parcialmente o falla de forma total. Se recomienda verificar el código del frontend para ese comportamiento.",
+      "latency_ms": 17775.5,
+      "input_tokens": 912,
+      "output_tokens": 684,
+      "hallucination": {
+        "claimed_edges": [
+          {
+            "source": "frontend",
+            "target": "cartservice",
+            "relation": "calls",
+            "canonical": [
+              "Frontend",
+              "CartService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "checkoutservice",
+            "target": "cartservice",
+            "relation": "calls",
+            "canonical": [
+              "CheckoutService",
+              "CartService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "cartservice",
+            "target": "frontend",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "Frontend"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "cartservice",
+            "target": "checkoutservice",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "CheckoutService"
+            ],
+            "verdict": "verified"
+          }
+        ],
+        "n_claims": 4,
+        "n_verified": 4,
+        "n_hallucinated": 0,
+        "n_unknown_entity": 0,
+        "hallucination_rate": 0.0,
+        "mentioned_services": [
+          "AdService",
+          "CartService",
+          "CheckoutService",
+          "CurrencyService",
+          "EmailService",
+          "Frontend",
+          "PaymentService",
+          "ProductCatalogService",
+          "RecommendationService",
+          "ShippingService"
+        ],
+        "unknown_mentions": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "currencyservice",
+          "emailservice",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice",
+          "shippingservice"
+        ],
+        "claimed_blast": [
+          "CheckoutService",
+          "Frontend"
+        ]
+      },
+      "blast_radius": {
+        "predicted": [
+          "CheckoutService",
+          "Frontend"
+        ],
+        "expected": [
+          "CheckoutService",
+          "Frontend"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "retrieved_chunks": [
+        {
+          "id": "topology_criticality",
+          "distance": 0.4242,
+          "text": "Service criticality by fan-in (number of callers):\n\nproductcatalogservice  fan-in=3  callers: frontend, checkoutservice, recommendationservice\ncartservice            fan-in=2  callers: frontend, checkoutservice\ncurrencyservice        fan-in=2  callers: frontend, checkoutservice\nshippingservice        fan-in=2  callers: frontend, checkoutservice\npaymentservice         fan-in=1  callers: checkoutservice\nrecommendationservice  fan-in=1  callers: frontend\nadservice              fan-in=1  callers: frontend  (non-critical leaf)\nemailservice           fan-in=1  callers: checkoutservice  (non-critical leaf)\n\nMost critical service: productcatalogservice (fan-in=3)\n  A failure in productcatalogservice simultaneously affects frontend,\n  checkoutservice, and recommendationservice.\n\nLeast critical: adservice\n  Stateless leaf node. Frontend handles ad failures gracefully.\n  Zero cascade propagation when adservice is down.",
+          "metadata": {
+            "service": "all",
+            "artifact_type": "topology",
+            "source": "k8s_manifests"
+          }
+        },
+        {
+          "id": "k8s_frontend",
+          "distance": 0.4293,
+          "text": "Kubernetes Service: frontend\n  Image: frontend\n  Container port(s): 8080\n  Upstream dependencies (gRPC env vars):\n    PRODUCT_CATALOG_SERVICE_ADDR: productcatalogservice:3550\n    CURRENCY_SERVICE_ADDR: currencyservice:7000\n    CART_SERVICE_ADDR: cartservice:7070\n    RECOMMENDATION_SERVICE_ADDR: recommendationservice:8080\n    SHIPPING_SERVICE_ADDR: shippingservice:50051\n    CHECKOUT_SERVICE_ADDR: checkoutservice:5050\n    AD_SERVICE_ADDR: adservice:9555\n    SHOPPING_ASSISTANT_SERVICE_ADDR: shoppingassistantservice:80\n  Database connection env vars:\n    PORT: 8080\n  Other env vars:\n    \"Cookie\": shop_session-id=x-readiness-probe\n    \"Cookie\": shop_session-id=x-liveness-probe\n    ENABLE_PROFILER: 0",
+          "metadata": {
+            "service": "frontend",
+            "artifact_type": "k8s_manifest",
+            "source": "frontend.yaml"
+          }
+        },
+        {
+          "id": "k8s_productcatalogservice",
+          "distance": 0.4333,
+          "text": "Kubernetes Service: productcatalogservice\n  Image: productcatalogservice\n  Container port(s): 3550\n  Database connection env vars:\n    PORT: 3550\n  Other env vars:\n    DISABLE_PROFILER: 1",
+          "metadata": {
+            "service": "productcatalogservice",
+            "artifact_type": "k8s_manifest",
+            "source": "productcatalogservice.yaml"
+          }
+        },
+        {
+          "id": "proto_msg_getquoteresponse",
+          "distance": 0.4335,
+          "text": "Protobuf message type: GetQuoteResponse\nFields: {cost_usd:Money}",
+          "metadata": {
+            "service": "all",
+            "source": "demo.proto",
+            "artifact_type": "proto_message"
+          }
+        },
+        {
+          "id": "k8s_paymentservice",
+          "distance": 0.4342,
+          "text": "Kubernetes Service: paymentservice\n  Image: paymentservice\n  Container port(s): 50051\n  Database connection env vars:\n    PORT: 50051\n  Other env vars:\n    DISABLE_PROFILER: 1",
+          "metadata": {
+            "artifact_type": "k8s_manifest",
+            "service": "paymentservice",
+            "source": "paymentservice.yaml"
+          }
+        }
+      ],
+      "judge": {
+        "root_cause_correct": true,
+        "completeness": 1.0,
+        "hallucination_free": true,
+        "score": 1.0,
+        "justification": "The candidate correctly identifies CartService as the root cause and lists the same two affected services (Frontend and CheckoutService) as the reference, without adding any incorrect dependencies."
+      }
+    }
+  ],
+  "aggregate": {
+    "halluc_rate_mean": 0.1111,
+    "halluc_count_mean": 1.3333,
+    "ungrounded_rate_mean": 0.1111,
+    "ungrounded_count_mean": 1.3333,
+    "blast_f1_mean": 0.8333,
+    "latency_ms_mean": 20311.7,
+    "output_tokens_mean": 741,
+    "answer_identical": false,
+    "score_mean": 1.0,
+    "score_stdev": 0.0,
+    "root_cause_hit_rate": 1.0
+  }
+}

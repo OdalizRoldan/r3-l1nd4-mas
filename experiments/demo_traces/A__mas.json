@@ -1,0 +1,524 @@
+{
+  "system": "mas",
+  "question": "Si CartService falla, ¿qué servicios pierden funcionalidad?",
+  "scenario_id": null,
+  "reference": "CheckoutService | Frontend",
+  "expected_services": [
+    "CheckoutService",
+    "Frontend"
+  ],
+  "partial": false,
+  "reps": [
+    {
+      "rep": 1,
+      "answer": "## 💥 Blast Radius de un fallo en CartService\n\nSi **CartService** falla, **2 servicios pierden funcionalidad directamente**. Dado que CartService **no tiene dependencias propias** (es un servicio hoja/leaf), el fallo **no se propaga más allá**, pero sí bloquea flujos críticos para el usuario.\n\n---\n\n### 🔗 Servicios afectados y cómo\n\n| Servicio afectado | Métodos RPC impactados | Consecuencia |\n|---|---|---|\n| **Frontend** | `AddItem`, `GetCart`, `EmptyCart` | Los usuarios no pueden añadir productos al carrito, verlo ni vaciarlo |\n| **CheckoutService** | `GetCart`, `EmptyCart` | No se pueden recuperar los contenidos del carrito ni completar compras |\n\n---\n\n### 📡 Rutas de llamada\n\n```\nFrontend ──────────────→ CartService (puerto 7070)\nCheckoutService ────────→ CartService (puerto 7070)\n```\n\n---\n\n### 📋 Resumen ejecutivo\n\n- **CartService** es un servicio hoja: no llama a ningún otro servicio, por lo que el fallo **no se propaga en cascada** hacia abajo.\n- Sin embargo, al ser dependencia directa de **Frontend** y **CheckoutService**, un fallo suyo **bloquea completamente el flujo de compra** de los usuarios finales.\n- Es un punto crítico de fallo a pesar de su aparente simplicidad estructural. ⚠️",
+      "latency_ms": 29119.4,
+      "input_tokens": 6705,
+      "output_tokens": 1323,
+      "hallucination": {
+        "claimed_edges": [
+          {
+            "source": "Frontend",
+            "target": "CartService",
+            "relation": "calls",
+            "canonical": [
+              "Frontend",
+              "CartService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "CheckoutService",
+            "target": "CartService",
+            "relation": "calls",
+            "canonical": [
+              "CheckoutService",
+              "CartService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "CartService",
+            "target": "Frontend",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "Frontend"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "CartService",
+            "target": "CheckoutService",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "CheckoutService"
+            ],
+            "verdict": "verified"
+          }
+        ],
+        "n_claims": 4,
+        "n_verified": 4,
+        "n_hallucinated": 0,
+        "n_unknown_entity": 0,
+        "hallucination_rate": 0.0,
+        "mentioned_services": [
+          "CartService",
+          "CheckoutService",
+          "Frontend"
+        ],
+        "unknown_mentions": [],
+        "claimed_blast": [
+          "CheckoutService",
+          "Frontend"
+        ]
+      },
+      "blast_radius": {
+        "predicted": [
+          "CheckoutService",
+          "Frontend"
+        ],
+        "expected": [
+          "CheckoutService",
+          "Frontend"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "n_tool_calls": 7,
+      "evidence": [
+        {
+          "agent": "topology",
+          "claim": "Here is the complete picture of what happens if **CartService** fails:\n\n---\n\n## 💥 Blast Radius — CartService Failure\n\n**2 services lose functionality:** `CheckoutService` and `Frontend`\n\nCartService has **no downstream dependencies** (callees), so the failure does not cascade further down — but it fully disrupts both upstream callers.\n\n---\n\n## 📡 Call Paths Involving CartService\n\n### 1. Frontend → CartService\n| Detail | Value |\n|---|---|\n| **Path** | `Frontend` → `CartService` |\n| **RPC Methods** | `AddItem`, `GetCart`, `EmptyCart` (port 7070) |\n| **Impact** | Users cannot add items to cart, view their cart, or empty it |\n\n### 2. CheckoutService → CartService\n| Detail | Value |\n|---|---|\n| **Path** | `CheckoutService` → `CartService` |\n| **RPC Methods** | `GetCart`, `EmptyCart` (port 7070) |\n| **Impact** | Checkout cannot retrieve cart contents or clear the cart after purchase — **orders cannot be completed** |\n\n---\n\n## 🔍 Summary\n\n| | Details |\n|---|---|\n| **CartService Callees** | *(none)* — it is a leaf service |\n| **Direct Callers** | `Frontend`, `CheckoutService` |\n| **Full Blast Radius** | `Frontend`, `CheckoutService` |\n| **Failure Scope** | Isolated to 2 services; no further cascading |\n\n> ⚠️ **Key Risk:** A CartService outage breaks the **entire shopping and checkout flow** for end users, even though the failure doesn't cascade deeper into the system. It is a critical leaf dependency.",
+          "edges_cited": [
+            {
+              "tool": "blast_radius",
+              "data": [
+                "CheckoutService",
+                "Frontend"
+              ],
+              "cypher": "MATCH (x)-[:CALLS *1..10]->(b) WHERE toLower(b.name) = toLower($svc) RETURN DISTINCT x.name AS affected ORDER BY affected",
+              "params": {
+                "svc": "CartService"
+              }
+            },
+            {
+              "tool": "find_callees",
+              "data": [],
+              "cypher": "MATCH (a)-[:CALLS]->(b) WHERE toLower(a.name) = toLower($svc) RETURN DISTINCT b.name AS callee ORDER BY callee",
+              "params": {
+                "svc": "CartService"
+              }
+            },
+            {
+              "tool": "find_callers",
+              "data": [
+                "CheckoutService",
+                "Frontend"
+              ],
+              "cypher": "MATCH (a)-[:CALLS]->(b) WHERE toLower(b.name) = toLower($svc) RETURN DISTINCT a.name AS caller ORDER BY caller",
+              "params": {
+                "svc": "CartService"
+              }
+            },
+            {
+              "tool": "get_rpc_methods",
+              "data": [
+                {
+                  "method": "EmptyCart",
+                  "port": 7070
+                },
+                {
+                  "method": "GetCart",
+                  "port": 7070
+                }
+              ],
+              "cypher": "MATCH (a)-[r:CALLS]->(b) WHERE toLower(a.name) = toLower($a) AND toLower(b.name) = toLower($b) RETURN r.method AS method, r.k8s_port AS port ORDER BY method",
+              "params": {
+                "a": "CheckoutService",
+                "b": "CartService"
+              }
+            },
+            {
+              "tool": "trace_path",
+              "data": [
+                "CheckoutService",
+                "CartService"
+              ],
+              "cypher": "MATCH p = (a)-[:CALLS *BFS]->(b) WHERE toLower(a.name) = toLower($a) AND toLower(b.name) = toLower($b) RETURN [n IN nodes(p) | n.name] AS path LIMIT 1",
+              "params": {
+                "a": "CheckoutService",
+                "b": "CartService"
+              }
+            },
+            {
+              "tool": "trace_path",
+              "data": [
+                "Frontend",
+                "CartService"
+              ],
+              "cypher": "MATCH p = (a)-[:CALLS *BFS]->(b) WHERE toLower(a.name) = toLower($a) AND toLower(b.name) = toLower($b) RETURN [n IN nodes(p) | n.name] AS path LIMIT 1",
+              "params": {
+                "a": "Frontend",
+                "b": "CartService"
+              }
+            },
+            {
+              "tool": "get_rpc_methods",
+              "data": [
+                {
+                  "method": "AddItem",
+                  "port": 7070
+                },
+                {
+                  "method": "EmptyCart",
+                  "port": 7070
+                },
+                {
+                  "method": "GetCart",
+                  "port": 7070
+                }
+              ],
+              "cypher": "MATCH (a)-[r:CALLS]->(b) WHERE toLower(a.name) = toLower($a) AND toLower(b.name) = toLower($b) RETURN r.method AS method, r.k8s_port AS port ORDER BY method",
+              "params": {
+                "a": "Frontend",
+                "b": "CartService"
+              }
+            }
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "counterfactual": null,
+      "specialists": [
+        "topology"
+      ],
+      "judge": {
+        "root_cause_correct": true,
+        "completeness": 1.0,
+        "hallucination_free": true,
+        "score": 1.0,
+        "justification": "The candidate correctly identifies CheckoutService and Frontend as the services that lose functionality when CartService fails, matching the reference exactly, and provides no extraneous dependencies."
+      }
+    },
+    {
+      "rep": 2,
+      "answer": "## 💥 Blast Radius de CartService\n\nSi **CartService** falla, **2 servicios pierden funcionalidad directamente**:\n\n---\n\n### 🔴 Servicios afectados (dependientes directos)\n\n| Servicio | Funcionalidad perdida |\n|---|---|\n| **Frontend** | No puede mostrar ni gestionar el carrito de compras del usuario |\n| **CheckoutService** | No puede recuperar el contenido del carrito durante el proceso de pago |\n\n---\n\n### 🔍 Puntos clave\n\n- **CartService es un nodo hoja**: no tiene dependencias propias hacia otros servicios, por lo que su fallo es **autocontenido** (no es causado por cascada desde otro servicio).\n- **No hay dependientes indirectos**: ningún otro servicio llama a Frontend o CheckoutService de forma que propague el fallo más allá de estos dos.\n- El impacto es **crítico para el usuario final**: se bloquea tanto la visualización del carrito como el flujo completo de compra.\n\n---\n\n### 📌 Resumen visual\n\n```\nFrontend ──────────┐\n                   ▼\n              CartService  ❌\n                   ▲\nCheckoutService ───┘\n```\n\nEn conclusión, un fallo en CartService **rompe la experiencia de compra de extremo a extremo**: los usuarios no pueden ver su carrito ni completar ningún pedido.",
+      "latency_ms": 23500.0,
+      "input_tokens": 4931,
+      "output_tokens": 998,
+      "hallucination": {
+        "claimed_edges": [
+          {
+            "source": "Frontend",
+            "target": "CartService",
+            "relation": "depends_on",
+            "canonical": [
+              "Frontend",
+              "CartService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "CheckoutService",
+            "target": "CartService",
+            "relation": "depends_on",
+            "canonical": [
+              "CheckoutService",
+              "CartService"
+            ],
+            "verdict": "verified"
+          }
+        ],
+        "n_claims": 2,
+        "n_verified": 2,
+        "n_hallucinated": 0,
+        "n_unknown_entity": 0,
+        "hallucination_rate": 0.0,
+        "mentioned_services": [
+          "CartService",
+          "CheckoutService",
+          "Frontend"
+        ],
+        "unknown_mentions": [],
+        "claimed_blast": [
+          "CheckoutService",
+          "Frontend"
+        ]
+      },
+      "blast_radius": {
+        "predicted": [
+          "CheckoutService",
+          "Frontend"
+        ],
+        "expected": [
+          "CheckoutService",
+          "Frontend"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "n_tool_calls": 3,
+      "evidence": [
+        {
+          "agent": "topology",
+          "claim": "Here's the full picture of what happens if **CartService** fails:\n\n---\n\n## 💥 Blast Radius of CartService\n\n**2 services lose functionality:** `CheckoutService` and `Frontend`\n\n---\n\n## 📊 Dependency Breakdown\n\n### 🔴 Direct Callers (Immediately Impacted)\n| Service | Relationship |\n|---|---|\n| **CheckoutService** | Directly calls CartService |\n| **Frontend** | Directly calls CartService |\n\n### 🔵 Indirect Callers\n> None — both affected services are **direct** callers. There are no additional services sitting upstream of CheckoutService or Frontend that would be transitively impacted beyond what's already listed.\n\n### ⬇️ Callees (CartService's own dependencies)\n> **None** — CartService has **no downstream dependencies**. It is a leaf service, meaning its failure is self-contained and not caused by cascading failures from other services.\n\n---\n\n## 🧠 Summary\n\n| Metric | Value |\n|---|---|\n| **Total services impacted** | 2 |\n| **Direct dependents** | CheckoutService, Frontend |\n| **Indirect dependents** | None |\n| **CartService's own dependencies** | None (leaf node) |\n\n**Key Insight:** CartService is a **leaf node** in the call graph — it calls nothing else, but is relied upon by both `Frontend` (likely for cart display/management) and `CheckoutService` (likely for retrieving cart contents during checkout). A failure here would break the shopping cart experience end-to-end for users and block the checkout flow entirely.",
+          "edges_cited": [
+            {
+              "tool": "blast_radius",
+              "data": [
+                "CheckoutService",
+                "Frontend"
+              ],
+              "cypher": "MATCH (x)-[:CALLS *1..10]->(b) WHERE toLower(b.name) = toLower($svc) RETURN DISTINCT x.name AS affected ORDER BY affected",
+              "params": {
+                "svc": "CartService"
+              }
+            },
+            {
+              "tool": "find_callees",
+              "data": [],
+              "cypher": "MATCH (a)-[:CALLS]->(b) WHERE toLower(a.name) = toLower($svc) RETURN DISTINCT b.name AS callee ORDER BY callee",
+              "params": {
+                "svc": "CartService"
+              }
+            },
+            {
+              "tool": "find_callers",
+              "data": [
+                "CheckoutService",
+                "Frontend"
+              ],
+              "cypher": "MATCH (a)-[:CALLS]->(b) WHERE toLower(b.name) = toLower($svc) RETURN DISTINCT a.name AS caller ORDER BY caller",
+              "params": {
+                "svc": "CartService"
+              }
+            }
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "counterfactual": null,
+      "specialists": [
+        "topology"
+      ],
+      "judge": {
+        "root_cause_correct": true,
+        "completeness": 1.0,
+        "hallucination_free": true,
+        "score": 1.0,
+        "justification": "The candidate correctly identifies both CheckoutService and Frontend as the services that lose functionality when CartService fails, matching the reference exactly without any extraneous claims."
+      }
+    },
+    {
+      "rep": 3,
+      "answer": "## 💥 Blast Radius de CartService\n\nSi **CartService** falla, **2 servicios pierden funcionalidad directamente**:\n\n---\n\n### 1. 🖥️ Frontend\n- **Relación:** Llamador directo (puerto 7070)\n- **Impacto:** Los usuarios no pueden:\n  - **Agregar ítems** al carrito (`AddItem`)\n  - **Ver el contenido** del carrito (`GetCart`)\n  - **Vaciar el carrito** (`EmptyCart`)\n\n---\n\n### 2. 🛒 CheckoutService\n- **Relación:** Llamador directo (puerto 7070)\n- **Impacto:** El proceso de compra queda completamente bloqueado porque:\n  - No puede **leer los ítems** del carrito al iniciar el checkout (`GetCart`)\n  - No puede **vaciar el carrito** tras una orden exitosa (`EmptyCart`)\n\n---\n\n### 🔗 Rutas de llamada afectadas\n\n```\nFrontend       → CartService  (AddItem, GetCart, EmptyCart)\nCheckoutService → CartService  (GetCart, EmptyCart)\n```\n\n---\n\n### ✅ Puntos clave\n\n| Aspecto | Detalle |\n|---|---|\n| **Servicios afectados** | Frontend, CheckoutService |\n| **Tipo de impacto** | Directo (1 solo salto) |\n| **Cascada hacia abajo** | ❌ No — CartService no tiene dependencias propias |\n| **Severidad** | 🔴 Alta — rompe carrito y checkout completo |\n\n> **Conclusión:** CartService es un punto crítico de fallo. Su caída bloquea tanto la experiencia del carrito como el flujo completo de compra, afectando directamente a los usuarios finales. Sin embargo, **no genera cascada** hacia otros servicios downstream, ya que CartService no llama a ningún otro servicio.",
+      "latency_ms": 31480.6,
+      "input_tokens": 6716,
+      "output_tokens": 1428,
+      "hallucination": {
+        "claimed_edges": [
+          {
+            "source": "Frontend",
+            "target": "CartService",
+            "relation": "calls",
+            "canonical": [
+              "Frontend",
+              "CartService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "CheckoutService",
+            "target": "CartService",
+            "relation": "calls",
+            "canonical": [
+              "CheckoutService",
+              "CartService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "CartService",
+            "target": "Frontend",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "Frontend"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "CartService",
+            "target": "CheckoutService",
+            "relation": "affects",
+            "canonical": [
+              "CartService",
+              "CheckoutService"
+            ],
+            "verdict": "verified"
+          }
+        ],
+        "n_claims": 4,
+        "n_verified": 4,
+        "n_hallucinated": 0,
+        "n_unknown_entity": 0,
+        "hallucination_rate": 0.0,
+        "mentioned_services": [
+          "CartService",
+          "CheckoutService",
+          "Frontend"
+        ],
+        "unknown_mentions": [],
+        "claimed_blast": [
+          "CheckoutService",
+          "Frontend"
+        ]
+      },
+      "blast_radius": {
+        "predicted": [
+          "CheckoutService",
+          "Frontend"
+        ],
+        "expected": [
+          "CheckoutService",
+          "Frontend"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "n_tool_calls": 7,
+      "evidence": [
+        {
+          "agent": "topology",
+          "claim": "Here is the complete picture of what happens if **CartService** fails:\n\n---\n\n## 💥 Blast Radius of CartService\n\n**2 services lose functionality:**\n\n| # | Affected Service | Relationship |\n|---|-----------------|--------------|\n| 1 | **Frontend** | Direct caller |\n| 2 | **CheckoutService** | Direct caller |\n\n---\n\n## 📞 Call Paths Involving CartService\n\n### 1. Frontend → CartService\n- **Path:** `Frontend` → `CartService`\n- **RPC Methods (port 7070):**\n  - `AddItem` — adding items to the cart\n  - `GetCart` — retrieving cart contents\n  - `EmptyCart` — clearing the cart\n\n### 2. CheckoutService → CartService\n- **Path:** `CheckoutService` → `CartService`\n- **RPC Methods (port 7070):**\n  - `GetCart` — reading cart items during checkout\n  - `EmptyCart` — clearing the cart after a successful order\n\n---\n\n## 🔍 Key Observations\n\n- **CartService has no downstream dependencies** (callees = none), so its failure is **self-contained** — it won't cascade further down the stack.\n- However, both **Frontend** and **CheckoutService** are **direct callers**, meaning:\n  - Users **cannot view, add to, or manage their cart** (Frontend impact).\n  - Users **cannot complete purchases** (CheckoutService impact), as it relies on `GetCart` and `EmptyCart` during the checkout flow.\n- Both callers connect via a **single direct hop** on **port 7070**, so there are no indirect/transitive paths to worry about.\n\n> ⚠️ **Conclusion:** A CartService outage directly breaks the shopping cart experience and the entire checkout flow, making it a **high-impact, customer-facing failure point**.",
+          "edges_cited": [
+            {
+              "tool": "blast_radius",
+              "data": [
+                "CheckoutService",
+                "Frontend"
+              ],
+              "cypher": "MATCH (x)-[:CALLS *1..10]->(b) WHERE toLower(b.name) = toLower($svc) RETURN DISTINCT x.name AS affected ORDER BY affected",
+              "params": {
+                "svc": "CartService"
+              }
+            },
+            {
+              "tool": "find_callees",
+              "data": [],
+              "cypher": "MATCH (a)-[:CALLS]->(b) WHERE toLower(a.name) = toLower($svc) RETURN DISTINCT b.name AS callee ORDER BY callee",
+              "params": {
+                "svc": "CartService"
+              }
+            },
+            {
+              "tool": "find_callers",
+              "data": [
+                "CheckoutService",
+                "Frontend"
+              ],
+              "cypher": "MATCH (a)-[:CALLS]->(b) WHERE toLower(b.name) = toLower($svc) RETURN DISTINCT a.name AS caller ORDER BY caller",
+              "params": {
+                "svc": "CartService"
+              }
+            },
+            {
+              "tool": "get_rpc_methods",
+              "data": [
+                {
+                  "method": "AddItem",
+                  "port": 7070
+                },
+                {
+                  "method": "EmptyCart",
+                  "port": 7070
+                },
+                {
+                  "method": "GetCart",
+                  "port": 7070
+                }
+              ],
+              "cypher": "MATCH (a)-[r:CALLS]->(b) WHERE toLower(a.name) = toLower($a) AND toLower(b.name) = toLower($b) RETURN r.method AS method, r.k8s_port AS port ORDER BY method",
+              "params": {
+                "a": "Frontend",
+                "b": "CartService"
+              }
+            },
+            {
+              "tool": "get_rpc_methods",
+              "data": [
+                {
+                  "method": "EmptyCart",
+                  "port": 7070
+                },
+                {
+                  "method": "GetCart",
+                  "port": 7070
+                }
+              ],
+              "cypher": "MATCH (a)-[r:CALLS]->(b) WHERE toLower(a.name) = toLower($a) AND toLower(b.name) = toLower($b) RETURN r.method AS method, r.k8s_port AS port ORDER BY method",
+              "params": {
+                "a": "CheckoutService",
+                "b": "CartService"
+              }
+            },
+            {
+              "tool": "trace_path",
+              "data": [
+                "Frontend",
+                "CartService"
+              ],
+              "cypher": "MATCH p = (a)-[:CALLS *BFS]->(b) WHERE toLower(a.name) = toLower($a) AND toLower(b.name) = toLower($b) RETURN [n IN nodes(p) | n.name] AS path LIMIT 1",
+              "params": {
+                "a": "Frontend",
+                "b": "CartService"
+              }
+            },
+            {
+              "tool": "trace_path",
+              "data": [
+                "CheckoutService",
+                "CartService"
+              ],
+              "cypher": "MATCH p = (a)-[:CALLS *BFS]->(b) WHERE toLower(a.name) = toLower($a) AND toLower(b.name) = toLower($b) RETURN [n IN nodes(p) | n.name] AS path LIMIT 1",
+              "params": {
+                "a": "CheckoutService",
+                "b": "CartService"
+              }
+            }
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "counterfactual": null,
+      "specialists": [
+        "topology"
+      ],
+      "judge": {
+        "root_cause_correct": true,
+        "completeness": 1.0,
+        "hallucination_free": true,
+        "score": 1.0,
+        "justification": "The candidate correctly identifies Frontend and CheckoutService as the affected services, matches the reference exactly, and adds no extraneous dependencies."
+      }
+    }
+  ],
+  "aggregate": {
+    "halluc_rate_mean": 0.0,
+    "halluc_count_mean": 0,
+    "ungrounded_rate_mean": 0.0,
+    "ungrounded_count_mean": 0,
+    "blast_f1_mean": 1.0,
+    "latency_ms_mean": 28033.3333,
+    "output_tokens_mean": 1249.6667,
+    "answer_identical": false,
+    "score_mean": 1.0,
+    "score_stdev": 0.0,
+    "root_cause_hit_rate": 1.0
+  }
+}

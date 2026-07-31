@@ -1,0 +1,207 @@
+# ============================================================================
+# System Profile — Online Boutique (spec 003)
+# ============================================================================
+# UNICA fuente del conocimiento especifico del sistema bajo estudio. Los
+# extractores del KG (agent/kg_pipeline/phase{1,2,3}_*.py) son parsers
+# genericos que consumen este perfil (flag --profile; este archivo es el
+# default). Portar el pipeline a otro sistema = escribir otro perfil que
+# cumpla el contrato de entrada (docs/kg/system_profile_contract.md),
+# cero cambios de codigo.
+#
+# rename_map (al final) permite generar perfiles perturbados para la prueba
+# de contaminacion por topologia del benchmark v2.
+
+profile_version: 1
+
+system:
+  name: online-boutique
+  repo_path: infrastructure/k8s-cluster      # relativo a la raiz del repo
+  proto_file: protos/demo.proto              # relativo a repo_path
+  src_dir: src                               # relativo a repo_path
+  manifests_dir: kubernetes-manifests        # relativo a repo_path
+
+conventions:
+  # Regex por lenguaje que revela la instanciacion de un cliente gRPC en fuente.
+  # El grupo 1 captura el nombre del cliente; se normaliza quitando client_suffixes.
+  client_patterns:
+    go: 'pb\.New(\w+ServiceClient)\('
+    python: 'demo_pb2_grpc\.(\w+ServiceStub)\('
+  client_suffixes: [Client, Stub]
+  # Env vars de los manifests que declaran dependencias.
+  dep_env_var_suffix: _SERVICE_ADDR
+  special_env_vars:
+    REDIS_ADDR: {default_host: redis-cart, dep_type: redis}
+    DB_HOST: {default_host: postgres-checkout, dep_type: postgres}
+  skip_env_vars: [SHOPPING_ASSISTANT_SERVICE_ADDR]
+
+# Registro canonico de servicios. El orden define el orden de emision de nodos
+# en el Cypher (determinista). Claves por servicio:
+#   src_dir    -> subdirectorio en system.src_dir (atribucion de llamadas)
+#   k8s_host   -> hostname k8s (resolucion de *_SERVICE_ADDR)
+#   deployment -> metadata.name del Deployment (atribucion de env vars)
+#   language / port / db -> metadata del nodo (db: engine o null)
+services:
+  Frontend:
+    {src_dir: frontend, k8s_host: frontend, deployment: frontend,
+     language: Go, port: 8080, db: null}
+  CartService:
+    {src_dir: cartservice, k8s_host: cartservice, deployment: cartservice,
+     language: "C#", port: 7070, db: Redis}
+  ProductCatalogService:
+    {src_dir: productcatalogservice, k8s_host: productcatalogservice,
+     deployment: productcatalogservice, language: Go, port: 3550, db: JSON}
+  CurrencyService:
+    {src_dir: currencyservice, k8s_host: currencyservice, deployment: currencyservice,
+     language: Node.js, port: 7000, db: null}
+  PaymentService:
+    {src_dir: paymentservice, k8s_host: paymentservice, deployment: paymentservice,
+     language: Node.js, port: 50051, db: null}
+  ShippingService:
+    {src_dir: shippingservice, k8s_host: shippingservice, deployment: shippingservice,
+     language: Go, port: 50051, db: null}
+  EmailService:
+    {src_dir: emailservice, k8s_host: emailservice, deployment: emailservice,
+     language: Python, port: 8080, db: null}
+  CheckoutService:
+    {src_dir: checkoutservice, k8s_host: checkoutservice, deployment: checkoutservice,
+     language: Go, port: 5050, db: PostgreSQL}
+  RecommendationService:
+    {src_dir: recommendationservice, k8s_host: recommendationservice,
+     deployment: recommendationservice, language: Python, port: 8080, db: null}
+  AdService:
+    {src_dir: adservice, k8s_host: adservice, deployment: adservice,
+     language: Java, port: 9555, db: null}
+
+# Deployments que existen en los manifests pero NO son nodos del KG.
+non_graph_workloads:
+  loadgenerator: LoadGenerator
+
+# Hosts k8s que no son servicios: infraestructura de persistencia.
+# El valor engine coincide con services.*.db y con Database.engine en el KG.
+infrastructure:
+  redis-cart: {engine: Redis}
+  postgres-checkout: {engine: PostgreSQL}
+
+# Ground truth curado leyendo el codigo fuente (checkoutservice/main.go,
+# frontend/rpc.go). Unica copia: la fase 1 lo emite como aristas CALLS y la
+# fase 2 lo usa para la cross-validacion contra los manifests.
+ground_truth:
+  calls:
+    - {caller: Frontend, callee: CurrencyService,
+       methods: [GetSupportedCurrencies, Convert]}
+    - {caller: Frontend, callee: ProductCatalogService,
+       methods: [ListProducts, GetProduct]}
+    - {caller: Frontend, callee: CartService,
+       methods: [GetCart, EmptyCart, AddItem]}
+    - {caller: Frontend, callee: ShippingService, methods: [GetQuote]}
+    - {caller: Frontend, callee: RecommendationService, methods: [ListRecommendations]}
+    - {caller: Frontend, callee: AdService, methods: [GetAds]}
+    - {caller: Frontend, callee: CheckoutService, methods: [PlaceOrder]}
+    - {caller: CheckoutService, callee: CartService, methods: [GetCart, EmptyCart]}
+    - {caller: CheckoutService, callee: ProductCatalogService, methods: [GetProduct]}
+    - {caller: CheckoutService, callee: CurrencyService, methods: [Convert]}
+    - {caller: CheckoutService, callee: ShippingService, methods: [GetQuote, ShipOrder]}
+    - {caller: CheckoutService, callee: PaymentService, methods: [Charge]}
+    - {caller: CheckoutService, callee: EmailService, methods: [SendOrderConfirmation]}
+    - {caller: RecommendationService, callee: ProductCatalogService, methods: [ListProducts]}
+
+persistence:
+  postgres:
+    database: checkout_transactions
+    # Defaults de conexion para la introspeccion viva (la CLI los overridea).
+    # Credenciales del cluster demo local — no son un secreto real.
+    connection: {host: localhost, port: 5432, user: admin_db, password: secretpassword}
+    # Evidencia informativa (no se parsea): de donde se curo el DDL inferido.
+    evidence: src/checkoutservice/main.go
+    # DDL curado desde la logica de PlaceOrder (certainty=inferred cuando no hay
+    # conexion viva). El servicio no escribe a la DB por diseno (RESEARCH_CHANGES.md).
+    inferred_tables:
+      - name: orders
+        columns:
+          - {name: order_id, data_type: UUID, nullable: false, is_primary_key: true,
+             note: "uuid.NewUUID() from PlaceOrder"}
+          - {name: user_id, data_type: VARCHAR(128), nullable: false,
+             note: "req.UserId"}
+          - {name: email, data_type: VARCHAR(256), nullable: false,
+             note: "req.Email — used by sendOrderConfirmation"}
+          - {name: user_currency, data_type: VARCHAR(3), nullable: false,
+             note: "req.UserCurrency — ISO-4217 code"}
+          - {name: transaction_id, data_type: VARCHAR(128), nullable: false,
+             note: "PaymentService.Charge response — txID"}
+          - {name: shipping_tracking_id, data_type: VARCHAR(128), nullable: false,
+             note: "ShippingService.ShipOrder response"}
+          - {name: total_currency_code, data_type: VARCHAR(3), nullable: false,
+             note: "pb.Money.CurrencyCode of total"}
+          - {name: total_units, data_type: BIGINT, nullable: false,
+             note: "pb.Money.Units of total — whole amount"}
+          - {name: total_nanos, data_type: INTEGER, nullable: false,
+             note: "pb.Money.Nanos of total — fractional part"}
+          - {name: shipping_currency_code, data_type: VARCHAR(3), nullable: false,
+             note: "shippingCostLocalized.CurrencyCode"}
+          - {name: shipping_units, data_type: BIGINT, nullable: false,
+             note: "shippingCostLocalized.Units"}
+          - {name: shipping_nanos, data_type: INTEGER, nullable: false,
+             note: "shippingCostLocalized.Nanos"}
+          - {name: created_at, data_type: TIMESTAMPTZ, nullable: false,
+             note: "order creation timestamp"}
+      - name: order_items
+        columns:
+          - {name: id, data_type: BIGSERIAL, nullable: false, is_primary_key: true}
+          - {name: order_id, data_type: UUID, nullable: false, is_foreign_key: true,
+             references: orders.order_id, note: "FK to orders"}
+          - {name: product_id, data_type: VARCHAR(64), nullable: false,
+             note: "pb.CartItem.ProductId"}
+          - {name: quantity, data_type: INTEGER, nullable: false,
+             note: "pb.CartItem.Quantity"}
+          - {name: cost_currency_code, data_type: VARCHAR(3), nullable: false,
+             note: "converted price currency — convertCurrency()"}
+          - {name: cost_units, data_type: BIGINT, nullable: false,
+             note: "pb.Money.Units of item price"}
+          - {name: cost_nanos, data_type: INTEGER, nullable: false,
+             note: "pb.Money.Nanos of item price"}
+      - name: shipping_addresses
+        columns:
+          - {name: id, data_type: BIGSERIAL, nullable: false, is_primary_key: true}
+          - {name: order_id, data_type: UUID, nullable: false, is_foreign_key: true,
+             references: orders.order_id, note: "FK to orders"}
+          - {name: street_address, data_type: VARCHAR(256), nullable: true,
+             note: "pb.Address.StreetAddress"}
+          - {name: city, data_type: VARCHAR(128), nullable: true,
+             note: "pb.Address.City"}
+          - {name: state, data_type: VARCHAR(128), nullable: true,
+             note: "pb.Address.State"}
+          - {name: country, data_type: VARCHAR(64), nullable: true,
+             note: "pb.Address.Country"}
+          - {name: zip_code, data_type: VARCHAR(16), nullable: true,
+             note: "pb.Address.ZipCode"}
+  redis:
+    evidence: src/cartservice/src/cartstore/RedisCartStore.cs
+    # Curado desde RedisCartStore.cs: SetAsync(userId, cart.ToByteArray());
+    # el valor es el proto Cart serializado (IDistributedCache sobre Redis).
+    key_pattern:
+      pattern: "<user_id>"
+      key_type: string
+      value_encoding: protobuf
+      value_proto_type: hipstershop.Cart
+      ttl: none
+      certainty: inferred
+      value_fields:
+        - {field: user_id, proto_type: string, note: "Cart owner"}
+        - field: items
+          proto_type: repeated CartItem
+          nested:
+            - {field: product_id, proto_type: string, note: "ProductCatalogService id"}
+            - {field: quantity, proto_type: int32, note: "item count"}
+  json:
+    source_file: src/productcatalogservice/products.json   # relativo a repo_path
+
+memgraph:
+  bolt_uri: bolt://localhost:7687
+
+output:
+  cypher_dir: knowledge_graph    # relativo a la raiz del repo
+
+# canonico -> alias. Vacio en el perfil real. Un perfil perturbado (benchmark
+# v2) copia este archivo y mapea aqui los renombres; el cargador los aplica a
+# servicios, ground truth y helpers de canonicalizacion al cargar.
+rename_map: {}

@@ -55,6 +55,19 @@
         "cliffs_delta": 0.875,
         "better": "lower"
       },
+      "ungrounded_rate_mean": {
+        "n": 12,
+        "ref_mean": 0.1432,
+        "sys_mean": 0.0481,
+        "delta_mean": -0.0951,
+        "ci95": [
+          -0.216,
+          -0.0113
+        ],
+        "wilcoxon_p": 0.078125,
+        "cliffs_delta": -0.3194,
+        "better": "lower"
+      },
       "root_cause_hit": {
         "n": 12,
         "ref_hits": 7,
@@ -72,7 +85,9 @@
     },
     "micro": {
       "ref_halluc_micro": 0.0457,
-      "sys_halluc_micro": 0.0057
+      "sys_halluc_micro": 0.0057,
+      "ref_ungrounded_micro": 0.1314,
+      "sys_ungrounded_micro": 0.0514
     }
   }
 ]

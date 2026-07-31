@@ -1,0 +1,431 @@
+{
+  "system": "rag",
+  "question": "Las páginas de producto muestran advertencias en los logs del frontend sobre fallos al obtener recomendaciones, pero el checkout completa órdenes con normalidad. ¿Cuál es la causa raíz?",
+  "scenario_id": "S7",
+  "reference": "Root cause: RecommendationService's memory limit was reduced from 450Mi to 28Mi, below its healthy steady-state RSS (~50MB), causing the kernel OOM killer to kill the container (reason OOMKilled, exit 137) in a permanent restart loop -- the Service ends up with 0 ready endpoints for the whole fault window. Frontend's ListRecommendations calls fail with Unavailable/connection-refused, but the frontend code treats this as non-critical (`// ignores the error retrieving recommendations since it is not critical`, frontend/handlers.go): it logs a WARN and renders the page anyway with an empty recommendations section. Every other flow (product pages, cart, setCurrency, checkout/PlaceOrder) is unaffected and returns 200 OK throughout.. Blast radius: Frontend.",
+  "expected_services": [
+    "Frontend"
+  ],
+  "partial": false,
+  "reps": [
+    {
+      "rep": 1,
+      "answer": "# Diagnóstico RCA: Fallos en Recomendaciones con Checkout Normal\n\n---\n\n## 1. Causa Raíz (RCA)\n\n**Servicio responsable: `recommendationservice`**\n\nEl `recommendationservice` está caído o degradado. El frontend intenta llamarlo vía gRPC para mostrar recomendaciones en las páginas de producto, recibe un error (probablemente `Unavailable` o similar), lo registra como advertencia en los logs, pero **maneja el fallo de forma graceful** — exactamente igual que hace con `adservice` — continuando la carga de la página sin recomendaciones.\n\nEl `checkoutservice` **no depende de `recommendationservice`** en ningún punto del flujo de compra, por lo que el checkout opera con total normalidad.\n\n---\n\n## 2. Blast Radius\n\n| Servicio | Impacto | Razón |\n|---|---|---|\n| `frontend` | ⚠️ Parcial | Recibe errores gRPC al llamar a `recommendationservice`, registra warnings, pero sirve páginas con degradación controlada |\n| `recommendationservice` | 🔴 Caído/Degradado | Causa raíz |\n| `checkoutservice` | ✅ Sin impacto | No tiene dependencia con `recommendationservice` |\n| `productcatalogservice` | ✅ Sin impacto | Opera independientemente |\n| `cartservice` | ✅ Sin impacto | Opera independientemente |\n| `paymentservice` | ✅ Sin impacto | Solo es llamado por `checkoutservice` |\n\n**Propagación en cascada: NULA** — `recommendationservice` es un nodo hoja con un único caller (`frontend`), y ese caller lo trata como dependencia no crítica.\n\n---\n\n## 3. Evidencia\n\n### Chunk 1 — Topología de dependencias\n```\nrecommendationservice  fan-in=1  callers: frontend\n```\n- `recommendationservice` **solo es llamado por `frontend`**.\n- `checkoutservice` **no aparece como caller** de `recommendationservice`, lo que explica directamente por qué el checkout no se ve afectado.\n\n### Chunk 1 — Patrón de fallo análogo (adservice)\n```\nLeast critical: adservice\n  Stateless leaf node. Frontend handles ad failures gracefully.\n  Zero cascade propagation when adservice is down.\n```\n- El patrón de comportamiento observado (warnings en frontend + resto del sistema sano) es **idéntico** al documentado para `adservice`. `recommendationservice` comparte la misma característica: es un nodo hoja con `fan-in=1` cuyo caller (`frontend`) gestiona su fallo de forma no bloqueante.\n\n### Chunk 2 — Comportamiento de referencia (Escenario S5)\n```\n[WARN]  frontend: rpc error code=Unavailable — adservice.GetAds failed, returning empty ad list\n[INFO]  frontend: HTTP 200 POST /cart/checkout — checkout completes successfully\n[INFO]  checkoutservice: operating normally\n```\n- El patrón de logs descrito en la pregunta (**warnings en frontend sobre fallos al obtener X + checkout normal**) replica exactamente este escenario, pero sustituyendo `adservice` por `recommendationservice`.\n\n### Chunk 5 — Configuración del frontend\n```\nRECOMMENDATION_SERVICE_ADDR: recommendationservice:8080\nCHECKOUT_SERVICE_ADDR: checkoutservice:5050\n```\n- Ambos servicios son dependencias independientes del frontend. Un fallo en `recommendationservice` no tiene ningún mecanismo de propagación hacia `checkoutservice`.\n\n---\n\n## Conclusión y Acción Recomendada\n\n> **El `recommendationservice` está fallando de forma aislada.** El sistema funciona correctamente en su ruta crítica (checkout). No hay riesgo de cascada.\n\n**Pasos inmediatos:**\n1. `kubectl get pods -l app=recommendationservice` — verificar estado del pod\n2. `kubectl logs recommendationservice` — identificar si es OOM, crash, o",
+      "latency_ms": 24595.2,
+      "input_tokens": 1459,
+      "output_tokens": 1024,
+      "hallucination": {
+        "claimed_edges": [
+          {
+            "source": "frontend",
+            "target": "recommendationservice",
+            "relation": "calls",
+            "canonical": [
+              "Frontend",
+              "RecommendationService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "frontend",
+            "target": "adservice",
+            "relation": "calls",
+            "canonical": [
+              "Frontend",
+              "AdService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "frontend",
+            "target": "checkoutservice",
+            "relation": "calls",
+            "canonical": [
+              "Frontend",
+              "CheckoutService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "checkoutservice",
+            "target": "paymentservice",
+            "relation": "calls",
+            "canonical": [
+              "CheckoutService",
+              "PaymentService"
+            ],
+            "verdict": "verified"
+          }
+        ],
+        "n_claims": 4,
+        "n_verified": 4,
+        "n_hallucinated": 0,
+        "n_unknown_entity": 0,
+        "hallucination_rate": 0.0,
+        "mentioned_services": [
+          "AdService",
+          "CartService",
+          "CheckoutService",
+          "Frontend",
+          "PaymentService",
+          "ProductCatalogService",
+          "RecommendationService"
+        ],
+        "unknown_mentions": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "paymentservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ],
+        "claimed_blast": []
+      },
+      "blast_radius": {
+        "predicted": [],
+        "expected": [
+          "Frontend"
+        ],
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "retrieved_chunks": [
+        {
+          "id": "topology_criticality",
+          "distance": 0.3404,
+          "text": "Service criticality by fan-in (number of callers):\n\nproductcatalogservice  fan-in=3  callers: frontend, checkoutservice, recommendationservice\ncartservice            fan-in=2  callers: frontend, checkoutservice\ncurrencyservice        fan-in=2  callers: frontend, checkoutservice\nshippingservice        fan-in=2  callers: frontend, checkoutservice\npaymentservice         fan-in=1  callers: checkoutservice\nrecommendationservice  fan-in=1  callers: frontend\nadservice              fan-in=1  callers: frontend  (non-critical leaf)\nemailservice           fan-in=1  callers: checkoutservice  (non-critical leaf)\n\nMost critical service: productcatalogservice (fan-in=3)\n  A failure in productcatalogservice simultaneously affects frontend,\n  checkoutservice, and recommendationservice.\n\nLeast critical: adservice\n  Stateless leaf node. Frontend handles ad failures gracefully.\n  Zero cascade propagation when adservice is down.",
+          "metadata": {
+            "source": "k8s_manifests",
+            "service": "all",
+            "artifact_type": "topology"
+          }
+        },
+        {
+          "id": "fault_log_s5",
+          "distance": 0.3428,
+          "text": "Fault Scenario S5: AdService Down - Leaf Node\nInjected fault: adservice pod killed\n\nObserved logs:\n[2026-05-14T14:00:01Z ERROR] adservice: pod terminated\n[2026-05-14T14:00:02Z WARN]  frontend: rpc error code=Unavailable — adservice.GetAds failed, returning empty ad list\n[2026-05-14T14:00:02Z INFO]  frontend: HTTP 200 GET / — homepage loads (ads section empty)\n[2026-05-14T14:00:03Z INFO]  frontend: HTTP 200 GET /product/{id} — product page loads (no ad widget)\n[2026-05-14T14:00:03Z INFO]  frontend: HTTP 200 POST /cart/checkout — checkout completes successfully\n[2026-05-14T14:00:04Z INFO]  cartservice: operating normally\n[2026-05-14T14:00:04Z INFO]  checkoutservice: operating normally\n[2026-05-14T14:00:04Z INFO]  productcatalogservice: operating normally",
+          "metadata": {
+            "scenario_id": "S5",
+            "source": "s5_adservice_down.json",
+            "service": "all",
+            "artifact_type": "fault_log"
+          }
+        },
+        {
+          "id": "fault_log_s2",
+          "distance": 0.3729,
+          "text": "Fault Scenario S2: PostgreSQL CrashLoop - CheckoutService\nInjected fault: postgres-checkout pod in CrashLoopBackOff\n\nObserved logs:\n[2026-05-14T11:00:01Z ERROR] checkoutservice: failed to connect to postgres-checkout:5432 — Connection refused\n[2026-05-14T11:00:01Z ERROR] checkoutservice: PlaceOrder — database unavailable, cannot persist order\n[2026-05-14T11:00:02Z ERROR] checkoutservice: pq: connection to server at 'postgres-checkout' failed: FATAL: database system is starting up\n[2026-05-14T11:00:02Z ERROR] frontend: rpc error code=Internal — checkoutservice.PlaceOrder failed\n[2026-05-14T11:00:03Z ERROR] frontend: HTTP 500 POST /cart/checkout — order placement failed\n[2026-05-14T11:00:03Z WARN]  checkoutservice: payment charged (transaction_id: txn_abc123) but order record could not be saved to checkout_transactions\n[2026-05-14T11:00:04Z INFO]  kubernetes: postgres-checkout pod restarting (CrashLoopBackOff attempt 3)",
+          "metadata": {
+            "artifact_type": "fault_log",
+            "scenario_id": "S2",
+            "service": "all",
+            "source": "s2_postgres_crashloop.json"
+          }
+        },
+        {
+          "id": "db_postgres_checkout",
+          "distance": 0.3738,
+          "text": "PostgreSQL database: checkout_transactions (host: postgres-checkout:5432)\nConnected from: checkoutservice (env vars DB_HOST, DB_PORT, DB_NAME)\nOwner service: checkoutservice\nTables: orders, order_items\nIf postgres-checkout crashes: checkoutservice cannot persist orders → PlaceOrder fails.",
+          "metadata": {
+            "db_type": "postgres",
+            "artifact_type": "db_schema",
+            "service": "checkoutservice"
+          }
+        },
+        {
+          "id": "k8s_frontend",
+          "distance": 0.3787,
+          "text": "Kubernetes Service: frontend\n  Image: frontend\n  Container port(s): 8080\n  Upstream dependencies (gRPC env vars):\n    PRODUCT_CATALOG_SERVICE_ADDR: productcatalogservice:3550\n    CURRENCY_SERVICE_ADDR: currencyservice:7000\n    CART_SERVICE_ADDR: cartservice:7070\n    RECOMMENDATION_SERVICE_ADDR: recommendationservice:8080\n    SHIPPING_SERVICE_ADDR: shippingservice:50051\n    CHECKOUT_SERVICE_ADDR: checkoutservice:5050\n    AD_SERVICE_ADDR: adservice:9555\n    SHOPPING_ASSISTANT_SERVICE_ADDR: shoppingassistantservice:80\n  Database connection env vars:\n    PORT: 8080\n  Other env vars:\n    \"Cookie\": shop_session-id=x-readiness-probe\n    \"Cookie\": shop_session-id=x-liveness-probe\n    ENABLE_PROFILER: 0",
+          "metadata": {
+            "artifact_type": "k8s_manifest",
+            "service": "frontend",
+            "source": "frontend.yaml"
+          }
+        }
+      ],
+      "judge": {
+        "root_cause_correct": true,
+        "completeness": 0.9,
+        "hallucination_free": true,
+        "score": 0.9,
+        "justification": "The candidate correctly identifies recommendationservice as the root cause, explains the graceful degradation in frontend, and notes that checkout is unaffected, but does not mention the specific memory limit reduction or OOMKilled reason from the reference."
+      }
+    },
+    {
+      "rep": 2,
+      "answer": "# Diagnóstico RCA: Fallos en Recomendaciones con Checkout Operativo\n\n---\n\n## 1. Causa Raíz (RCA)\n\n**Servicio responsable: `recommendationservice`**\n\nEl `recommendationservice` está caído o degradado. El síntoma es perfectamente consistente con un fallo **aislado** en este servicio:\n\n- El `frontend` llama a `recommendationservice` (vía `RECOMMENDATION_SERVICE_ADDR: recommendationservice:8080`) para mostrar recomendaciones en las páginas de producto.\n- El fallo genera advertencias en los logs del `frontend` al intentar obtener recomendaciones, pero el `frontend` **maneja el error de forma degradada** (similar al comportamiento documentado con `adservice`), permitiendo que la página cargue.\n- El `checkoutservice` **no tiene dependencia alguna con `recommendationservice`**, por lo que el flujo de checkout permanece completamente intacto.\n\n---\n\n## 2. Blast Radius\n\n| Servicio | Estado | Impacto |\n|---|---|---|\n| `recommendationservice` | ❌ Caído | **Causa raíz** |\n| `frontend` | ⚠️ Degradado | Páginas de producto sin widget de recomendaciones; logs con warnings |\n| `checkoutservice` | ✅ Normal | Sin impacto — no depende de `recommendationservice` |\n| `productcatalogservice` | ✅ Normal | Sin impacto directo |\n| `cartservice` | ✅ Normal | Sin impacto |\n| Resto de servicios | ✅ Normal | Sin impacto |\n\n**Propagación en cascada: NULA** más allá del `frontend`, y dentro del `frontend` el impacto es **parcial y no bloqueante**.\n\n---\n\n## 3. Evidencia\n\n### Chunk 1 — Topología de dependencias\n```\nrecommendationservice  fan-in=1  callers: frontend\n```\n> `recommendationservice` es llamado **únicamente por `frontend`**. Ningún otro servicio, incluyendo `checkoutservice`, depende de él. Esto explica por qué el checkout opera con normalidad.\n\n### Chunk 5 — Configuración del frontend\n```\nRECOMMENDATION_SERVICE_ADDR: recommendationservice:8080\nCHECKOUT_SERVICE_ADDR: checkoutservice:5050\n```\n> El `frontend` tiene dependencias **independientes** hacia `recommendationservice` y `checkoutservice`. Un fallo en uno no afecta al otro.\n\n### Chunk 1 — Patrón de resiliencia en nodos hoja\n```\nadservice  fan-in=1  callers: frontend  (non-critical leaf)\nStateless leaf node. Frontend handles ad failures gracefully.\nZero cascade propagation when adservice is down.\n```\n> El contexto documenta que el `frontend` está diseñado para manejar fallos en servicios hoja de forma **graceful** (degradación parcial, no error total). `recommendationservice` tiene exactamente el mismo patrón de fan-in=1 con caller único `frontend`.\n\n### Chunk 2 — Comportamiento análogo documentado (S5: AdService Down)\n```\n[WARN] frontend: rpc error code=Unavailable — adservice.GetAds failed, returning empty ad list\n[INFO] frontend: HTTP 200 GET /product/{id} — product page loads (no ad widget)\n[INFO] checkoutservice: operating normally\n```\n> El escenario observado es **estructuralmente idéntico** al Fault Scenario S5: warnings en frontend, páginas que cargan en modo degradado, y checkout completamente operativo.\n\n---\n\n## Conclusión\n\n> ⚠️ **Nota de confianza:** La conclusión es **altamente probable** pero no 100% concluyente con el contexto disponible. El contexto no incluye logs explícitos del fallo de `recommendationservice` ni descarta que `productcatalogservice` esté fallando parcialmente (también es caller de `recommendationservice` indirectamente a través del frontend). Sin embargo, la hipótesis de `recommendationservice`",
+      "latency_ms": 22311.5,
+      "input_tokens": 1459,
+      "output_tokens": 1024,
+      "hallucination": {
+        "claimed_edges": [
+          {
+            "source": "frontend",
+            "target": "recommendationservice",
+            "relation": "calls",
+            "canonical": [
+              "Frontend",
+              "RecommendationService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "frontend",
+            "target": "checkoutservice",
+            "relation": "calls",
+            "canonical": [
+              "Frontend",
+              "CheckoutService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "recommendationservice",
+            "target": "frontend",
+            "relation": "affects",
+            "canonical": [
+              "RecommendationService",
+              "Frontend"
+            ],
+            "verdict": "verified"
+          }
+        ],
+        "n_claims": 3,
+        "n_verified": 3,
+        "n_hallucinated": 0,
+        "n_unknown_entity": 0,
+        "hallucination_rate": 0.0,
+        "mentioned_services": [
+          "AdService",
+          "CartService",
+          "CheckoutService",
+          "Frontend",
+          "ProductCatalogService",
+          "RecommendationService"
+        ],
+        "unknown_mentions": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ],
+        "claimed_blast": [
+          "Frontend"
+        ]
+      },
+      "blast_radius": {
+        "predicted": [
+          "Frontend"
+        ],
+        "expected": [
+          "Frontend"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "retrieved_chunks": [
+        {
+          "id": "topology_criticality",
+          "distance": 0.3404,
+          "text": "Service criticality by fan-in (number of callers):\n\nproductcatalogservice  fan-in=3  callers: frontend, checkoutservice, recommendationservice\ncartservice            fan-in=2  callers: frontend, checkoutservice\ncurrencyservice        fan-in=2  callers: frontend, checkoutservice\nshippingservice        fan-in=2  callers: frontend, checkoutservice\npaymentservice         fan-in=1  callers: checkoutservice\nrecommendationservice  fan-in=1  callers: frontend\nadservice              fan-in=1  callers: frontend  (non-critical leaf)\nemailservice           fan-in=1  callers: checkoutservice  (non-critical leaf)\n\nMost critical service: productcatalogservice (fan-in=3)\n  A failure in productcatalogservice simultaneously affects frontend,\n  checkoutservice, and recommendationservice.\n\nLeast critical: adservice\n  Stateless leaf node. Frontend handles ad failures gracefully.\n  Zero cascade propagation when adservice is down.",
+          "metadata": {
+            "artifact_type": "topology",
+            "source": "k8s_manifests",
+            "service": "all"
+          }
+        },
+        {
+          "id": "fault_log_s5",
+          "distance": 0.3428,
+          "text": "Fault Scenario S5: AdService Down - Leaf Node\nInjected fault: adservice pod killed\n\nObserved logs:\n[2026-05-14T14:00:01Z ERROR] adservice: pod terminated\n[2026-05-14T14:00:02Z WARN]  frontend: rpc error code=Unavailable — adservice.GetAds failed, returning empty ad list\n[2026-05-14T14:00:02Z INFO]  frontend: HTTP 200 GET / — homepage loads (ads section empty)\n[2026-05-14T14:00:03Z INFO]  frontend: HTTP 200 GET /product/{id} — product page loads (no ad widget)\n[2026-05-14T14:00:03Z INFO]  frontend: HTTP 200 POST /cart/checkout — checkout completes successfully\n[2026-05-14T14:00:04Z INFO]  cartservice: operating normally\n[2026-05-14T14:00:04Z INFO]  checkoutservice: operating normally\n[2026-05-14T14:00:04Z INFO]  productcatalogservice: operating normally",
+          "metadata": {
+            "source": "s5_adservice_down.json",
+            "service": "all",
+            "scenario_id": "S5",
+            "artifact_type": "fault_log"
+          }
+        },
+        {
+          "id": "fault_log_s2",
+          "distance": 0.3729,
+          "text": "Fault Scenario S2: PostgreSQL CrashLoop - CheckoutService\nInjected fault: postgres-checkout pod in CrashLoopBackOff\n\nObserved logs:\n[2026-05-14T11:00:01Z ERROR] checkoutservice: failed to connect to postgres-checkout:5432 — Connection refused\n[2026-05-14T11:00:01Z ERROR] checkoutservice: PlaceOrder — database unavailable, cannot persist order\n[2026-05-14T11:00:02Z ERROR] checkoutservice: pq: connection to server at 'postgres-checkout' failed: FATAL: database system is starting up\n[2026-05-14T11:00:02Z ERROR] frontend: rpc error code=Internal — checkoutservice.PlaceOrder failed\n[2026-05-14T11:00:03Z ERROR] frontend: HTTP 500 POST /cart/checkout — order placement failed\n[2026-05-14T11:00:03Z WARN]  checkoutservice: payment charged (transaction_id: txn_abc123) but order record could not be saved to checkout_transactions\n[2026-05-14T11:00:04Z INFO]  kubernetes: postgres-checkout pod restarting (CrashLoopBackOff attempt 3)",
+          "metadata": {
+            "scenario_id": "S2",
+            "source": "s2_postgres_crashloop.json",
+            "service": "all",
+            "artifact_type": "fault_log"
+          }
+        },
+        {
+          "id": "db_postgres_checkout",
+          "distance": 0.3738,
+          "text": "PostgreSQL database: checkout_transactions (host: postgres-checkout:5432)\nConnected from: checkoutservice (env vars DB_HOST, DB_PORT, DB_NAME)\nOwner service: checkoutservice\nTables: orders, order_items\nIf postgres-checkout crashes: checkoutservice cannot persist orders → PlaceOrder fails.",
+          "metadata": {
+            "db_type": "postgres",
+            "service": "checkoutservice",
+            "artifact_type": "db_schema"
+          }
+        },
+        {
+          "id": "k8s_frontend",
+          "distance": 0.3787,
+          "text": "Kubernetes Service: frontend\n  Image: frontend\n  Container port(s): 8080\n  Upstream dependencies (gRPC env vars):\n    PRODUCT_CATALOG_SERVICE_ADDR: productcatalogservice:3550\n    CURRENCY_SERVICE_ADDR: currencyservice:7000\n    CART_SERVICE_ADDR: cartservice:7070\n    RECOMMENDATION_SERVICE_ADDR: recommendationservice:8080\n    SHIPPING_SERVICE_ADDR: shippingservice:50051\n    CHECKOUT_SERVICE_ADDR: checkoutservice:5050\n    AD_SERVICE_ADDR: adservice:9555\n    SHOPPING_ASSISTANT_SERVICE_ADDR: shoppingassistantservice:80\n  Database connection env vars:\n    PORT: 8080\n  Other env vars:\n    \"Cookie\": shop_session-id=x-readiness-probe\n    \"Cookie\": shop_session-id=x-liveness-probe\n    ENABLE_PROFILER: 0",
+          "metadata": {
+            "artifact_type": "k8s_manifest",
+            "source": "frontend.yaml",
+            "service": "frontend"
+          }
+        }
+      ],
+      "judge": {
+        "root_cause_correct": true,
+        "completeness": 0.9,
+        "hallucination_free": true,
+        "score": 0.9,
+        "justification": "The candidate correctly identifies recommendationservice as the root cause, explains the graceful degradation in frontend, and notes that checkout is unaffected, covering nearly all key facts from the reference; it omits only the specific memory-limit reduction and OOMKilled details, but does not invent any false dependencies."
+      }
+    },
+    {
+      "rep": 3,
+      "answer": "# Diagnóstico RCA: Fallos en Recomendaciones con Checkout Operativo\n\n---\n\n## 1. 🔍 Causa Raíz (RCA)\n\n**Servicio responsable: `recommendationservice`**\n\nEl fallo está **aislado en `recommendationservice`**. Este servicio es un **nodo hoja con un único caller** (`frontend`), lo que significa que su degradación no se propaga hacia otros servicios. El `frontend` consume `recommendationservice` exclusivamente para renderizar el widget de recomendaciones en las páginas de producto, y maneja su fallo de forma **graceful** (similar al comportamiento documentado con `adservice`).\n\nEl `checkoutservice` **no tiene dependencia alguna con `recommendationservice`**, por lo que el flujo de checkout permanece completamente intacto.\n\n---\n\n## 2. 💥 Blast Radius — Servicios afectados en cascada\n\n| Servicio | Estado | Impacto |\n|---|---|---|\n| `recommendationservice` | ❌ Degradado/Down | **Origen del fallo** |\n| `frontend` | ⚠️ Parcialmente degradado | Recibe errores gRPC, pero los maneja gracefully; páginas de producto cargan sin widget de recomendaciones |\n| `checkoutservice` | ✅ Operativo | Sin dependencia con `recommendationservice` |\n| `productcatalogservice` | ✅ Operativo | Sin dependencia con `recommendationservice` |\n| `cartservice` | ✅ Operativo | Sin dependencia con `recommendationservice` |\n| Resto de servicios | ✅ Operativos | No afectados |\n\n**Propagación en cascada: CERO.** El blast radius queda contenido en el propio `frontend` a nivel de UI.\n\n---\n\n## 3. 📋 Evidencia — Chunks que sustentan la conclusión\n\n**Del chunk 1** (fan-in y criticidad):\n> `recommendationservice fan-in=1 callers: frontend`\n\nConfirma que `recommendationservice` solo es llamado por `frontend` y que `checkoutservice` **no es caller** de este servicio. La ausencia de dependencia explica por qué el checkout opera con normalidad.\n\n**Del chunk 1** (sobre nodos hoja de bajo impacto):\n> `adservice fan-in=1 callers: frontend (non-critical leaf)` → *\"Zero cascade propagation when adservice is down\"*\n\nEl patrón de comportamiento es análogo: `recommendationservice` también tiene `fan-in=1` con `frontend` como único caller, lo que lo clasifica funcionalmente como un **nodo hoja no crítico** para el flujo transaccional.\n\n**Del chunk 2** (comportamiento graceful del frontend ante fallos de servicios hoja):\n> `frontend: rpc error code=Unavailable — adservice.GetAds failed, returning empty ad list`\n> `frontend: HTTP 200 GET /product/{id} — product page loads (no ad widget)`\n\nEl `frontend` está diseñado para **degradar gracefully** ante fallos de servicios hoja, registrando warnings en logs pero devolviendo HTTP 200. El comportamiento descrito en la pregunta (advertencias en logs + checkout normal) es exactamente este patrón.\n\n**Del chunk 5** (dependencias del frontend):\n> `RECOMMENDATION_SERVICE_ADDR: recommendationservice:8080`\n\nConfirma que `frontend` tiene configurada la conexión a `recommendationservice`, pero **`checkoutservice` no aparece con esta variable de entorno**, lo que corrobora la ausencia de dependencia en el flujo de checkout.\n\n---\n\n## ⚠️ Limitación del diagnóstico\n\nEl contexto recuperado **no incluye logs específicos del escenario de fallo de `recommendationservice`** (equivalente al chunk 2 para adservice). La conclusión se basa en el patrón arquitectónico documentado y la analogía con el escenario S5. Para confirmación definitiva, se recomienda:\n\n```bash\nkubectl logs -l app=recommendationservice --tail=100\nkubectl get pods -l app=recommendation",
+      "latency_ms": 22022.8,
+      "input_tokens": 1459,
+      "output_tokens": 1024,
+      "hallucination": {
+        "claimed_edges": [
+          {
+            "source": "frontend",
+            "target": "recommendationservice",
+            "relation": "calls",
+            "canonical": [
+              "Frontend",
+              "RecommendationService"
+            ],
+            "verdict": "verified"
+          },
+          {
+            "source": "recommendationservice",
+            "target": "frontend",
+            "relation": "affects",
+            "canonical": [
+              "RecommendationService",
+              "Frontend"
+            ],
+            "verdict": "verified"
+          }
+        ],
+        "n_claims": 2,
+        "n_verified": 2,
+        "n_hallucinated": 0,
+        "n_unknown_entity": 0,
+        "hallucination_rate": 0.0,
+        "mentioned_services": [
+          "AdService",
+          "CartService",
+          "CheckoutService",
+          "Frontend",
+          "ProductCatalogService",
+          "RecommendationService"
+        ],
+        "unknown_mentions": [
+          "adservice",
+          "cartservice",
+          "checkoutservice",
+          "productcatalogservice",
+          "recommendationservice"
+        ],
+        "claimed_blast": [
+          "Frontend"
+        ]
+      },
+      "blast_radius": {
+        "predicted": [
+          "Frontend"
+        ],
+        "expected": [
+          "Frontend"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "retrieved_chunks": [
+        {
+          "id": "topology_criticality",
+          "distance": 0.3404,
+          "text": "Service criticality by fan-in (number of callers):\n\nproductcatalogservice  fan-in=3  callers: frontend, checkoutservice, recommendationservice\ncartservice            fan-in=2  callers: frontend, checkoutservice\ncurrencyservice        fan-in=2  callers: frontend, checkoutservice\nshippingservice        fan-in=2  callers: frontend, checkoutservice\npaymentservice         fan-in=1  callers: checkoutservice\nrecommendationservice  fan-in=1  callers: frontend\nadservice              fan-in=1  callers: frontend  (non-critical leaf)\nemailservice           fan-in=1  callers: checkoutservice  (non-critical leaf)\n\nMost critical service: productcatalogservice (fan-in=3)\n  A failure in productcatalogservice simultaneously affects frontend,\n  checkoutservice, and recommendationservice.\n\nLeast critical: adservice\n  Stateless leaf node. Frontend handles ad failures gracefully.\n  Zero cascade propagation when adservice is down.",
+          "metadata": {
+            "source": "k8s_manifests",
+            "artifact_type": "topology",
+            "service": "all"
+          }
+        },
+        {
+          "id": "fault_log_s5",
+          "distance": 0.3428,
+          "text": "Fault Scenario S5: AdService Down - Leaf Node\nInjected fault: adservice pod killed\n\nObserved logs:\n[2026-05-14T14:00:01Z ERROR] adservice: pod terminated\n[2026-05-14T14:00:02Z WARN]  frontend: rpc error code=Unavailable — adservice.GetAds failed, returning empty ad list\n[2026-05-14T14:00:02Z INFO]  frontend: HTTP 200 GET / — homepage loads (ads section empty)\n[2026-05-14T14:00:03Z INFO]  frontend: HTTP 200 GET /product/{id} — product page loads (no ad widget)\n[2026-05-14T14:00:03Z INFO]  frontend: HTTP 200 POST /cart/checkout — checkout completes successfully\n[2026-05-14T14:00:04Z INFO]  cartservice: operating normally\n[2026-05-14T14:00:04Z INFO]  checkoutservice: operating normally\n[2026-05-14T14:00:04Z INFO]  productcatalogservice: operating normally",
+          "metadata": {
+            "source": "s5_adservice_down.json",
+            "service": "all",
+            "artifact_type": "fault_log",
+            "scenario_id": "S5"
+          }
+        },
+        {
+          "id": "fault_log_s2",
+          "distance": 0.3729,
+          "text": "Fault Scenario S2: PostgreSQL CrashLoop - CheckoutService\nInjected fault: postgres-checkout pod in CrashLoopBackOff\n\nObserved logs:\n[2026-05-14T11:00:01Z ERROR] checkoutservice: failed to connect to postgres-checkout:5432 — Connection refused\n[2026-05-14T11:00:01Z ERROR] checkoutservice: PlaceOrder — database unavailable, cannot persist order\n[2026-05-14T11:00:02Z ERROR] checkoutservice: pq: connection to server at 'postgres-checkout' failed: FATAL: database system is starting up\n[2026-05-14T11:00:02Z ERROR] frontend: rpc error code=Internal — checkoutservice.PlaceOrder failed\n[2026-05-14T11:00:03Z ERROR] frontend: HTTP 500 POST /cart/checkout — order placement failed\n[2026-05-14T11:00:03Z WARN]  checkoutservice: payment charged (transaction_id: txn_abc123) but order record could not be saved to checkout_transactions\n[2026-05-14T11:00:04Z INFO]  kubernetes: postgres-checkout pod restarting (CrashLoopBackOff attempt 3)",
+          "metadata": {
+            "service": "all",
+            "source": "s2_postgres_crashloop.json",
+            "artifact_type": "fault_log",
+            "scenario_id": "S2"
+          }
+        },
+        {
+          "id": "db_postgres_checkout",
+          "distance": 0.3738,
+          "text": "PostgreSQL database: checkout_transactions (host: postgres-checkout:5432)\nConnected from: checkoutservice (env vars DB_HOST, DB_PORT, DB_NAME)\nOwner service: checkoutservice\nTables: orders, order_items\nIf postgres-checkout crashes: checkoutservice cannot persist orders → PlaceOrder fails.",
+          "metadata": {
+            "db_type": "postgres",
+            "service": "checkoutservice",
+            "artifact_type": "db_schema"
+          }
+        },
+        {
+          "id": "k8s_frontend",
+          "distance": 0.3787,
+          "text": "Kubernetes Service: frontend\n  Image: frontend\n  Container port(s): 8080\n  Upstream dependencies (gRPC env vars):\n    PRODUCT_CATALOG_SERVICE_ADDR: productcatalogservice:3550\n    CURRENCY_SERVICE_ADDR: currencyservice:7000\n    CART_SERVICE_ADDR: cartservice:7070\n    RECOMMENDATION_SERVICE_ADDR: recommendationservice:8080\n    SHIPPING_SERVICE_ADDR: shippingservice:50051\n    CHECKOUT_SERVICE_ADDR: checkoutservice:5050\n    AD_SERVICE_ADDR: adservice:9555\n    SHOPPING_ASSISTANT_SERVICE_ADDR: shoppingassistantservice:80\n  Database connection env vars:\n    PORT: 8080\n  Other env vars:\n    \"Cookie\": shop_session-id=x-readiness-probe\n    \"Cookie\": shop_session-id=x-liveness-probe\n    ENABLE_PROFILER: 0",
+          "metadata": {
+            "source": "frontend.yaml",
+            "artifact_type": "k8s_manifest",
+            "service": "frontend"
+          }
+        }
+      ],
+      "judge": {
+        "root_cause_correct": false,
+        "completeness": 0.3,
+        "hallucination_free": false,
+        "score": 0.2,
+        "justification": "The candidate correctly identifies recommendationservice as the failing service and notes that checkout is unaffected, but it invents a graceful-degradation pattern from adservice analogy and does not mention the actual root cause (OOM kill due to memory limit reduction to 28Mi, permanent restart loop, 0 ready endpoints) nor the specific evidence (OOMKilled, exit 137, memory limit change)."
+      }
+    }
+  ],
+  "aggregate": {
+    "halluc_rate_mean": 0.0,
+    "halluc_count_mean": 0,
+    "ungrounded_rate_mean": 0.0,
+    "ungrounded_count_mean": 0,
+    "blast_f1_mean": 0.6667,
+    "latency_ms_mean": 22976.5,
+    "output_tokens_mean": 1024,
+    "answer_identical": false,
+    "score_mean": 0.6667,
+    "score_stdev": 0.33,
+    "root_cause_hit_rate": 0.6667
+  }
+}

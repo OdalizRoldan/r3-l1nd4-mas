@@ -23,12 +23,14 @@ Usage:
     uv run python agent/rag_eval_runner.py --limit 2 --reps 1   # smoke (2 questions)
     uv run python agent/rag_eval_runner.py --dry-run            # list questions, no API
     uv run python agent/rag_eval_runner.py --no-judge           # skip LLM judge
+    uv run python agent/rag_eval_runner.py --queryset v2        # frozen ~56-question set (BEN-005)
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import statistics
 import sys
 from datetime import datetime
@@ -58,6 +60,9 @@ DEFAULT_JUDGE_PROVIDER = "deepseek"
 REPO_ROOT = Path(__file__).parent.parent
 OUT_JSON = REPO_ROOT / "experiments" / "rag_baseline_results.json"
 OUT_MD = REPO_ROOT / "experiments" / "rag_baseline_report.md"
+EVAL_SET_V2 = REPO_ROOT / "experiments" / "eval_set_v2.json"
+EVAL_SET_V2_PERTURBED = REPO_ROOT / "experiments" / "eval_set_v2_perturbed.json"
+COLLECTION_PERTURBED = "rag_baseline_perturbed"
 
 
 # --------------------------------------------------------------------------- #
@@ -153,6 +158,15 @@ def eval_item(item: dict, agent: RagBaselineAgent, judge_llm, kg: KGClient,
     return {**item, "reps": reps_out, "aggregate": _aggregate(reps_out, use_judge)}
 
 
+def _ungrounded_rate(h: dict) -> float:
+    """Tasa de claims sin grounding: (aristas falsas + servicios inexistentes) sobre todos
+    los claims resolubles. `hallucination_rate` sola premia inventar servicios enteros —
+    esos claims caen en unknown_entity y salen del denominador, asi que un modelo que
+    confabula topologia completa puntua 0% (hallazgo del mini-run 24B, 02-jul-26)."""
+    scored = h["n_verified"] + h["n_hallucinated"] + h["n_unknown_entity"]
+    return (h["n_hallucinated"] + h["n_unknown_entity"]) / scored if scored else 0.0
+
+
 def _aggregate(reps_out: list[dict], use_judge: bool) -> dict:
     def mean(xs): return round(statistics.mean(xs), 4) if xs else 0.0
     def stdev(xs): return round(statistics.pstdev(xs), 4) if len(xs) > 1 else 0.0
@@ -161,6 +175,10 @@ def _aggregate(reps_out: list[dict], use_judge: bool) -> dict:
     agg = {
         "halluc_rate_mean": mean([r["hallucination"]["hallucination_rate"] for r in reps_out]),
         "halluc_count_mean": mean([r["hallucination"]["n_hallucinated"] for r in reps_out]),
+        "ungrounded_rate_mean": mean([_ungrounded_rate(r["hallucination"]) for r in reps_out]),
+        "ungrounded_count_mean": mean([r["hallucination"]["n_hallucinated"]
+                                       + r["hallucination"]["n_unknown_entity"]
+                                       for r in reps_out]),
         "blast_f1_mean": mean([r["blast_radius"]["f1"] for r in reps_out]),
         "latency_ms_mean": mean([r["latency_ms"] for r in reps_out]),
         "output_tokens_mean": mean([r["output_tokens"] for r in reps_out]),
@@ -201,10 +219,24 @@ def overall_summary(results: list[dict], use_judge: bool) -> dict:
     tot_claims = sum(rep["hallucination"]["n_claims"]
                      for r in results for rep in r["reps"])
 
+    # Ungrounded (aristas falsas + servicios inexistentes): SIEMPRE desde los verdicts
+    # por rep, no desde `aggregate`, para que funcione tambien con items cacheados por
+    # checkpoints previos a la metrica y con los JSON congelados.
+    tot_ungr = sum(rep["hallucination"]["n_hallucinated"]
+                   + rep["hallucination"]["n_unknown_entity"]
+                   for r in results for rep in r["reps"])
+    tot_scored = sum(rep["hallucination"]["n_verified"]
+                     + rep["hallucination"]["n_hallucinated"]
+                     + rep["hallucination"]["n_unknown_entity"]
+                     for r in results for rep in r["reps"])
+
     summ = {
         "n_questions": len(results),
         "halluc_rate_mean": m(lambda r: r["aggregate"]["halluc_rate_mean"]),  # macro
         "halluc_rate_micro": round(tot_hall / tot_claims, 4) if tot_claims else 0.0,
+        "ungrounded_rate_mean": m(lambda r: statistics.mean(
+            [_ungrounded_rate(rep["hallucination"]) for rep in r["reps"]])),
+        "ungrounded_rate_micro": round(tot_ungr / tot_scored, 4) if tot_scored else 0.0,
         "blast_f1_mean": m(lambda r: r["aggregate"]["blast_f1_mean"], subset=blast_items),
         "blast_f1_sd": sd(lambda r: r["aggregate"]["blast_f1_mean"], subset=blast_items),
         "blast_f1_mean_all": m(lambda r: r["aggregate"]["blast_f1_mean"]),  # contaminated
@@ -215,6 +247,11 @@ def overall_summary(results: list[dict], use_judge: bool) -> dict:
         "output_tokens_sd": sd(lambda r: r["aggregate"]["output_tokens_mean"]),
         "questions_with_hallucination": sum(
             1 for r in results if r["aggregate"]["halluc_count_mean"] > 0),
+        "questions_with_ungrounded": sum(
+            1 for r in results if any(
+                rep["hallucination"]["n_hallucinated"]
+                + rep["hallucination"]["n_unknown_entity"] > 0
+                for rep in r["reps"])),
     }
     if use_judge:
         summ["score_mean"] = m(lambda r: r["aggregate"]["score_mean"])
@@ -224,7 +261,8 @@ def overall_summary(results: list[dict], use_judge: bool) -> dict:
     return summ
 
 
-def write_markdown(meta: dict, results: list[dict], summary: dict, use_judge: bool) -> None:
+def write_markdown(meta: dict, results: list[dict], summary: dict, use_judge: bool,
+                   out_md: Path = OUT_MD) -> None:
     L = [
         "# RAG Baseline — Evaluation Report (Etapa 2.3, Objetivo 2)",
         "",
@@ -298,8 +336,8 @@ def write_markdown(meta: dict, results: list[dict], summary: dict, use_judge: bo
     if not any_h:
         L.append("_(ninguna detectada)_")
 
-    OUT_MD.write_text("\n".join(L) + "\n", encoding="utf-8")
-    print(f"[OK] Markdown -> {OUT_MD}", file=sys.stderr)
+    out_md.write_text("\n".join(L) + "\n", encoding="utf-8")
+    print(f"[OK] Markdown -> {out_md}", file=sys.stderr)
 
 
 # --------------------------------------------------------------------------- #
@@ -310,7 +348,15 @@ def main() -> None:
     p = argparse.ArgumentParser(description="RAG Baseline Evaluation Runner — Etapa 2.3")
     p.add_argument("--reps", type=int, default=3, help="Repetitions per question (T=0)")
     p.add_argument("--k", type=int, default=DEFAULT_TOP_K, help="Top-k retrieval")
-    p.add_argument("--subset", choices=["all", "benchmark", "scenarios"], default="all")
+    p.add_argument("--subset", choices=["all", "benchmark", "scenarios", "controls"], default="all")
+    p.add_argument("--queryset", choices=["v1", "v2"], default="v1",
+                   help="v1 = original 12-question set (byte-identical, default); "
+                        "v2 = frozen ~56-question set from experiments/eval_set_v2.json (BEN-005)")
+    p.add_argument("--perturbed", action="store_true",
+                   help="BEN-011: run the ~19-item perturbed subset "
+                        "(experiments/eval_set_v2_perturbed.json) against the "
+                        "'rag_baseline_perturbed' collection instead of --queryset. "
+                        "Contamination test (grounding vs memorized topology).")
     p.add_argument("--limit", type=int, default=None, help="Evaluate only first N questions")
     p.add_argument("--no-judge", action="store_true", help="Skip the LLM-as-judge step")
     p.add_argument("--provider", default=None, help="Override the system-under-test provider")
@@ -325,18 +371,44 @@ def main() -> None:
                         "baseline frozen. Use after changing reporting logic.")
     args = p.parse_args()
 
+    # Rutas de salida: un override de provider/model y/o --queryset v2 sufijan
+    # los archivos (mismo esquema que mas_eval_runner) para que las corridas
+    # del grid multi-modelo y del set v2 NUNCA pisen el baseline v1 congelado.
+    # El sufijo usa los valores RESUELTOS de config/llm.yaml, asi --from-json
+    # con los mismos flags regenera el mismo archivo que produjo la corrida
+    # (no hay llamada a API, solo resolucion).
+    out_json, out_md = OUT_JSON, OUT_MD
+    suffix_parts = []
+    if args.perturbed:
+        suffix_parts.append("perturbed")
+    elif args.queryset == "v2":
+        suffix_parts.append("v2")
+    if args.provider or args.model:
+        sut_cfg = load_llm_config(provider_override=args.provider,
+                                  model_override=args.model, verbose=False)
+        suffix_parts.append(re.sub(r"[^A-Za-z0-9._-]+", "-",
+                                    f"{sut_cfg['provider']}-{sut_cfg['resolved_model']}"))
+    if suffix_parts:
+        suffix = "__" + "-".join(suffix_parts)
+        out_json = OUT_JSON.with_name(OUT_JSON.stem + suffix + OUT_JSON.suffix)
+        out_md = OUT_MD.with_name(OUT_MD.stem + suffix + OUT_MD.suffix)
+
     # Offline path: re-derive metrics + report from the frozen raw data. This is
     # how the baseline report is corrected without re-running (and perturbing,
     # since T=0 is non-deterministic) the evaluation.
     if args.from_json:
-        data = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+        if not out_json.exists():
+            print(f"[FAIL] No existe {out_json.name} — corre primero la evaluacion "
+                  f"con los mismos --provider/--model.", file=sys.stderr)
+            sys.exit(1)
+        data = json.loads(out_json.read_text(encoding="utf-8"))
         meta, results = data["meta"], data["results"]
         use_judge = meta.get("judge", True)
         summary = overall_summary(results, use_judge)
         data["summary"] = summary
-        OUT_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=2),
+        out_json.write_text(json.dumps(data, ensure_ascii=False, indent=2),
                             encoding="utf-8")
-        write_markdown(meta, results, summary, use_judge)
+        write_markdown(meta, results, summary, use_judge, out_md=out_md)
         print("[OK] Reporte regenerado desde JSON congelado (sin llamadas a API).",
               file=sys.stderr)
         print("\n=== SUMMARY ===", file=sys.stderr)
@@ -346,12 +418,28 @@ def main() -> None:
 
     kg = KGClient()
     vocab = build_service_vocab(kg.service_names())
-    items = build_eval_items(vocab)
+
+    if args.perturbed:
+        if not EVAL_SET_V2_PERTURBED.exists():
+            print(f"[FAIL] No existe {EVAL_SET_V2_PERTURBED} — corre primero "
+                  f"agent/perturb_world.py", file=sys.stderr)
+            sys.exit(1)
+        items = json.loads(EVAL_SET_V2_PERTURBED.read_text(encoding="utf-8"))["items"]
+    elif args.queryset == "v2":
+        if not EVAL_SET_V2.exists():
+            print(f"[FAIL] No existe {EVAL_SET_V2} — corre primero "
+                  f"agent/benchmark_v2_builder.py", file=sys.stderr)
+            sys.exit(1)
+        items = json.loads(EVAL_SET_V2.read_text(encoding="utf-8"))["items"]
+    else:
+        items = build_eval_items(vocab)
 
     if args.subset == "benchmark":
         items = [i for i in items if i["kind"] == "benchmark"]
     elif args.subset == "scenarios":
         items = [i for i in items if i["kind"] == "scenario"]
+    elif args.subset == "controls":
+        items = [i for i in items if i["kind"] == "control"]
     if args.limit:
         items = items[: args.limit]
 
@@ -364,7 +452,13 @@ def main() -> None:
         return
 
     use_judge = not args.no_judge
-    agent = RagBaselineAgent(provider=args.provider, model=args.model)
+    if args.perturbed:
+        collection = COLLECTION_PERTURBED
+    elif args.queryset == "v2":
+        collection = "rag_baseline_v2"
+    else:
+        collection = None
+    agent = RagBaselineAgent(provider=args.provider, model=args.model, collection=collection)
 
     # Independent neutral grader (judge + claim extractor). Guard against
     # accidentally using the same model family as the system under test.
@@ -399,6 +493,9 @@ def main() -> None:
         "k": args.k,
         "reps": args.reps,
         "subset": args.subset,
+        "queryset": args.queryset,
+        "perturbed": args.perturbed,
+        "collection": collection or "rag_baseline",
         "judge": use_judge,
         "judge_model": judge_model if use_judge else None,
         "judge_provider": judge_cfg["provider"] if use_judge else None,
@@ -406,13 +503,13 @@ def main() -> None:
         "bolt": "bolt://localhost:7687",
     }
 
-    OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_JSON.write_text(
+    out_json.parent.mkdir(parents=True, exist_ok=True)
+    out_json.write_text(
         json.dumps({"meta": meta, "summary": summary, "results": results},
                    ensure_ascii=False, indent=2),
         encoding="utf-8")
-    print(f"\n[OK] JSON -> {OUT_JSON}", file=sys.stderr)
-    write_markdown(meta, results, summary, use_judge)
+    print(f"\n[OK] JSON -> {out_json}", file=sys.stderr)
+    write_markdown(meta, results, summary, use_judge, out_md=out_md)
 
     kg.close()
     print("\n=== SUMMARY ===", file=sys.stderr)

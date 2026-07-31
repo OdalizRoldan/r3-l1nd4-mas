@@ -13,11 +13,13 @@ Sources indexed (same artifacts SPADE analyzes):
 The actual logic lives in the `agent.rag_corpus` package — one module per concern.
 
 Usage:
-    python agent/rag_corpus_builder.py            # write JSONs + index in ChromaDB
+    python agent/rag_corpus_builder.py            # write JSONs + index in ChromaDB (v1)
     python agent/rag_corpus_builder.py --dry-run  # show chunks without indexing
-    python agent/rag_corpus_builder.py --verify   # inspect existing ChromaDB
+    python agent/rag_corpus_builder.py --verify   # inspect existing ChromaDB (v1)
     python agent/rag_corpus_builder.py --reset    # delete collection and rebuild
     python agent/rag_corpus_builder.py --model nomic-embed-text  # embedding model
+    python agent/rag_corpus_builder.py --collection v2            # v1 + S6-S10 + controles (BEN-006)
+    python agent/rag_corpus_builder.py --collection v2 --verify   # inspect the v2 collection
 """
 
 import argparse
@@ -30,29 +32,39 @@ for _stream in (sys.stdout, sys.stderr):
         _stream.reconfigure(encoding="utf-8")
 
 from rag_corpus import (
+    COLLECTION_NAME,
     SERVICES_11,
+    build_control_log_chunks,
     build_db_schema_chunks,
     build_fault_log_chunks,
+    build_fault_log_chunks_v2,
     build_topology_chunks,
     index_chunks,
     parse_manifest_chunks,
     parse_proto_chunks,
     verify_index,
+    write_control_scenarios,
     write_fault_scenarios,
 )
 
+COLLECTION_NAME_V2 = "rag_baseline_v2"
 
-def _collect_all_chunks() -> dict:
+
+def _collect_all_chunks(v2: bool = False) -> dict:
     # docs/phase{1,2,3}_*_explained.md are excluded by design: they describe
     # the KG implementation (mentioning :CALLS, :OWNS_DB, etc.) and would leak
     # graph-thinking to the RAG. Only cluster artifacts belong in the corpus.
-    return {
+    groups = {
         "proto":     parse_proto_chunks(),
         "k8s":       parse_manifest_chunks(),
         "db_schema": build_db_schema_chunks(),
         "topology":  build_topology_chunks(),
-        "fault_log": build_fault_log_chunks(),
+        "fault_log": build_fault_log_chunks(),  # v1, S1-S5 -- unchanged either way
     }
+    if v2:
+        groups["fault_log_v2"] = build_fault_log_chunks_v2()   # S6-S10
+        groups["healthy_log"]  = build_control_log_chunks()    # S0a-S0d
+    return groups
 
 
 def _print_summary(groups: dict) -> list:
@@ -80,22 +92,31 @@ def _dry_run_preview(chunks: list) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="RAG Corpus Builder — Etapa 2.1")
+    parser = argparse.ArgumentParser(description="RAG Corpus Builder — Etapa 2.1 / BEN-006")
     parser.add_argument("--dry-run", action="store_true", help="Show chunks without indexing")
     parser.add_argument("--verify",  action="store_true", help="Inspect existing ChromaDB")
     parser.add_argument("--reset",   action="store_true", help="Delete and rebuild collection")
     parser.add_argument("--model",   default="nomic-embed-text", help="Ollama embedding model")
+    parser.add_argument("--collection", choices=["v1", "v2"], default="v1",
+                         help="v1 = original collection 'rag_baseline' (default, unchanged); "
+                              "v2 = 'rag_baseline_v2' — v1 chunks + fault_log S6-S10 + "
+                              "healthy_log controles S0a-S0d (BEN-006)")
     args = parser.parse_args()
 
+    v2 = args.collection == "v2"
+    collection_name = COLLECTION_NAME_V2 if v2 else COLLECTION_NAME
+
     if args.verify:
-        verify_index(args.model)
+        verify_index(args.model, collection_name=collection_name)
         return
 
     print("Step 1 — Fault scenario JSONs", file=sys.stderr)
     write_fault_scenarios()
+    if v2:
+        write_control_scenarios()
 
-    print("\nStep 2 — Building chunks", file=sys.stderr)
-    groups     = _collect_all_chunks()
+    print(f"\nStep 2 — Building chunks (collection: {collection_name})", file=sys.stderr)
+    groups     = _collect_all_chunks(v2=v2)
     all_chunks = _print_summary(groups)
 
     if args.dry_run:
@@ -103,8 +124,9 @@ def main() -> None:
         return
 
     print("\nStep 3 — Indexing in ChromaDB", file=sys.stderr)
-    index_chunks(all_chunks, args.model, reset=args.reset)
-    print("\nDone. Run --verify to inspect the collection.", file=sys.stderr)
+    index_chunks(all_chunks, args.model, reset=args.reset, collection_name=collection_name)
+    print(f"\nDone. Run --collection {args.collection} --verify to inspect the collection.",
+          file=sys.stderr)
 
 
 if __name__ == "__main__":

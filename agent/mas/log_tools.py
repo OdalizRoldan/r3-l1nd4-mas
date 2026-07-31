@@ -8,15 +8,18 @@ lookup, returning a ``ToolResult`` for uniformity with the KG tools.
 
 from __future__ import annotations
 
-from rag_corpus.scenarios import FAULT_SCENARIOS
+# ALL_FAULT_SCENARIOS = v1 (S1-S5, congelados) + v2 (spec 004). Cambio de DATOS,
+# no de logica (RNF2 de spec 004): el lookup es identico y las consultas v1 solo
+# refieren S1-S5. Ambos sistemas ven el mismo registro (fairness #2).
+from rag_corpus.scenarios import ALL_FAULT_SCENARIOS
 
 from .kg_tools import ToolResult
 
-_BY_ID = {s["scenario_id"]: s for s in FAULT_SCENARIOS}
+_BY_ID = {s["scenario_id"]: s for s in ALL_FAULT_SCENARIOS}
 
 
 def get_scenario_logs(scenario_id: str) -> ToolResult:
-    """The observable logs for a fault scenario (S1..S5), case-insensitive on the id."""
+    """The observable logs for a registered fault scenario, case-insensitive on the id."""
     sid = scenario_id.upper()
     scenario = _BY_ID.get(sid)
     data = scenario["observable_logs"] if scenario else None
@@ -29,6 +32,6 @@ def list_scenarios() -> ToolResult:
     data = [
         {"scenario_id": s["scenario_id"], "name": s["scenario_name"],
          "injected_fault": s["injected_fault"]}
-        for s in FAULT_SCENARIOS
+        for s in ALL_FAULT_SCENARIOS
     ]
     return ToolResult("list_scenarios", data, "<FAULT_SCENARIOS lookup>")
