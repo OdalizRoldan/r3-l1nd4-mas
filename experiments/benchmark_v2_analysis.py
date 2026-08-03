@@ -126,6 +126,37 @@ def _ungrounded_of_item(item: dict) -> float:
     return float(np.mean(vals)) if vals else 0.0
 
 
+def micro_rates(data: dict, id_filter: set | None = None) -> dict:
+    """Agregacion MICRO: acumula los conteos de TODAS las repeticiones y divide
+    una sola vez, de modo que cada afirmacion pesa igual. Complementa a la macro
+    (media de medias por consulta, la que alimenta los contrastes pareados), que
+    sobrepondera las consultas que emiten muy pocas afirmaciones.
+
+    Devuelve las dos tasas:
+      - halluc_micro     = H / (V + H)          aristas falsas entre servicios reales
+      - ungrounded_micro = (H + U) / (V + H + U) suma las entidades inexistentes
+
+    Es puramente descriptiva: no hace bootstrap y por tanto NO consume el
+    generador aleatorio, asi que los IC95% ya publicados se regeneran identicos.
+    """
+    tv = th = tu = 0
+    for r in data["results"]:
+        if id_filter is not None and r["id"] not in id_filter:
+            continue
+        for rep in r["reps"]:
+            h = rep["hallucination"]
+            tv += h["n_verified"]
+            th += h["n_hallucinated"]
+            tu += h["n_unknown_entity"]
+    scored_h = tv + th            # denominador de la alucinacion estructural
+    scored_u = tv + th + tu       # denominador de la tasa sin grounding
+    return {
+        "n_claims_scored": scored_u,
+        "halluc_micro": round(th / scored_h, 4) if scored_h else None,
+        "ungrounded_micro": round((th + tu) / scored_u, 4) if scored_u else None,
+    }
+
+
 def total_tokens_by_id(data: dict) -> dict:
     out = {}
     for r in data["results"]:
@@ -207,6 +238,12 @@ def compare(ref_data: dict, sys_data: dict, ref_label: str, sys_label: str,
             "n": len(ids), "ref_mean": round(rmean, 1), "sys_mean": round(smean, 1),
             "ratio_sys_over_ref": round(smean / rmean, 2) if rmean else None,
         }
+
+    # Micro (descriptivo, no entra en los contrastes) — ver micro_rates().
+    out["micro"] = {
+        "ref": micro_rates(ref_data, id_filter),
+        "sys": micro_rates(sys_data, id_filter),
+    }
     return out
 
 
@@ -313,6 +350,23 @@ def render_markdown(cmp: dict) -> str:
         L += ["", "## Tokens totales (descriptivo)",
               f"- {cmp['ref']}: {tk['ref_mean']:.0f} · {cmp['sys']}: {tk['sys_mean']:.0f} · "
               f"**ratio = {tk['ratio_sys_over_ref']}x**"]
+    mi = cmp.get("micro")
+    if mi and mi["ref"]["ungrounded_micro"] is not None:
+        r, s = mi["ref"], mi["sys"]
+        def _x(a, b):
+            return f" ({a/b:.1f}x menor)" if b else ""
+        L += ["", "## Alucinacion agregada micro (descriptivo)",
+              "Cada afirmacion pesa igual (los conteos se acumulan sobre todas las "
+              "repeticiones y se divide una sola vez), a diferencia de la macro de "
+              "la tabla, que promedia por consulta.", "",
+              "| Tasa | " + cmp["ref"] + " | " + cmp["sys"] + " | Claims evaluados |",
+              "|---|---|---|---|",
+              f"| Alucinacion estructural | {r['halluc_micro']:.2%} | "
+              f"{s['halluc_micro']:.2%}{_x(r['halluc_micro'], s['halluc_micro'])} | "
+              f"{r['n_claims_scored']} / {s['n_claims_scored']} |",
+              f"| Sin grounding | {r['ungrounded_micro']:.2%} | "
+              f"{s['ungrounded_micro']:.2%}{_x(r['ungrounded_micro'], s['ungrounded_micro'])} | "
+              f"{r['n_claims_scored']} / {s['n_claims_scored']} |"]
     return "\n".join(L) + "\n"
 
 
@@ -390,6 +444,23 @@ def selftest() -> int:
     fp = fp_rate_controls(ctrl_data)
     check("fp_rate ignores non-control items", fp["n_reps"] == 6)
     check("fp_rate = 1 - 3/6", abs(fp["false_positive_rate"] - 0.5) < 1e-9)
+
+    # micro: acumula sobre TODAS las reps de TODOS los items, no promedia por item.
+    # Q1 aporta 8V/2H/0U y Q2 aporta 0V/0H/2U (item con muy pocos claims): la macro
+    # daria (0.20 + 1.00)/2 = 0.60 de sin-grounding; la micro da 4/12 = 0.3333.
+    def hrep(v, h, u):
+        return {"hallucination": {"n_verified": v, "n_hallucinated": h,
+                                  "n_unknown_entity": u}}
+    micro_data = {"results": [
+        {"id": "Q1", "reps": [hrep(4, 1, 0), hrep(4, 1, 0)]},
+        {"id": "Q2", "reps": [hrep(0, 0, 2)]},
+    ]}
+    mr = micro_rates(micro_data)
+    check("micro cuenta todos los claims (12 evaluados)", mr["n_claims_scored"] == 12)
+    check("halluc_micro = 2/10", abs(mr["halluc_micro"] - 0.2) < 1e-9)
+    check("ungrounded_micro = 4/12", abs(mr["ungrounded_micro"] - 0.3333) < 1e-4)
+    check("micro respeta id_filter",
+          micro_rates(micro_data, {"Q1"})["n_claims_scored"] == 10)
 
     print("=" * 30)
     print("SELFTEST GREEN" if ok else "SELFTEST FAILED")

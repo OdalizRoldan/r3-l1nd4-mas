@@ -82,6 +82,18 @@
         "sys_mean": 16565.4,
         "ratio_sys_over_ref": 8.96
       }
+    },
+    "micro": {
+      "ref": {
+        "n_claims_scored": 523,
+        "halluc_micro": 0.0083,
+        "ungrounded_micro": 0.088
+      },
+      "sys": {
+        "n_claims_scored": 739,
+        "halluc_micro": 0.0084,
+        "ungrounded_micro": 0.0365
+      }
     }
   },
   "majority_pass_at_3": {
@@ -192,6 +204,18 @@
           "sys_mean": 2372.6,
           "ratio_sys_over_ref": 0.94
         }
+      },
+      "micro": {
+        "ref": {
+          "n_claims_scored": 215,
+          "halluc_micro": 0.0,
+          "ungrounded_micro": 0.0744
+        },
+        "sys": {
+          "n_claims_scored": 168,
+          "halluc_micro": 0.0752,
+          "ungrounded_micro": 0.2679
+        }
       }
     },
     "mas": {
@@ -276,6 +300,18 @@
           "ref_mean": 24599.7,
           "sys_mean": 29038.0,
           "ratio_sys_over_ref": 1.18
+        }
+      },
+      "micro": {
+        "ref": {
+          "n_claims_scored": 237,
+          "halluc_micro": 0.0,
+          "ungrounded_micro": 0.0506
+        },
+        "sys": {
+          "n_claims_scored": 245,
+          "halluc_micro": 0.0053,
+          "ungrounded_micro": 0.2408
         }
       }
     }
