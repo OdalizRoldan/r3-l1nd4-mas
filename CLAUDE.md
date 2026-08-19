@@ -25,9 +25,11 @@ Engineering is specced before it is coded.
   criteria), `plan.md` (HOW), `tasks.md` (ordered, verifiable tasks).
 - **`tasks.md` is the source of truth** — mark `[x]` and reference the commit as
   tasks land; Jira mirrors it, not the reverse.
-- **Features:** `001-mas-etapa1/` (the MAS-KG, frozen `mas-v1.0`) and
-  `002-evaluacion/` (the comparison, done). Scope/deviations from the approved
-  profile: `docs/planning/{alcance_y_delimitacion,desviaciones_perfil}.md`.
+- **Features:** `001-mas-etapa1/` (the MAS-KG) and `002-evaluacion/` (the
+  comparison, done). The v1 system — Online Boutique, KG of 73 nodes / 85 edges,
+  benchmarks v1 and v2 — is frozen at tag `v1.0-online-boutique`; the submodule
+  is pinned at its own `v1.0-thesis`. Scope and deviations from the approved
+  profile live in `docs/planning/`, which is local-only (see Documentation).
 
 ## Environment & entry points
 
@@ -176,18 +178,30 @@ Path `infrastructure/k8s-cluster/` → `OdalizRoldan/microservices-demo-thesis` 
 `research/thesis`. Phase scripts derive paths from
 `Path(__file__).parent.parent.parent / "infrastructure" / "k8s-cluster"`.
 
-## Documentation & bitácora
+## Documentation
 
-- `docs/tfg/` — thesis chapters (`diseno_mas_moe.md`, `resultados.md`).
-- `docs/tfg/latex/` — LaTeX mirror of the UPB thesis document (formal
-  writing, kept in sync with `docs/tfg/PROYECTO DE GRADO_Plantilla-
-  Avance.docx.pdf`); see its `README.md` for the chapter map and the
-  `borrador` convention for Claude-proposed prose pending review.
-- `docs/kg/phase{1,2,3}_*_explained.md` — technical docs per extractor (Spanish).
+Versioned in this repo:
+
+- `docs/tfg/` — results chapters (`diseno_mas_moe.md`, `resultados.md`,
+  `resultados_v2.md`, `robustez_v2.md`).
+- `docs/kg/` — one technical doc per extractor (`phase{1,2,3}_*_explained.md`)
+  plus the system profile contract (Spanish).
 - `docs/rag-evaluation/` — baseline iteration analyses.
-- `docs/bitacora/` — daily logs, one per session, named `N_weekday_DD-MM-YY.md`.
-  When a session ends, write an entry covering what was accomplished, bugs found and
-  fixed, and next steps.
+
+**Local only, deliberately unversioned** (enforced by `.git/info/exclude`, which
+is per-clone and never pushed): the material used to write the official UPB
+thesis — `docs/tfg/latex/` (LaTeX mirror of the UPB document), `docs/tfg/
+punteo_cap_*.md` (per-chapter outlines), `docs/tfg/estado_del_arte_jul2026.md`,
+`docs/planning/` (scope and deviations from the approved profile),
+`docs/bitacora/` (daily session logs) and the reference PDFs. These exist in the
+working copy and are read and edited as usual — they are simply never committed
+or pushed. Two tracked files, `docs/kg/memgraph-kg.md` and
+`docs/tfg/diseno_mas_moe.md`, carry local edits hidden with
+`git update-index --skip-worktree`.
+
+**Bitácora.** When a session ends, write an entry in `docs/bitacora/`, named
+`N_weekday_DD-MM-YY.md`, covering what was accomplished, bugs found and fixed,
+and next steps.
 
 ## Conventional Commits
 

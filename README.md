@@ -102,14 +102,22 @@ test. The citable result is the extension.
 | Root-cause hit | 23/56 | **47/56** | McNemar p<0.0001 (25 discordant pairs vs 1) |
 | Blast-radius F1 (n=37) | 0.497 | **0.679** | p=0.015, δ=+0.30 |
 | Ungrounded rate (macro) | 0.060 | **0.032** | better but **not** significant (p=0.145) |
+| Ungrounded rate (micro) | 8.80 % | **3.65 %** | 2.4× lower, pooled over every claim |
 | `Majority@3` / `Pass@3` | 41.1 % / 46.4 % | **83.9 % / 87.5 %** | same ~5 pp gap → not luck |
 | Latency / tokens per query | 17 s / 1.8k | 43 s / 16.6k | 2.5× / 9.0× — still the largest effect |
 
-In the pilot, where hallucination was also pooled across every claim, the MAS-KG cut
-**structural hallucination ~8×** (4.57 % → 0.57 % micro) and solved all 5 failure
-scenarios. Ablations localize the merit: the **counterfactual layer is the
-hallucination guardrail** — removing it multiplies hallucination ~6× — while the MoE
-layer does not pay for itself on this set.
+The two aggregations tell different stories and both are reported. Pooled over every
+claim, the MAS-KG is **2.4× lower** on ungrounded rate. But on the *narrow*
+hallucination rate — which counts only false edges between services that **do** exist —
+the two systems are **tied** (0.83 % vs 0.84 %): the baseline barely invents edges (4 in
+total), it invents whole services (42 non-existent service mentions vs 21). That is
+exactly why the ungrounded rate, which counts both, is the primary metric here. In the
+pilot, whose claim mix was different, the narrow metric did separate them — **~8×**
+(4.57 % → 0.57 %) — and the MAS-KG solved all 5 failure scenarios.
+
+Ablations localize the merit: the **counterfactual layer is the hallucination
+guardrail** — removing it multiplies hallucination ~6× — while the MoE layer does not
+pay for itself on this set.
 
 Two limits are reported with the same weight: **neither system recognizes a healthy
 system** when the question sounds like a known incident (100 % false positives on the

@@ -15,6 +15,14 @@
 ## Tokens totales (descriptivo)
 - RAG: 1850 · MAS-KG: 16565 · **ratio = 8.96x**
 
+## Alucinacion agregada micro (descriptivo)
+Cada afirmacion pesa igual (los conteos se acumulan sobre todas las repeticiones y se divide una sola vez), a diferencia de la macro de la tabla, que promedia por consulta.
+
+| Tasa | RAG | MAS-KG | Claims evaluados |
+|---|---|---|---|
+| Alucinacion estructural | 0.83% | 0.84% (1.0x menor) | 523 / 739 |
+| Sin grounding | 8.80% | 3.65% (2.4x menor) | 523 / 739 |
+
 ## Majority@3 / Pass@3 (EoG)
 
 | Sistema | n preguntas | Majority@3 | Pass@3 |
@@ -49,6 +57,14 @@
 ## Tokens totales (descriptivo)
 - RAG-base: 2519 · RAG-perturbado: 2373 · **ratio = 0.94x**
 
+## Alucinacion agregada micro (descriptivo)
+Cada afirmacion pesa igual (los conteos se acumulan sobre todas las repeticiones y se divide una sola vez), a diferencia de la macro de la tabla, que promedia por consulta.
+
+| Tasa | RAG-base | RAG-perturbado | Claims evaluados |
+|---|---|---|---|
+| Alucinacion estructural | 0.00% | 7.52% (0.0x menor) | 215 / 168 |
+| Sin grounding | 7.44% | 26.79% (0.3x menor) | 215 / 168 |
+
 ### MAS-KG: base vs perturbado
 # Comparacion — MAS-perturbado vs MAS-base
 
@@ -66,6 +82,14 @@
 
 ## Tokens totales (descriptivo)
 - MAS-base: 24600 · MAS-perturbado: 29038 · **ratio = 1.18x**
+
+## Alucinacion agregada micro (descriptivo)
+Cada afirmacion pesa igual (los conteos se acumulan sobre todas las repeticiones y se divide una sola vez), a diferencia de la macro de la tabla, que promedia por consulta.
+
+| Tasa | MAS-base | MAS-perturbado | Claims evaluados |
+|---|---|---|---|
+| Alucinacion estructural | 0.00% | 0.53% (0.0x menor) | 237 / 245 |
+| Sin grounding | 5.06% | 24.08% (0.2x menor) | 237 / 245 |
 
 ## Por nivel de tarea — RAG
 
