@@ -31,9 +31,9 @@ from dataclasses import dataclass
 import yaml  # pip install pyyaml
 
 try:
-    from .system_profile import SystemProfile, load_profile
+    from .system_profile import SystemProfile, load_profile, dsn_host
 except ImportError:  # ejecucion standalone (sys.path[0] = kg_pipeline/)
-    from system_profile import SystemProfile, load_profile
+    from system_profile import SystemProfile, load_profile, dsn_host
 
 # ---------------------------------------------------------------------------
 # Data model
@@ -87,16 +87,21 @@ def extract_deps_from_deployment(prof: SystemProfile, name: str,
 
         # Pattern 2: special env vars (e.g. REDIS_ADDR, DB_HOST)
         elif ev_name in prof.special_env_vars and ev_value:
-            default_host, dep_type = prof.special_env_vars[ev_name]
-            # Use the actual value if it contains a host, else use the default
-            host = ev_value.split(":")[0] if ev_value else default_host
-            port_str = ev_value.split(":")[1] if ":" in ev_value else "0"
-            port = int(port_str) if port_str.isdigit() else 0
+            spec = prof.special_env_vars[ev_name]
+            if spec.parse == "dsn":
+                # Connection string: the host is not at position 0 of the value.
+                host = dsn_host(ev_value) or spec.default_host
+                port = 0
+            else:
+                # Use the actual value if it contains a host, else use the default
+                host = ev_value.split(":")[0] if ev_value else spec.default_host
+                port_str = ev_value.split(":")[1] if ":" in ev_value else "0"
+                port = int(port_str) if port_str.isdigit() else 0
             callee = prof.canonical_from_host(host) or host
             deps.append(K8sDependency(
                 caller=caller, callee=callee,
                 env_var=ev_name, host=host, port=port,
-                dep_type=dep_type
+                dep_type=spec.dep_type
             ))
 
     return deps

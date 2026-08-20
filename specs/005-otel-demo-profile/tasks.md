@@ -55,7 +55,7 @@
 
 ## O-M3 — Perfil y extensiones del cargador → **RF2, RF3, RNF3, CA4**
 
-- [~] **OTEL-005** Escribir la parte automatica de
+- [x] **OTEL-005** Escribir la parte automatica de
   `config/system_profile_otel.yaml`: `system`, `conventions` (sufijo `_ADDR`,
   especiales, `skip_env_vars`), registro canonico de servicios,
   `non_graph_workloads` e `infrastructure`, derivados de los manifests
@@ -69,10 +69,10 @@
   Lenguajes verificados por archivo de build en `src/`. Cuatro servicios
   (`Frontend`, `Accounting`, `FraudDetection`, `Quote`) verificados ausentes de
   `pb/demo.proto`, asi que su nombre canonico es PascalCase del nombre k8s.
-  **BLOQUEADA** por el hueco del cargador: `ProfileError: falta la clave
-  'persistence.json'` — verificado ejecutando `load_profile`, no supuesto. Se
-  desbloquea con OTEL-007, que por tanto pasa a ir ANTES que la verificacion de
-  esta tarea.
+  Estuvo bloqueada por `ProfileError: falta la clave 'persistence.json'`
+  —verificado ejecutando `load_profile`, no supuesto—; **desbloqueada por
+  OTEL-007**. Carga verificada: 13 servicios, 12 workloads sin nodo, 2 hosts de
+  infraestructura, `bolt_uri` = 7688, `json_source` = None. ✓
   *(Decision: `agent`, `mcp` y `chatbot` — servicios agenticos nuevos en 3.0.0 —
   van a `non_graph_workloads`: son un subsistema de asistente ajeno al flujo de
   comercio bajo diagnostico y no usan la convencion `_ADDR`.)*
@@ -88,7 +88,7 @@
   finales en el perfil. El resultado —cuanto cubre la deteccion automatica— acota
   el esfuerzo de OTEL-008 y es dato citable del porte.
 
-- [ ] **OTEL-007** Extender el cargador con las **tres** generalizaciones que el
+- [x] **OTEL-007** Extender el cargador con las **tres** generalizaciones que el
   porte destapo, y verificar que no rompen nada. Pasa a ejecutarse ANTES de la
   verificacion de OTEL-005, que depende de ella.
   1. `parse: dsn` en `special_env_vars` (`plan.md` §5): extrae el host de una
@@ -103,12 +103,17 @@
      `int(_req(...))`; `Accounting` y `FraudDetection` no declaran
      `containerPort`. Mitigado de momento con `port: 0` en el perfil; evaluar si
      conviene permitir `null` explicito.
-  **Done:** `load_profile('config/system_profile_otel.yaml')` carga sin error;
-  `DB_CONNECTION_STRING` resuelve a `astronomy-db` en los dos formatos; el
-  `--selftest` sigue en verde; y **CA4**: las tres fases con el perfil de Online
-  Boutique producen `--output json` byte-identico al golden de la v1. Las tres
-  extensiones quedan anotadas en el registro de RF7 con su justificacion de por
-  que son convenciones genericas y no conocimiento del sistema.
+  **Done:** las tres implementadas. `load_profile('config/system_profile_otel.yaml')`
+  carga sin error; `dsn_host()` resuelve los DOS formatos reales del manifest a
+  `astronomy-db`; `--selftest` ALL GREEN; y **CA4 verificado**: las tres fases con
+  el perfil de Online Boutique producen `--output json` **byte-identico** a la
+  linea base capturada antes de tocar codigo (el golden de 003 vivia en un
+  scratchpad de otra sesion, asi que se regenero primero). Coste real: +105 / −38
+  lineas en `system_profile.py`, `phase2_manifest_parser.py` y
+  `phase3_db_schema_extractor.py`. Registro RF7 completo en
+  `docs/kg/porte_otel_demo.md`. ✓
+  *(Hueco residual: `generate_cypher` quedo con guarda para "sin JSON" pero no
+  para "sin Redis" — documentado en el §6 de ese informe, no oculto.)*
 
 ## O-M4 — Curacion del ground truth → **RF2, RF4**
 

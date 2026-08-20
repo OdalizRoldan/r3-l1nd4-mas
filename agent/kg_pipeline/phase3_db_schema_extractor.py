@@ -137,9 +137,11 @@ def tables_from_profile(prof: SystemProfile) -> list[SchemaTable]:
     return tables
 
 
-def redis_pattern_from_profile(prof: SystemProfile) -> RedisKeyPattern:
+def redis_pattern_from_profile(prof: SystemProfile) -> RedisKeyPattern | None:
     """Materializa persistence.redis.key_pattern (antes INFERRED_REDIS_KEY_PATTERN)."""
     kp = prof.redis_key_pattern
+    if not kp:
+        return None
     return RedisKeyPattern(
         pattern=kp["pattern"],
         key_type=kp["key_type"],
@@ -588,15 +590,16 @@ def generate_cypher(
     # ------------------------------------------------------------------
     # JSON
     # ------------------------------------------------------------------
-    lines += [
-        "// --- JSON: SchemaField nodes (products.json) ---",
-        f'// Source: {json_schema.source_file} | Records: {json_schema.record_count}',
-        "",
-    ]
-    counter = [0]
+    if json_schema is not None:
+        lines += [
+            "// --- JSON: SchemaField nodes (products.json) ---",
+            f'// Source: {json_schema.source_file} | Records: {json_schema.record_count}',
+            "",
+        ]
+        counter = [0]
 
-    for sf in json_schema.fields:
-        _json_field_cypher(sf, None, True, lines, counter)
+        for sf in json_schema.fields:
+            _json_field_cypher(sf, None, True, lines, counter)
 
     lines.append("")
     return "\n".join(lines)
@@ -736,12 +739,18 @@ def main():
     )
     redis_pattern = redis_pattern_from_profile(prof)
     if redis_certainty == "live":
-        redis_pattern.certainty = "live"
+        if redis_pattern is not None:
+            redis_pattern.certainty = "live"
 
     # ── JSON ────────────────────────────────────────────────────────────
-    log("\n[3/3] Inferring JSON schema...")
-    json_schema = extract_json_schema(prof.json_source)
-    log(f"  [JSON] Schema inferred from {json_schema.record_count} product records.")
+    # Bloque opcional: solo si el perfil declara persistence.json (spec 005 RF7).
+    if prof.json_source is None:
+        log("\n[3/3] JSON schema: el perfil no declara persistence.json, se omite.")
+        json_schema = None
+    else:
+        log("\n[3/3] Inferring JSON schema...")
+        json_schema = extract_json_schema(prof.json_source)
+        log(f"  [JSON] Schema inferred from {json_schema.record_count} product records.")
 
     # ── Output ──────────────────────────────────────────────────────────
     if args.output == "json":
@@ -776,7 +785,7 @@ def main():
                 "value_fields": redis_pattern.value_fields,
                 "live_stats": redis_stats,
             },
-            "json": {
+            "json": None if json_schema is None else {
                 "source_file": json_schema.source_file,
                 "record_count": json_schema.record_count,
                 "fields": [_sf_dict(f) for f in json_schema.fields],
@@ -786,7 +795,8 @@ def main():
     else:
         _print_pg(pg_schema)
         _print_redis(redis_pattern, redis_stats)
-        _print_json(json_schema)
+        if json_schema is not None:
+            _print_json(json_schema)
 
     # ── Cypher ──────────────────────────────────────────────────────────
     cypher = generate_cypher(pg_schema, redis_pattern, redis_stats, json_schema)
