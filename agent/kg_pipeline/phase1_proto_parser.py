@@ -220,6 +220,29 @@ def generate_cypher(services: list[Service], prof: SystemProfile) -> str:
 # Step 5: Optionally execute against Memgraph
 # ---------------------------------------------------------------------------
 
+def split_cypher_statements(cypher: str) -> list[str]:
+    """Parte un script Cypher en sentencias respetando los literales de cadena.
+
+    Un `split(";")` ingenuo corta tambien los `;` que viven DENTRO de una cadena
+    entrecomillada — p. ej. una nota curada del perfil — y produce dos fragmentos
+    invalidos (spec 005 H15).
+    """
+    stmts, buf, in_str, esc = [], [], False, False
+    for ch in cypher:
+        if esc:
+            buf.append(ch); esc = False; continue
+        if ch == "\\":
+            buf.append(ch); esc = True; continue
+        if ch == '"':
+            in_str = not in_str; buf.append(ch); continue
+        if ch == ";" and not in_str:
+            stmts.append("".join(buf)); buf = []; continue
+        buf.append(ch)
+    if "".join(buf).strip():
+        stmts.append("".join(buf))
+    return stmts
+
+
 def execute_on_memgraph(cypher: str, bolt_uri: str):
     try:
         from neo4j import GraphDatabase
@@ -229,7 +252,7 @@ def execute_on_memgraph(cypher: str, bolt_uri: str):
 
     driver = GraphDatabase.driver(bolt_uri, auth=("", ""))
     with driver.session() as session:
-        for statement in cypher.split(";"):
+        for statement in split_cypher_statements(cypher):
             # Strip comment lines before checking — section headers like
             # "// --- Nodes ---\nCREATE ..." caused the CREATE to be skipped
             clean_lines = [l for l in statement.split("\n")

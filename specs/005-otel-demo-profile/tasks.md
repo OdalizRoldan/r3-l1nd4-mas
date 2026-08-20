@@ -177,12 +177,29 @@
 
 ## O-M6 — Ejecucion y verificacion → **CA1, CA2, CA3, CA6**
 
-- [ ] **OTEL-010** Ejecutar las tres fases con
+- [x] **OTEL-010** Ejecutar las tres fases con
   `--profile config/system_profile_otel.yaml --execute` contra `:7688`, en orden.
-  **Done (CA1):** el grafo nuevo contiene los servicios del registro, sus metodos
-  RPC y sus dos motores de persistencia; conteo por label y por tipo de arista
-  registrado. Verificar **antes de correr** que `memgraph.bolt_uri` del perfil
-  dice `7688`.
+  **Done (CA1):** grafo poblado en `:7688` — **67 nodos y 76 aristas**. Preflight
+  ejecutado antes de la primera escritura: ambos perfiles impresos con su
+  `bolt_uri` y `cypher_dir` para confirmar que el destino era 7688.
+  Aristas: HAS_COLUMN 25, CALLS 21 (16 gRPC + 5 http), EXPOSES 20, HAS_TABLE 4,
+  USES_DB 2, OWNS_DB 2, HAS_SCHEMA 1, HAS_FIELD 1.
+  **RF6 verificado en el grafo:** `ProductCatalogService -USES_DB->` apunta al
+  MISMO nodo `Database` que `Accounting -OWNS_DB->`; el datastore compartido queda
+  bien modelado estructuralmente.
+  **H6 confirmado empiricamente:** `FraudDetection` es el unico nodo aislado del
+  grafo, exactamente como se predijo al dejar Kafka fuera.
+  **CA2 y CA4 re-verificados** tras tocar las tres fases: v1 en 73/85 y las tres
+  salidas byte-identicas. ✓
+  *(Tres bugs reales destapados en esta corrida, ninguno visible con Online
+  Boutique: H13 `parse_host_port` reventaba con `http://email:8080`; H14 los
+  nombres cualificados por esquema producian identificadores Cypher ilegales;
+  H15 el troceado por `;` ignoraba las comillas y partia sentencias con `;` en
+  un literal — bug latente en las TRES fases desde el principio.)*
+  *(Dos hallazgos NO corregidos, documentados como deuda: H16 `FeatureFlagService`
+  entra al grafo pese a que `flagd` es `non_graph_workload`; H17 los nodos
+  `Database` se nombran `<Servicio>_db`, enganoso con un motor compartido —
+  corregirlo renombraria nodos del grafo v1 congelado y rompe CA4.)*
 
 - [ ] **OTEL-011** Revisar la cross-validacion de la fase 2 (curado frente a
   manifests).

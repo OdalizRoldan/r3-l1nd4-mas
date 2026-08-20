@@ -486,6 +486,18 @@ def _json_field_cypher(field: JsonSchemaField, parent_name: str | None,
         _json_field_cypher(child, field.name, False, lines, counter)
 
 
+def _cypher_ident(*parts: str) -> str:
+    """Identificador de variable Cypher valido a partir de nombres arbitrarios.
+
+    Los nombres de tabla pueden traer caracteres ilegales en un identificador —
+    p. ej. un nombre cualificado por esquema, `accounting.order`, cuyo punto
+    rompe el parser (spec 005 H14). Se sustituye todo lo que no sea alfanumerico
+    o guion bajo.
+    """
+    raw = "_".join(parts)
+    return re.sub(r"[^0-9A-Za-z_]", "_", raw)
+
+
 def generate_cypher(
     pg_schema: PostgresSchema,
     redis_pattern: RedisKeyPattern,
@@ -511,7 +523,7 @@ def generate_cypher(
         "",
     ]
     for table in pg_schema.tables:
-        t_var = f't_{table.name}'
+        t_var = _cypher_ident('t', table.name)
         lines.append(
             f'MERGE ({t_var}:SchemaTable {{name: "{_esc(table.name)}", '
             f'database: "{_esc(pg_schema.database)}", '
@@ -523,7 +535,7 @@ def generate_cypher(
             f'MERGE (db)-[:HAS_TABLE]->({t_var});'
         )
         for col in table.columns:
-            c_var = f'c_{table.name}_{col.name}'
+            c_var = _cypher_ident('c', table.name, col.name)
             lines.append(
                 f'MERGE ({c_var}:SchemaColumn {{{_col_cypher_props(col)}, '
                 f'table: "{_esc(table.name)}"}});'
@@ -620,6 +632,29 @@ def generate_cypher(
 # Execute against Memgraph
 # ---------------------------------------------------------------------------
 
+def split_cypher_statements(cypher: str) -> list[str]:
+    """Parte un script Cypher en sentencias respetando los literales de cadena.
+
+    Un `split(";")` ingenuo corta tambien los `;` que viven DENTRO de una cadena
+    entrecomillada — p. ej. una nota curada del perfil — y produce dos fragmentos
+    invalidos (spec 005 H15).
+    """
+    stmts, buf, in_str, esc = [], [], False, False
+    for ch in cypher:
+        if esc:
+            buf.append(ch); esc = False; continue
+        if ch == "\\":
+            buf.append(ch); esc = True; continue
+        if ch == '"':
+            in_str = not in_str; buf.append(ch); continue
+        if ch == ";" and not in_str:
+            stmts.append("".join(buf)); buf = []; continue
+        buf.append(ch)
+    if "".join(buf).strip():
+        stmts.append("".join(buf))
+    return stmts
+
+
 def execute_on_memgraph(cypher: str, bolt_uri: str):
     try:
         from neo4j import GraphDatabase
@@ -629,7 +664,7 @@ def execute_on_memgraph(cypher: str, bolt_uri: str):
 
     driver = GraphDatabase.driver(bolt_uri, auth=("", ""))
     with driver.session() as session:
-        for statement in cypher.split(";"):
+        for statement in split_cypher_statements(cypher):
             clean_lines = [l for l in statement.split("\n")
                            if not l.strip().startswith("//")]
             stmt = "\n".join(clean_lines).strip()

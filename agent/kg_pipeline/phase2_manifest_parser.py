@@ -52,10 +52,19 @@ class K8sDependency:
 # ---------------------------------------------------------------------------
 
 def parse_host_port(value: str) -> tuple[str, int]:
-    """Split 'cartservice:7070' into ('cartservice', 7070)."""
+    """Split 'cartservice:7070' into ('cartservice', 7070).
+
+    Admite tambien la forma URL 'http://email:8080', que aparece cuando la
+    dependencia se invoca por HTTP en vez de gRPC. Antes reventaba con
+    ValueError al intentar int('//email') (spec 005 H13).
+    """
+    value = value.strip()
+    if "://" in value:                      # descarta el esquema
+        value = value.split("://", 1)[1]
+    value = value.split("/", 1)[0]          # descarta la ruta, si la hay
     parts = value.split(":")
     host = parts[0].strip()
-    port = int(parts[1]) if len(parts) > 1 else 0
+    port = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else 0
     return host, port
 
 
@@ -204,6 +213,29 @@ def generate_enrichment_cypher(deps: list[K8sDependency]) -> str:
 # Execute against Memgraph
 # ---------------------------------------------------------------------------
 
+def split_cypher_statements(cypher: str) -> list[str]:
+    """Parte un script Cypher en sentencias respetando los literales de cadena.
+
+    Un `split(";")` ingenuo corta tambien los `;` que viven DENTRO de una cadena
+    entrecomillada — p. ej. una nota curada del perfil — y produce dos fragmentos
+    invalidos (spec 005 H15).
+    """
+    stmts, buf, in_str, esc = [], [], False, False
+    for ch in cypher:
+        if esc:
+            buf.append(ch); esc = False; continue
+        if ch == "\\":
+            buf.append(ch); esc = True; continue
+        if ch == '"':
+            in_str = not in_str; buf.append(ch); continue
+        if ch == ";" and not in_str:
+            stmts.append("".join(buf)); buf = []; continue
+        buf.append(ch)
+    if "".join(buf).strip():
+        stmts.append("".join(buf))
+    return stmts
+
+
 def execute_on_memgraph(cypher: str, bolt_uri: str):
     try:
         from neo4j import GraphDatabase
@@ -213,7 +245,7 @@ def execute_on_memgraph(cypher: str, bolt_uri: str):
 
     driver = GraphDatabase.driver(bolt_uri, auth=("", ""))
     with driver.session() as session:
-        for statement in cypher.split(";"):
+        for statement in split_cypher_statements(cypher):
             clean_lines = [l for l in statement.split("\n")
                            if not l.strip().startswith("//")]
             stmt = "\n".join(clean_lines).strip()

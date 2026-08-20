@@ -3,7 +3,7 @@
 > Registro de hallazgos del feature **005** (spec `specs/005-otel-demo-profile/`).
 > Documento vivo: se completa a medida que avanzan las tareas `OTEL-NNN`.
 > Cumple **RF7** (registro de extensiones) y es el entregable de **CA6**.
-> Ultima actualizacion: 20-08-26, tras OTEL-009.
+> Ultima actualizacion: 20-08-26, tras OTEL-010.
 
 ## 1. Que se estaba probando
 
@@ -166,6 +166,37 @@ Con el driver instalado y el esquema configurable, **CA5 queda satisfecho**: 4
 tablas introspeccionadas en vivo con sus columnas, claves primarias —incluida una
 compuesta en `accounting.orderitem`— y foraneas hacia `accounting."order"`.
 
+### H13 — El parser de `host:puerto` reventaba con valores en forma de URL
+
+`parse_host_port` hacia `int(value.split(":")[1])`. Sobre
+`EMAIL_ADDR: http://email:8080` eso intenta `int("//email")` y aborta la fase 2
+entera con `ValueError`. Online Boutique no tenia ninguna dependencia HTTP, asi
+que todos sus valores eran `host:puerto` limpios.
+
+**Extension:** descartar el esquema y la ruta antes de partir, y exigir digitos
+para el puerto.
+
+### H14 — Los nombres de tabla se usaban como identificadores Cypher
+
+El generador construia variables como `t_{table.name}`. Con los nombres
+cualificados por esquema que introdujo H11 (`accounting.order`) el resultado era
+`t_accounting.order`, y el punto es ilegal en un identificador Cypher: Memgraph
+rechazaba la sentencia.
+
+**Extension:** helper `_cypher_ident()` que sustituye por `_` todo caracter no
+alfanumerico al construir nombres de variable.
+
+### H15 — El troceado de sentencias Cypher ignoraba las comillas
+
+`execute_on_memgraph` partia el script con `cypher.split(";")`. Cualquier `;`
+dentro de un literal de cadena —por ejemplo una nota curada del perfil— parte la
+sentencia en dos fragmentos invalidos. Las notas de Online Boutique no tenian
+ninguno, asi que el bug llevaba latente desde el principio.
+
+**Extension:** `split_cypher_statements()`, que respeta literales entrecomillados
+y escapes. Aplicado a las **tres** fases, que tenian el mismo `split(";")`
+duplicado.
+
 ## 5. Hallazgos que no obligaron a cambiar codigo
 
 ### H9 — Instanciar un cliente no prueba que se use ese protocolo
@@ -244,6 +275,37 @@ del contrato asume "manifests k8s declarativos" disponibles como artefacto. Aqui
 hay que generarlos con `helm template` y versionar la salida
 (`infrastructure/otel-demo-manifests/`), lo cual **favorece** la reproducibilidad
 exigida por la constitucion §7: el artefacto queda congelado y fechado.
+
+
+### H16 — Un servicio del proto excluido del registro acaba igual en el grafo
+
+`flagd` esta declarado como `non_graph_workload`, pero su servicio
+`FeatureFlagService` aparece en `pb/demo.proto` y la fase 1 emite un nodo por
+cada servicio del proto sin consultar el registro. Resultado: el grafo contiene
+`FeatureFlagService` con sus 5 metodos, contradiciendo lo que el perfil declara.
+
+En Online Boutique los servicios del proto eran un subconjunto del registro, asi
+que el caso no existia. No se corrigio en este feature: la correccion cambia el
+criterio de emision de nodos de la fase 1 y merece su propia decision.
+
+### H17 — Los nodos `Database` se nombran por su propietario
+
+La fase 1 crea el nodo de base de datos como `<Servicio>_db`. Con un datastore
+compartido el resultado es enganoso: el motor real se llama `astronomy-db`, pero
+el grafo lo llama `Accounting_db`, y `ProductCatalogService` termina con una
+arista `USES_DB` hacia un nodo que lleva el nombre de otro servicio.
+
+La **estructura es correcta** —ambos servicios apuntan al mismo nodo, que es lo
+que RF6 pretendia demostrar— pero el nombre no lo es. Para un sistema cuyo
+proposito es evitar la alucinacion estructural, un nombre de nodo enganoso es un
+problema real: un agente que pregunte que base usa ProductCatalog recibe
+`Accounting_db`.
+
+**No se corrigio a proposito.** Nombrar el nodo desde `infrastructure` (el host
+k8s) seria lo correcto, pero cambiaria los nombres de los nodos `Database` del
+grafo v1 congelado (`CartService_db`, `CheckoutService_db`, ...) y rompiria CA4.
+Queda como deuda declarada, a resolver junto con H16 si alguna vez se regenera
+el grafo de la v1.
 
 ## 6. Hueco residual conocido
 
