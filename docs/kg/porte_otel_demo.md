@@ -3,7 +3,7 @@
 > Registro de hallazgos del feature **005** (spec `specs/005-otel-demo-profile/`).
 > Documento vivo: se completa a medida que avanzan las tareas `OTEL-NNN`.
 > Cumple **RF7** (registro de extensiones) y es el entregable de **CA6**.
-> Ultima actualizacion: 20-08-26, tras OTEL-008.
+> Ultima actualizacion: 20-08-26, tras OTEL-009.
 
 ## 1. Que se estaba probando
 
@@ -134,6 +134,38 @@ contrario desde el perfil.
 con valor por defecto `gRPC` para retrocompatibilidad. Verificado: el Cypher del
 perfil de Online Boutique sigue emitiendo sus 20 aristas con `protocol: "gRPC"`.
 
+### H11 — La introspeccion de PostgreSQL asumia el esquema `public`
+
+La fase 3 consultaba `information_schema` con `WHERE table_schema = 'public'`
+fijado en el codigo. El OpenTelemetry Demo particiona por servicio en esquemas
+propios (`accounting` y `catalog`), asi que la consulta devolvia **cero tablas** y
+la fase caia al modo `inferred` — que en este perfil esta vacio a proposito.
+
+Mismo modo de fallo silencioso que H8: no da error, devuelve un grafo sin
+esquema. **Extension:** `persistence.postgres.schemas`, con default `["public"]`.
+Cuando se introspecciona mas de un esquema el nombre de tabla se cualifica
+(`accounting.order`) para evitar colisiones entre espacios de nombres.
+
+### H12 — El camino de introspeccion viva nunca se habia ejecutado
+
+`psycopg2` y `redis` **nunca fueron dependencias del proyecto**: los `import`
+viven dentro de un `try/except` en la fase 3, y la ausencia del driver se trata
+como "no se pudo conectar" y cae al DDL curado. Es decir, la capacidad de
+extraccion viva existia en el codigo pero era inalcanzable en la practica.
+
+Esto matiza una limitacion declarada de la v1. El capitulo de KG explica que el
+esquema de PostgreSQL es `inferred` porque la base no tiene DDL aplicado; cierto,
+pero hay una segunda causa que no estaba documentada: **aunque lo hubiera tenido,
+el driver no estaba instalado y el camino vivo no podia ejecutarse**.
+
+Se anadio `psycopg2-binary` (enmienda de RNF5, ver `spec.md`). Verificado que no
+altera CA4: los puertos 5432 y 6379 del host no escuchan, asi que el perfil de
+Online Boutique sigue produciendo la misma salida `inferred`.
+
+Con el driver instalado y el esquema configurable, **CA5 queda satisfecho**: 4
+tablas introspeccionadas en vivo con sus columnas, claves primarias —incluida una
+compuesta en `accounting.orderitem`— y foraneas hacia `accounting."order"`.
+
 ## 5. Hallazgos que no obligaron a cambiar codigo
 
 ### H9 — Instanciar un cliente no prueba que se use ese protocolo
@@ -172,9 +204,19 @@ no tiene este caso: cada servicio con estado tiene motor exclusivo. Ejercita la
 distincion `OWNS_DB` / `USES_DB` que hasta ahora estaba infrautilizada (3 y 2
 aristas respectivamente en el grafo de la v1).
 
-La regla de decision se define en `plan.md` §6 y se aplica en OTEL-009. El
-contrato de entrada (`system_profile_contract.md`) no contempla hoy el caso
-multi-consumidor: **se propone como enmienda**.
+**Regla resuelta en OTEL-009.** La propuesta inicial ("propietario = quien define
+el esquema") no discrimina: aqui ningun servicio lo define, lo hace la
+infraestructura via `src/postgresql/init.sql`. El DDL ofrece una senal mejor y
+ademas introspectable — **propiedad = autoridad de escritura**:
+
+| Esquema | Servicio | Grant | Arista |
+|---|---|---|---|
+| `accounting` | Accounting | `SELECT, INSERT, UPDATE` | `OWNS_DB` |
+| `catalog` | ProductCatalogService | `SELECT` | `USES_DB` |
+
+Se expresa sin tocar codigo, con `db: PostgreSQL` en un servicio y `db: null` en
+el otro. El contrato de entrada no contempla el caso multi-consumidor: **se
+propone como enmienda**.
 
 ### H6 — Servicios alcanzables solo por mensajeria asincrona
 

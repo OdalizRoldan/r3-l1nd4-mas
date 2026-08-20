@@ -155,11 +155,17 @@ def redis_pattern_from_profile(prof: SystemProfile) -> RedisKeyPattern | None:
 
 def extract_postgres_schema(host: str, port: int, dbname: str,
                             user: str, password: str,
-                            fallback_tables: list[SchemaTable]) -> PostgresSchema:
+                            fallback_tables: list[SchemaTable],
+                            schemas: list[str] | None = None) -> PostgresSchema:
     """
     Try a live connection to PostgreSQL and query information_schema.
     Falls back gracefully to the inferred DDL if connection fails or DB is empty.
+
+    `schemas` acota los espacios de nombres a introspeccionar. Antes estaba fijado
+    a 'public'; un sistema que particiona por servicio en esquemas propios
+    devolvia cero tablas y caia en silencio al modo inferido (spec 005 H11).
     """
+    schemas = list(schemas or ["public"])
     try:
         import psycopg2  # type: ignore
         conn = psycopg2.connect(
@@ -170,11 +176,11 @@ def extract_postgres_schema(host: str, port: int, dbname: str,
 
         # Fetch tables
         cur.execute("""
-            SELECT table_name
+            SELECT table_schema, table_name
             FROM information_schema.tables
-            WHERE table_schema = 'public'
-            ORDER BY table_name;
-        """)
+            WHERE table_schema = ANY(%s)
+            ORDER BY table_schema, table_name;
+        """, (schemas,))
         table_rows = cur.fetchall()
 
         if not table_rows:
@@ -187,7 +193,7 @@ def extract_postgres_schema(host: str, port: int, dbname: str,
             )
 
         tables = []
-        for (table_name,) in table_rows:
+        for (table_schema, table_name) in table_rows:
             cur.execute("""
                 SELECT
                     c.column_name,
@@ -202,7 +208,8 @@ def extract_postgres_schema(host: str, port: int, dbname: str,
                     FROM information_schema.table_constraints tc
                     JOIN information_schema.key_column_usage kcu
                         ON tc.constraint_name = kcu.constraint_name
-                    WHERE tc.table_name = %s AND tc.constraint_type = 'PRIMARY KEY'
+                    WHERE tc.table_name = %s AND tc.table_schema = %s
+                      AND tc.constraint_type = 'PRIMARY KEY'
                 ) pk ON c.column_name = pk.column_name
                 LEFT JOIN (
                     SELECT kcu.column_name,
@@ -213,11 +220,13 @@ def extract_postgres_schema(host: str, port: int, dbname: str,
                         ON tc.constraint_name = kcu.constraint_name
                     JOIN information_schema.constraint_column_usage ccu
                         ON tc.constraint_name = ccu.constraint_name
-                    WHERE tc.table_name = %s AND tc.constraint_type = 'FOREIGN KEY'
+                    WHERE tc.table_name = %s AND tc.table_schema = %s
+                      AND tc.constraint_type = 'FOREIGN KEY'
                 ) fk ON c.column_name = fk.column_name
-                WHERE c.table_name = %s AND c.table_schema = 'public'
+                WHERE c.table_name = %s AND c.table_schema = %s
                 ORDER BY c.ordinal_position;
-            """, (table_name, table_name, table_name))
+            """, (table_name, table_schema, table_name, table_schema,
+                  table_name, table_schema))
 
             columns = []
             for row in cur.fetchall():
@@ -230,7 +239,9 @@ def extract_postgres_schema(host: str, port: int, dbname: str,
                     is_foreign_key=bool(is_fk),
                     references=fk_ref,
                 ))
-            tables.append(SchemaTable(name=table_name, columns=columns))
+            qualified = (f"{table_schema}.{table_name}" if len(schemas) > 1
+                         else table_name)
+            tables.append(SchemaTable(name=qualified, columns=columns))
 
         conn.close()
         print(f"  [PG] Live schema extracted: {len(tables)} table(s).", file=sys.stderr)
@@ -730,6 +741,7 @@ def main():
         host=pg_host, port=pg_port,
         dbname=pg_db, user=pg_user, password=pg_password,
         fallback_tables=tables_from_profile(prof),
+        schemas=prof.pg_schemas,
     )
 
     # ── Redis ───────────────────────────────────────────────────────────

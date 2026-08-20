@@ -84,9 +84,15 @@ services:
   CartService:
     {src_dir: cart, k8s_host: cart, deployment: cart,
      language: "C#", port: 8080, db: Redis}
+  # db: null A PROPOSITO (regla RF6, datastore compartido). `db` genera la arista
+  # OWNS_DB en la fase 1; la arista USES_DB la genera la fase 2 desde
+  # DB_CONNECTION_STRING. Evidencia en src/postgresql/init.sql: sobre su esquema
+  # `catalog`, product-catalog tiene GRANT SELECT (solo lectura), mientras que
+  # accounting tiene SELECT, INSERT, UPDATE sobre el suyo. Propiedad = autoridad
+  # de escritura, asi que aqui solo corresponde USES_DB.
   ProductCatalogService:
     {src_dir: product-catalog, k8s_host: product-catalog, deployment: product-catalog,
-     language: Go, port: 8080, db: PostgreSQL}
+     language: Go, port: 8080, db: null}
   RecommendationService:
     {src_dir: recommendation, k8s_host: recommendation, deployment: recommendation,
      language: Python, port: 8080, db: null}
@@ -214,13 +220,30 @@ ground_truth:
 persistence:
   postgres:
     database: astronomy_db
-    connection: {host: localhost, port: 5432, user: astronomy_user,
-                 password: astronomy_password}
-    evidence: src/product-catalog, src/accounting
-    inferred_tables: []        # vacio a proposito: se introspecciona en vivo
+    # El DDL vive en la infraestructura, no en un servicio: src/postgresql/init.sql
+    # se monta en /docker-entrypoint-initdb.d. Particiona por servicio en dos
+    # esquemas propios en vez de usar `public` — de ahi la clave `schemas`, que
+    # antes estaba fijada a 'public' en el codigo (hallazgo H11).
+    schemas: [accounting, catalog]
+    connection: {host: localhost, port: 5433, user: postgres,
+                 password: changeit}
+    evidence: src/postgresql/init.sql
+    inferred_tables: []        # vacio a proposito: se introspecciona en vivo (CA5)
   redis:
-    evidence: src/cart/src
-    key_pattern: {}            # curar en OTEL-009
+    # Valkey habla protocolo Redis. A diferencia de Online Boutique, que guardaba
+    # un blob protobuf en una clave de tipo string via IDistributedCache, aqui el
+    # carrito es un HASH: HashSetAsync(userId, HashEntry("cart", cart.ToByteArray())).
+    evidence: src/cart/src/cartstore/ValkeyCartStore.cs
+    key_pattern:
+      pattern: "<user_id>"
+      key_type: hash
+      value_encoding: protobuf
+      value_proto_type: oteldemo.Cart
+      ttl: none
+      certainty: inferred
+      value_fields:
+        - {field: cart, proto_type: bytes,
+           note: "campo del hash (CartFieldName); Cart serializado con ToByteArray()"}
   # NOTA: este sistema NO tiene persistencia JSON (product-catalog migro a
   # PostgreSQL). El cargador hoy exige persistence.json.source_file y valida que
   # el archivo exista -> hueco generico del contrato, se resuelve en OTEL-007

@@ -149,13 +149,31 @@
 
 ## O-M5 — Persistencia → **RF6, CA5**
 
-- [ ] **OTEL-009** Resolver la persistencia: aplicar la regla de datastore
+- [x] **OTEL-009** Resolver la persistencia: aplicar la regla de datastore
   compartido de `plan.md` §6 a `astronomy-db` verificandola contra el codigo
   (quien define el esquema), y configurar la introspeccion viva de PostgreSQL y
   Valkey.
-  **Done:** `accounting` y `product-catalog` con su arista correcta y la decision
-  justificada por escrito; **CA5**: la fase 3 devuelve nodos de esquema PG con
-  `certainty: live`, no `inferred`.
+  **Done (CA5):** `postgresql.certainty = live`, **4 tablas** introspeccionadas
+  con columnas, PK —incluida la compuesta de `accounting.orderitem`— y FK hacia
+  `accounting."order"`. PostgreSQL 18.4 levantado como contenedor suelto en el
+  puerto 5433 con `src/postgresql/init.sql` montado, para no arrastrar el stack
+  completo del demo.
+  **Regla RF6 resuelta:** la propuesta del plan ("propietario = quien define el
+  esquema") no discriminaba, porque aqui el esquema lo define la infraestructura.
+  Criterio final, leido del DDL y ademas introspectable: **propiedad = autoridad
+  de escritura**. `Accounting` tiene `SELECT, INSERT, UPDATE` -> `OWNS_DB`;
+  `ProductCatalogService` tiene solo `SELECT` -> `USES_DB`. Se expresa sin tocar
+  codigo (`db: PostgreSQL` frente a `db: null`).
+  **CA4 re-verificado** con el driver ya instalado, que era el riesgo real: las
+  tres salidas siguen byte-identicas y el KG de la v1 sigue en 73 nodos. ✓
+  *(H11: la introspeccion fijaba `table_schema = 'public'` en codigo; el demo
+  particiona en `accounting` y `catalog`, asi que devolvia cero tablas y caia en
+  silencio a `inferred`. Anadido `persistence.postgres.schemas`.)*
+  *(H12: `psycopg2` nunca fue dependencia del proyecto — el camino de
+  introspeccion viva jamas se habia ejecutado. Enmienda de RNF5.)*
+  *(Valkey queda `inferred`: sin trafico no hay claves que escanear. El patron se
+  curo desde `ValkeyCartStore.cs` y resulto distinto al de Online Boutique — aqui
+  el carrito es un HASH con campo `cart`, no una clave string.)*
 
 ## O-M6 — Ejecucion y verificacion → **CA1, CA2, CA3, CA6**
 

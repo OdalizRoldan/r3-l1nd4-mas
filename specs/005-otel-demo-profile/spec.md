@@ -98,9 +98,15 @@ por las tres fases existentes sin modificar su logica de parsing, poblando una
   modalidad que la taxonomia actual no modela y admitirla seria un cambio de
   taxonomia, prohibido por el alcance. Se declara como limitacion y como
   extension natural para la Etapa 2.
-- **RNF5** — Sin dependencias nuevas de Python. `helm` es una herramienta de
-  linea de comandos usada una vez para generar artefactos versionados, no una
-  dependencia de ejecucion.
+- **RNF5** — `helm` es una herramienta de linea de comandos usada una vez para
+  generar artefactos versionados, no una dependencia de ejecucion.
+  **Enmendado 20-08-26 (OTEL-009):** la version original decia "sin dependencias
+  nuevas de Python". Incompatible con CA5: la introspeccion viva de PostgreSQL
+  requiere `psycopg2`, que **nunca fue dependencia del proyecto** — el `import`
+  de la fase 3 estaba dentro de un `try`, asi que el camino vivo jamas se
+  ejecuto (hallazgo H12). Se anade `psycopg2-binary`. Verificado que no rompe
+  CA4: los puertos 5432 y 6379 del host no escuchan, asi que el perfil de Online
+  Boutique sigue cayendo en `inferred` y su salida no cambia.
 
 ## Criterios de aceptacion
 

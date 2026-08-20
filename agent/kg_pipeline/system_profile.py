@@ -107,6 +107,7 @@ class SystemProfile:
     pg_database: str
     pg_connection: dict
     pg_evidence: str
+    pg_schemas: list[str]        # esquemas a introspeccionar (default: public)
     pg_tables: list[dict]
     redis_evidence: str
     redis_key_pattern: dict
@@ -273,6 +274,7 @@ def _build(raw: dict, base_dir: Path) -> SystemProfile:
         pg_database=_req(pg, "database", "persistence.postgres") if pg else "",
         pg_connection=dict(_req(pg, "connection", "persistence.postgres")) if pg else {},
         pg_evidence=pg.get("evidence", ""),
+        pg_schemas=list(pg.get("schemas") or ["public"]),
         pg_tables=list(_req(pg, "inferred_tables", "persistence.postgres")) if pg else [],
         redis_evidence=redis.get("evidence", ""),
         redis_key_pattern=dict(_req(redis, "key_pattern", "persistence.redis")) if redis else {},

@@ -184,7 +184,22 @@ balance de CA6.
 
 ## 6. Regla del datastore compartido (RF6)
 
-Criterio propuesto, a validar contra el codigo en OTEL-008:
+**Criterio final, validado contra `src/postgresql/init.sql` en OTEL-009.** La
+regla que se propuso al escribir el plan ("propietario = quien define el
+esquema") resulto no discriminar: aqui **ningun servicio** define el esquema, lo
+hace la infraestructura. El DDL ofrece una senal mejor y ademas introspectable:
+**propiedad = autoridad de escritura**.
+
+| Esquema | Servicio | Grant a `astronomy_user` | Arista |
+|---|---|---|---|
+| `accounting` | Accounting | `SELECT, INSERT, UPDATE` | `OWNS_DB` |
+| `catalog` | ProductCatalogService | `SELECT` | `USES_DB` |
+
+Se expresa sin tocar codigo: `services.Accounting.db: PostgreSQL` genera
+`OWNS_DB` en la fase 1, y `services.ProductCatalogService.db: null` deja que la
+fase 2 emita solo `USES_DB` desde `DB_CONNECTION_STRING`.
+
+Criterio original, conservado como referencia:
 
 - **`OWNS_DB`** — el servicio que define o migra el esquema del motor.
 - **`USES_DB`** — todo servicio que accede sin definir el esquema.
