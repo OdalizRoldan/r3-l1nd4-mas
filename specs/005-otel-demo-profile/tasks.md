@@ -213,14 +213,23 @@
   *(La cross-validacion justifico su existencia: su unico hallazgo fue un bug
   real de la fase 2, no una discrepancia de curacion.)*
 
-- [ ] **OTEL-012** Verificacion integral y documento del porte.
-  **Done (CA2):** `:7687` sigue devolviendo `73 / 85`. **(CA6):**
-  `docs/kg/porte_otel_demo.md` escrito, con tabla comparativa de ambos KG,
-  lineas de perfil escritas, lineas de codigo tocadas con su justificacion
-  (RF7), la regla del datastore compartido propuesta como enmienda al contrato
-  de entrada, y el enunciado preciso del reclamo de portabilidad. Actualizar
-  `CLAUDE.md` (perfil nuevo, segunda instancia de Memgraph) y
-  `docs/kg/system_profile_contract.md` (caso multi-consumidor).
+- [x] **OTEL-012** Verificacion integral y documento del porte.
+  **Done — los seis criterios verificados de una pasada:**
+  | CA | Resultado |
+  |---|---|
+  | CA1 | grafo OTel: 67 nodos, 77 aristas, 20 `RpcMethod` |
+  | CA2 | v1 intacta: 73 / 85 |
+  | CA3 | 15/15 pares confirmados, 0 discrepancias |
+  | CA4 | tres salidas byte-identicas a la linea base |
+  | CA5 | `SchemaTable.certainty` = `live` (unico valor presente) |
+  | CA6 | `docs/kg/porte_otel_demo.md`, 437 lineas, 18 hallazgos |
+
+  `CLAUDE.md` actualizado con la tabla de los dos sistemas y sus instancias
+  separadas de Memgraph. `docs/kg/system_profile_contract.md` enmendado (§7):
+  matiz a la clausula Y (manifests que hay que renderizar), caso
+  multi-consumidor de la clausula Z con la regla de autoridad de escritura, las
+  seis claves nuevas del perfil, la precedencia de reglas y la dependencia
+  `psycopg2`. ✓
 
 ---
 
@@ -229,3 +238,24 @@
 (constitution §3.6, RNF1): el grafo nuevo vive en una instancia separada y CA2 lo
 verifica antes y despues. Kafka queda fuera del grafo (RNF4). El corpus RAG, los
 escenarios de fallo y el benchmark del sistema nuevo son alcance de la spec 006.*
+
+---
+
+## Cierre del feature (20-08-26)
+
+**Los seis criterios de aceptacion en verde.** El pipeline construye el grafo de
+un segundo sistema real sin que ningun identificador del OpenTelemetry Demo entre
+en el codigo.
+
+El reclamo de 003 —*cero cambios de codigo*— **no sobrevivio al examen**: hicieron
+falta **diez generalizaciones** (H1, H2, H3, H8, H10, H11, H13, H14, H15, H18) en
+cuatro archivos del pipeline. Cuatro de ellas eran **bugs latentes** que Online
+Boutique no podia destapar por no ejercitar el caso. El enunciado que lo
+sustituye esta en `docs/kg/porte_otel_demo.md` §3 y §11.
+
+Dos hallazgos quedan sin corregir a proposito (H16, H17): arreglarlos cambiaria
+el grafo v1 congelado y rompe CA4. Declarados, no escondidos.
+
+Siguiente: **spec 006-otel-evaluacion** — corpus RAG, escenarios de fallo via los
+13 feature flags del demo, y comparacion pareada bajo las mismas reglas de
+fairness de la constitucion §3.

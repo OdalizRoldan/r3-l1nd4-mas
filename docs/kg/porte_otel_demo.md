@@ -3,7 +3,7 @@
 > Registro de hallazgos del feature **005** (spec `specs/005-otel-demo-profile/`).
 > Documento vivo: se completa a medida que avanzan las tareas `OTEL-NNN`.
 > Cumple **RF7** (registro de extensiones) y es el entregable de **CA6**.
-> Ultima actualizacion: 20-08-26, tras OTEL-011.
+> Ultima actualizacion: 20-08-26. Feature 005 cerrado (OTEL-012).
 
 ## 1. Que se estaba probando
 
@@ -380,3 +380,58 @@ sin cliente generado que detectar, y una de las trece detectadas
 Lectura para OTEL-008: la curacion manual se reduce a **dos aristas nuevas y una
 correccion de protocolo**, mas la asignacion de metodos RPC a las trece. Bastante
 menos de lo temido cuando el sistema se describia como "nueve lenguajes".
+
+## 10. Los dos grafos, lado a lado
+
+| | Online Boutique (v1) | OpenTelemetry Demo |
+|---|---|---|
+| **Nodos** | 73 | 67 |
+| **Aristas** | 85 | 77 |
+| Servicios | 10 | 14 (13 del registro + `FeatureFlagService`, ver H16) |
+| Metodos RPC | 15 | 20 |
+| `CALLS` | 20 (todas gRPC) | 21 (**16 gRPC + 5 HTTP**) |
+| `EXPOSES` | 15 | 20 |
+| `OWNS_DB` / `USES_DB` | 3 / 2 | 2 / 3 |
+| `HAS_TABLE` / `HAS_COLUMN` | 3 / 27 | 4 / 25 |
+| `HAS_SCHEMA` / `HAS_FIELD` | 1 / 14 | 1 / 1 |
+| Certeza del esquema SQL | **`inferred`** (3 tablas) | **`live`** (4 tablas) |
+| Motores en el grafo | 3 (PostgreSQL, Redis, JSON) | 2 (PostgreSQL, Valkey) + Kafka fuera |
+| Lenguajes | 5 | 9 |
+
+Diferencias que importan mas que los conteos:
+
+- **El esquema SQL es vivo, no inferido.** Cierra una limitacion declarada de la
+  v1 (CA5). Incluye una clave primaria compuesta (`accounting.orderitem`) y
+  claves foraneas reales hacia `accounting."order"`, que el DDL curado a mano de
+  la v1 no podia garantizar.
+- **El grafo registra dos protocolos.** 5 de 21 aristas `CALLS` son HTTP. La v1
+  no podia expresarlo: el protocolo estaba fijado como literal en el codigo (H10).
+- **Aparece un datastore compartido.** `Accounting` y `ProductCatalogService`
+  apuntan al mismo nodo `Database`, con propiedad decidida por autoridad de
+  escritura (H5). La v1 no tenia ningun motor con mas de un consumidor.
+- **Hay un nodo aislado.** `FraudDetection` solo se alcanza por Kafka, que queda
+  fuera del grafo por alcance (RNF4/H6). Es una limitacion visible en el propio
+  grafo, no una nota al pie.
+- **Menos `HAS_FIELD`** (1 frente a 14) porque la v1 modelaba un JSON anidado de
+  productos; aqui ese catalogo migro a PostgreSQL y lo unico que queda con campos
+  es el hash de Valkey.
+
+## 11. Conclusion
+
+El porte se completo: el pipeline construye un grafo de un segundo sistema real
+sin que ningun identificador del OpenTelemetry Demo entre en el codigo. Pero el
+reclamo original de 003 —*cero cambios de codigo*— no sobrevivio al primer
+examen, y el resultado honesto es mas util que el titular que sustituye.
+
+**Diez generalizaciones** (H1, H2, H3, H8, H10, H11, H13, H14, H15, H18), todas
+de convencion y ninguna de contenido, en **cuatro archivos del pipeline**. De
+ellas, cuatro eran **bugs latentes** que Online Boutique nunca podia destapar
+porque no ejercitaba el caso: dependencias HTTP (H13), nombres de tabla no
+triviales (H14), literales con `;` (H15) y colision entre la regla generica y la
+especifica (H18). El pipeline no estaba mal escrito: estaba **escrito para un
+solo sistema**, que es exactamente lo que una prueba de portabilidad existe para
+descubrir.
+
+Dos hallazgos quedan sin corregir a proposito (H16, H17) porque arreglarlos
+cambiaria el grafo v1 congelado y romperia la reproducibilidad de la evaluacion
+ya publicada. Estan declarados, no escondidos.

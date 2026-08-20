@@ -25,11 +25,17 @@ Engineering is specced before it is coded.
   criteria), `plan.md` (HOW), `tasks.md` (ordered, verifiable tasks).
 - **`tasks.md` is the source of truth** — mark `[x]` and reference the commit as
   tasks land; Jira mirrors it, not the reverse.
-- **Features:** `001-mas-etapa1/` (the MAS-KG) and `002-evaluacion/` (the
-  comparison, done). The v1 system — Online Boutique, KG of 73 nodes / 85 edges,
-  benchmarks v1 and v2 — is frozen at tag `v1.0-online-boutique`; the submodule
-  is pinned at its own `v1.0-thesis`. Scope and deviations from the approved
-  profile live in `docs/planning/`, which is local-only (see Documentation).
+- **Features:** `001-mas-etapa1/` (MAS-KG), `002-evaluacion/` (the paired
+  comparison), `003-system-profile/` (extractors turned into generic
+  profile-driven parsers), `004-benchmark-v2/` (56 queries, perturbation test)
+  and `005-otel-demo-profile/` (port to a second system). All five are done.
+- **The v1 system is frozen** at tag `v1.0-online-boutique` — Online Boutique,
+  KG of 73 nodes / 85 edges, benchmarks v1 and v2; the cluster submodule is
+  pinned at its own `v1.0-thesis`. Anything that would change that graph (node
+  names, edge counts) breaks the reproducibility of the published evaluation:
+  two such fixes are deliberately left undone, see `docs/kg/porte_otel_demo.md`.
+- Scope and deviations from the approved profile live in `docs/planning/`, which
+  is local-only (see Documentation).
 
 ## Environment & entry points
 
@@ -51,19 +57,26 @@ only, never call the API/KG. Pre-RAG experiments are archived in `legacy/`.
 
 ## Memgraph (Docker)
 
-The KG lives in a local Memgraph. The canonical stack is
-`infrastructure/memgraph/docker-compose.yml` — **use only this; never run ad-hoc
-`docker run`** (multiple Memgraphs all bind `:7687` and collide).
+**Two stacks, one per profiled system.** Use only these compose files; never run
+ad-hoc `docker run` (a stray Memgraph collides on `:7687`).
+
+| Stack | Compose | Bolt | Lab UI |
+|---|---|---|---|
+| Online Boutique — **frozen** | `infrastructure/memgraph/` | 7687 | http://localhost:3000 |
+| OpenTelemetry Demo | `infrastructure/memgraph-otel/` | **7688** | http://localhost:3001 |
 
 - **Engine:** `memgraph/memgraph-mage` (Memgraph 3.10.1 + MAGE algorithms).
-- **Topology:** one DB container + one Lab UI container.
+- **Topology:** one DB container + one Lab UI container each, separate volumes.
 
 ```bash
-cd infrastructure/memgraph
-docker compose up -d     # DB (Bolt :7687, no auth) + Lab UI (http://localhost:3000)
+cd infrastructure/memgraph        # or infrastructure/memgraph-otel
+docker compose up -d     # DB + Lab UI
 docker compose down      # stop; graph snapshot persists in the named volume
-docker compose down -v   # stop AND wipe the graph volume
+docker compose down -v   # stop AND wipe THAT stack's volume only
 ```
+
+The two Lab UIs look identical — the port in the address bar is the only way to
+tell them apart. 73 nodes means v1; 67 means the OTel demo.
 
 Snapshots are enabled (`--storage-snapshot-on-exit`, `--data-recovery-on-startup`),
 so the graph **survives `docker compose down` and Docker restarts** — recovered
@@ -88,12 +101,33 @@ etc. for live DB introspection.
 
 **System profile (spec 003).** The extractors are generic parsers: ALL
 system-specific knowledge (paths, client regexes, service registry, curated
-ground-truth calls, inferred DB schemas) lives in `config/system_profile.yaml`,
-loaded by `agent/kg_pipeline/system_profile.py` (fail-fast validation;
-`--selftest`). Each phase accepts `--profile <yaml>` (default: that file).
-`rename_map` in a profile copy generates perturbed KGs (benchmark v2
-contamination test). Contract & porting guide:
-`docs/kg/system_profile_contract.md`.
+ground-truth calls, inferred DB schemas) lives in a declarative profile, loaded
+by `agent/kg_pipeline/system_profile.py` (fail-fast validation; `--selftest`).
+Each phase accepts `--profile <yaml>`. `rename_map` in a profile copy generates
+perturbed KGs (benchmark v2 contamination test). Contract & porting guide:
+`docs/kg/system_profile_contract.md` — its §7 lists the keys spec 005 added
+(`client_globs`, `parse: dsn`, per-call `protocol`, `postgres.schemas`, optional
+persistence blocks, optional `port`), all backward-compatible defaults.
+
+**Two systems are profiled** (spec 005). They live in separate Memgraph
+instances so the frozen v1 graph can never be clobbered — phase 1 starts with
+`MATCH (n) DETACH DELETE n`, so pointing a profile at the wrong port destroys it:
+
+| | Online Boutique (v1, frozen) | OpenTelemetry Demo |
+|---|---|---|
+| Profile | `config/system_profile.yaml` (default) | `config/system_profile_otel.yaml` |
+| Bolt / Lab | 7687 / 3000 | **7688** / 3001 |
+| Compose | `infrastructure/memgraph/` | `infrastructure/memgraph-otel/` |
+| Cypher out | `knowledge_graph/` | `knowledge_graph_otel/` |
+| Graph | 73 nodes, 85 edges | 67 nodes, 77 edges |
+
+The OTel demo enters as submodule `infrastructure/otel-demo/` pinned to tag
+`3.0.0`; its k8s manifests are not published upstream anymore and are rendered
+with `helm template` into `infrastructure/otel-demo-manifests/` (see its README).
+Live PostgreSQL introspection needs a running DB — see spec 005 `tasks.md`
+OTEL-009 for the standalone container recipe. **Findings from the port, including
+ten generalizations the pipeline needed and two known debts, are in
+`docs/kg/porte_otel_demo.md`.**
 
 ### Taxonomy & gotchas
 
@@ -184,8 +218,9 @@ Versioned in this repo:
 
 - `docs/tfg/` — results chapters (`diseno_mas_moe.md`, `resultados.md`,
   `resultados_v2.md`, `robustez_v2.md`).
-- `docs/kg/` — one technical doc per extractor (`phase{1,2,3}_*_explained.md`)
-  plus the system profile contract (Spanish).
+- `docs/kg/` — one technical doc per extractor (`phase{1,2,3}_*_explained.md`),
+  the system profile contract, and `porte_otel_demo.md`: the findings register
+  of the port to a second system (Spanish).
 - `docs/rag-evaluation/` — baseline iteration analyses.
 
 **Local only, deliberately unversioned** (enforced by `.git/info/exclude`, which
