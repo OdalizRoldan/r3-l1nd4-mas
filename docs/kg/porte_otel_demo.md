@@ -3,7 +3,7 @@
 > Registro de hallazgos del feature **005** (spec `specs/005-otel-demo-profile/`).
 > Documento vivo: se completa a medida que avanzan las tareas `OTEL-NNN`.
 > Cumple **RF7** (registro de extensiones) y es el entregable de **CA6**.
-> Ultima actualizacion: 20-08-26, tras OTEL-010.
+> Ultima actualizacion: 20-08-26, tras OTEL-011.
 
 ## 1. Que se estaba probando
 
@@ -196,6 +196,27 @@ ninguno, asi que el bug llevaba latente desde el principio.
 **Extension:** `split_cypher_statements()`, que respeta literales entrecomillados
 y escapes. Aplicado a las **tres** fases, que tenian el mismo `split(";")`
 duplicado.
+
+### H18 — La regla generica se comia a la especifica cuando el sufijo es corto
+
+La fase 2 evaluaba primero el sufijo convencional y solo despues, en un `elif`,
+las env vars especiales. En Online Boutique el sufijo era `_SERVICE_ADDR` y las
+especiales (`REDIS_ADDR`, `DB_HOST`) no terminaban en el, asi que el orden no
+importaba. Aqui el sufijo es `_ADDR` y **`VALKEY_ADDR` termina en el**: la rama
+generica lo capturaba, ignoraba su `dep_type: redis` declarado y lo clasificaba
+como llamada gRPC.
+
+Efecto en el grafo: `CartService` se quedaba **sin su arista `USES_DB`** hacia
+Valkey, y la cross-validacion reportaba `CartService -> Redis` como dependencia
+presente en los manifests pero ausente del codigo.
+
+**Extension:** invertir el orden — la regla especifica se evalua primero, que es
+la mas restrictiva. Verificado que no afecta a Online Boutique, donde no hay
+colision posible.
+
+Lo encontro **la propia cross-validacion de la fase 2**, no una inspeccion
+manual: la unica discrepancia que reporto resulto ser un bug real del pipeline,
+no un error de curacion. Es el argumento mas concreto a favor de ese diseno.
 
 ## 5. Hallazgos que no obligaron a cambiar codigo
 

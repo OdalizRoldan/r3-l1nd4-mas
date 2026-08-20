@@ -83,8 +83,30 @@ def extract_deps_from_deployment(prof: SystemProfile, name: str,
         if ev_name in prof.skip_env_vars:
             continue
 
-        # Pattern 1: dependency-revealing suffix  (value = "hostname:port")
-        if ev_name.endswith(prof.dep_env_var_suffix) and ev_value:
+        # Pattern 1: env vars especiales (p. ej. VALKEY_ADDR, DB_CONNECTION_STRING).
+        # Va PRIMERO a proposito: es la regla mas especifica. Cuando el sufijo
+        # generico es corto (`_ADDR`), una especial puede terminar en el y la
+        # rama generica se la comeria, ignorando su dep_type declarado y
+        # clasificando una base de datos como llamada gRPC (spec 005 H18).
+        if ev_name in prof.special_env_vars and ev_value:
+            spec = prof.special_env_vars[ev_name]
+            if spec.parse == "dsn":
+                # Connection string: the host is not at position 0 of the value.
+                host = dsn_host(ev_value) or spec.default_host
+                port = 0
+            else:
+                # Use the actual value if it contains a host, else use the default
+                host, port = parse_host_port(ev_value)
+                host = host or spec.default_host
+            callee = prof.canonical_from_host(host) or host
+            deps.append(K8sDependency(
+                caller=caller, callee=callee,
+                env_var=ev_name, host=host, port=port,
+                dep_type=spec.dep_type
+            ))
+
+        # Pattern 2: sufijo convencional que revela dependencia ("hostname:port")
+        elif ev_name.endswith(prof.dep_env_var_suffix) and ev_value:
             host, port = parse_host_port(ev_value)
             callee = prof.canonical_from_host(host)
             if callee:
@@ -93,25 +115,6 @@ def extract_deps_from_deployment(prof: SystemProfile, name: str,
                     env_var=ev_name, host=host, port=port,
                     dep_type="grpc"
                 ))
-
-        # Pattern 2: special env vars (e.g. REDIS_ADDR, DB_HOST)
-        elif ev_name in prof.special_env_vars and ev_value:
-            spec = prof.special_env_vars[ev_name]
-            if spec.parse == "dsn":
-                # Connection string: the host is not at position 0 of the value.
-                host = dsn_host(ev_value) or spec.default_host
-                port = 0
-            else:
-                # Use the actual value if it contains a host, else use the default
-                host = ev_value.split(":")[0] if ev_value else spec.default_host
-                port_str = ev_value.split(":")[1] if ":" in ev_value else "0"
-                port = int(port_str) if port_str.isdigit() else 0
-            callee = prof.canonical_from_host(host) or host
-            deps.append(K8sDependency(
-                caller=caller, callee=callee,
-                env_var=ev_name, host=host, port=port,
-                dep_type=spec.dep_type
-            ))
 
     return deps
 

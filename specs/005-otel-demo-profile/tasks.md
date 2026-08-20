@@ -201,10 +201,17 @@
   `Database` se nombran `<Servicio>_db`, enganoso con un motor compartido —
   corregirlo renombraria nodos del grafo v1 congelado y rompe CA4.)*
 
-- [ ] **OTEL-011** Revisar la cross-validacion de la fase 2 (curado frente a
+- [x] **OTEL-011** Revisar la cross-validacion de la fase 2 (curado frente a
   manifests).
-  **Done (CA3):** tabla en verde, o cada discrepancia explicada por escrito
-  distinguiendo error de curacion, dependencia muerta y limitacion del contrato.
+  **Done (CA3):** **15 de 15 pares confirmados y cero discrepancias** tras
+  corregir H18. Resumen final: 18 dependencias (15 gRPC, 3 DB).
+  La primera corrida reporto una discrepancia —`CartService -> Redis`, presente
+  en manifests y ausente del codigo— que **resulto ser un bug del pipeline, no un
+  error de curacion**: H18. Corregido y re-verificado; el grafo pasa de 76 a 77
+  aristas al recuperar el `USES_DB` que faltaba.
+  CA4 y CA2 re-verificados: tres salidas byte-identicas, v1 en 73/85. ✓
+  *(La cross-validacion justifico su existencia: su unico hallazgo fue un bug
+  real de la fase 2, no una discrepancia de curacion.)*
 
 - [ ] **OTEL-012** Verificacion integral y documento del porte.
   **Done (CA2):** `:7687` sigue devolviendo `73 / 85`. **(CA6):**

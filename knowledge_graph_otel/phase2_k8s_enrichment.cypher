@@ -4,7 +4,6 @@
 // ============================================================
 
 // --- Enrich CALLS edges with k8s metadata ---
-MATCH (a {name: "CartService"})-[r:CALLS]->(b {name: "Redis"}) SET r.k8s_env_var = "VALKEY_ADDR", r.k8s_port = 6379;
 MATCH (a {name: "CheckoutService"})-[r:CALLS]->(b {name: "CartService"}) SET r.k8s_env_var = "CART_ADDR", r.k8s_port = 8080;
 MATCH (a {name: "CheckoutService"})-[r:CALLS]->(b {name: "CurrencyService"}) SET r.k8s_env_var = "CURRENCY_ADDR", r.k8s_port = 8080;
 MATCH (a {name: "CheckoutService"})-[r:CALLS]->(b {name: "EmailService"}) SET r.k8s_env_var = "EMAIL_ADDR", r.k8s_port = 8080;
@@ -23,4 +22,5 @@ MATCH (a {name: "ShippingService"})-[r:CALLS]->(b {name: "Quote"}) SET r.k8s_env
 
 // --- USES_DB edges (Redis, PostgreSQL) ---
 MATCH (s {name: "Accounting"}), (db:Database {engine: "PostgreSQL"}) MERGE (s)-[:USES_DB {env_var: "DB_CONNECTION_STRING", port: 0}]->(db);
+MATCH (s {name: "CartService"}), (db:Database {engine: "Redis"}) MERGE (s)-[:USES_DB {env_var: "VALKEY_ADDR", port: 6379}]->(db);
 MATCH (s {name: "ProductCatalogService"}), (db:Database {engine: "PostgreSQL"}) MERGE (s)-[:USES_DB {env_var: "DB_CONNECTION_STRING", port: 0}]->(db);
