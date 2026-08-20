@@ -2,3 +2,6 @@
 	path = infrastructure/k8s-cluster
 	url = https://github.com/OdalizRoldan/microservices-demo-thesis.git
 	branch = research/thesis
+[submodule "infrastructure/otel-demo"]
+	path = infrastructure/otel-demo
+	url = https://github.com/open-telemetry/opentelemetry-demo.git
