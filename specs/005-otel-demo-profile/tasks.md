@@ -9,30 +9,49 @@
 
 ## O-M1 — Red de seguridad e infraestructura → **CA2**
 
-- [ ] **OTEL-001** Registrar el estado del KG congelado y respaldar su volumen
+- [x] **OTEL-001** Registrar el estado del KG congelado y respaldar su volumen
   antes de tocar nada: conteo de nodos y aristas contra `:7687`, y copia del
   volumen `memgraph_data`.
-  **Done:** conteo `73 / 85` registrado en la bitacora del dia y backup del
-  volumen verificable en disco. Ninguna fase ejecutada todavia.
+  **Done:** conteo `73 / 85` verificado por Cypher (19-08-26). `CREATE SNAPSHOT`
+  forzado antes de copiar, y backup en
+  `~/memgraph-v1-backup/memgraph_v1_online_boutique_20260819.tar.gz` (1.2 MB)
+  con contenido verificado: incluye `snapshots/20260819174631315604_timestamp_12179`,
+  el WAL y dos snapshots previos, 227 entradas. Ninguna fase ejecutada. ✓
+  *(El volumen ocupa 345.6 MB pero comprime a 1.2 MB: `telemetry`, `settings`,
+  `databases` y `auth` son archivos preasignados de RocksDB de 77.6 MB cada uno,
+  practicamente vacios. Verificado, no asumido.)*
 
-- [ ] **OTEL-002** Levantar la segunda instancia con
+- [x] **OTEL-002** Levantar la segunda instancia con
   `infrastructure/memgraph-otel/docker-compose.yml` segun `plan.md` §4
   (contenedores, puertos y volumen propios).
-  **Done:** `:7688` acepta conexion Bolt y devuelve grafo vacio; `:7687` sigue
-  devolviendo `73 / 85`; ambos stacks corriendo a la vez.
+  **Done:** verificado desde el host por Bolt, que es la via que usara el perfil:
+  `bolt://localhost:7688` -> 0 nodos / 0 aristas; `bolt://localhost:7687` ->
+  73 nodos / 85 aristas. Los cuatro contenedores (`memgraph`, `memgraph-lab`,
+  `memgraph-otel`, `memgraph-lab-otel`) conviven; mapeo `7688->7687`, `7445->7444`,
+  `3001->3000`; volumen `memgraph-otel_memgraph_otel_data`. ✓
 
 ## O-M2 — Artefactos congelados → **RF1**
 
-- [ ] **OTEL-003** Anadir el submodulo `infrastructure/otel-demo/` fijado a un
+- [x] **OTEL-003** Anadir el submodulo `infrastructure/otel-demo/` fijado a un
   **release** publicado, no a `main`.
-  **Done:** `git submodule status` muestra el SHA del tag elegido; la version
-  queda anotada en `plan.md` §2 para citarla en el articulo.
+  **Done:** `git submodule status` -> `1755859a... (3.0.0)`; `git describe --tags`
+  dentro del submodulo -> `3.0.0`. Version anotada en `plan.md` §2. Verificado que
+  `pb/demo.proto` (7.4 KB) y `src/` (32 entradas) estan presentes, y que
+  `kubernetes/` **no** existe: 3.0.0 elimino los manifests generados del repo. ✓
 
-- [ ] **OTEL-004** Renderizar los manifests con `helm template` y versionar la
+- [x] **OTEL-004** Renderizar los manifests con `helm template` y versionar la
   salida en el repo (el upstream ya no publica manifests planos).
-  **Done:** directorio de manifests versionado, con un `Deployment` por servicio
-  y sus env vars `_ADDR` presentes; el comando exacto que lo genero queda
-  documentado para poder reproducirlo.
+  **Done:** `infrastructure/otel-demo-manifests/rendered.yaml` (834 KB, 28
+  `Deployment`) mas `README.md` con el comando exacto, las versiones fijadas y el
+  procedimiento de regeneracion. Renderizado con `alpine/helm` v4.2.4 en
+  contenedor —sin instalar nada en el host— desde el chart `0.41.0`, con valores
+  por defecto y sin `--set`. Clausula Y confirmada sobre el artefacto real:
+  sufijo `_ADDR` con `host:puerto` para gRPC y prefijo `http://` para los tres
+  servicios HTTP. ✓
+  *(Hallazgo: `DB_CONNECTION_STRING` aparece en DOS formatos segun el lenguaje
+  del servicio — ver `plan.md` §5, obliga a `parse: dsn` en vez de `parse: uri`.)*
+  *(Hallazgo: ni `accounting` ni `fraud-detection` tienen `*_ADDR` entrante —
+  solo se alcanzan por Kafka. Consecuencia de RNF4 registrada abajo.)*
 
 ## O-M3 — Perfil y extensiones del cargador → **RF2, RF3, RNF3, CA4**
 

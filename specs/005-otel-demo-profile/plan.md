@@ -24,6 +24,18 @@ justificacion ya escrita.
 
 ## 2. Mapeo del contrato al sistema elegido
 
+**Versiones fijadas (OTEL-003, OTEL-004).** Citables en el articulo:
+
+| Componente | Version |
+|---|---|
+| Submodulo `infrastructure/otel-demo` | tag `3.0.0` (2026-07-24), SHA `1755859a` |
+| Helm chart `opentelemetry-demo` | `0.41.0` (`appVersion: 3.0.0`) |
+| `helm` (imagen `alpine/helm`) | v4.2.4 |
+
+El release 3.0.0 elimino los manifests de k8s del repositorio, de ahi el paso de
+renderizado (`infrastructure/otel-demo-manifests/README.md`). Resultado: 28
+documentos `Deployment`, 834 KB.
+
 | Clausula | Evidencia en el OpenTelemetry Demo |
 |---|---|
 | **X** — IDL proto3 | `pb/demo.proto`: `CartService`, `RecommendationService`, `ProductCatalogService`, `ShippingService`, `CurrencyService`, `PaymentService`, `EmailService`, `CheckoutService`, `AdService`, `FeatureFlagService` |
@@ -133,15 +145,30 @@ CA2 es la verificacion.
 ## 5. Extension prevista del cargador: `DB_CONNECTION_STRING`
 
 Hoy `special_env_vars` asume un valor `host` o `host:puerto` (`REDIS_ADDR`,
-`DB_HOST`). El sistema nuevo declara la conexion PostgreSQL como URI completa:
+`DB_HOST`). El sistema nuevo declara la conexion PostgreSQL como cadena de
+conexion — y, **verificado sobre los manifests renderizados, en dos formatos
+distintos bajo el mismo nombre de variable**:
 
-```
-postgres://astronomy_user:<pass>@astronomy-db/astronomy_db
-```
+| Deployment | Lenguaje | Valor de `DB_CONNECTION_STRING` |
+|---|---|---|
+| `accounting` | .NET | `Host=astronomy-db;Username=astronomy_user;Password=...;Database=astronomy_db` |
+| `product-catalog` | Go | `postgres://astronomy_user:...@astronomy-db/astronomy_db?sslmode=disable` |
 
-**Diseno:** campo opcional `parse: uri` en la entrada de `special_env_vars`. El
-cargador extrae el host del netloc y descarta credenciales; ausente el campo, el
-comportamiento es el actual (compatibilidad hacia atras, RNF3).
+Ambos apuntan al mismo host `astronomy-db` — confirmacion empirica del datastore
+compartido de RF6 — pero uno usa el formato de palabras clave ADO.NET y el otro
+una URI. Un `parse: uri` no cubre el caso.
+
+**Diseno:** campo opcional `parse: dsn` en la entrada de `special_env_vars`. El
+cargador extrae el host de una cadena de conexion resolviendo las dos formas
+estandar: si contiene `://`, toma el host del netloc; si no, busca la clave
+`Host=` entre los pares separados por `;`. Descarta credenciales en ambos casos.
+Ausente el campo, el comportamiento es el actual (compatibilidad hacia atras,
+RNF3).
+
+Que un mismo sistema declare la misma dependencia en dos formatos segun el
+lenguaje del servicio es exactamente el tipo de heterogeneidad que un sistema
+polyglot real presenta y que Online Boutique no exhibia. Es hallazgo citable en
+CA6, no solo un obstaculo de implementacion.
 
 **Por que esto no rompe el reclamo de 003.** Lo que 003 prohibe es *conocimiento
 del sistema bajo estudio en los `.py`* (su CA2: cero identificadores de servicios,
