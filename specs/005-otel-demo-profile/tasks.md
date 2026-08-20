@@ -55,7 +55,7 @@
 
 ## O-M3 — Perfil y extensiones del cargador → **RF2, RF3, RNF3, CA4**
 
-- [ ] **OTEL-005** Escribir la parte automatica de
+- [~] **OTEL-005** Escribir la parte automatica de
   `config/system_profile_otel.yaml`: `system`, `conventions` (sufijo `_ADDR`,
   especiales, `skip_env_vars`), registro canonico de servicios,
   `non_graph_workloads` e `infrastructure`, derivados de los manifests
@@ -63,6 +63,22 @@
   **Done:** el YAML carga con el `--selftest` del cargador sin errores de
   validacion; el registro cubre todos los `Deployment` del manifest, cada uno
   como servicio o como workload sin nodo, sin quedar ninguno sin clasificar.
+  **Estado:** perfil escrito y clasificacion cerrada — los 28 `Deployment` quedan
+  como 13 servicios, 12 workloads sin nodo y 3 hosts de infraestructura
+  (`astronomy-db`, `valkey-cart`, `kafka`; este ultimo excluido por RNF4).
+  Lenguajes verificados por archivo de build en `src/`. Cuatro servicios
+  (`Frontend`, `Accounting`, `FraudDetection`, `Quote`) verificados ausentes de
+  `pb/demo.proto`, asi que su nombre canonico es PascalCase del nombre k8s.
+  **BLOQUEADA** por el hueco del cargador: `ProfileError: falta la clave
+  'persistence.json'` — verificado ejecutando `load_profile`, no supuesto. Se
+  desbloquea con OTEL-007, que por tanto pasa a ir ANTES que la verificacion de
+  esta tarea.
+  *(Decision: `agent`, `mcp` y `chatbot` — servicios agenticos nuevos en 3.0.0 —
+  van a `non_graph_workloads`: son un subsistema de asistente ajeno al flujo de
+  comercio bajo diagnostico y no usan la convencion `_ADDR`.)*
+  *(Hallazgo: `FRONTEND_ADDR: frontend:8080` esta declarado DENTRO del propio
+  `frontend`; sin `skip_env_vars` habria generado un auto-lazo `Frontend ->
+  Frontend`.)*
 
 - [ ] **OTEL-006** Calibrar `conventions.client_patterns` para los lenguajes
   nuevos: correr la fase 1 con `--output json` y **sin** `--execute`, comparar los
@@ -72,12 +88,27 @@
   finales en el perfil. El resultado —cuanto cubre la deteccion automatica— acota
   el esfuerzo de OTEL-008 y es dato citable del porte.
 
-- [ ] **OTEL-007** Implementar el campo opcional `parse: uri` en
-  `special_env_vars` (`plan.md` §5) y verificar que no rompe nada.
-  **Done:** `DB_CONNECTION_STRING` resuelve al host `astronomy-db` descartando
-  credenciales; el `--selftest` del cargador sigue en verde; y **CA4**: las tres
-  fases con el perfil de Online Boutique producen `--output json` byte-identico
-  al golden de la v1. Anotar la extension en el registro de RF7.
+- [ ] **OTEL-007** Extender el cargador con las **tres** generalizaciones que el
+  porte destapo, y verificar que no rompen nada. Pasa a ejecutarse ANTES de la
+  verificacion de OTEL-005, que depende de ella.
+  1. `parse: dsn` en `special_env_vars` (`plan.md` §5): extrae el host de una
+     cadena de conexion en sus dos formas estandar (netloc si hay `://`, clave
+     `Host=` entre pares `;` si no), descartando credenciales.
+  2. **Bloques de persistencia opcionales.** Hoy `_build` exige
+     `persistence.{postgres,redis,json}` y ademas valida que `json_source`
+     exista en disco. El esquema codifica la triada exacta de Online Boutique:
+     un sistema con otra mezcla de motores no es expresable. Deben derivarse de
+     los engines declarados en `infrastructure` / `services.*.db`.
+  3. `services.*.port` debe admitir servicios que no exponen puerto. Hoy es
+     `int(_req(...))`; `Accounting` y `FraudDetection` no declaran
+     `containerPort`. Mitigado de momento con `port: 0` en el perfil; evaluar si
+     conviene permitir `null` explicito.
+  **Done:** `load_profile('config/system_profile_otel.yaml')` carga sin error;
+  `DB_CONNECTION_STRING` resuelve a `astronomy-db` en los dos formatos; el
+  `--selftest` sigue en verde; y **CA4**: las tres fases con el perfil de Online
+  Boutique producen `--output json` byte-identico al golden de la v1. Las tres
+  extensiones quedan anotadas en el registro de RF7 con su justificacion de por
+  que son convenciones genericas y no conocimiento del sistema.
 
 ## O-M4 — Curacion del ground truth → **RF2, RF4**
 
