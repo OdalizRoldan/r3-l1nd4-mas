@@ -21,6 +21,7 @@ Usage:
 """
 
 import re
+import sys
 import json
 import argparse
 from pathlib import Path
@@ -108,8 +109,14 @@ def normalize_client_name(raw: str, suffixes: list[str]) -> str:
 def scan_calls(prof: SystemProfile, known_services: set[str]) -> list[CallEdge]:
     edges = []
     for lang, pattern in prof.client_patterns.items():
-        glob = LANG_GLOBS.get(lang)
+        # El perfil puede declarar globs para lenguajes fuera de la tabla
+        # (conventions.client_globs). Antes un lenguaje desconocido se saltaba
+        # en silencio y el grafo salia incompleto sin aviso (spec 005 H8).
+        glob = prof.client_globs.get(lang) or LANG_GLOBS.get(lang)
         if not glob:
+            print(f"  AVISO: 'client_patterns.{lang}' no tiene glob asociado; "
+                  f"declaralo en 'conventions.client_globs'. Se omite.",
+                  file=sys.stderr)
             continue
         for fpath in prof.src_dir.rglob(glob):
             caller = prof.canonical_from_src(str(fpath))

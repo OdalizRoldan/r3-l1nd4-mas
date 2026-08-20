@@ -80,13 +80,27 @@
   `frontend`; sin `skip_env_vars` habria generado un auto-lazo `Frontend ->
   Frontend`.)*
 
-- [ ] **OTEL-006** Calibrar `conventions.client_patterns` para los lenguajes
+- [x] **OTEL-006** Calibrar `conventions.client_patterns` para los lenguajes
   nuevos: correr la fase 1 con `--output json` y **sin** `--execute`, comparar los
   clientes detectados contra los servicios que declara el proto, e iterar las
   regex.
-  **Done:** informe de cobertura por lenguaje (detectados / esperados) y las regex
-  finales en el perfil. El resultado —cuanto cubre la deteccion automatica— acota
-  el esfuerzo de OTEL-008 y es dato citable del porte.
+  **Done:** cobertura **13 de 15** dependencias declaradas en los manifests (87 %),
+  frente a 1 de 15 con los patrones provisionales. Solo cuatro servicios hacen
+  llamadas salientes, asi que bastaron patrones para tres lenguajes:
+  `pb\.New(\w+ServiceClient)\(` (Go, `checkout/main.go`),
+  `new (\w+ServiceClient)\(` (TypeScript, `frontend/gateways/rpc/`) y
+  `demo_pb2_grpc\.(\w+ServiceStub)\(` (Python, `recommendation_server.py`).
+  Las dos que faltan son HTTP sin cliente que detectar: `Frontend -> Shipping` y
+  `Shipping -> Quote`. Tabla completa en `docs/kg/porte_otel_demo.md` §9.
+  **CA4 re-verificado** tras tocar la fase 1: las tres salidas siguen
+  byte-identicas a la linea base; `--selftest` ALL GREEN. ✓
+  *(Hallazgo H8: `LANG_GLOBS` estaba fijado en codigo y saltaba los lenguajes
+  desconocidos EN SILENCIO. Extendido con `conventions.client_globs` + aviso por
+  stderr. Es el modo de fallo mas peligroso encontrado: los otros abortan, este
+  devolvia un grafo incompleto sin senal.)*
+  *(Hallazgo H9: `checkout` instancia un cliente gRPC de Email que no usa — la
+  llamada real es HTTP. La deteccion automatica acierta la arista y falla el
+  protocolo.)*
 
 - [x] **OTEL-007** Extender el cargador con las **tres** generalizaciones que el
   porte destapo, y verificar que no rompen nada. Pasa a ejecutarse ANTES de la

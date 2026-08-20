@@ -94,6 +94,7 @@ class SystemProfile:
     src_dir: Path              # absoluta
     manifests_dir: Path        # absoluta
     client_patterns: dict[str, re.Pattern]
+    client_globs: dict[str, str]      # lang -> glob; extiende la tabla de la fase 1
     client_suffixes: list[str]
     dep_env_var_suffix: str
     special_env_vars: dict[str, SpecialEnvVar]
@@ -258,6 +259,7 @@ def _build(raw: dict, base_dir: Path) -> SystemProfile:
         src_dir=src_dir,
         manifests_dir=manifests_dir,
         client_patterns=patterns,
+        client_globs=dict(conv.get("client_globs", {}) or {}),
         client_suffixes=list(conv.get("client_suffixes", []) or []),
         dep_env_var_suffix=_req(conv, "dep_env_var_suffix", "conventions"),
         special_env_vars=special,

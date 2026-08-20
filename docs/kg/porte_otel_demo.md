@@ -3,7 +3,7 @@
 > Registro de hallazgos del feature **005** (spec `specs/005-otel-demo-profile/`).
 > Documento vivo: se completa a medida que avanzan las tareas `OTEL-NNN`.
 > Cumple **RF7** (registro de extensiones) y es el entregable de **CA6**.
-> Ultima actualizacion: 20-08-26, tras OTEL-007.
+> Ultima actualizacion: 20-08-26, tras OTEL-006.
 
 ## 1. Que se estaba probando
 
@@ -30,17 +30,18 @@ Online Boutique.
 ## 3. Resultado del examen
 
 **El reclamo de 003 no se sostiene tal como estaba enunciado.** El porte exigio
-**105 lineas insertadas y 38 borradas** en tres archivos del pipeline. Ninguna de
-esas lineas nombra al OpenTelemetry Demo: todas generalizan supuestos que estaban
-implicitos en el esquema del perfil.
+**115 lineas insertadas y 39 borradas** en los cuatro archivos del pipeline
+(`system_profile.py` y las tres fases). Ninguna de esas lineas nombra al
+OpenTelemetry Demo: todas generalizan supuestos que estaban implicitos en el
+esquema del perfil o en el codigo de las fases.
 
 El enunciado defendible es:
 
 > Los parsers no contienen identificadores del sistema bajo estudio. El **esquema
-> del perfil**, en cambio, estaba sobreajustado al primer sistema perfilado:
-> portarlo a un segundo exigio tres generalizaciones, todas de convencion y
-> ninguna de contenido. Tras ellas, el conocimiento especifico del segundo sistema
-> son 166 lineas declarativas.
+> del perfil y las convenciones de escaneo**, en cambio, estaban sobreajustados al
+> primer sistema perfilado: portarlo a un segundo exigio cuatro generalizaciones,
+> todas de convencion y ninguna de contenido. Tras ellas, el conocimiento
+> especifico del segundo sistema son 177 lineas declarativas.
 
 Es un titular mas debil que "cero cambios de codigo" y considerablemente mas
 honesto. Un reclamo de portabilidad que nunca se ejecuto contra un segundo
@@ -100,7 +101,41 @@ Kafka, no escuchan. El esquema asumia que un servicio es algo que escucha.
 
 **Extension:** `port` pasa a ser opcional con valor por defecto 0.
 
+### H8 — El conjunto de lenguajes escaneables estaba fijado en codigo, y fallaba en silencio
+
+La fase 1 traia una tabla `LANG_GLOBS` que mapea lenguaje a glob de archivo, con
+cinco entradas: `go`, `python`, `csharp`, `java`, `node`. Un lenguaje ausente de
+la tabla se saltaba con `if not glob: continue` — **sin aviso**. El perfil podia
+declarar una regex perfecta para TypeScript y la fase 1 la ignoraba en silencio,
+produciendo un grafo incompleto sin ninguna senal de que faltaba algo.
+
+Es el modo de fallo mas peligroso de los encontrados: los otros tres abortan con
+error, este devuelve un resultado plausible pero incompleto.
+
+**Extension:** `conventions.client_globs` opcional en el perfil, que extiende la
+tabla (el perfil manda; la tabla queda como respaldo), mas un aviso explicito por
+`stderr` cuando un lenguaje de `client_patterns` no tiene glob asociado.
+
+
 ## 5. Hallazgos que no obligaron a cambiar codigo
+
+### H9 — Instanciar un cliente no prueba que se use ese protocolo
+
+`checkout/main.go` declara e instancia un cliente gRPC de Email
+(`pb.NewEmailServiceClient`, linea 238) pero la llamada real es **HTTP**:
+
+```go
+req, err := http.NewRequestWithContext(ctx, "POST",
+    cs.emailSvcAddr+"/send_order_confirmation", ...)   // linea 592
+```
+
+El cliente gRPC queda como codigo muerto. La deteccion por regex sobre la
+instanciacion de clientes acierta la **arista** (checkout si llama a email) pero
+se equivoca en el **protocolo**: la reporta como gRPC cuando es HTTP.
+
+Consecuencia metodologica: la deteccion automatica es un punto de partida, no una
+fuente de verdad. Justifica el diseno de `ground_truth.calls` curado con
+verificacion cruzada contra los manifests, que es lo que la fase 2 hace.
 
 ### H4 — Una env var de dependencia declarada dentro del propio servicio
 
@@ -167,11 +202,34 @@ congelado de la v1 conserva sus 73 nodos y 85 aristas: ninguna corrida uso
 
 | Concepto | Online Boutique | OpenTelemetry Demo |
 |---|---|---|
-| Lineas de perfil | 207 | 166 (sin `ground_truth.calls` aun) |
+| Lineas de perfil | 207 | 177 (sin `ground_truth.calls` aun) |
 | Servicios | 10 | 13 |
 | Lenguajes | 5 | 9 |
 | Motores de persistencia | 3 (PostgreSQL, Redis, JSON) | 2 en el grafo + Kafka fuera |
-| Lineas de codigo del pipeline tocadas | — | +105 / −38 |
+| Lineas de codigo del pipeline tocadas | — | +115 / −39 (4 archivos) |
 
 *(La curacion de `ground_truth.calls`, que en Online Boutique fue el grueso del
 trabajo manual, esta pendiente en OTEL-008; su esfuerzo se anadira aqui.)*
+
+## 9. Cobertura de la deteccion automatica (OTEL-006)
+
+Solo cuatro de los trece servicios hacen llamadas salientes, asi que bastaron
+patrones para tres lenguajes (Go, TypeScript, Python); shipping, el cuarto, llama
+por HTTP y no instancia cliente alguno.
+
+| Origen | Declaradas en manifests | Detectadas | Faltan |
+|---|---|---|---|
+| `checkout` (Go) | 6 | 6 | — |
+| `frontend` (TypeScript) | 7 | 6 | Shipping (HTTP) |
+| `recommendation` (Python) | 1 | 1 | — |
+| `shipping` (Rust) | 1 | 0 | Quote (HTTP) |
+| **Total** | **15** | **13 (87 %)** | 2, ambas HTTP |
+
+Con los patrones provisionales iniciales la deteccion era de 1 de 15; tras la
+calibracion contra el codigo real, 13 de 15. Las dos que faltan son llamadas HTTP
+sin cliente generado que detectar, y una de las trece detectadas
+(`checkout -> email`) tiene el protocolo mal por H9.
+
+Lectura para OTEL-008: la curacion manual se reduce a **dos aristas nuevas y una
+correccion de protocolo**, mas la asignacion de metodos RPC a las trece. Bastante
+menos de lo temido cuando el sistema se describia como "nueve lenguajes".

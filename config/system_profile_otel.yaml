@@ -29,11 +29,22 @@ system:
   manifests_dir: ../otel-demo-manifests    # 3.0.0 quito los manifests del repo
 
 conventions:
-  # PROVISIONAL — se calibran en OTEL-006 corriendo la fase 1 con --output json
-  # y sin --execute, comparando lo detectado contra los servicios del proto.
+  # Calibrados en OTEL-006 contra el codigo real. Solo cuatro servicios hacen
+  # llamadas salientes (frontend, checkout, recommendation, shipping), asi que
+  # solo hacen falta patrones para sus lenguajes:
+  #   go         checkout/main.go        -> pb.NewShippingServiceClient(...)
+  #   typescript frontend/gateways/rpc/  -> new AdServiceClient(...)
+  #   python     recommendation_server.py-> demo_pb2_grpc.ProductCatalogServiceStub(...)
+  # shipping (Rust) llama a quote por HTTP, no por gRPC: no hay cliente que
+  # detectar, esa arista se cura en OTEL-008.
   client_patterns:
-    go: 'oteldemo\.New(\w+ServiceClient)\('
+    go: 'pb\.New(\w+ServiceClient)\('
+    typescript: 'new (\w+ServiceClient)\('
     python: 'demo_pb2_grpc\.(\w+ServiceStub)\('
+  # La fase 1 trae una tabla lenguaje->glob para go/python/csharp/java/node.
+  # TypeScript no esta; se declara aqui (spec 005 H8).
+  client_globs:
+    typescript: '*.ts'
   client_suffixes: [Client, Stub]
 
   # Verificado sobre rendered.yaml: sufijo _ADDR con host:puerto para gRPC y con
