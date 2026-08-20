@@ -48,6 +48,7 @@ class GroundTruthCall:
     caller: str
     callee: str
     methods: list[str]
+    protocol: str = "gRPC"   # el pipeline lo asumia siempre gRPC (spec 005 H10)
 
 
 @dataclass
@@ -242,7 +243,8 @@ def _build(raw: dict, base_dir: Path) -> SystemProfile:
         if not methods:
             raise ProfileError(f"'{ctx}.methods' esta vacio")
         calls.append(GroundTruthCall(caller=r(caller), callee=r(callee),
-                                     methods=list(methods)))
+                                     methods=list(methods),
+                                     protocol=c.get("protocol", "gRPC")))
 
     # Bloques de persistencia OPCIONALES: un sistema declara solo los motores que
     # usa. Exigir la triada postgres+redis+json codificaba la forma del primer

@@ -131,13 +131,21 @@
 
 ## O-M4 — Curacion del ground truth → **RF2, RF4**
 
-- [ ] **OTEL-008** Curar `ground_truth.calls` leyendo los callers, partiendo de lo
+- [x] **OTEL-008** Curar `ground_truth.calls` leyendo los callers, partiendo de lo
   que OTEL-006 ya detecto automaticamente. Cada llamada con su `protocol` real:
   gRPC salvo Email, Shipping y Quote, que son HTTP.
-  **Done:** toda llamada tiene su origen citado en el codigo (fichero y funcion),
-  al estilo de los campos `evidence` del perfil de Online Boutique; el numero de
-  llamadas curadas y el tiempo invertido quedan anotados como dato de esfuerzo
-  para CA6.
+  **Done:** **15 llamadas curadas** — 11 gRPC y 4 HTTP — que generan 21 aristas
+  `CALLS`. Coinciden exactamente con las 15 dependencias que declaran los
+  manifests via `*_ADDR`, lo que la fase 2 cross-validara en OTEL-011. Cada
+  llamada lleva su `evidence` con fichero y linea. Perfil: 238 lineas.
+  **CA4 re-verificado** tras tocar la fase 1: las tres salidas siguen
+  byte-identicas y el Cypher de la v1 conserva sus 20 aristas `protocol: "gRPC"`. ✓
+  *(Hallazgo H10: el protocolo estaba fijado como literal `"gRPC"` en el Cypher de
+  la fase 1. Con 4 de 15 llamadas HTTP, el grafo habria mentido en el 27 % de sus
+  aristas sin forma de corregirlo desde el perfil. Anadido `protocol` opcional por
+  llamada, con default `gRPC` retrocompatible.)*
+  *(H9 resulto mas amplio: checkout instancia DOS clientes gRPC muertos — Email y
+  Shipping — y llama a ambos por HTTP.)*
 
 ## O-M5 — Persistencia → **RF6, CA5**
 

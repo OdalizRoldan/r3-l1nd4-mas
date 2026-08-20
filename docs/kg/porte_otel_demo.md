@@ -3,7 +3,7 @@
 > Registro de hallazgos del feature **005** (spec `specs/005-otel-demo-profile/`).
 > Documento vivo: se completa a medida que avanzan las tareas `OTEL-NNN`.
 > Cumple **RF7** (registro de extensiones) y es el entregable de **CA6**.
-> Ultima actualizacion: 20-08-26, tras OTEL-006.
+> Ultima actualizacion: 20-08-26, tras OTEL-008.
 
 ## 1. Que se estaba probando
 
@@ -30,7 +30,7 @@ Online Boutique.
 ## 3. Resultado del examen
 
 **El reclamo de 003 no se sostiene tal como estaba enunciado.** El porte exigio
-**115 lineas insertadas y 39 borradas** en los cuatro archivos del pipeline
+**120 lineas insertadas y 41 borradas** en los cuatro archivos del pipeline
 (`system_profile.py` y las tres fases). Ninguna de esas lineas nombra al
 OpenTelemetry Demo: todas generalizan supuestos que estaban implicitos en el
 esquema del perfil o en el codigo de las fases.
@@ -117,6 +117,23 @@ tabla (el perfil manda; la tabla queda como respaldo), mas un aviso explicito po
 `stderr` cuando un lenguaje de `client_patterns` no tiene glob asociado.
 
 
+### H10 — El protocolo de las aristas estaba fijado en codigo
+
+La fase 1 emitia toda arista `CALLS` con `protocol: "gRPC"` literal:
+
+```python
+f'CREATE (a)-[:CALLS {{method: "{method}", protocol: "gRPC"}}]->(b);'
+```
+
+Cierto para Online Boutique, donde todas las llamadas entre servicios son gRPC.
+Falso aqui: 4 de las 15 llamadas son HTTP. El grafo habria afirmado un protocolo
+incorrecto en el 27 % de sus aristas, y sin ninguna forma de expresar lo
+contrario desde el perfil.
+
+**Extension:** campo `protocol` opcional en cada entrada de `ground_truth.calls`,
+con valor por defecto `gRPC` para retrocompatibilidad. Verificado: el Cypher del
+perfil de Online Boutique sigue emitiendo sus 20 aristas con `protocol: "gRPC"`.
+
 ## 5. Hallazgos que no obligaron a cambiar codigo
 
 ### H9 — Instanciar un cliente no prueba que se use ese protocolo
@@ -129,9 +146,14 @@ req, err := http.NewRequestWithContext(ctx, "POST",
     cs.emailSvcAddr+"/send_order_confirmation", ...)   // linea 592
 ```
 
-El cliente gRPC queda como codigo muerto. La deteccion por regex sobre la
-instanciacion de clientes acierta la **arista** (checkout si llama a email) pero
-se equivoca en el **protocolo**: la reporta como gRPC cuando es HTTP.
+No es un caso aislado: `checkout` instancia **dos** clientes gRPC que nunca usa
+—`EmailService` (linea 238) y `ShippingService` (linea 218)— y llama a ambos
+servicios por HTTP (`POST /send_order_confirmation`, `POST /get-quote`,
+`POST /ship-order`). Los clientes quedan como codigo muerto.
+
+La deteccion por regex sobre la instanciacion de clientes acierta la **arista**
+(checkout si llama a ambos) pero se equivoca en el **protocolo**: los reporta
+como gRPC cuando son HTTP.
 
 Consecuencia metodologica: la deteccion automatica es un punto de partida, no una
 fuente de verdad. Justifica el diseno de `ground_truth.calls` curado con
@@ -202,14 +224,14 @@ congelado de la v1 conserva sus 73 nodos y 85 aristas: ninguna corrida uso
 
 | Concepto | Online Boutique | OpenTelemetry Demo |
 |---|---|---|
-| Lineas de perfil | 207 | 177 (sin `ground_truth.calls` aun) |
+| Lineas de perfil | 207 | 238 |
 | Servicios | 10 | 13 |
 | Lenguajes | 5 | 9 |
 | Motores de persistencia | 3 (PostgreSQL, Redis, JSON) | 2 en el grafo + Kafka fuera |
-| Lineas de codigo del pipeline tocadas | — | +115 / −39 (4 archivos) |
+| Lineas de codigo del pipeline tocadas | — | +120 / −41 (4 archivos) |
 
-*(La curacion de `ground_truth.calls`, que en Online Boutique fue el grueso del
-trabajo manual, esta pendiente en OTEL-008; su esfuerzo se anadira aqui.)*
+| Llamadas curadas | 14 (todas gRPC) | 15 (11 gRPC + 4 HTTP) |
+| Aristas `CALLS` que generan | 20 | 21 |
 
 ## 9. Cobertura de la deteccion automatica (OTEL-006)
 

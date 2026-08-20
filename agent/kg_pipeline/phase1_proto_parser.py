@@ -199,7 +199,8 @@ def generate_cypher(services: list[Service], prof: SystemProfile) -> str:
         for method in call.methods:
             lines.append(
                 f'MATCH (a {{name: "{call.caller}"}}), (b {{name: "{call.callee}"}}) '
-                f'CREATE (a)-[:CALLS {{method: "{method}", protocol: "gRPC"}}]->(b);'
+                f'CREATE (a)-[:CALLS {{method: "{method}", '
+                f'protocol: "{call.protocol}"}}]->(b);'
             )
     lines.append("")
 

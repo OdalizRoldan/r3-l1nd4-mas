@@ -145,10 +145,68 @@ infrastructure:
   astronomy-db: {engine: PostgreSQL}
   valkey-cart: {engine: Redis}
 
-# Curado en OTEL-008 leyendo los callers. Cada llamada llevara su protocolo real
-# (gRPC salvo email, quote y shipping, que son HTTP) y su evidencia en codigo.
+# Curado en OTEL-008 leyendo los callers. 15 llamadas: 11 gRPC y 4 HTTP.
+# Coincide exactamente con las 15 dependencias que declaran los manifests via
+# env vars *_ADDR, lo que la fase 2 cross-valida.
+#
+# ATENCION (hallazgo H9): checkout instancia clientes gRPC de Email y Shipping
+# que NUNCA usa — las llamadas reales son HTTP. Detectar la instanciacion de un
+# cliente no prueba el protocolo; por eso estas dos van declaradas como http.
 ground_truth:
-  calls: []
+  calls:
+    # --- Frontend (TypeScript) -> gRPC ------------------------------------
+    - {caller: Frontend, callee: AdService, protocol: gRPC,
+       methods: [GetAds], evidence: frontend/gateways/rpc/Ad.gateway.ts}
+    - {caller: Frontend, callee: CartService, protocol: gRPC,
+       methods: [AddItem, GetCart, EmptyCart],
+       evidence: frontend/gateways/rpc/Cart.gateway.ts}
+    - {caller: Frontend, callee: CheckoutService, protocol: gRPC,
+       methods: [PlaceOrder], evidence: frontend/gateways/rpc/Checkout.gateway.ts}
+    - {caller: Frontend, callee: CurrencyService, protocol: gRPC,
+       methods: [GetSupportedCurrencies, Convert],
+       evidence: frontend/gateways/rpc/Currency.gateway.ts}
+    - {caller: Frontend, callee: ProductCatalogService, protocol: gRPC,
+       methods: [ListProducts, GetProduct],
+       evidence: frontend/gateways/rpc/ProductCatalog.gateway.ts}
+    - {caller: Frontend, callee: RecommendationService, protocol: gRPC,
+       methods: [ListRecommendations],
+       evidence: frontend/gateways/rpc/Recommendations.gateway.ts}
+
+    # --- Frontend -> HTTP --------------------------------------------------
+    # fetch(`${SHIPPING_ADDR}/get-quote`) — no hay gateway gRPC de shipping.
+    - {caller: Frontend, callee: ShippingService, protocol: http,
+       methods: [GetQuote],
+       evidence: "frontend/gateways/http/Shipping.gateway.ts (POST /get-quote)"}
+
+    # --- CheckoutService (Go) -> gRPC --------------------------------------
+    - {caller: CheckoutService, callee: CartService, protocol: gRPC,
+       methods: [GetCart, EmptyCart],
+       evidence: "checkout/main.go:520,528"}
+    - {caller: CheckoutService, callee: ProductCatalogService, protocol: gRPC,
+       methods: [GetProduct], evidence: "checkout/main.go:538"}
+    - {caller: CheckoutService, callee: CurrencyService, protocol: gRPC,
+       methods: [Convert], evidence: "checkout/main.go:555"}
+    - {caller: CheckoutService, callee: PaymentService, protocol: gRPC,
+       methods: [Charge], evidence: "checkout/main.go:573"}
+
+    # --- CheckoutService -> HTTP (clientes gRPC instanciados pero muertos) --
+    - {caller: CheckoutService, callee: ShippingService, protocol: http,
+       methods: [GetQuote, ShipOrder],
+       evidence: "checkout/main.go:486 (POST /get-quote) y POST /ship-order"}
+    - {caller: CheckoutService, callee: EmailService, protocol: http,
+       methods: [SendOrderConfirmation],
+       evidence: "checkout/main.go:592 (POST /send_order_confirmation)"}
+
+    # --- RecommendationService (Python) -> gRPC ----------------------------
+    - {caller: RecommendationService, callee: ProductCatalogService, protocol: gRPC,
+       methods: [ListProducts],
+       evidence: "recommendation/recommendation_server.py:84,95"}
+
+    # --- ShippingService (Rust) -> HTTP ------------------------------------
+    # Quote no esta en el proto: el metodo es el endpoint HTTP, no un RPC.
+    - {caller: ShippingService, callee: Quote, protocol: http,
+       methods: [GetQuote],
+       evidence: "shipping/src/shipping_service/quote.rs:52 (POST /getquote)"}
 
 # Completado en OTEL-009. A diferencia de Online Boutique, aqui PostgreSQL tiene
 # DDL real aplicado: la introspeccion es VIVA y los nodos deben quedar con
