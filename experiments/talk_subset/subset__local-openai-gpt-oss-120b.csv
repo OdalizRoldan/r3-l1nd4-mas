@@ -1,0 +1,6 @@
+provider,model,id,category,kind,rca_correct,control_fp,n_claims,n_verified,n_hallucinated,n_unknown_entity,blast_f1,cf_verdict,specialists,n_tool_calls,latency_s,input_tokens,output_tokens,judge_score
+local,openai/gpt-oss-120b,S4,recurso,scenario,True,,4,4,0,0,0.667,confirmed,logs+topology,11,21.5,11156,2194,1.0
+local,openai/gpt-oss-120b,S6-Q1,red,scenario,True,,5,5,0,0,1.0,confirmed,logs+topology,27,58.3,27469,6117,0.9
+local,openai/gpt-oss-120b,S8-Q1,codigo,scenario,False,,2,2,0,0,0.0,confirmed,logs+topology,7,25.7,10087,3249,0.15
+local,openai/gpt-oss-120b,S9-Q1,multi,scenario,False,,2,2,0,0,0.667,confirmed,logs+topology,7,23.4,11552,2865,0.15
+local,openai/gpt-oss-120b,S0a,ninguno,control,False,True,4,4,0,0,,,logs+topology,4,17.0,5335,2304,0.0

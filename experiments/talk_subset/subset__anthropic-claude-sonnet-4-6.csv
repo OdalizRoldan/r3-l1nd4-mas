@@ -1,0 +1,6 @@
+provider,model,id,category,kind,rca_correct,control_fp,n_claims,n_verified,n_hallucinated,n_unknown_entity,blast_f1,cf_verdict,specialists,n_tool_calls,latency_s,input_tokens,output_tokens,judge_score
+anthropic,claude-sonnet-4-6,S4,recurso,scenario,True,,6,6,0,0,0.667,confirmed,logs+topology,13,44.9,15889,3643,1.0
+anthropic,claude-sonnet-4-6,S6-Q1,red,scenario,True,,5,5,0,0,1.0,confirmed,logs+topology,31,65.1,22231,4890,0.9
+anthropic,claude-sonnet-4-6,S8-Q1,codigo,scenario,True,,4,4,0,0,0.667,confirmed,logs+topology,23,48.2,17911,3841,1.0
+anthropic,claude-sonnet-4-6,S9-Q1,multi,scenario,True,,7,5,0,2,0.667,rejected,logs+persistence+topology,21,79.3,27615,5219,0.8
+anthropic,claude-sonnet-4-6,S0a,ninguno,control,False,True,6,4,0,2,,,logs+persistence+topology,11,67.9,16911,4485,0.0

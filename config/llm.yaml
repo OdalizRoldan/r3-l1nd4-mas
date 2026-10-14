@@ -5,6 +5,12 @@ llm:
   # Regla de fairness #2 de la Fase 2: el baseline RAG y el sistema KG-MAS
   # propuesto deben usar EL MISMO modelo. Por eso el baseline corre sobre
   # Claude Sonnet 4.6. No cambies esto sin justificarlo en la tesis.
+  #
+  # Rama de la charla AWS (spec 006): para correr TODO el sistema (MAS y RAG) sobre
+  # Amazon Bedrock basta con cambiar esta linea a "bedrock" (bloque `bedrock` abajo),
+  # o pasar `--provider bedrock --model <modelId>` en los CLIs. Se deja "anthropic"
+  # (la ruta de los resultados congelados) mientras la cuenta AWS tenga la cuota de
+  # inferencia de Bedrock en 0.
   provider: anthropic
 
   # Opciones comunes (aplican a todos los proveedores salvo override en el bloque)
@@ -15,6 +21,16 @@ llm:
   anthropic:
     api_key_env: ANTHROPIC_API_KEY
     model: claude-sonnet-4-6
+
+  # Amazon Bedrock (Converse API via langchain-aws). Sin API key: usa la cadena de
+  # credenciales de AWS (AWS_PROFILE / ~/.aws). AWS_REGION en el entorno gana sobre
+  # `region`. Cambiar de modelo = cambiar solo el modelId (o --model en el CLI):
+  #   us.anthropic.claude-sonnet-4-6   (mismo modelo que la tesis)
+  #   us.amazon.nova-pro-v1:0 / us.amazon.nova-2-lite-v1:0
+  #   openai.gpt-oss-120b-1:0          (open-weight)
+  bedrock:
+    region: us-east-1
+    model: us.anthropic.claude-sonnet-4-6
 
   # DeepSeek (endpoint compatible con OpenAI) — se mantiene para comparación
   #   - deepseek-chat     (V3, generalista)
@@ -52,5 +68,5 @@ llm:
   # Si el servidor exige API key, definir LOCAL_API_KEY en .env; si no, se envia "EMPTY".
   local:
     api_key_env: LOCAL_API_KEY
-    base_url: https://gauging-humble-gloss.ngrok-free.dev/v1/
+    base_url: https://83c7-130-61-154-253.ngrok-free.app/v1/
     model: openai/gpt-oss-120b
