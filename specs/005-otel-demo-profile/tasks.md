@@ -1,5 +1,7 @@
 # Tasks — 005 · Perfil del OpenTelemetry Demo
 
+> Version 2 documentation: `docs/mas-v2.md` records the completed port, historical evidence, limitations and the deferred redesign of the evaluation protocol. No new MAS-vs-RAG evaluation is included in this milestone.
+
 > **Fuente de verdad** de las tareas del feature. Jira la espeja. ID = `OTEL-NNN`.
 > Cada tarea lleva su **Done** verificable. Gobernado por `spec.md` / `plan.md`.
 
