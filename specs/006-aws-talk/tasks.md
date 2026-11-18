@@ -1,5 +1,7 @@
 # Tasks — 006 · Charla AWS: MAS-KG sobre Amazon Bedrock
 
+> Provider portability and the deferred live Bedrock smoke test are summarized in `docs/provider-portability.md`. Historical talk results do not constitute an OpenTelemetry MAS-vs-RAG evaluation.
+
 > **Fuente de verdad** de las tareas del feature. ID = `AWS-NNN`.
 > Cada tarea lleva su **Done** verificable. Gobernado por `spec.md` / `plan.md`.
 
