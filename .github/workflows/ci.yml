@@ -1,0 +1,31 @@
+name: Offline checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  offline-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out pinned sources
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.13'
+      - name: Install locked dependencies
+        run: uv sync --locked
+      - name: Check Python syntax
+        run: uv run --locked python -m compileall -q agent
+      - name: Check system profiles
+        run: |
+          uv run --locked python agent/kg_pipeline/system_profile.py --selftest
+          uv run --locked python agent/kg_pipeline/system_profile.py --profile config/system_profile_otel.yaml
