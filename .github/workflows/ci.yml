@@ -29,3 +29,6 @@ jobs:
         run: |
           uv run --locked python agent/kg_pipeline/system_profile.py --selftest
           uv run --locked python agent/kg_pipeline/system_profile.py --profile config/system_profile_otel.yaml
+      - name: Check Bedrock configuration offline
+        run: |
+          uv run --locked python -c "import sys; sys.path.insert(0, 'agent'); from rag_agent.config import load_llm_config; cfg = load_llm_config(provider_override='bedrock', model_override='example-model', verbose=False); assert cfg['provider'] == 'bedrock' and cfg['resolved_model'] == 'example-model' and cfg['resolved_api_key'] is None"
