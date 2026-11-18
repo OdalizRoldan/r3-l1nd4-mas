@@ -1,5 +1,7 @@
 # SRE AI Agent with a Knowledge Graph for Distributed Systems
 
+> **Version 2 milestone:** the KG pipeline has been ported to OpenTelemetry Demo as a second system. See [the version 2 research and reproduction notes](docs/mas-v2.md) for the changes, evidence and limitations. The MAS-vs-RAG evaluation on OpenTelemetry is not yet performed; a revised comparison protocol is planned.
+
 An SRE diagnosis agent that reasons about a heterogeneous microservices cluster
 (Google's **Online Boutique**) through a typed **Knowledge Graph in Memgraph** —
 not raw `kubectl` output or a flat vector index. It performs Root-Cause Analysis by
