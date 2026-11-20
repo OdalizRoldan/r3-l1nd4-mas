@@ -137,9 +137,11 @@ def tables_from_profile(prof: SystemProfile) -> list[SchemaTable]:
     return tables
 
 
-def redis_pattern_from_profile(prof: SystemProfile) -> RedisKeyPattern:
+def redis_pattern_from_profile(prof: SystemProfile) -> RedisKeyPattern | None:
     """Materializa persistence.redis.key_pattern (antes INFERRED_REDIS_KEY_PATTERN)."""
     kp = prof.redis_key_pattern
+    if not kp:
+        return None
     return RedisKeyPattern(
         pattern=kp["pattern"],
         key_type=kp["key_type"],
@@ -153,11 +155,17 @@ def redis_pattern_from_profile(prof: SystemProfile) -> RedisKeyPattern:
 
 def extract_postgres_schema(host: str, port: int, dbname: str,
                             user: str, password: str,
-                            fallback_tables: list[SchemaTable]) -> PostgresSchema:
+                            fallback_tables: list[SchemaTable],
+                            schemas: list[str] | None = None) -> PostgresSchema:
     """
     Try a live connection to PostgreSQL and query information_schema.
     Falls back gracefully to the inferred DDL if connection fails or DB is empty.
+
+    `schemas` acota los espacios de nombres a introspeccionar. Antes estaba fijado
+    a 'public'; un sistema que particiona por servicio en esquemas propios
+    devolvia cero tablas y caia en silencio al modo inferido (spec 005 H11).
     """
+    schemas = list(schemas or ["public"])
     try:
         import psycopg2  # type: ignore
         conn = psycopg2.connect(
@@ -168,11 +176,11 @@ def extract_postgres_schema(host: str, port: int, dbname: str,
 
         # Fetch tables
         cur.execute("""
-            SELECT table_name
+            SELECT table_schema, table_name
             FROM information_schema.tables
-            WHERE table_schema = 'public'
-            ORDER BY table_name;
-        """)
+            WHERE table_schema = ANY(%s)
+            ORDER BY table_schema, table_name;
+        """, (schemas,))
         table_rows = cur.fetchall()
 
         if not table_rows:
@@ -185,7 +193,7 @@ def extract_postgres_schema(host: str, port: int, dbname: str,
             )
 
         tables = []
-        for (table_name,) in table_rows:
+        for (table_schema, table_name) in table_rows:
             cur.execute("""
                 SELECT
                     c.column_name,
@@ -200,7 +208,8 @@ def extract_postgres_schema(host: str, port: int, dbname: str,
                     FROM information_schema.table_constraints tc
                     JOIN information_schema.key_column_usage kcu
                         ON tc.constraint_name = kcu.constraint_name
-                    WHERE tc.table_name = %s AND tc.constraint_type = 'PRIMARY KEY'
+                    WHERE tc.table_name = %s AND tc.table_schema = %s
+                      AND tc.constraint_type = 'PRIMARY KEY'
                 ) pk ON c.column_name = pk.column_name
                 LEFT JOIN (
                     SELECT kcu.column_name,
@@ -211,11 +220,13 @@ def extract_postgres_schema(host: str, port: int, dbname: str,
                         ON tc.constraint_name = kcu.constraint_name
                     JOIN information_schema.constraint_column_usage ccu
                         ON tc.constraint_name = ccu.constraint_name
-                    WHERE tc.table_name = %s AND tc.constraint_type = 'FOREIGN KEY'
+                    WHERE tc.table_name = %s AND tc.table_schema = %s
+                      AND tc.constraint_type = 'FOREIGN KEY'
                 ) fk ON c.column_name = fk.column_name
-                WHERE c.table_name = %s AND c.table_schema = 'public'
+                WHERE c.table_name = %s AND c.table_schema = %s
                 ORDER BY c.ordinal_position;
-            """, (table_name, table_name, table_name))
+            """, (table_name, table_schema, table_name, table_schema,
+                  table_name, table_schema))
 
             columns = []
             for row in cur.fetchall():
@@ -228,7 +239,9 @@ def extract_postgres_schema(host: str, port: int, dbname: str,
                     is_foreign_key=bool(is_fk),
                     references=fk_ref,
                 ))
-            tables.append(SchemaTable(name=table_name, columns=columns))
+            qualified = (f"{table_schema}.{table_name}" if len(schemas) > 1
+                         else table_name)
+            tables.append(SchemaTable(name=qualified, columns=columns))
 
         conn.close()
         print(f"  [PG] Live schema extracted: {len(tables)} table(s).", file=sys.stderr)
@@ -473,6 +486,18 @@ def _json_field_cypher(field: JsonSchemaField, parent_name: str | None,
         _json_field_cypher(child, field.name, False, lines, counter)
 
 
+def _cypher_ident(*parts: str) -> str:
+    """Identificador de variable Cypher valido a partir de nombres arbitrarios.
+
+    Los nombres de tabla pueden traer caracteres ilegales en un identificador —
+    p. ej. un nombre cualificado por esquema, `accounting.order`, cuyo punto
+    rompe el parser (spec 005 H14). Se sustituye todo lo que no sea alfanumerico
+    o guion bajo.
+    """
+    raw = "_".join(parts)
+    return re.sub(r"[^0-9A-Za-z_]", "_", raw)
+
+
 def generate_cypher(
     pg_schema: PostgresSchema,
     redis_pattern: RedisKeyPattern,
@@ -498,7 +523,7 @@ def generate_cypher(
         "",
     ]
     for table in pg_schema.tables:
-        t_var = f't_{table.name}'
+        t_var = _cypher_ident('t', table.name)
         lines.append(
             f'MERGE ({t_var}:SchemaTable {{name: "{_esc(table.name)}", '
             f'database: "{_esc(pg_schema.database)}", '
@@ -510,7 +535,7 @@ def generate_cypher(
             f'MERGE (db)-[:HAS_TABLE]->({t_var});'
         )
         for col in table.columns:
-            c_var = f'c_{table.name}_{col.name}'
+            c_var = _cypher_ident('c', table.name, col.name)
             lines.append(
                 f'MERGE ({c_var}:SchemaColumn {{{_col_cypher_props(col)}, '
                 f'table: "{_esc(table.name)}"}});'
@@ -588,15 +613,16 @@ def generate_cypher(
     # ------------------------------------------------------------------
     # JSON
     # ------------------------------------------------------------------
-    lines += [
-        "// --- JSON: SchemaField nodes (products.json) ---",
-        f'// Source: {json_schema.source_file} | Records: {json_schema.record_count}',
-        "",
-    ]
-    counter = [0]
+    if json_schema is not None:
+        lines += [
+            "// --- JSON: SchemaField nodes (products.json) ---",
+            f'// Source: {json_schema.source_file} | Records: {json_schema.record_count}',
+            "",
+        ]
+        counter = [0]
 
-    for sf in json_schema.fields:
-        _json_field_cypher(sf, None, True, lines, counter)
+        for sf in json_schema.fields:
+            _json_field_cypher(sf, None, True, lines, counter)
 
     lines.append("")
     return "\n".join(lines)
@@ -605,6 +631,29 @@ def generate_cypher(
 # ---------------------------------------------------------------------------
 # Execute against Memgraph
 # ---------------------------------------------------------------------------
+
+def split_cypher_statements(cypher: str) -> list[str]:
+    """Parte un script Cypher en sentencias respetando los literales de cadena.
+
+    Un `split(";")` ingenuo corta tambien los `;` que viven DENTRO de una cadena
+    entrecomillada — p. ej. una nota curada del perfil — y produce dos fragmentos
+    invalidos (spec 005 H15).
+    """
+    stmts, buf, in_str, esc = [], [], False, False
+    for ch in cypher:
+        if esc:
+            buf.append(ch); esc = False; continue
+        if ch == "\\":
+            buf.append(ch); esc = True; continue
+        if ch == '"':
+            in_str = not in_str; buf.append(ch); continue
+        if ch == ";" and not in_str:
+            stmts.append("".join(buf)); buf = []; continue
+        buf.append(ch)
+    if "".join(buf).strip():
+        stmts.append("".join(buf))
+    return stmts
+
 
 def execute_on_memgraph(cypher: str, bolt_uri: str):
     try:
@@ -615,7 +664,7 @@ def execute_on_memgraph(cypher: str, bolt_uri: str):
 
     driver = GraphDatabase.driver(bolt_uri, auth=("", ""))
     with driver.session() as session:
-        for statement in cypher.split(";"):
+        for statement in split_cypher_statements(cypher):
             clean_lines = [l for l in statement.split("\n")
                            if not l.strip().startswith("//")]
             stmt = "\n".join(clean_lines).strip()
@@ -727,6 +776,7 @@ def main():
         host=pg_host, port=pg_port,
         dbname=pg_db, user=pg_user, password=pg_password,
         fallback_tables=tables_from_profile(prof),
+        schemas=prof.pg_schemas,
     )
 
     # ── Redis ───────────────────────────────────────────────────────────
@@ -736,12 +786,18 @@ def main():
     )
     redis_pattern = redis_pattern_from_profile(prof)
     if redis_certainty == "live":
-        redis_pattern.certainty = "live"
+        if redis_pattern is not None:
+            redis_pattern.certainty = "live"
 
     # ── JSON ────────────────────────────────────────────────────────────
-    log("\n[3/3] Inferring JSON schema...")
-    json_schema = extract_json_schema(prof.json_source)
-    log(f"  [JSON] Schema inferred from {json_schema.record_count} product records.")
+    # Bloque opcional: solo si el perfil declara persistence.json (spec 005 RF7).
+    if prof.json_source is None:
+        log("\n[3/3] JSON schema: el perfil no declara persistence.json, se omite.")
+        json_schema = None
+    else:
+        log("\n[3/3] Inferring JSON schema...")
+        json_schema = extract_json_schema(prof.json_source)
+        log(f"  [JSON] Schema inferred from {json_schema.record_count} product records.")
 
     # ── Output ──────────────────────────────────────────────────────────
     if args.output == "json":
@@ -776,7 +832,7 @@ def main():
                 "value_fields": redis_pattern.value_fields,
                 "live_stats": redis_stats,
             },
-            "json": {
+            "json": None if json_schema is None else {
                 "source_file": json_schema.source_file,
                 "record_count": json_schema.record_count,
                 "fields": [_sf_dict(f) for f in json_schema.fields],
@@ -786,7 +842,8 @@ def main():
     else:
         _print_pg(pg_schema)
         _print_redis(redis_pattern, redis_stats)
-        _print_json(json_schema)
+        if json_schema is not None:
+            _print_json(json_schema)
 
     # ── Cypher ──────────────────────────────────────────────────────────
     cypher = generate_cypher(pg_schema, redis_pattern, redis_stats, json_schema)

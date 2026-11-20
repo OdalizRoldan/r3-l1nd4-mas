@@ -1,0 +1,58 @@
+# Memgraph Knowledge Graph stack for the OpenTelemetry Demo (spec 005).
+# ---------------------------------------------------------------------------
+# SECOND, SEPARATE instance. It coexists with the frozen v1 stack in
+# ../memgraph/ (Online Boutique, tag v1.0-online-boutique) and MUST NOT
+# disturb it: constitution §3.6 and spec 005 RNF1 require the v1 graph to keep
+# its 73 nodes / 85 edges untouched.
+#
+# Phase 1 of the KG pipeline starts with `MATCH (n) DETACH DELETE n`, so
+# pointing a profile at the wrong port destroys the frozen graph. Hence the
+# separation below: different container names, ports and volume.
+#
+#            v1 (frozen)          OTel (this stack)
+#   DB       memgraph             memgraph-otel
+#   Lab      memgraph-lab         memgraph-lab-otel
+#   Bolt     7687                 7688
+#   Monitor  7444                 7445
+#   Lab UI   3000                 3001
+#   Volume   memgraph_data        memgraph_otel_data
+#
+# config/system_profile_otel.yaml must declare:
+#   memgraph:
+#     bolt_uri: bolt://localhost:7688
+#
+# Usage (from this folder):
+#   docker compose up -d        # start DB + Lab
+#   docker compose down         # stop (snapshot persists in the volume)
+#   docker compose down -v      # stop AND wipe THIS graph only
+# ---------------------------------------------------------------------------
+
+services:
+  memgraph:
+    image: memgraph/memgraph-mage:latest
+    container_name: memgraph-otel
+    ports:
+      - "7688:7687"   # Bolt protocol (drivers) -- host 7688, container 7687
+      - "7445:7444"   # monitoring / log stream
+    command:
+      - "--storage-snapshot-on-exit=true"
+      - "--storage-snapshot-interval-sec=300"
+      - "--data-recovery-on-startup=true"
+    volumes:
+      - memgraph_otel_data:/var/lib/memgraph
+    restart: unless-stopped
+
+  lab:
+    image: memgraph/lab:latest
+    container_name: memgraph-lab-otel
+    ports:
+      - "3001:3000"   # Memgraph Lab web UI
+    depends_on:
+      - memgraph
+    environment:
+      - QUICK_CONNECT_MG_HOST=memgraph
+      - QUICK_CONNECT_MG_PORT=7687
+    restart: unless-stopped
+
+volumes:
+  memgraph_otel_data:

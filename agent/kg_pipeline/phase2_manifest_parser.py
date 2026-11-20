@@ -31,9 +31,9 @@ from dataclasses import dataclass
 import yaml  # pip install pyyaml
 
 try:
-    from .system_profile import SystemProfile, load_profile
+    from .system_profile import SystemProfile, load_profile, dsn_host
 except ImportError:  # ejecucion standalone (sys.path[0] = kg_pipeline/)
-    from system_profile import SystemProfile, load_profile
+    from system_profile import SystemProfile, load_profile, dsn_host
 
 # ---------------------------------------------------------------------------
 # Data model
@@ -52,10 +52,19 @@ class K8sDependency:
 # ---------------------------------------------------------------------------
 
 def parse_host_port(value: str) -> tuple[str, int]:
-    """Split 'cartservice:7070' into ('cartservice', 7070)."""
+    """Split 'cartservice:7070' into ('cartservice', 7070).
+
+    Admite tambien la forma URL 'http://email:8080', que aparece cuando la
+    dependencia se invoca por HTTP en vez de gRPC. Antes reventaba con
+    ValueError al intentar int('//email') (spec 005 H13).
+    """
+    value = value.strip()
+    if "://" in value:                      # descarta el esquema
+        value = value.split("://", 1)[1]
+    value = value.split("/", 1)[0]          # descarta la ruta, si la hay
     parts = value.split(":")
     host = parts[0].strip()
-    port = int(parts[1]) if len(parts) > 1 else 0
+    port = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else 0
     return host, port
 
 
@@ -74,8 +83,30 @@ def extract_deps_from_deployment(prof: SystemProfile, name: str,
         if ev_name in prof.skip_env_vars:
             continue
 
-        # Pattern 1: dependency-revealing suffix  (value = "hostname:port")
-        if ev_name.endswith(prof.dep_env_var_suffix) and ev_value:
+        # Pattern 1: env vars especiales (p. ej. VALKEY_ADDR, DB_CONNECTION_STRING).
+        # Va PRIMERO a proposito: es la regla mas especifica. Cuando el sufijo
+        # generico es corto (`_ADDR`), una especial puede terminar en el y la
+        # rama generica se la comeria, ignorando su dep_type declarado y
+        # clasificando una base de datos como llamada gRPC (spec 005 H18).
+        if ev_name in prof.special_env_vars and ev_value:
+            spec = prof.special_env_vars[ev_name]
+            if spec.parse == "dsn":
+                # Connection string: the host is not at position 0 of the value.
+                host = dsn_host(ev_value) or spec.default_host
+                port = 0
+            else:
+                # Use the actual value if it contains a host, else use the default
+                host, port = parse_host_port(ev_value)
+                host = host or spec.default_host
+            callee = prof.canonical_from_host(host) or host
+            deps.append(K8sDependency(
+                caller=caller, callee=callee,
+                env_var=ev_name, host=host, port=port,
+                dep_type=spec.dep_type
+            ))
+
+        # Pattern 2: sufijo convencional que revela dependencia ("hostname:port")
+        elif ev_name.endswith(prof.dep_env_var_suffix) and ev_value:
             host, port = parse_host_port(ev_value)
             callee = prof.canonical_from_host(host)
             if callee:
@@ -84,20 +115,6 @@ def extract_deps_from_deployment(prof: SystemProfile, name: str,
                     env_var=ev_name, host=host, port=port,
                     dep_type="grpc"
                 ))
-
-        # Pattern 2: special env vars (e.g. REDIS_ADDR, DB_HOST)
-        elif ev_name in prof.special_env_vars and ev_value:
-            default_host, dep_type = prof.special_env_vars[ev_name]
-            # Use the actual value if it contains a host, else use the default
-            host = ev_value.split(":")[0] if ev_value else default_host
-            port_str = ev_value.split(":")[1] if ":" in ev_value else "0"
-            port = int(port_str) if port_str.isdigit() else 0
-            callee = prof.canonical_from_host(host) or host
-            deps.append(K8sDependency(
-                caller=caller, callee=callee,
-                env_var=ev_name, host=host, port=port,
-                dep_type=dep_type
-            ))
 
     return deps
 
@@ -199,6 +216,29 @@ def generate_enrichment_cypher(deps: list[K8sDependency]) -> str:
 # Execute against Memgraph
 # ---------------------------------------------------------------------------
 
+def split_cypher_statements(cypher: str) -> list[str]:
+    """Parte un script Cypher en sentencias respetando los literales de cadena.
+
+    Un `split(";")` ingenuo corta tambien los `;` que viven DENTRO de una cadena
+    entrecomillada — p. ej. una nota curada del perfil — y produce dos fragmentos
+    invalidos (spec 005 H15).
+    """
+    stmts, buf, in_str, esc = [], [], False, False
+    for ch in cypher:
+        if esc:
+            buf.append(ch); esc = False; continue
+        if ch == "\\":
+            buf.append(ch); esc = True; continue
+        if ch == '"':
+            in_str = not in_str; buf.append(ch); continue
+        if ch == ";" and not in_str:
+            stmts.append("".join(buf)); buf = []; continue
+        buf.append(ch)
+    if "".join(buf).strip():
+        stmts.append("".join(buf))
+    return stmts
+
+
 def execute_on_memgraph(cypher: str, bolt_uri: str):
     try:
         from neo4j import GraphDatabase
@@ -208,7 +248,7 @@ def execute_on_memgraph(cypher: str, bolt_uri: str):
 
     driver = GraphDatabase.driver(bolt_uri, auth=("", ""))
     with driver.session() as session:
-        for statement in cypher.split(";"):
+        for statement in split_cypher_statements(cypher):
             clean_lines = [l for l in statement.split("\n")
                            if not l.strip().startswith("//")]
             stmt = "\n".join(clean_lines).strip()

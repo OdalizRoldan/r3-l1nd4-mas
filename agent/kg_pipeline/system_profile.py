@@ -48,6 +48,43 @@ class GroundTruthCall:
     caller: str
     callee: str
     methods: list[str]
+    protocol: str = "gRPC"   # el pipeline lo asumia siempre gRPC (spec 005 H10)
+
+
+@dataclass
+class SpecialEnvVar:
+    """Env var que declara una dependencia fuera de la convencion del sufijo.
+
+    `parse` selecciona como leer el host del valor:
+      None    -> `host` o `host:puerto` (comportamiento historico)
+      'dsn'   -> cadena de conexion, en cualquiera de sus dos formas estandar
+    """
+    default_host: str
+    dep_type: str
+    parse: str | None = None
+
+
+def dsn_host(value: str) -> str | None:
+    """Extrae el host de una cadena de conexion, sin credenciales.
+
+    Cubre las dos formas estandar que aparecen en manifests reales:
+      URI          postgres://user:pass@HOST/db?sslmode=disable
+      palabra=valor  Host=HOST;Username=user;Password=pass;Database=db
+
+    Generico por diseno: no conoce ningun sistema concreto. Devuelve None si el
+    valor no encaja en ninguna de las dos formas.
+    """
+    if not value:
+        return None
+    if "://" in value:
+        netloc = value.split("://", 1)[1].split("/", 1)[0]
+        host = netloc.rsplit("@", 1)[-1]        # descarta user:pass
+        return host.split(":", 1)[0] or None    # descarta el puerto
+    for pair in value.split(";"):
+        key, sep, val = pair.partition("=")
+        if sep and key.strip().lower() == "host":
+            return val.strip().split(":", 1)[0] or None
+    return None
 
 
 @dataclass
@@ -58,9 +95,10 @@ class SystemProfile:
     src_dir: Path              # absoluta
     manifests_dir: Path        # absoluta
     client_patterns: dict[str, re.Pattern]
+    client_globs: dict[str, str]      # lang -> glob; extiende la tabla de la fase 1
     client_suffixes: list[str]
     dep_env_var_suffix: str
-    special_env_vars: dict[str, tuple[str, str]]   # env -> (default_host, dep_type)
+    special_env_vars: dict[str, SpecialEnvVar]
     skip_env_vars: set[str]
     services: dict[str, ServiceEntry]              # orden del YAML preservado
     non_graph_workloads: dict[str, str]            # deployment -> canonico
@@ -69,10 +107,11 @@ class SystemProfile:
     pg_database: str
     pg_connection: dict
     pg_evidence: str
+    pg_schemas: list[str]        # esquemas a introspeccionar (default: public)
     pg_tables: list[dict]
     redis_evidence: str
     redis_key_pattern: dict
-    json_source: Path          # absoluta
+    json_source: Path | None   # absoluta; None si el sistema no usa JSON
     bolt_uri: str
     cypher_dir: Path           # absoluta
     rename_map: dict[str, str]
@@ -145,8 +184,16 @@ def _build(raw: dict, base_dir: Path) -> SystemProfile:
 
     special = {}
     for env, spec in (conv.get("special_env_vars", {}) or {}).items():
-        special[env] = (_req(spec, "default_host", f"conventions.special_env_vars.{env}"),
-                        _req(spec, "dep_type", f"conventions.special_env_vars.{env}"))
+        ctx_env = f"conventions.special_env_vars.{env}"
+        parse_mode = spec.get("parse")
+        if parse_mode not in (None, "dsn"):
+            raise ProfileError(f"'{ctx_env}.parse' = '{parse_mode}' no es un modo "
+                               f"valido (admitidos: dsn)")
+        special[env] = SpecialEnvVar(
+            default_host=_req(spec, "default_host", ctx_env),
+            dep_type=_req(spec, "dep_type", ctx_env),
+            parse=parse_mode,
+        )
 
     infrastructure = {host: _req(spec, "engine", f"infrastructure.{host}")
                       for host, spec in infra_raw.items()}
@@ -180,7 +227,7 @@ def _build(raw: dict, base_dir: Path) -> SystemProfile:
             k8s_host=_req(spec, "k8s_host", ctx),
             deployment=_req(spec, "deployment", ctx),
             language=_req(spec, "language", ctx),
-            port=int(_req(spec, "port", ctx)),
+            port=int(spec.get("port") or 0),
             db=db,
         )
         services[entry.name] = entry
@@ -197,11 +244,16 @@ def _build(raw: dict, base_dir: Path) -> SystemProfile:
         if not methods:
             raise ProfileError(f"'{ctx}.methods' esta vacio")
         calls.append(GroundTruthCall(caller=r(caller), callee=r(callee),
-                                     methods=list(methods)))
+                                     methods=list(methods),
+                                     protocol=c.get("protocol", "gRPC")))
 
-    pg = _req(pers, "postgres", "persistence")
-    redis = _req(pers, "redis", "persistence")
-    json_p = _req(pers, "json", "persistence")
+    # Bloques de persistencia OPCIONALES: un sistema declara solo los motores que
+    # usa. Exigir la triada postgres+redis+json codificaba la forma del primer
+    # sistema perfilado en el esquema (spec 005 RF7). Si un bloque esta presente
+    # se sigue exigiendo completo, para que un bloque a medias falle claro.
+    pg = pers.get("postgres") or {}
+    redis = pers.get("redis") or {}
+    json_p = pers.get("json") or {}
 
     prof = SystemProfile(
         name=profile_name,
@@ -210,6 +262,7 @@ def _build(raw: dict, base_dir: Path) -> SystemProfile:
         src_dir=src_dir,
         manifests_dir=manifests_dir,
         client_patterns=patterns,
+        client_globs=dict(conv.get("client_globs", {}) or {}),
         client_suffixes=list(conv.get("client_suffixes", []) or []),
         dep_env_var_suffix=_req(conv, "dep_env_var_suffix", "conventions"),
         special_env_vars=special,
@@ -218,13 +271,15 @@ def _build(raw: dict, base_dir: Path) -> SystemProfile:
         non_graph_workloads=non_graph,
         infrastructure=infrastructure,
         calls=calls,
-        pg_database=_req(pg, "database", "persistence.postgres"),
-        pg_connection=dict(_req(pg, "connection", "persistence.postgres")),
+        pg_database=_req(pg, "database", "persistence.postgres") if pg else "",
+        pg_connection=dict(_req(pg, "connection", "persistence.postgres")) if pg else {},
         pg_evidence=pg.get("evidence", ""),
-        pg_tables=list(_req(pg, "inferred_tables", "persistence.postgres")),
+        pg_schemas=list(pg.get("schemas") or ["public"]),
+        pg_tables=list(_req(pg, "inferred_tables", "persistence.postgres")) if pg else [],
         redis_evidence=redis.get("evidence", ""),
-        redis_key_pattern=dict(_req(redis, "key_pattern", "persistence.redis")),
-        json_source=repo_path / _req(json_p, "source_file", "persistence.json"),
+        redis_key_pattern=dict(_req(redis, "key_pattern", "persistence.redis")) if redis else {},
+        json_source=(repo_path / _req(json_p, "source_file", "persistence.json")
+                     if json_p else None),
         bolt_uri=_req(memgraph, "bolt_uri", "memgraph"),
         cypher_dir=base_dir / _req(output, "cypher_dir", "output"),
         rename_map=rename_map,
@@ -252,9 +307,12 @@ def load_profile(path: str | Path | None = None) -> SystemProfile:
     raw = yaml.safe_load(p.read_text(encoding="utf-8"))
     prof = _build(raw, REPO_ROOT)
     for attr in ("proto_file", "src_dir", "manifests_dir", "json_source"):
-        if not getattr(prof, attr).exists():
+        val = getattr(prof, attr)
+        if val is None:      # ruta opcional no declarada
+            continue
+        if not val.exists():
             raise ProfileError(f"la ruta '{attr}' del perfil no existe: "
-                               f"{getattr(prof, attr)} (submodulo inicializado?)")
+                               f"{val} (submodulo inicializado?)")
     return prof
 
 

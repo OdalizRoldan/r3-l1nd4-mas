@@ -1,0 +1,258 @@
+# ============================================================================
+# System Profile — OpenTelemetry Demo 3.0.0 (spec 005)
+# ============================================================================
+# Segundo sistema bajo estudio. Mismo esquema que config/system_profile.yaml;
+# los extractores no cambian (docs/kg/system_profile_contract.md).
+#
+# Artefactos congelados:
+#   submodulo infrastructure/otel-demo @ tag 3.0.0 (1755859a)
+#   manifests  infrastructure/otel-demo-manifests/rendered.yaml
+#              (helm chart 0.41.0, appVersion 3.0.0 — ver su README.md)
+#
+# ATENCION: memgraph.bolt_uri apunta a la instancia SEPARADA (7688). La fase 1
+# arranca con MATCH (n) DETACH DELETE n; con 7687 destruiria el KG congelado de
+# la v1 (constitution 3.6, spec 005 RNF1).
+#
+# Estado por bloque:
+#   system / conventions / services / non_graph_workloads / infrastructure  -> OTEL-005 (hecho)
+#   conventions.client_patterns                                             -> OTEL-006 (calibrar)
+#   ground_truth.calls                                                      -> OTEL-008 (curar)
+#   persistence                                                             -> OTEL-009 (introspeccion viva)
+
+profile_version: 1
+
+system:
+  name: otel-demo
+  repo_path: infrastructure/otel-demo
+  proto_file: pb/demo.proto
+  src_dir: src
+  manifests_dir: ../otel-demo-manifests    # 3.0.0 quito los manifests del repo
+
+conventions:
+  # Calibrados en OTEL-006 contra el codigo real. Solo cuatro servicios hacen
+  # llamadas salientes (frontend, checkout, recommendation, shipping), asi que
+  # solo hacen falta patrones para sus lenguajes:
+  #   go         checkout/main.go        -> pb.NewShippingServiceClient(...)
+  #   typescript frontend/gateways/rpc/  -> new AdServiceClient(...)
+  #   python     recommendation_server.py-> demo_pb2_grpc.ProductCatalogServiceStub(...)
+  # shipping (Rust) llama a quote por HTTP, no por gRPC: no hay cliente que
+  # detectar, esa arista se cura en OTEL-008.
+  client_patterns:
+    go: 'pb\.New(\w+ServiceClient)\('
+    typescript: 'new (\w+ServiceClient)\('
+    python: 'demo_pb2_grpc\.(\w+ServiceStub)\('
+  # La fase 1 trae una tabla lenguaje->glob para go/python/csharp/java/node.
+  # TypeScript no esta; se declara aqui (spec 005 H8).
+  client_globs:
+    typescript: '*.ts'
+  client_suffixes: [Client, Stub]
+
+  # Verificado sobre rendered.yaml: sufijo _ADDR con host:puerto para gRPC y con
+  # prefijo http:// para los tres servicios HTTP (email, quote, shipping).
+  dep_env_var_suffix: _ADDR
+
+  special_env_vars:
+    VALKEY_ADDR:
+      {default_host: valkey-cart, dep_type: redis}
+    # Mismo nombre de variable, DOS formatos segun el lenguaje del servicio:
+    #   accounting (.NET) -> Host=astronomy-db;Username=...;Database=astronomy_db
+    #   product-catalog (Go) -> postgres://user:pass@astronomy-db/astronomy_db?sslmode=disable
+    # Requiere el modo parse: dsn del cargador (OTEL-007, plan.md 5).
+    DB_CONNECTION_STRING:
+      {default_host: astronomy-db, dep_type: postgres, parse: dsn}
+
+  skip_env_vars:
+    - FRONTEND_ADDR      # frontend:8080 declarado DENTRO del frontend -> auto-lazo
+    - ENVOY_ADDR         # 0.0.0.0, del proxy; frontend-proxy no es nodo del KG
+    - PROMETHEUS_ADDR    # observabilidad (declarado por jaeger)
+    - KAFKA_ADDR         # RNF4: mensajeria asincrona fuera del grafo en Etapa 1
+
+# ---------------------------------------------------------------------------
+# Registro canonico. 13 servicios de aplicacion de los 28 Deployment del
+# manifest. Nombre canonico = nombre del proto cuando existe; PascalCase del
+# nombre k8s cuando el servicio no esta en el proto (Frontend, Accounting,
+# FraudDetection, Quote — los cuatro verificados ausentes de pb/demo.proto).
+# Lenguajes verificados por archivo de build en src/, no asumidos.
+# ---------------------------------------------------------------------------
+services:
+  Frontend:
+    {src_dir: frontend, k8s_host: frontend, deployment: frontend,
+     language: TypeScript, port: 8080, db: null}
+  CheckoutService:
+    {src_dir: checkout, k8s_host: checkout, deployment: checkout,
+     language: Go, port: 8080, db: null}
+  CartService:
+    {src_dir: cart, k8s_host: cart, deployment: cart,
+     language: "C#", port: 8080, db: Redis}
+  # db: null A PROPOSITO (regla RF6, datastore compartido). `db` genera la arista
+  # OWNS_DB en la fase 1; la arista USES_DB la genera la fase 2 desde
+  # DB_CONNECTION_STRING. Evidencia en src/postgresql/init.sql: sobre su esquema
+  # `catalog`, product-catalog tiene GRANT SELECT (solo lectura), mientras que
+  # accounting tiene SELECT, INSERT, UPDATE sobre el suyo. Propiedad = autoridad
+  # de escritura, asi que aqui solo corresponde USES_DB.
+  ProductCatalogService:
+    {src_dir: product-catalog, k8s_host: product-catalog, deployment: product-catalog,
+     language: Go, port: 8080, db: null}
+  RecommendationService:
+    {src_dir: recommendation, k8s_host: recommendation, deployment: recommendation,
+     language: Python, port: 8080, db: null}
+  ShippingService:
+    {src_dir: shipping, k8s_host: shipping, deployment: shipping,
+     language: Rust, port: 8080, db: null}
+  Quote:
+    {src_dir: quote, k8s_host: quote, deployment: quote,
+     language: PHP, port: 8080, db: null}
+  CurrencyService:
+    {src_dir: currency, k8s_host: currency, deployment: currency,
+     language: "C++", port: 8080, db: null}
+  PaymentService:
+    {src_dir: payment, k8s_host: payment, deployment: payment,
+     language: JavaScript, port: 8080, db: null}
+  EmailService:
+    {src_dir: email, k8s_host: email, deployment: email,
+     language: Ruby, port: 8080, db: null}
+  AdService:
+    {src_dir: ad, k8s_host: ad, deployment: ad,
+     language: Java, port: 8080, db: null}
+  # port: 0 = no expone puerto. accounting y fraud-detection son consumidores de
+  # Kafka: no declaran containerPort en el manifest. Con Kafka fuera del grafo
+  # (RNF4) quedan sin aristas CALLS entrantes — limitacion declarada en CA6.
+  Accounting:
+    {src_dir: accounting, k8s_host: accounting, deployment: accounting,
+     language: "C#", port: 0, db: PostgreSQL}
+  FraudDetection:
+    {src_dir: fraud-detection, k8s_host: fraud-detection, deployment: fraud-detection,
+     language: Kotlin, port: 0, db: null}
+
+# ---------------------------------------------------------------------------
+# Deployments sin nodo en el KG. Tres grupos:
+#   observabilidad  — instrumentacion, no topologia de la aplicacion diagnosticada
+#   plataforma      — proxy, feature flags, generador de carga, utilidades
+#   agentico (3.0.0)— agent/mcp/chatbot: subsistema de asistente, ajeno al flujo
+#                     de comercio bajo diagnostico; ademas no usan la convencion
+#                     _ADDR sino *_ENDPOINT / *_HOST / *_PORT
+# ---------------------------------------------------------------------------
+non_graph_workloads:
+  grafana: Grafana
+  jaeger: Jaeger
+  prometheus: Prometheus
+  opamp-server: OpAmpServer
+  telemetry-docs: TelemetryDocs
+  flagd: Flagd
+  load-generator: LoadGenerator
+  frontend-proxy: FrontendProxy
+  image-provider: ImageProvider
+  agent: Agent
+  mcp: Mcp
+  chatbot: Chatbot
+
+# Hosts k8s de persistencia. kafka NO se declara: RNF4 lo deja fuera del grafo.
+infrastructure:
+  astronomy-db: {engine: PostgreSQL}
+  valkey-cart: {engine: Redis}
+
+# Curado en OTEL-008 leyendo los callers. 15 llamadas: 11 gRPC y 4 HTTP.
+# Coincide exactamente con las 15 dependencias que declaran los manifests via
+# env vars *_ADDR, lo que la fase 2 cross-valida.
+#
+# ATENCION (hallazgo H9): checkout instancia clientes gRPC de Email y Shipping
+# que NUNCA usa — las llamadas reales son HTTP. Detectar la instanciacion de un
+# cliente no prueba el protocolo; por eso estas dos van declaradas como http.
+ground_truth:
+  calls:
+    # --- Frontend (TypeScript) -> gRPC ------------------------------------
+    - {caller: Frontend, callee: AdService, protocol: gRPC,
+       methods: [GetAds], evidence: frontend/gateways/rpc/Ad.gateway.ts}
+    - {caller: Frontend, callee: CartService, protocol: gRPC,
+       methods: [AddItem, GetCart, EmptyCart],
+       evidence: frontend/gateways/rpc/Cart.gateway.ts}
+    - {caller: Frontend, callee: CheckoutService, protocol: gRPC,
+       methods: [PlaceOrder], evidence: frontend/gateways/rpc/Checkout.gateway.ts}
+    - {caller: Frontend, callee: CurrencyService, protocol: gRPC,
+       methods: [GetSupportedCurrencies, Convert],
+       evidence: frontend/gateways/rpc/Currency.gateway.ts}
+    - {caller: Frontend, callee: ProductCatalogService, protocol: gRPC,
+       methods: [ListProducts, GetProduct],
+       evidence: frontend/gateways/rpc/ProductCatalog.gateway.ts}
+    - {caller: Frontend, callee: RecommendationService, protocol: gRPC,
+       methods: [ListRecommendations],
+       evidence: frontend/gateways/rpc/Recommendations.gateway.ts}
+
+    # --- Frontend -> HTTP --------------------------------------------------
+    # fetch(`${SHIPPING_ADDR}/get-quote`) — no hay gateway gRPC de shipping.
+    - {caller: Frontend, callee: ShippingService, protocol: http,
+       methods: [GetQuote],
+       evidence: "frontend/gateways/http/Shipping.gateway.ts (POST /get-quote)"}
+
+    # --- CheckoutService (Go) -> gRPC --------------------------------------
+    - {caller: CheckoutService, callee: CartService, protocol: gRPC,
+       methods: [GetCart, EmptyCart],
+       evidence: "checkout/main.go:520,528"}
+    - {caller: CheckoutService, callee: ProductCatalogService, protocol: gRPC,
+       methods: [GetProduct], evidence: "checkout/main.go:538"}
+    - {caller: CheckoutService, callee: CurrencyService, protocol: gRPC,
+       methods: [Convert], evidence: "checkout/main.go:555"}
+    - {caller: CheckoutService, callee: PaymentService, protocol: gRPC,
+       methods: [Charge], evidence: "checkout/main.go:573"}
+
+    # --- CheckoutService -> HTTP (clientes gRPC instanciados pero muertos) --
+    - {caller: CheckoutService, callee: ShippingService, protocol: http,
+       methods: [GetQuote, ShipOrder],
+       evidence: "checkout/main.go:486 (POST /get-quote) y POST /ship-order"}
+    - {caller: CheckoutService, callee: EmailService, protocol: http,
+       methods: [SendOrderConfirmation],
+       evidence: "checkout/main.go:592 (POST /send_order_confirmation)"}
+
+    # --- RecommendationService (Python) -> gRPC ----------------------------
+    - {caller: RecommendationService, callee: ProductCatalogService, protocol: gRPC,
+       methods: [ListProducts],
+       evidence: "recommendation/recommendation_server.py:84,95"}
+
+    # --- ShippingService (Rust) -> HTTP ------------------------------------
+    # Quote no esta en el proto: el metodo es el endpoint HTTP, no un RPC.
+    - {caller: ShippingService, callee: Quote, protocol: http,
+       methods: [GetQuote],
+       evidence: "shipping/src/shipping_service/quote.rs:52 (POST /getquote)"}
+
+# Completado en OTEL-009. A diferencia de Online Boutique, aqui PostgreSQL tiene
+# DDL real aplicado: la introspeccion es VIVA y los nodos deben quedar con
+# certainty: live (CA5), no inferred.
+persistence:
+  postgres:
+    database: astronomy_db
+    # El DDL vive en la infraestructura, no en un servicio: src/postgresql/init.sql
+    # se monta en /docker-entrypoint-initdb.d. Particiona por servicio en dos
+    # esquemas propios en vez de usar `public` — de ahi la clave `schemas`, que
+    # antes estaba fijada a 'public' en el codigo (hallazgo H11).
+    schemas: [accounting, catalog]
+    connection: {host: localhost, port: 5433, user: postgres,
+                 password: changeit}
+    evidence: src/postgresql/init.sql
+    inferred_tables: []        # vacio a proposito: se introspecciona en vivo (CA5)
+  redis:
+    # Valkey habla protocolo Redis. A diferencia de Online Boutique, que guardaba
+    # un blob protobuf en una clave de tipo string via IDistributedCache, aqui el
+    # carrito es un HASH: HashSetAsync(userId, HashEntry("cart", cart.ToByteArray())).
+    evidence: src/cart/src/cartstore/ValkeyCartStore.cs
+    key_pattern:
+      pattern: "<user_id>"
+      key_type: hash
+      value_encoding: protobuf
+      value_proto_type: oteldemo.Cart
+      ttl: none
+      certainty: inferred
+      value_fields:
+        - {field: cart, proto_type: bytes,
+           note: "campo del hash (CartFieldName); Cart serializado con ToByteArray()"}
+  # NOTA: este sistema NO tiene persistencia JSON (product-catalog migro a
+  # PostgreSQL). El cargador hoy exige persistence.json.source_file y valida que
+  # el archivo exista -> hueco generico del contrato, se resuelve en OTEL-007
+  # haciendo opcionales los bloques de persistencia.
+
+memgraph:
+  bolt_uri: bolt://localhost:7688     # instancia separada — NO 7687
+
+output:
+  cypher_dir: knowledge_graph_otel    # no pisa knowledge_graph/ de la v1
+
+rename_map: {}

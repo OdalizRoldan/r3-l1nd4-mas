@@ -99,3 +99,38 @@ byte-identico en las 3 fases y Cypher equivalente como conjunto de statements
 (el orden de nodos de la fase 1 no era determinista antes; ahora sigue el orden
 del perfil). El KG en Memgraph no se regenero — sigue siendo el congelado de la
 evaluacion (constitution §3.6).
+
+## 7. Enmiendas tras el porte al OpenTelemetry Demo (spec 005)
+
+El primer porte real a un segundo sistema destapo que el contrato y el esquema
+estaban sobreajustados al sistema del que se extrajeron. Registro completo en
+`docs/kg/porte_otel_demo.md`. Cambios al contrato:
+
+**Clausula Y — matiz.** Los manifests pueden no venir publicados: el
+OpenTelemetry Demo 3.0.0 los retiro del repositorio y hay que generarlos con
+`helm template`. Renderizar y versionar la salida cumple la clausula y ademas
+favorece la reproducibilidad.
+
+**Clausula Z — caso multi-consumidor (nuevo).** El contrato asumia un motor por
+servicio. Cuando varios servicios comparten un motor, la regla de propiedad es
+**autoridad de escritura**: `OWNS_DB` para quien puede escribir, `USES_DB` para
+quien solo lee. Es leible del DDL (los `GRANT`) y ademas introspectable. Se
+expresa con `services.<Name>.db` presente o `null`.
+
+**Claves nuevas del perfil**, todas opcionales y retrocompatibles:
+
+| Clave | Para que |
+|---|---|
+| `conventions.client_globs` | Glob por lenguaje fuera de la tabla de la fase 1 |
+| `conventions.special_env_vars.<VAR>.parse: dsn` | Host desde una cadena de conexion, en sus dos formas |
+| `ground_truth.calls[].protocol` | Protocolo real de la llamada (default `gRPC`) |
+| `persistence.postgres.schemas` | Esquemas a introspeccionar (default `["public"]`) |
+| `persistence.{postgres,redis,json}` | Ahora **opcionales**: se declara solo lo que el sistema usa |
+| `services.<Name>.port` | Ahora opcional: hay servicios que no escuchan |
+
+**Precedencia de reglas.** Las env vars de `special_env_vars` se evaluan **antes**
+que el sufijo convencional. Con un sufijo corto (`_ADDR`) una especial puede
+terminar en el, y la regla generica se la comeria.
+
+**Dependencia nueva.** La introspeccion viva de PostgreSQL requiere `psycopg2`,
+que no era dependencia del proyecto: el camino vivo nunca se habia ejecutado.
