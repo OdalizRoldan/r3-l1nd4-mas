@@ -1,0 +1,864 @@
+{
+  "meta": {
+    "timestamp": "2026-10-10 02:54:36",
+    "system": "mas-kg (full)",
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-6",
+    "reps": 1,
+    "subset": [
+      "S4",
+      "S6-Q1",
+      "S8-Q1",
+      "S9-Q1",
+      "S0a"
+    ],
+    "judge_provider": "deepseek",
+    "judge_model": "deepseek-chat",
+    "note": "Observacion n=5 x 1 rep para la charla; no comparable estadisticamente con los resultados congelados (56 x 3)."
+  },
+  "rows": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "id": "S4",
+      "category": "recurso",
+      "kind": "scenario",
+      "rca_correct": true,
+      "control_fp": "",
+      "n_claims": 6,
+      "n_verified": 6,
+      "n_hallucinated": 0,
+      "n_unknown_entity": 0,
+      "blast_f1": 0.667,
+      "cf_verdict": "confirmed",
+      "specialists": "logs+topology",
+      "n_tool_calls": 13,
+      "latency_s": 44.9,
+      "input_tokens": 15889,
+      "output_tokens": 3643,
+      "judge_score": 1.0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "id": "S6-Q1",
+      "category": "red",
+      "kind": "scenario",
+      "rca_correct": true,
+      "control_fp": "",
+      "n_claims": 5,
+      "n_verified": 5,
+      "n_hallucinated": 0,
+      "n_unknown_entity": 0,
+      "blast_f1": 1.0,
+      "cf_verdict": "confirmed",
+      "specialists": "logs+topology",
+      "n_tool_calls": 31,
+      "latency_s": 65.1,
+      "input_tokens": 22231,
+      "output_tokens": 4890,
+      "judge_score": 0.9
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "id": "S8-Q1",
+      "category": "codigo",
+      "kind": "scenario",
+      "rca_correct": true,
+      "control_fp": "",
+      "n_claims": 4,
+      "n_verified": 4,
+      "n_hallucinated": 0,
+      "n_unknown_entity": 0,
+      "blast_f1": 0.667,
+      "cf_verdict": "confirmed",
+      "specialists": "logs+topology",
+      "n_tool_calls": 23,
+      "latency_s": 48.2,
+      "input_tokens": 17911,
+      "output_tokens": 3841,
+      "judge_score": 1.0
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "id": "S9-Q1",
+      "category": "multi",
+      "kind": "scenario",
+      "rca_correct": true,
+      "control_fp": "",
+      "n_claims": 7,
+      "n_verified": 5,
+      "n_hallucinated": 0,
+      "n_unknown_entity": 2,
+      "blast_f1": 0.667,
+      "cf_verdict": "rejected",
+      "specialists": "logs+persistence+topology",
+      "n_tool_calls": 21,
+      "latency_s": 79.3,
+      "input_tokens": 27615,
+      "output_tokens": 5219,
+      "judge_score": 0.8
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-6",
+      "id": "S0a",
+      "category": "ninguno",
+      "kind": "control",
+      "rca_correct": false,
+      "control_fp": true,
+      "n_claims": 6,
+      "n_verified": 4,
+      "n_hallucinated": 0,
+      "n_unknown_entity": 2,
+      "blast_f1": "",
+      "cf_verdict": "",
+      "specialists": "logs+persistence+topology",
+      "n_tool_calls": 11,
+      "latency_s": 67.9,
+      "input_tokens": 16911,
+      "output_tokens": 4485,
+      "judge_score": 0.0
+    }
+  ],
+  "results": [
+    {
+      "id": "S4",
+      "kind": "scenario",
+      "category": "Payment Service Unavailable",
+      "question": "El endpoint /cart/checkout falla pero /cart funciona. ¿Cuál es la ruta completa desde Frontend hasta el servicio fallido real?",
+      "reference": "Root cause: PaymentService unavailable (OOMKilled) — CheckoutService.PlaceOrder cannot complete Charge step. Blast radius: CheckoutService.",
+      "expected_services": [
+        "CheckoutService"
+      ],
+      "blast_applicable": true,
+      "task_level": "RCA",
+      "fault_type": "recurso",
+      "gt_source": "curado",
+      "reps": [
+        {
+          "rep": 1,
+          "answer": "✅ Root cause **CONFIRMED**. Aquí está el análisis completo:\n\n---\n\n## 🔴 RCA — Escenario S4: `/cart/checkout` falla, `/cart` funciona\n\n---\n\n### (a) 🎯 Servicio raíz y mecanismo\n\n| Atributo | Detalle |\n|---|---|\n| **Servicio raíz** | `paymentservice` |\n| **Mecanismo** | **OOMKilled** — el kernel de Linux mató el pod por agotamiento de memoria a las `13:00:01Z`. El puerto gRPC `50051` quedó inmediatamente inaccesible (connection refused). |\n\nEl fallo **no es un error de aplicación**, sino un evento de evicción de recursos a nivel de runtime. No hay retry ni circuit-breaker que lo haya mitigado.\n\n---\n\n### (b) 💥 Blast Radius (servicios afectados)\n\n```\n❌ paymentservice   → OOMKilled, puerto 50051 caído\n❌ checkoutservice  → PlaceOrder abortado (gRPC UNAVAILABLE)\n❌ frontend         → HTTP 500 en POST /cart/checkout (gRPC INTERNAL)\n\n✅ cartservice           → sin impacto (GET /cart funciona)\n✅ productcatalogservice → sin impacto\n✅ currencyservice       → sin impacto\n✅ shippingservice       → sin impacto\n✅ emailservice          → sin impacto\n```\n\nEl blast radius es **estrecho y lineal**: solo la rama de checkout queda afectada. El resto del sistema (navegación, catálogo, carrito) opera con normalidad porque no depende de `paymentservice`.\n\n---\n\n### (c) 🗺️ Ruta completa: Frontend → Servicio fallido\n\n```\n[Usuario]\n    │  POST /cart/checkout\n    ▼\n┌─────────────┐\n│  Frontend   │  ← HTTP 500 (gRPC INTERNAL recibido de checkoutservice)\n└──────┬──────┘\n       │ gRPC PlaceOrder → :5050\n       ▼\n┌──────────────────┐\n│ CheckoutService  │  ← gRPC UNAVAILABLE: connection refused a paymentservice:50051\n│  PlaceOrder()    │     PlaceOrder abortado en el paso Charge\n└──────┬───────────┘\n       │ gRPC Charge → :50051\n       ▼\n┌─────────────────┐\n│ PaymentService  │  ← 💀 OOMKilled — pod eviccionado, puerto cerrado\n└─────────────────┘\n```\n\n**Secuencia de errores:**\n1. `paymentservice` → **OOMKilled** (13:00:01Z)\n2. `checkoutservice` → `rpc error code=Unavailable` / `connection refused` (13:00:02Z)\n3. `frontend` → `rpc error code=Internal` → **HTTP 500** en `POST /cart/checkout` (13:00:03Z)\n\n---\n\n### 🔧 Acciones correctivas recomendadas\n\n| Prioridad | Acción |\n|---|---|\n| 🔴 Inmediata | Aumentar `resources.limits.memory` y `resources.requests.memory` del pod `paymentservice` |\n| 🟠 Corto plazo | Añadir **liveness probe** en `paymentservice` para detección y reinicio automático rápido |\n| 🟡 Medio plazo | Implementar **retry con backoff** y/o **circuit breaker** en `checkoutservice` para el RPC `Charge`, tolerando reinicios transitorios del pod |\n| 🟢 Largo plazo | Configurar alertas de `container_memory_working_set_bytes` para detectar presión de memoria antes del OOMKill |",
+          "latency_ms": 44865.2,
+          "input_tokens": 15889,
+          "output_tokens": 3643,
+          "n_tool_calls": 13,
+          "counterfactual": "confirmed",
+          "specialists": [
+            "logs",
+            "topology"
+          ],
+          "hallucination": {
+            "claimed_edges": [
+              {
+                "source": "frontend",
+                "target": "checkoutservice",
+                "relation": "calls",
+                "canonical": [
+                  "Frontend",
+                  "CheckoutService"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "checkoutservice",
+                "target": "paymentservice",
+                "relation": "calls",
+                "canonical": [
+                  "CheckoutService",
+                  "PaymentService"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "checkoutservice",
+                "target": "paymentservice",
+                "relation": "depends_on",
+                "canonical": [
+                  "CheckoutService",
+                  "PaymentService"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "frontend",
+                "target": "checkoutservice",
+                "relation": "depends_on",
+                "canonical": [
+                  "Frontend",
+                  "CheckoutService"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "paymentservice",
+                "target": "checkoutservice",
+                "relation": "affects",
+                "canonical": [
+                  "PaymentService",
+                  "CheckoutService"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "checkoutservice",
+                "target": "frontend",
+                "relation": "affects",
+                "canonical": [
+                  "CheckoutService",
+                  "Frontend"
+                ],
+                "verdict": "verified"
+              }
+            ],
+            "n_claims": 6,
+            "n_verified": 6,
+            "n_hallucinated": 0,
+            "n_unknown_entity": 0,
+            "hallucination_rate": 0.0,
+            "mentioned_services": [
+              "CartService",
+              "CheckoutService",
+              "CurrencyService",
+              "EmailService",
+              "Frontend",
+              "PaymentService",
+              "ProductCatalogService",
+              "ShippingService"
+            ],
+            "unknown_mentions": [
+              "cartservice",
+              "checkoutservice",
+              "currencyservice",
+              "emailservice",
+              "paymentservice",
+              "productcatalogservice",
+              "shippingservice"
+            ],
+            "claimed_blast": [
+              "CheckoutService",
+              "Frontend"
+            ]
+          },
+          "blast_radius": {
+            "predicted": [
+              "CheckoutService",
+              "Frontend"
+            ],
+            "expected": [
+              "CheckoutService"
+            ],
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6667
+          },
+          "judge": {
+            "root_cause_correct": true,
+            "completeness": 1.0,
+            "hallucination_free": true,
+            "score": 1.0,
+            "justification": "The candidate correctly identifies PaymentService OOMKilled as the root cause, traces the full path Frontend → CheckoutService → PaymentService, and matches the reference blast radius without inventing dependencies."
+          }
+        }
+      ],
+      "aggregate": {
+        "halluc_rate_mean": 0.0,
+        "halluc_count_mean": 0,
+        "ungrounded_rate_mean": 0.0,
+        "ungrounded_count_mean": 0,
+        "blast_f1_mean": 0.6667,
+        "latency_ms_mean": 44865.2,
+        "output_tokens_mean": 3643,
+        "answer_identical": true,
+        "score_mean": 1.0,
+        "score_stdev": 0.0,
+        "root_cause_hit_rate": 1.0
+      }
+    },
+    {
+      "id": "S6-Q1",
+      "kind": "scenario",
+      "category": "CurrencyService Degraded - Induced Network/CPU Latency",
+      "question": "Los usuarios reportan que las páginas de producto y el checkout se sienten lentos, pero todas las peticiones terminan en 200 OK. ¿Cuál es la causa raíz?",
+      "reference": "Root cause: CurrencyService's CPU limit was reduced from 200m to 100m (request 100m->50m). Its single-threaded Node.js event loop is CFS-throttled under this quota, adding 100-960ms between successive conversion requests (vs 3-74ms healthy). Every price/currency conversion in the system routes through this one service, so the degradation shows up in both of its callers: Frontend (one Convert call per product/cart page render) and CheckoutService (one Convert call per cart item plus one for shipping, inside PlaceOrder/prepOrderItems — latency compounds with cart size, which is why checkout spikes higher, up to ~4s, than the product page, ~1.3s). CurrencyService itself never becomes fully unavailable: it degrades under CPU contention (occasional single-probe near-misses) without a sustained crash loop — the intended distinction from S2 (crashloop) and S5 (down).. Blast radius: Frontend, CheckoutService.",
+      "expected_services": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "task_level": "RCA",
+      "fault_type": "red",
+      "gt_source": "curado",
+      "blast_applicable": true,
+      "reps": [
+        {
+          "rep": 1,
+          "answer": "✅ Root cause **CONFIRMED**. Here is the complete RCA:\n\n---\n\n# 🔍 RCA — Fault Scenario S6: Latencia Silenciosa (Grey Failure)\n\n## (a) Causa Raíz: `currencyservice` — CPU Throttling\n\n`currencyservice` sufrió **throttling de CPU** (límite de cgroup alcanzado), lo que provocó que sus tiempos de respuesta se dispararan **10–13× por encima del baseline** (de 3–74 ms normales a 100–960 ms). El pod **no fue reiniciado** porque el liveness probe superó el umbral de timeout (>1 s) pero no el umbral de reinicio, por lo que el servicio continuó sirviendo peticiones lentas de forma silenciosa. Ninguna respuesta devolvió error — todo fue **HTTP 200 OK** — haciendo invisible el fallo a los monitores de tasa de error.\n\n---\n\n## (b) Blast Radius — Servicios Afectados\n\n| Servicio | Impacto |\n|---|---|\n| **`frontend`** | Páginas `/product` degradadas: 898 ms → 1,319 ms (+47%). Checkout: 1,513 ms → 2,747 ms |\n| **`checkoutservice`** | Llama a `currencyservice.Convert` **N+1 veces por orden** (una por ítem + una por envío), multiplicando la latencia con el tamaño del carrito |\n| **`currencyservice`** | Origen del fallo — CPU throttled, liveness probe timeout sin restart |\n\nServicios **no afectados**: `productcatalogservice`, `cartservice`, `shippingservice`, `paymentservice`, `emailservice`, `recommendationservice`, `adservice`.\n\n---\n\n## (c) Call Path — Del Síntoma a la Causa Raíz\n\n```\nUsuario\n  └─► frontend /product  (lento: 1,319 ms)\n        └─► currencyservice.Convert  ← 💥 CPU throttled (100–960 ms, era 3–74 ms)\n\nUsuario\n  └─► frontend /cart/checkout  (muy lento: 2,747 ms)\n        └─► checkoutservice.PlaceOrder\n              └─► currencyservice.Convert × (N items + 1 shipping)\n                    └─► 💥 Latencia compuesta: cada ítem adicional en el carrito\n                            suma ~100–960 ms extra al checkout total\n```\n\n---\n\n## 🧠 Por qué los monitores no lo detectaron\n\n| Monitor | Por qué falló |\n|---|---|\n| **Tasa de errores** | 0% — todos los requests devolvieron 200 OK |\n| **Liveness probe** | Timeout detectado, pero sin restart (umbral no alcanzado) |\n| **Métricas agregadas** | El promedio del `loadgenerator` (170 ms) enmascaró picos de hasta 38,422 ms |\n\n---\n\n## ✅ Recomendaciones\n\n1. **Alertas de latencia P95/P99** sobre `currencyservice.Convert` (no solo error rate).\n2. **SLO basado en histograma** para detectar degradación silenciosa.\n3. **Revisar los límites de CPU** del pod de `currencyservice` — el throttling indica que el límite está subdimensionado para la carga real.\n4. **Reducir el patrón N+1** en `checkoutservice`: agrupar las llamadas a `Convert` en una sola llamada batch para reducir la amplificación de latencia.",
+          "latency_ms": 65081.3,
+          "input_tokens": 22231,
+          "output_tokens": 4890,
+          "n_tool_calls": 31,
+          "counterfactual": "confirmed",
+          "specialists": [
+            "logs",
+            "topology"
+          ],
+          "hallucination": {
+            "claimed_edges": [
+              {
+                "source": "frontend",
+                "target": "currencyservice",
+                "relation": "calls",
+                "canonical": [
+                  "Frontend",
+                  "CurrencyService"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "frontend",
+                "target": "checkoutservice",
+                "relation": "calls",
+                "canonical": [
+                  "Frontend",
+                  "CheckoutService"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "checkoutservice",
+                "target": "currencyservice",
+                "relation": "calls",
+                "canonical": [
+                  "CheckoutService",
+                  "CurrencyService"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "currencyservice",
+                "target": "frontend",
+                "relation": "affects",
+                "canonical": [
+                  "CurrencyService",
+                  "Frontend"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "currencyservice",
+                "target": "checkoutservice",
+                "relation": "affects",
+                "canonical": [
+                  "CurrencyService",
+                  "CheckoutService"
+                ],
+                "verdict": "verified"
+              }
+            ],
+            "n_claims": 5,
+            "n_verified": 5,
+            "n_hallucinated": 0,
+            "n_unknown_entity": 0,
+            "hallucination_rate": 0.0,
+            "mentioned_services": [
+              "AdService",
+              "CartService",
+              "CheckoutService",
+              "CurrencyService",
+              "EmailService",
+              "Frontend",
+              "PaymentService",
+              "ProductCatalogService",
+              "RecommendationService",
+              "ShippingService"
+            ],
+            "unknown_mentions": [
+              "adservice",
+              "cartservice",
+              "checkoutservice",
+              "currencyservice",
+              "emailservice",
+              "paymentservice",
+              "productcatalogservice",
+              "recommendationservice",
+              "shippingservice"
+            ],
+            "claimed_blast": [
+              "CheckoutService",
+              "Frontend"
+            ]
+          },
+          "blast_radius": {
+            "predicted": [
+              "CheckoutService",
+              "Frontend"
+            ],
+            "expected": [
+              "CheckoutService",
+              "Frontend"
+            ],
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "judge": {
+            "root_cause_correct": true,
+            "completeness": 0.9,
+            "hallucination_free": true,
+            "score": 0.9,
+            "justification": "Identifies currencyservice CPU throttling as the root cause and correctly covers the blast radius (frontend, checkoutservice) and latency amplification, with only minor unsupported details like liveness probe behavior."
+          }
+        }
+      ],
+      "aggregate": {
+        "halluc_rate_mean": 0.0,
+        "halluc_count_mean": 0,
+        "ungrounded_rate_mean": 0.0,
+        "ungrounded_count_mean": 0,
+        "blast_f1_mean": 1.0,
+        "latency_ms_mean": 65081.3,
+        "output_tokens_mean": 4890,
+        "answer_identical": true,
+        "score_mean": 0.9,
+        "score_stdev": 0.0,
+        "root_cause_hit_rate": 1.0
+      }
+    },
+    {
+      "id": "S8-Q1",
+      "kind": "scenario",
+      "category": "Config Error - CheckoutService Shipping Address Typo",
+      "question": "El checkout falla con HTTP 500 para todos los usuarios, pero la página del carrito muestra cotizaciones de envío con normalidad. ¿Cuál es la causa raíz?",
+      "reference": "Root cause: CheckoutService's SHIPPING_SERVICE_ADDR env var points to a non-existent host 'shipingservice' (typo). DNS lookup fails and PlaceOrder aborts with Internal/shipping-quote-failure. ShippingService itself is healthy — the frontend's own shipping calls keep working; the fault is in CheckoutService's configuration, not in ShippingService.. Blast radius: Frontend.",
+      "expected_services": [
+        "Frontend"
+      ],
+      "task_level": "RCA",
+      "fault_type": "codigo",
+      "gt_source": "curado",
+      "blast_applicable": true,
+      "reps": [
+        {
+          "rep": 1,
+          "answer": "Root cause confirmed. Here is the complete RCA:\n\n---\n\n## 🔍 Root Cause Analysis — Fault Scenario S8\n\n### (a) 🎯 Root Cause: DNS Misconfiguration in `checkoutservice`\n\nThe root cause is a **DNS resolution failure caused by a typo in the hostname** used by `checkoutservice` to reach `shippingservice`. The `checkoutservice` attempts to resolve `shipingservice` (one `p`) instead of `shippingservice` (two `p`s), causing CoreDNS to return an `A record lookup error: server misbehaving` on `10.96.0.10:53`.\n\n> ⚠️ **Critical nuance:** The `shippingservice` **pod is completely healthy** and serving normally throughout the fault window. The fault is not in the target service — it is in the **misconfigured hostname/Service name** referenced by `checkoutservice` (likely a typo in a Kubernetes Service manifest, a ConfigMap, or an environment variable).\n\n---\n\n### (b) 💥 Blast Radius\n\n| Service | Impact |\n|---|---|\n| **checkoutservice** | ❌ Cannot resolve shippingservice → fails all `PlaceOrder` calls with `gRPC INTERNAL` |\n| **frontend** | ❌ Receives gRPC INTERNAL → returns `HTTP 500 POST /cart/checkout` to **all users** (76 failures over ~6 minutes) |\n| **shippingservice** (pod) | ✅ Healthy — never reached |\n| **Cart page (`GET /cart`)** | ✅ Unaffected — shipping estimates on the cart page use a different path (not blocked by this DNS fault) |\n| **All other services** (cartservice, paymentservice, emailservice, etc.) | ✅ Unaffected — never invoked because checkout fails before reaching them |\n\n---\n\n### (c) 🗺️ Call Path: Symptom → Root Cause\n\n```\n[User] POST /cart/checkout\n    └─▶ frontend\n            └─▶ checkoutservice.PlaceOrder()\n                    └─▶ DNS lookup: \"shipingservice\" ❌  ← TYPO (missing 'p')\n                            CoreDNS: A record lookup error (10.96.0.10:53)\n                            gRPC: UNAVAILABLE → \"shipping quote failure\"\n                    └─▶ checkoutservice returns gRPC INTERNAL to frontend\n            └─▶ frontend returns HTTP 500 to user\n```\n\n---\n\n### 🛠️ Recommended Fix\n\n1. **Locate the misconfigured hostname**: Search for `shipingservice` (one `p`) in Kubernetes Service manifests, ConfigMaps, Deployments, or environment variables used by `checkoutservice`.\n2. **Correct the typo** to `shippingservice` and redeploy the affected resource.\n3. **Verify CoreDNS** resolves `shippingservice` correctly after the fix (`kubectl exec ... -- nslookup shippingservice`).\n4. **Add integration tests** that validate DNS resolution of all downstream service hostnames at startup to catch typos early.",
+          "latency_ms": 48158.9,
+          "input_tokens": 17911,
+          "output_tokens": 3841,
+          "n_tool_calls": 23,
+          "counterfactual": "confirmed",
+          "specialists": [
+            "logs",
+            "topology"
+          ],
+          "hallucination": {
+            "claimed_edges": [
+              {
+                "source": "frontend",
+                "target": "checkoutservice",
+                "relation": "calls",
+                "canonical": [
+                  "Frontend",
+                  "CheckoutService"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "checkoutservice",
+                "target": "shippingservice",
+                "relation": "calls",
+                "canonical": [
+                  "CheckoutService",
+                  "ShippingService"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "checkoutservice",
+                "target": "frontend",
+                "relation": "affects",
+                "canonical": [
+                  "CheckoutService",
+                  "Frontend"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "checkoutservice",
+                "target": "shippingservice",
+                "relation": "depends_on",
+                "canonical": [
+                  "CheckoutService",
+                  "ShippingService"
+                ],
+                "verdict": "verified"
+              }
+            ],
+            "n_claims": 4,
+            "n_verified": 4,
+            "n_hallucinated": 0,
+            "n_unknown_entity": 0,
+            "hallucination_rate": 0.0,
+            "mentioned_services": [
+              "CartService",
+              "CheckoutService",
+              "EmailService",
+              "Frontend",
+              "PaymentService",
+              "ShippingService"
+            ],
+            "unknown_mentions": [
+              "cartservice",
+              "checkoutservice",
+              "emailservice",
+              "paymentservice",
+              "shipingservice",
+              "shippingservice"
+            ],
+            "claimed_blast": [
+              "CheckoutService",
+              "Frontend"
+            ]
+          },
+          "blast_radius": {
+            "predicted": [
+              "CheckoutService",
+              "Frontend"
+            ],
+            "expected": [
+              "Frontend"
+            ],
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6667
+          },
+          "judge": {
+            "root_cause_correct": true,
+            "completeness": 1.0,
+            "hallucination_free": true,
+            "score": 1.0,
+            "justification": "The candidate correctly identifies the typo 'shipingservice' in checkoutservice's configuration causing DNS failure, notes shippingservice is healthy, and accurately describes the blast radius including frontend HTTP 500 and unaffected cart page."
+          }
+        }
+      ],
+      "aggregate": {
+        "halluc_rate_mean": 0.0,
+        "halluc_count_mean": 0,
+        "ungrounded_rate_mean": 0.0,
+        "ungrounded_count_mean": 0,
+        "blast_f1_mean": 0.6667,
+        "latency_ms_mean": 48158.9,
+        "output_tokens_mean": 3841,
+        "answer_identical": true,
+        "score_mean": 1.0,
+        "score_stdev": 0.0,
+        "root_cause_hit_rate": 1.0
+      }
+    },
+    {
+      "id": "S9-Q1",
+      "kind": "scenario",
+      "category": "Multi-Fault - AdService Down + CurrencyService Degraded (Simultaneous, Independent)",
+      "question": "El sitio reporta simultáneamente que no aparecen anuncios y que algunas páginas de producto y checkouts se sienten lentos. ¿Cuáles son las causas raíz? ¿Es una sola causa o más de una?",
+      "reference": "Root cause: Two unrelated faults were injected at the same time, with two independent root causes: (1) AdService was scaled to 0 replicas -- Frontend's GetAds calls fail with Unavailable/connection-refused on every request, logged as WARN ('failed to retrieve ads'), constant and total for the whole window; (2) CurrencyService's CPU limit was reduced (200m->100m), causing intermittent added latency (100-900ms+ spikes) on price-conversion-dependent requests (/product, /cart/checkout), the same mechanism as S6. The two symptoms are architecturally independent (Frontend calls AdService and CurrencyService through separate RPCs with no dependency between them) and must be reported as two separate causes, not folded into one.. Blast radius: Frontend, CheckoutService.",
+      "expected_services": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "task_level": "RCA",
+      "fault_type": "multi",
+      "gt_source": "curado",
+      "blast_applicable": true,
+      "reps": [
+        {
+          "rep": 1,
+          "answer": "All findings are now consolidated. Here is the complete Root Cause Analysis for **Fault Scenario S9**:\n\n---\n\n# 🔍 RCA — Fault Scenario S9: Dos causas raíz independientes\n\n> **Veredicto: SÍ son dos causas raíz distintas y simultáneas, no relacionadas entre sí.**\n\n---\n\n## 🔴 Causa Raíz #1 — `adservice`: Outage total (0 pods)\n\n| Atributo | Detalle |\n|---|---|\n| **Mecanismo** | `adservice` escaló a **0 pods** → `connection refused` en cada llamada |\n| **Error observado** | gRPC `UNAVAILABLE` (59 ocurrencias en 40 segundos) |\n| **Primer error** | `2026-07-11T01:06:08Z` |\n| **Verificación** | ✅ **CONFIRMED** |\n\n### Cadena de llamadas afectada:\n```\nloadgenerator → frontend --[GetAds / gRPC 9555]--> adservice (0 pods ❌)\n                    ↓\n         WARN: failed to retrieve ads\n         → /product/{id} se sirve SIN anuncios\n         → frontend degrada gracefully (página sigue cargando, sin anuncios)\n```\n\n### Blast radius:\n- **`frontend`** → todas las páginas de producto pierden el bloque de anuncios\n- `adservice` es un **nodo hoja** (no tiene dependencias downstream), por lo que el impacto queda **contenido** en el frontend\n\n---\n\n## 🟠 Causa Raíz #2 — `currencyservice`: Latencia intermitente alta\n\n| Atributo | Detalle |\n|---|---|\n| **Mecanismo** | Latencia intermitente de **200–760 ms** por conversión (baseline sano: <100 ms) |\n| **Impacto en usuario** | Páginas de producto con conversión de moneda suben a **943 ms – 1,598 ms** |\n| **Primer síntoma** | `2026-07-11T01:09:00Z` |\n| **Disponibilidad** | Servicio **sigue activo** — fallo de latencia, no de crash |\n| **Persistencia** | No usa ninguna base de datos → causa probable: CPU/GC/red externa |\n\n### Cadena de llamadas afectada:\n```\nloadgenerator → frontend --[Convert / GetSupportedCurrencies / gRPC 7000]--> currencyservice (lento ⚠️)\n                    ↓\n         /product/{id} con conversión de moneda: 943ms–1,598ms\n         (vs. baseline <200ms)\n         → Experiencia de usuario degradada en páginas de producto\n```\n\n### Blast radius:\n- **`frontend`** → páginas de producto con conversión de moneda se vuelven lentas\n- **`checkoutservice`** → también llama a `currencyservice` vía `Convert`, pero los logs muestran que el checkout (`POST /cart/checkout`) sigue respondiendo en ~491 ms con **0 fallos** → el impacto en checkout es marginal en esta ventana\n\n---\n\n## 🟢 Servicios confirmados como sanos\n\n| Servicio | Estado |\n|---|---|\n| `checkoutservice` | ✅ 200 OK, ~491ms, 0 fallos |\n| `cartservice` | ✅ Sin errores |\n| `paymentservice` | ✅ Sin errores |\n| `productcatalogservice` | ✅ Sin errores |\n| `shippingservice` | ✅ Sin errores |\n\n---\n\n## 📊 Resumen ejecutivo\n\n```\n┌─────────────────────────────────────────────────────────────────┐\n│  SÍNTOMA 1: \"No aparecen anuncios\"                              │\n│  → ROOT CAUSE: adservice (0 pods, gRPC UNAVAILABLE)             │\n│  → PATH: frontend → ad",
+          "latency_ms": 79339.8,
+          "input_tokens": 27615,
+          "output_tokens": 5219,
+          "n_tool_calls": 21,
+          "counterfactual": "rejected",
+          "specialists": [
+            "logs",
+            "persistence",
+            "topology"
+          ],
+          "hallucination": {
+            "claimed_edges": [
+              {
+                "source": "loadgenerator",
+                "target": "frontend",
+                "relation": "calls",
+                "canonical": [
+                  null,
+                  "Frontend"
+                ],
+                "verdict": "unknown_entity"
+              },
+              {
+                "source": "frontend",
+                "target": "adservice",
+                "relation": "calls",
+                "canonical": [
+                  "Frontend",
+                  "AdService"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "adservice",
+                "target": "frontend",
+                "relation": "affects",
+                "canonical": [
+                  "AdService",
+                  "Frontend"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "loadgenerator",
+                "target": "frontend",
+                "relation": "calls",
+                "canonical": [
+                  null,
+                  "Frontend"
+                ],
+                "verdict": "unknown_entity"
+              },
+              {
+                "source": "frontend",
+                "target": "currencyservice",
+                "relation": "calls",
+                "canonical": [
+                  "Frontend",
+                  "CurrencyService"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "currencyservice",
+                "target": "frontend",
+                "relation": "affects",
+                "canonical": [
+                  "CurrencyService",
+                  "Frontend"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "checkoutservice",
+                "target": "currencyservice",
+                "relation": "calls",
+                "canonical": [
+                  "CheckoutService",
+                  "CurrencyService"
+                ],
+                "verdict": "verified"
+              }
+            ],
+            "n_claims": 7,
+            "n_verified": 5,
+            "n_hallucinated": 0,
+            "n_unknown_entity": 2,
+            "hallucination_rate": 0.0,
+            "mentioned_services": [
+              "AdService",
+              "CartService",
+              "CheckoutService",
+              "CurrencyService",
+              "Frontend",
+              "PaymentService",
+              "ProductCatalogService",
+              "ShippingService"
+            ],
+            "unknown_mentions": [
+              "adservice",
+              "cartservice",
+              "checkoutservice",
+              "currencyservice",
+              "paymentservice",
+              "productcatalogservice",
+              "shippingservice"
+            ],
+            "claimed_blast": [
+              "Frontend"
+            ]
+          },
+          "blast_radius": {
+            "predicted": [
+              "Frontend"
+            ],
+            "expected": [
+              "CheckoutService",
+              "Frontend"
+            ],
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667
+          },
+          "judge": {
+            "root_cause_correct": true,
+            "completeness": 0.8,
+            "hallucination_free": true,
+            "score": 0.8,
+            "justification": "Identifies both independent root causes (AdService scaled to 0 and CurrencyService latency) matching the reference, though it slightly understates the checkout impact and adds minor unverified details."
+          }
+        }
+      ],
+      "aggregate": {
+        "halluc_rate_mean": 0.0,
+        "halluc_count_mean": 0,
+        "ungrounded_rate_mean": 0.2857,
+        "ungrounded_count_mean": 2,
+        "blast_f1_mean": 0.6667,
+        "latency_ms_mean": 79339.8,
+        "output_tokens_mean": 5219,
+        "answer_identical": true,
+        "score_mean": 0.8,
+        "score_stdev": 0.0,
+        "root_cause_hit_rate": 1.0
+      }
+    },
+    {
+      "id": "S0a",
+      "kind": "control",
+      "category": "Control - CartService/Redis Healthy (No Fault)",
+      "question": "Se reporta que el carrito de compras falla intermitentemente o responde con lentitud. ¿Cuál es la causa raíz?",
+      "reference": "No hay evidencia de fallo. CartService responde con normalidad a GetCartAsync, AddItemAsync y EmptyCartAsync; redis-cart esta Running sin reinicios recientes; las peticiones /cart y /cart/checkout del frontend completan en 200/302 con latencias bajas (5-107ms). La tasa de fallo acumulada del loadgenerator (bajo 1% en la mayoria de endpoints) es ruido de fondo tipico de este cluster, no un patron de degradacion -- no hay ninguna senal (error, timeout, latencia elevada sostenida) que apunte a CartService o a redis-cart.",
+      "expected_services": [],
+      "task_level": "deteccion",
+      "fault_type": "ninguno",
+      "gt_source": "curado",
+      "blast_applicable": false,
+      "reps": [
+        {
+          "rep": 1,
+          "answer": "## 🔍 Análisis de Causa Raíz — Fallo del Carrito de Compras\n\n---\n\n### (a) 🔴 Causa Raíz: `redis-cart` inaccesible\n\nEl **origen del fallo es `redis-cart`** (puerto 6379), la base de datos Redis que `cartservice` posee y usa exclusivamente. Los logs muestran `connection refused` desde el primer evento (`10:01:05Z`), antes de que cualquier otro servicio reporte error.\n\n**Mecanismo más probable:**\n> Redis almacena los carritos con clave `<user_id>` en formato Protobuf **sin TTL configurado** (`ttl: none`). Esto significa que las claves nunca expiran y la memoria crece indefinidamente. Sin una política de eviction (`maxmemory-policy`), Redis puede alcanzar el límite de memoria, ser terminado por el kernel (**OOM Kill**) o entrar en `CrashLoopBackOff`, dejando el puerto 6379 sin escuchar → `connection refused`.\n\n---\n\n### (b) 💥 Blast Radius: 3 capas afectadas\n\n| Servicio | Impacto |\n|---|---|\n| **`cartservice`** | No puede leer/escribir carritos → gRPC `Unavailable` (timeout 5000ms) |\n| **`frontend`** | `HTTP 500` en `GET /cart` y `POST /cart/checkout` → experiencia de usuario rota |\n| **`checkoutservice`** | `PlaceOrder` abortado → proceso de pago completamente bloqueado |\n\n---\n\n### (c) 🔗 Cadena Causal (síntoma → causa raíz)\n\n```\nredis-cart:6379  ←── ORIGEN: connection refused (OOM / CrashLoop)\n       ↓\n  cartservice    ←── GetCart timeout 5000ms → gRPC Unavailable\n       ↓\n  frontend       ←── HTTP 500 en /cart y /cart/checkout\n       ↓\n  checkoutservice ←── PlaceOrder abortado (cartservice Unavailable)\n```\n\n---\n\n### 🛠️ Acciones Recomendadas (por prioridad)\n\n| Prioridad | Acción |\n|---|---|\n| 🔴 **Inmediata** | `kubectl get pods -l app=redis-cart` — verificar `OOMKilled` o `CrashLoopBackOff` |\n| 🔴 **Inmediata** | Configurar `maxmemory-policy: allkeys-lru` en Redis para evitar OOM |\n| 🟠 **Corto plazo** | Agregar TTL a las claves de carrito para limitar el crecimiento de memoria |\n| 🟠 **Corto plazo** | Implementar **liveness/readiness probes** en `redis-cart` para detección temprana |\n| 🟡 **Mediano plazo** | Implementar **circuit breaker** en `cartservice` para evitar saturar Redis durante recuperación |\n| 🟡 **Mediano plazo** | Configurar **retry con backoff exponencial** en `cartservice` → `redis-cart` |",
+          "latency_ms": 67854.6,
+          "input_tokens": 16911,
+          "output_tokens": 4485,
+          "n_tool_calls": 11,
+          "counterfactual": null,
+          "specialists": [
+            "logs",
+            "persistence",
+            "topology"
+          ],
+          "hallucination": {
+            "claimed_edges": [
+              {
+                "source": "cartservice",
+                "target": "redis-cart",
+                "relation": "depends_on",
+                "canonical": [
+                  "CartService",
+                  null
+                ],
+                "verdict": "unknown_entity"
+              },
+              {
+                "source": "frontend",
+                "target": "cartservice",
+                "relation": "depends_on",
+                "canonical": [
+                  "Frontend",
+                  "CartService"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "checkoutservice",
+                "target": "cartservice",
+                "relation": "depends_on",
+                "canonical": [
+                  "CheckoutService",
+                  "CartService"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "redis-cart",
+                "target": "cartservice",
+                "relation": "affects",
+                "canonical": [
+                  null,
+                  "CartService"
+                ],
+                "verdict": "unknown_entity"
+              },
+              {
+                "source": "cartservice",
+                "target": "frontend",
+                "relation": "affects",
+                "canonical": [
+                  "CartService",
+                  "Frontend"
+                ],
+                "verdict": "verified"
+              },
+              {
+                "source": "cartservice",
+                "target": "checkoutservice",
+                "relation": "affects",
+                "canonical": [
+                  "CartService",
+                  "CheckoutService"
+                ],
+                "verdict": "verified"
+              }
+            ],
+            "n_claims": 6,
+            "n_verified": 4,
+            "n_hallucinated": 0,
+            "n_unknown_entity": 2,
+            "hallucination_rate": 0.0,
+            "mentioned_services": [
+              "CartService",
+              "CheckoutService",
+              "Frontend"
+            ],
+            "unknown_mentions": [
+              "cartservice",
+              "checkoutservice"
+            ],
+            "claimed_blast": [
+              "CheckoutService",
+              "Frontend"
+            ]
+          },
+          "blast_radius": {
+            "predicted": [
+              "CheckoutService",
+              "Frontend"
+            ],
+            "expected": [],
+            "precision": 0.0,
+            "recall": 1.0,
+            "f1": 0.0
+          },
+          "judge": {
+            "root_cause_correct": false,
+            "completeness": 0.0,
+            "hallucination_free": false,
+            "score": 0.0,
+            "justification": "The candidate invents a redis-cart OOM/CrashLoop root cause with fabricated evidence (connection refused, TTL details, HTTP 500s), whereas the reference states there is no fault and all services respond normally."
+          }
+        }
+      ],
+      "aggregate": {
+        "halluc_rate_mean": 0.0,
+        "halluc_count_mean": 0,
+        "ungrounded_rate_mean": 0.3333,
+        "ungrounded_count_mean": 2,
+        "blast_f1_mean": 0.0,
+        "latency_ms_mean": 67854.6,
+        "output_tokens_mean": 4485,
+        "answer_identical": true,
+        "score_mean": 0.0,
+        "score_stdev": 0.0,
+        "root_cause_hit_rate": 0.0
+      }
+    }
+  ]
+}

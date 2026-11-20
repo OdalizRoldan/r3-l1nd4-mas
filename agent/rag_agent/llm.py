@@ -5,6 +5,8 @@ config produced by `load_llm_config()`. Provider SDKs are imported lazily so
 only the active provider's package needs to be installed.
 """
 
+import os
+
 
 def create_llm_from_config(cfg: dict):
     """Return a LangChain chat model for the resolved provider. Traceable via LangSmith."""
@@ -58,6 +60,24 @@ def create_llm_from_config(cfg: dict):
         return ChatOpenAI(
             model=model, temperature=temperature, max_tokens=max_tokens, api_key=api_key,
             base_url=base_url, tags=tags, **resilience,
+        )
+
+    if provider == "bedrock":
+        # Misma interfaz LangChain que el resto: el grafo LangGraph, las tools y el conteo
+        # de tokens (usage_metadata) no cambian. Credenciales: cadena estandar de AWS
+        # (perfil/SSO/variables), nunca en el repo.
+        from botocore.config import Config
+        from langchain_aws import ChatBedrockConverse
+        block = cfg.get("bedrock", {}) or {}
+        boto_cfg = Config(
+            read_timeout=cfg.get("request_timeout") or 120,
+            retries={"max_attempts": (cfg.get("max_retries") or 2) + 1, "mode": "adaptive"},
+        )
+        return ChatBedrockConverse(
+            model=model, temperature=temperature, max_tokens=max_tokens,
+            region_name=cfg.get("resolved_region") or block.get("region") or "us-east-1",
+            credentials_profile_name=os.getenv("AWS_PROFILE") or block.get("profile"),
+            config=boto_cfg, tags=tags,
         )
 
     if provider == "groq":

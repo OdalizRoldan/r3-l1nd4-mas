@@ -24,7 +24,8 @@ LLM_CONFIG = CONFIG_DIR / "llm.yaml"
 DEFAULT_TOP_K       = 5
 DEFAULT_EMBED_MODEL = "nomic-embed-text"
 
-SUPPORTED_PROVIDERS = {"anthropic", "deepseek", "openai", "gemini", "groq", "ollama", "local"}
+SUPPORTED_PROVIDERS = {"anthropic", "deepseek", "openai", "gemini", "groq", "ollama", "local",
+                       "bedrock"}
 
 _DEFAULT_KEY_ENV = {
     "anthropic": "ANTHROPIC_API_KEY",
@@ -90,9 +91,14 @@ def load_llm_config(
         print(f"[FAIL] no model defined for provider '{provider}' in {path}", file=sys.stderr)
         sys.exit(1)
 
-    # Resolve API key (Ollama is local, needs none; "local" acepta key opcional)
+    # Resolve API key (Ollama is local, needs none; "local" acepta key opcional;
+    # Bedrock autentica con la cadena de credenciales de AWS, nunca con una key en .env)
     if provider == "ollama":
         cfg["resolved_api_key"] = "EMPTY"
+    elif provider == "bedrock":
+        cfg["resolved_api_key"] = None
+        cfg["resolved_region"] = (os.getenv("AWS_REGION") or block.get("region")
+                                  or "us-east-1")
     elif provider == "local":
         # Servidores OpenAI-compatible locales (vLLM) suelen aceptar cualquier key;
         # si LOCAL_API_KEY (o el api_key_env del bloque) no esta en .env, se usa "EMPTY".

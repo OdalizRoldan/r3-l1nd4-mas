@@ -27,8 +27,10 @@ Engineering is specced before it is coded.
   tasks land; Jira mirrors it, not the reverse.
 - **Features:** `001-mas-etapa1/` (MAS-KG), `002-evaluacion/` (the paired
   comparison), `003-system-profile/` (extractors turned into generic
-  profile-driven parsers), `004-benchmark-v2/` (56 queries, perturbation test)
-  and `005-otel-demo-profile/` (port to a second system). All five are done.
+  profile-driven parsers), `004-benchmark-v2/` (56 queries, perturbation test),
+  `005-otel-demo-profile/` (port to a second system) and `006-aws-talk/` (AWS
+  Student Community Day talk: Bedrock provider, 5-query multi-model replica,
+  deterministic Layer 3 demo). All six are done.
 - **The v1 system is frozen** at tag `v1.0-online-boutique` — Online Boutique,
   KG of 73 nodes / 85 edges, benchmarks v1 and v2; the cluster submodule is
   pinned at its own `v1.0-thesis`. Anything that would change that graph (node
@@ -40,8 +42,11 @@ Engineering is specced before it is coded.
 ## Environment & entry points
 
 Dependencies are managed by `uv` (`pyproject.toml` / `uv.lock`); prefix commands
-with `uv run`. Secrets in `.env` (`ANTHROPIC_API_KEY` for the system,
-`DEEPSEEK_API_KEY` for the judge). The CLIs live at the `agent/` root:
+with `uv run`. The LLM is chosen in `config/llm.yaml` (`provider`) or per CLI with
+`--provider/--model`; providers include `anthropic` (active), `bedrock` (Amazon
+Bedrock Converse via `langchain-aws`, AWS credential chain) and `local` (vLLM).
+Secrets in `.env` (`ANTHROPIC_API_KEY` for the system, `DEEPSEEK_API_KEY` for the
+judge). The CLIs live at the `agent/` root:
 
 | Script | Purpose |
 |---|---|
@@ -51,6 +56,8 @@ with `uv run`. Secrets in `.env` (`ANTHROPIC_API_KEY` for the system,
 | `mas_eval_runner.py` | MAS evaluation; resumable; ablation flags (see MAS section) |
 | `mas_vs_baseline.py` | Paired stats: Wilcoxon / bootstrap CI / Cliff's δ / McNemar |
 | `experiments/mas_vs_baseline_figures.py` | The 5 result figures, from frozen JSON |
+| `talk_subset_runner.py` | 5-query x 1 replica with `--provider/--model` (spec 006) |
+| `talk_layer3_demo.py` | Layer 3 verdicts without an LLM (spec 006 demo) |
 
 The stats and figure scripts are **pure post-processing** — they read frozen JSON
 only, never call the API/KG. Pre-RAG experiments are archived in `legacy/`.

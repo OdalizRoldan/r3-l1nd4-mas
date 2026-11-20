@@ -1,0 +1,9 @@
+# Provider portability: Amazon Bedrock
+
+The existing LangChain model factory supports multiple providers. This change adds `bedrock` using `ChatBedrockConverse`; it does not migrate Memgraph to AWS or establish infrastructure portability. The default remains Anthropic so that the configuration used by historical experiments is not silently changed.
+
+`config/llm.yaml` contains the Bedrock model and region. Select `bedrock` there or use supported CLI `--provider` and `--model` overrides. `AWS_REGION` takes precedence over the configured region; `AWS_PROFILE` or the configured profile selects credentials through the standard AWS credential chain. Configure model access, region, permissions and inference quotas in the account without committing credentials. Changing providers or models changes experimental conditions and requires a separately documented protocol.
+
+The historical Bedrock smoke test reached the service but was blocked by zero inference quotas, so successful model inference is **not verified**. The historical five-query, one-repetition-per-model exploratory runs used Anthropic and two local models, not Bedrock; they are not a statistically powered MAS-vs-RAG comparison. See `specs/006-aws-talk/tasks.md`, `docs/charla_aws/guia_demo.md` and `experiments/talk_subset/` for the historical details and raw records. No new paid inference was run for this PR.
+
+For a future live smoke test, provision an approved account and quota, start the required graph backend, set the AWS profile and region, and run the command recorded under AWS-006 in the tasks file. That runner executes the historical Online Boutique subset and can incur model and judge costs; it is not the deferred OpenTelemetry evaluation. Verify the model identifier and availability for the selected account and region before running it. Preserve the original experiment artifacts and save any new run under a distinct name.
