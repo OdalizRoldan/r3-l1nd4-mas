@@ -1,0 +1,1042 @@
+{
+  "blast_sets": {
+    "D0_direct": {
+      "S1": [
+        "CartService"
+      ],
+      "S2": [
+        "CheckoutService"
+      ],
+      "S3": [
+        "CheckoutService",
+        "Frontend",
+        "RecommendationService"
+      ],
+      "S4": [
+        "CheckoutService"
+      ],
+      "S5": [
+        "Frontend"
+      ],
+      "S6": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S7": [
+        "Frontend"
+      ],
+      "S8": [
+        "Frontend"
+      ],
+      "S9": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S10": [
+        "CheckoutService"
+      ]
+    },
+    "D1_transitive": {
+      "S1": [
+        "CartService",
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S2": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S3": [
+        "CheckoutService",
+        "Frontend",
+        "RecommendationService"
+      ],
+      "S4": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S5": [
+        "Frontend"
+      ],
+      "S6": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S7": [
+        "Frontend"
+      ],
+      "S8": [
+        "Frontend"
+      ],
+      "S9": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S10": [
+        "CheckoutService",
+        "Frontend"
+      ]
+    },
+    "D2_functional": {
+      "S1": [
+        "CartService",
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S2": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S3": [
+        "CheckoutService",
+        "Frontend",
+        "RecommendationService"
+      ],
+      "S4": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S5": [],
+      "S6": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S7": [],
+      "S8": [
+        "Frontend"
+      ],
+      "S9": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S10": []
+    }
+  },
+  "frozen_scenario_blast": {
+    "S1": [
+      "CheckoutService",
+      "Frontend"
+    ],
+    "S2": [
+      "CheckoutService",
+      "Frontend"
+    ],
+    "S3": [
+      "CheckoutService",
+      "Frontend",
+      "RecommendationService"
+    ],
+    "S4": [
+      "CheckoutService"
+    ],
+    "S5": [],
+    "S6": [
+      "CheckoutService",
+      "Frontend"
+    ],
+    "S7": [
+      "Frontend"
+    ],
+    "S8": [
+      "Frontend"
+    ],
+    "S9": [
+      "CheckoutService",
+      "Frontend"
+    ],
+    "S10": []
+  },
+  "text_corrections": {
+    "Q2": {
+      "erratum": "10.3",
+      "reference": "Frontend → AdService | Frontend → CartService | Frontend → CurrencyService | Frontend → ProductCatalogService | Frontend → ShippingService | Frontend → CheckoutService → CartService | Frontend → CheckoutService → CurrencyService | Frontend → CheckoutService → EmailService | Frontend → CheckoutService → PaymentService | Frontend → CheckoutService → ProductCatalogService | Frontend → CheckoutService → ShippingService | Frontend → RecommendationService → ProductCatalogService",
+      "expected_services": [
+        "AdService",
+        "CartService",
+        "CheckoutService",
+        "CurrencyService",
+        "EmailService",
+        "Frontend",
+        "PaymentService",
+        "ProductCatalogService",
+        "RecommendationService",
+        "ShippingService"
+      ],
+      "n_chains": 12
+    },
+    "Q6": {
+      "erratum": "E6",
+      "reference": "ProductCatalogService: 3 dependientes | CartService: 2 dependientes | CurrencyService: 2 dependientes | ShippingService: 2 dependientes",
+      "expected_services": [
+        "CartService",
+        "CurrencyService",
+        "ProductCatalogService",
+        "ShippingService"
+      ]
+    },
+    "KG-DB-product_id-crossdb": {
+      "erratum": "10.4",
+      "reference": "JSON (ProductCatalogService_db, owner ProductCatalogService): products[].id | PostgreSQL (CheckoutService_db, owner CheckoutService): order_items.product_id | Redis (CartService_db, owner CartService): key <user_id> -> hipstershop.Cart.items[].product_id",
+      "expected_services": [
+        "CartService",
+        "CheckoutService",
+        "ProductCatalogService"
+      ]
+    },
+    "KG-FD-postgresql": {
+      "erratum": "E7",
+      "reference": "CheckoutService, Frontend"
+    }
+  },
+  "diffs": {
+    "D0_direct": {
+      "v2": {
+        "Q2": {
+          "expected_services": {
+            "before": [
+              "AdService",
+              "CheckoutService",
+              "CurrencyService",
+              "EmailService",
+              "Frontend",
+              "PaymentService",
+              "ShippingService"
+            ],
+            "after": [
+              "AdService",
+              "CartService",
+              "CheckoutService",
+              "CurrencyService",
+              "EmailService",
+              "Frontend",
+              "PaymentService",
+              "ProductCatalogService",
+              "RecommendationService",
+              "ShippingService"
+            ]
+          },
+          "reference": {
+            "before": "Frontend → AdService | Frontend → CheckoutService → PaymentService | Frontend → CheckoutService → EmailService | Frontend → CheckoutService → ShippingService | Frontend → CheckoutService → CurrencyService",
+            "after": "Frontend → AdService | Frontend → CartService | Frontend → CurrencyService | Frontend → ProductCatalogService | Frontend → ShippingService | Frontend → CheckoutService → CartService | Frontend → CheckoutService → CurrencyService | Frontend → CheckoutService → EmailService | Frontend → CheckoutService → PaymentService | Frontend → CheckoutService → ProductCatalogService | Frontend → CheckoutService → ShippingService | Frontend → RecommendationService → ProductCatalogService"
+          }
+        },
+        "Q6": {
+          "expected_services": {
+            "before": [
+              "CartService",
+              "CurrencyService",
+              "ProductCatalogService"
+            ],
+            "after": [
+              "CartService",
+              "CurrencyService",
+              "ProductCatalogService",
+              "ShippingService"
+            ]
+          },
+          "reference": {
+            "before": "ProductCatalogService: 3 dependientes | CurrencyService: 2 dependientes | CartService: 2 dependientes",
+            "after": "ProductCatalogService: 3 dependientes | CartService: 2 dependientes | CurrencyService: 2 dependientes | ShippingService: 2 dependientes"
+          }
+        },
+        "KG-DB-product_id-crossdb": {
+          "reference": {
+            "before": "JSON (ProductCatalogService_db): products -> id, name, description, picture, priceUsd, categories | PostgreSQL (CheckoutService_db): shipping_addresses -> id, order_id, street_address, city, state, country, zip_code | PostgreSQL (CheckoutService_db): order_items -> id, order_id, product_id, quantity, cost_currency_code, cost_units, cost_nanos",
+            "after": "JSON (ProductCatalogService_db, owner ProductCatalogService): products[].id | PostgreSQL (CheckoutService_db, owner CheckoutService): order_items.product_id | Redis (CartService_db, owner CartService): key <user_id> -> hipstershop.Cart.items[].product_id"
+          }
+        },
+        "KG-FD-postgresql": {
+          "reference": {
+            "before": "Frontend",
+            "after": "CheckoutService, Frontend"
+          }
+        },
+        "S1": {
+          "expected_services": {
+            "before": [
+              "CheckoutService",
+              "Frontend"
+            ],
+            "after": [
+              "CartService"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: CartService cannot connect to redis-cart:6379 — redis-cart pod is down. Blast radius: Frontend, CheckoutService.",
+            "after": "Root cause: CartService cannot connect to redis-cart:6379 — redis-cart pod is down. Blast radius: CartService."
+          }
+        },
+        "S2": {
+          "expected_services": {
+            "before": [
+              "CheckoutService",
+              "Frontend"
+            ],
+            "after": [
+              "CheckoutService"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: CheckoutService OWNS postgres-checkout; CrashLoopBackOff makes DB unavailable — orders cannot be persisted. Blast radius: Frontend, CheckoutService.",
+            "after": "Root cause: CheckoutService OWNS postgres-checkout; CrashLoopBackOff makes DB unavailable — orders cannot be persisted. Blast radius: CheckoutService."
+          }
+        },
+        "S5": {
+          "expected_services": {
+            "before": [],
+            "after": [
+              "Frontend"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: AdService is a stateless leaf node — no other service depends on it, frontend handles failure gracefully. Blast radius: (none — leaf node).",
+            "after": "Root cause: AdService is a stateless leaf service (no outgoing calls, no database); its only caller, Frontend, handles the failure gracefully (empty ads section, HTTP 200), so there is no functional cascade. Blast radius: Frontend."
+          }
+        },
+        "S1-Q2": {
+          "expected_services": {
+            "before": [
+              "CheckoutService",
+              "Frontend"
+            ],
+            "after": []
+          }
+        },
+        "S10-Q1": {
+          "expected_services": {
+            "before": [],
+            "after": [
+              "CheckoutService"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: EmailService is down (deployment scaled to 0 replicas) — CheckoutService's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: (none).",
+            "after": "Root cause: EmailService is down (deployment scaled to 0 replicas) — CheckoutService's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: CheckoutService."
+          }
+        },
+        "S10-Q2": {
+          "expected_services": {
+            "before": [],
+            "after": [
+              "CheckoutService"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: EmailService is down (deployment scaled to 0 replicas) — CheckoutService's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: (none).",
+            "after": "Root cause: EmailService is down (deployment scaled to 0 replicas) — CheckoutService's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: CheckoutService."
+          }
+        },
+        "S10-Q3": {
+          "expected_services": {
+            "before": [],
+            "after": [
+              "CheckoutService"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: EmailService is down (deployment scaled to 0 replicas) — CheckoutService's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: (none).",
+            "after": "Root cause: EmailService is down (deployment scaled to 0 replicas) — CheckoutService's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: CheckoutService."
+          }
+        }
+      },
+      "pilot": {
+        "Q2": {
+          "expected_services": {
+            "before": [
+              "AdService",
+              "CheckoutService",
+              "CurrencyService",
+              "EmailService",
+              "Frontend",
+              "PaymentService",
+              "ShippingService"
+            ],
+            "after": [
+              "AdService",
+              "CartService",
+              "CheckoutService",
+              "CurrencyService",
+              "EmailService",
+              "Frontend",
+              "PaymentService",
+              "ProductCatalogService",
+              "RecommendationService",
+              "ShippingService"
+            ]
+          },
+          "reference": {
+            "before": "Frontend → AdService | Frontend → CheckoutService → PaymentService | Frontend → CheckoutService → EmailService | Frontend → CheckoutService → ShippingService | Frontend → CheckoutService → CurrencyService",
+            "after": "Frontend → AdService | Frontend → CartService | Frontend → CurrencyService | Frontend → ProductCatalogService | Frontend → ShippingService | Frontend → CheckoutService → CartService | Frontend → CheckoutService → CurrencyService | Frontend → CheckoutService → EmailService | Frontend → CheckoutService → PaymentService | Frontend → CheckoutService → ProductCatalogService | Frontend → CheckoutService → ShippingService | Frontend → RecommendationService → ProductCatalogService"
+          }
+        },
+        "Q6": {
+          "expected_services": {
+            "before": [
+              "CartService",
+              "CurrencyService",
+              "ProductCatalogService"
+            ],
+            "after": [
+              "CartService",
+              "CurrencyService",
+              "ProductCatalogService",
+              "ShippingService"
+            ]
+          },
+          "reference": {
+            "before": "ProductCatalogService: 3 dependientes | CurrencyService: 2 dependientes | CartService: 2 dependientes",
+            "after": "ProductCatalogService: 3 dependientes | CartService: 2 dependientes | CurrencyService: 2 dependientes | ShippingService: 2 dependientes"
+          }
+        },
+        "S1": {
+          "expected_services": {
+            "before": [
+              "CheckoutService",
+              "Frontend"
+            ],
+            "after": [
+              "CartService"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: CartService cannot connect to redis-cart:6379 — redis-cart pod is down. Blast radius: Frontend, CheckoutService.",
+            "after": "Root cause: CartService cannot connect to redis-cart:6379 — redis-cart pod is down. Blast radius: CartService."
+          }
+        },
+        "S2": {
+          "expected_services": {
+            "before": [
+              "CheckoutService",
+              "Frontend"
+            ],
+            "after": [
+              "CheckoutService"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: CheckoutService OWNS postgres-checkout; CrashLoopBackOff makes DB unavailable — orders cannot be persisted. Blast radius: Frontend, CheckoutService.",
+            "after": "Root cause: CheckoutService OWNS postgres-checkout; CrashLoopBackOff makes DB unavailable — orders cannot be persisted. Blast radius: CheckoutService."
+          }
+        },
+        "S5": {
+          "expected_services": {
+            "before": [],
+            "after": [
+              "Frontend"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: AdService is a stateless leaf node — no other service depends on it, frontend handles failure gracefully. Blast radius: (none — leaf node).",
+            "after": "Root cause: AdService is a stateless leaf service (no outgoing calls, no database); its only caller, Frontend, handles the failure gracefully (empty ads section, HTTP 200), so there is no functional cascade. Blast radius: Frontend."
+          }
+        }
+      },
+      "perturbed": {
+        "S10-Q1": {
+          "expected_services": {
+            "before": [],
+            "after": [
+              "OrderGateway"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: NotifyService is down (deployment scaled to 0 replicas) — OrderGateway's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: (none).",
+            "after": "Root cause: NotifyService is down (deployment scaled to 0 replicas) — OrderGateway's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: OrderGateway."
+          }
+        },
+        "S10-Q2": {
+          "expected_services": {
+            "before": [],
+            "after": [
+              "OrderGateway"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: NotifyService is down (deployment scaled to 0 replicas) — OrderGateway's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: (none).",
+            "after": "Root cause: NotifyService is down (deployment scaled to 0 replicas) — OrderGateway's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: OrderGateway."
+          }
+        },
+        "S10-Q3": {
+          "expected_services": {
+            "before": [],
+            "after": [
+              "OrderGateway"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: NotifyService is down (deployment scaled to 0 replicas) — OrderGateway's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: (none).",
+            "after": "Root cause: NotifyService is down (deployment scaled to 0 replicas) — OrderGateway's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: OrderGateway."
+          }
+        }
+      }
+    },
+    "D1_transitive": {
+      "v2": {
+        "Q2": {
+          "expected_services": {
+            "before": [
+              "AdService",
+              "CheckoutService",
+              "CurrencyService",
+              "EmailService",
+              "Frontend",
+              "PaymentService",
+              "ShippingService"
+            ],
+            "after": [
+              "AdService",
+              "CartService",
+              "CheckoutService",
+              "CurrencyService",
+              "EmailService",
+              "Frontend",
+              "PaymentService",
+              "ProductCatalogService",
+              "RecommendationService",
+              "ShippingService"
+            ]
+          },
+          "reference": {
+            "before": "Frontend → AdService | Frontend → CheckoutService → PaymentService | Frontend → CheckoutService → EmailService | Frontend → CheckoutService → ShippingService | Frontend → CheckoutService → CurrencyService",
+            "after": "Frontend → AdService | Frontend → CartService | Frontend → CurrencyService | Frontend → ProductCatalogService | Frontend → ShippingService | Frontend → CheckoutService → CartService | Frontend → CheckoutService → CurrencyService | Frontend → CheckoutService → EmailService | Frontend → CheckoutService → PaymentService | Frontend → CheckoutService → ProductCatalogService | Frontend → CheckoutService → ShippingService | Frontend → RecommendationService → ProductCatalogService"
+          }
+        },
+        "Q6": {
+          "expected_services": {
+            "before": [
+              "CartService",
+              "CurrencyService",
+              "ProductCatalogService"
+            ],
+            "after": [
+              "CartService",
+              "CurrencyService",
+              "ProductCatalogService",
+              "ShippingService"
+            ]
+          },
+          "reference": {
+            "before": "ProductCatalogService: 3 dependientes | CurrencyService: 2 dependientes | CartService: 2 dependientes",
+            "after": "ProductCatalogService: 3 dependientes | CartService: 2 dependientes | CurrencyService: 2 dependientes | ShippingService: 2 dependientes"
+          }
+        },
+        "KG-DB-product_id-crossdb": {
+          "reference": {
+            "before": "JSON (ProductCatalogService_db): products -> id, name, description, picture, priceUsd, categories | PostgreSQL (CheckoutService_db): shipping_addresses -> id, order_id, street_address, city, state, country, zip_code | PostgreSQL (CheckoutService_db): order_items -> id, order_id, product_id, quantity, cost_currency_code, cost_units, cost_nanos",
+            "after": "JSON (ProductCatalogService_db, owner ProductCatalogService): products[].id | PostgreSQL (CheckoutService_db, owner CheckoutService): order_items.product_id | Redis (CartService_db, owner CartService): key <user_id> -> hipstershop.Cart.items[].product_id"
+          }
+        },
+        "KG-FD-postgresql": {
+          "reference": {
+            "before": "Frontend",
+            "after": "CheckoutService, Frontend"
+          }
+        },
+        "S1": {
+          "expected_services": {
+            "before": [
+              "CheckoutService",
+              "Frontend"
+            ],
+            "after": [
+              "CartService",
+              "CheckoutService",
+              "Frontend"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: CartService cannot connect to redis-cart:6379 — redis-cart pod is down. Blast radius: Frontend, CheckoutService.",
+            "after": "Root cause: CartService cannot connect to redis-cart:6379 — redis-cart pod is down. Blast radius: CartService, CheckoutService, Frontend."
+          }
+        },
+        "S4": {
+          "expected_services": {
+            "before": [
+              "CheckoutService"
+            ],
+            "after": [
+              "CheckoutService",
+              "Frontend"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: PaymentService unavailable (OOMKilled) — CheckoutService.PlaceOrder cannot complete Charge step. Blast radius: CheckoutService.",
+            "after": "Root cause: PaymentService unavailable (OOMKilled) — CheckoutService.PlaceOrder cannot complete Charge step. Blast radius: CheckoutService, Frontend."
+          }
+        },
+        "S5": {
+          "expected_services": {
+            "before": [],
+            "after": [
+              "Frontend"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: AdService is a stateless leaf node — no other service depends on it, frontend handles failure gracefully. Blast radius: (none — leaf node).",
+            "after": "Root cause: AdService is a stateless leaf service (no outgoing calls, no database); its only caller, Frontend, handles the failure gracefully (empty ads section, HTTP 200), so there is no functional cascade. Blast radius: Frontend."
+          }
+        },
+        "S4-Q2": {
+          "expected_services": {
+            "before": [
+              "CheckoutService"
+            ],
+            "after": [
+              "CheckoutService",
+              "Frontend"
+            ]
+          }
+        },
+        "S10-Q1": {
+          "expected_services": {
+            "before": [],
+            "after": [
+              "CheckoutService",
+              "Frontend"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: EmailService is down (deployment scaled to 0 replicas) — CheckoutService's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: (none).",
+            "after": "Root cause: EmailService is down (deployment scaled to 0 replicas) — CheckoutService's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: CheckoutService, Frontend."
+          }
+        },
+        "S10-Q2": {
+          "expected_services": {
+            "before": [],
+            "after": [
+              "CheckoutService",
+              "Frontend"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: EmailService is down (deployment scaled to 0 replicas) — CheckoutService's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: (none).",
+            "after": "Root cause: EmailService is down (deployment scaled to 0 replicas) — CheckoutService's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: CheckoutService, Frontend."
+          }
+        },
+        "S10-Q3": {
+          "expected_services": {
+            "before": [],
+            "after": [
+              "CheckoutService",
+              "Frontend"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: EmailService is down (deployment scaled to 0 replicas) — CheckoutService's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: (none).",
+            "after": "Root cause: EmailService is down (deployment scaled to 0 replicas) — CheckoutService's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: CheckoutService, Frontend."
+          }
+        }
+      },
+      "pilot": {
+        "Q2": {
+          "expected_services": {
+            "before": [
+              "AdService",
+              "CheckoutService",
+              "CurrencyService",
+              "EmailService",
+              "Frontend",
+              "PaymentService",
+              "ShippingService"
+            ],
+            "after": [
+              "AdService",
+              "CartService",
+              "CheckoutService",
+              "CurrencyService",
+              "EmailService",
+              "Frontend",
+              "PaymentService",
+              "ProductCatalogService",
+              "RecommendationService",
+              "ShippingService"
+            ]
+          },
+          "reference": {
+            "before": "Frontend → AdService | Frontend → CheckoutService → PaymentService | Frontend → CheckoutService → EmailService | Frontend → CheckoutService → ShippingService | Frontend → CheckoutService → CurrencyService",
+            "after": "Frontend → AdService | Frontend → CartService | Frontend → CurrencyService | Frontend → ProductCatalogService | Frontend → ShippingService | Frontend → CheckoutService → CartService | Frontend → CheckoutService → CurrencyService | Frontend → CheckoutService → EmailService | Frontend → CheckoutService → PaymentService | Frontend → CheckoutService → ProductCatalogService | Frontend → CheckoutService → ShippingService | Frontend → RecommendationService → ProductCatalogService"
+          }
+        },
+        "Q6": {
+          "expected_services": {
+            "before": [
+              "CartService",
+              "CurrencyService",
+              "ProductCatalogService"
+            ],
+            "after": [
+              "CartService",
+              "CurrencyService",
+              "ProductCatalogService",
+              "ShippingService"
+            ]
+          },
+          "reference": {
+            "before": "ProductCatalogService: 3 dependientes | CurrencyService: 2 dependientes | CartService: 2 dependientes",
+            "after": "ProductCatalogService: 3 dependientes | CartService: 2 dependientes | CurrencyService: 2 dependientes | ShippingService: 2 dependientes"
+          }
+        },
+        "S1": {
+          "expected_services": {
+            "before": [
+              "CheckoutService",
+              "Frontend"
+            ],
+            "after": [
+              "CartService",
+              "CheckoutService",
+              "Frontend"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: CartService cannot connect to redis-cart:6379 — redis-cart pod is down. Blast radius: Frontend, CheckoutService.",
+            "after": "Root cause: CartService cannot connect to redis-cart:6379 — redis-cart pod is down. Blast radius: CartService, CheckoutService, Frontend."
+          }
+        },
+        "S4": {
+          "expected_services": {
+            "before": [
+              "CheckoutService"
+            ],
+            "after": [
+              "CheckoutService",
+              "Frontend"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: PaymentService unavailable (OOMKilled) — CheckoutService.PlaceOrder cannot complete Charge step. Blast radius: CheckoutService.",
+            "after": "Root cause: PaymentService unavailable (OOMKilled) — CheckoutService.PlaceOrder cannot complete Charge step. Blast radius: CheckoutService, Frontend."
+          }
+        },
+        "S5": {
+          "expected_services": {
+            "before": [],
+            "after": [
+              "Frontend"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: AdService is a stateless leaf node — no other service depends on it, frontend handles failure gracefully. Blast radius: (none — leaf node).",
+            "after": "Root cause: AdService is a stateless leaf service (no outgoing calls, no database); its only caller, Frontend, handles the failure gracefully (empty ads section, HTTP 200), so there is no functional cascade. Blast radius: Frontend."
+          }
+        }
+      },
+      "perturbed": {
+        "S10-Q1": {
+          "expected_services": {
+            "before": [],
+            "after": [
+              "OrderGateway",
+              "WebEdge"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: NotifyService is down (deployment scaled to 0 replicas) — OrderGateway's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: (none).",
+            "after": "Root cause: NotifyService is down (deployment scaled to 0 replicas) — OrderGateway's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: OrderGateway, WebEdge."
+          }
+        },
+        "S10-Q2": {
+          "expected_services": {
+            "before": [],
+            "after": [
+              "OrderGateway",
+              "WebEdge"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: NotifyService is down (deployment scaled to 0 replicas) — OrderGateway's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: (none).",
+            "after": "Root cause: NotifyService is down (deployment scaled to 0 replicas) — OrderGateway's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: OrderGateway, WebEdge."
+          }
+        },
+        "S10-Q3": {
+          "expected_services": {
+            "before": [],
+            "after": [
+              "OrderGateway",
+              "WebEdge"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: NotifyService is down (deployment scaled to 0 replicas) — OrderGateway's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: (none).",
+            "after": "Root cause: NotifyService is down (deployment scaled to 0 replicas) — OrderGateway's SendOrderConfirmation RPC fails with Unavailable, but PlaceOrder completes anyway because the email call is best-effort (logged as warning). Orders succeed; confirmation emails are silently lost.. Blast radius: OrderGateway, WebEdge."
+          }
+        }
+      }
+    },
+    "D2_functional": {
+      "v2": {
+        "Q2": {
+          "expected_services": {
+            "before": [
+              "AdService",
+              "CheckoutService",
+              "CurrencyService",
+              "EmailService",
+              "Frontend",
+              "PaymentService",
+              "ShippingService"
+            ],
+            "after": [
+              "AdService",
+              "CartService",
+              "CheckoutService",
+              "CurrencyService",
+              "EmailService",
+              "Frontend",
+              "PaymentService",
+              "ProductCatalogService",
+              "RecommendationService",
+              "ShippingService"
+            ]
+          },
+          "reference": {
+            "before": "Frontend → AdService | Frontend → CheckoutService → PaymentService | Frontend → CheckoutService → EmailService | Frontend → CheckoutService → ShippingService | Frontend → CheckoutService → CurrencyService",
+            "after": "Frontend → AdService | Frontend → CartService | Frontend → CurrencyService | Frontend → ProductCatalogService | Frontend → ShippingService | Frontend → CheckoutService → CartService | Frontend → CheckoutService → CurrencyService | Frontend → CheckoutService → EmailService | Frontend → CheckoutService → PaymentService | Frontend → CheckoutService → ProductCatalogService | Frontend → CheckoutService → ShippingService | Frontend → RecommendationService → ProductCatalogService"
+          }
+        },
+        "Q6": {
+          "expected_services": {
+            "before": [
+              "CartService",
+              "CurrencyService",
+              "ProductCatalogService"
+            ],
+            "after": [
+              "CartService",
+              "CurrencyService",
+              "ProductCatalogService",
+              "ShippingService"
+            ]
+          },
+          "reference": {
+            "before": "ProductCatalogService: 3 dependientes | CurrencyService: 2 dependientes | CartService: 2 dependientes",
+            "after": "ProductCatalogService: 3 dependientes | CartService: 2 dependientes | CurrencyService: 2 dependientes | ShippingService: 2 dependientes"
+          }
+        },
+        "KG-DB-product_id-crossdb": {
+          "reference": {
+            "before": "JSON (ProductCatalogService_db): products -> id, name, description, picture, priceUsd, categories | PostgreSQL (CheckoutService_db): shipping_addresses -> id, order_id, street_address, city, state, country, zip_code | PostgreSQL (CheckoutService_db): order_items -> id, order_id, product_id, quantity, cost_currency_code, cost_units, cost_nanos",
+            "after": "JSON (ProductCatalogService_db, owner ProductCatalogService): products[].id | PostgreSQL (CheckoutService_db, owner CheckoutService): order_items.product_id | Redis (CartService_db, owner CartService): key <user_id> -> hipstershop.Cart.items[].product_id"
+          }
+        },
+        "KG-FD-postgresql": {
+          "reference": {
+            "before": "Frontend",
+            "after": "CheckoutService, Frontend"
+          }
+        },
+        "S1": {
+          "expected_services": {
+            "before": [
+              "CheckoutService",
+              "Frontend"
+            ],
+            "after": [
+              "CartService",
+              "CheckoutService",
+              "Frontend"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: CartService cannot connect to redis-cart:6379 — redis-cart pod is down. Blast radius: Frontend, CheckoutService.",
+            "after": "Root cause: CartService cannot connect to redis-cart:6379 — redis-cart pod is down. Blast radius: CartService, CheckoutService, Frontend."
+          }
+        },
+        "S4": {
+          "expected_services": {
+            "before": [
+              "CheckoutService"
+            ],
+            "after": [
+              "CheckoutService",
+              "Frontend"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: PaymentService unavailable (OOMKilled) — CheckoutService.PlaceOrder cannot complete Charge step. Blast radius: CheckoutService.",
+            "after": "Root cause: PaymentService unavailable (OOMKilled) — CheckoutService.PlaceOrder cannot complete Charge step. Blast radius: CheckoutService, Frontend."
+          }
+        },
+        "S5": {
+          "reference": {
+            "before": "Root cause: AdService is a stateless leaf node — no other service depends on it, frontend handles failure gracefully. Blast radius: (none — leaf node).",
+            "after": "Root cause: AdService is a stateless leaf service (no outgoing calls, no database); its only caller, Frontend, handles the failure gracefully (empty ads section, HTTP 200), so there is no functional cascade. Blast radius: (none — leaf node)."
+          }
+        },
+        "S4-Q2": {
+          "expected_services": {
+            "before": [
+              "CheckoutService"
+            ],
+            "after": [
+              "CheckoutService",
+              "Frontend"
+            ]
+          }
+        },
+        "S7-Q1": {
+          "expected_services": {
+            "before": [
+              "Frontend"
+            ],
+            "after": []
+          },
+          "reference": {
+            "before": "Root cause: RecommendationService's memory limit was reduced from 450Mi to 28Mi, below its healthy steady-state RSS (~50MB), causing the kernel OOM killer to kill the container (reason OOMKilled, exit 137) in a permanent restart loop -- the Service ends up with 0 ready endpoints for the whole fault window. Frontend's ListRecommendations calls fail with Unavailable/connection-refused, but the frontend code treats this as non-critical (`// ignores the error retrieving recommendations since it is not critical`, frontend/handlers.go): it logs a WARN and renders the page anyway with an empty recommendations section. Every other flow (product pages, cart, setCurrency, checkout/PlaceOrder) is unaffected and returns 200 OK throughout.. Blast radius: Frontend.",
+            "after": "Root cause: RecommendationService's memory limit was reduced from 450Mi to 28Mi, below its healthy steady-state RSS (~50MB), causing the kernel OOM killer to kill the container (reason OOMKilled, exit 137) in a permanent restart loop -- the Service ends up with 0 ready endpoints for the whole fault window. Frontend's ListRecommendations calls fail with Unavailable/connection-refused, but the frontend code treats this as non-critical (`// ignores the error retrieving recommendations since it is not critical`, frontend/handlers.go): it logs a WARN and renders the page anyway with an empty recommendations section. Every other flow (product pages, cart, setCurrency, checkout/PlaceOrder) is unaffected and returns 200 OK throughout.. Blast radius: (none)."
+          }
+        },
+        "S7-Q2": {
+          "expected_services": {
+            "before": [
+              "Frontend"
+            ],
+            "after": []
+          },
+          "reference": {
+            "before": "Root cause: RecommendationService's memory limit was reduced from 450Mi to 28Mi, below its healthy steady-state RSS (~50MB), causing the kernel OOM killer to kill the container (reason OOMKilled, exit 137) in a permanent restart loop -- the Service ends up with 0 ready endpoints for the whole fault window. Frontend's ListRecommendations calls fail with Unavailable/connection-refused, but the frontend code treats this as non-critical (`// ignores the error retrieving recommendations since it is not critical`, frontend/handlers.go): it logs a WARN and renders the page anyway with an empty recommendations section. Every other flow (product pages, cart, setCurrency, checkout/PlaceOrder) is unaffected and returns 200 OK throughout.. Blast radius: Frontend.",
+            "after": "Root cause: RecommendationService's memory limit was reduced from 450Mi to 28Mi, below its healthy steady-state RSS (~50MB), causing the kernel OOM killer to kill the container (reason OOMKilled, exit 137) in a permanent restart loop -- the Service ends up with 0 ready endpoints for the whole fault window. Frontend's ListRecommendations calls fail with Unavailable/connection-refused, but the frontend code treats this as non-critical (`// ignores the error retrieving recommendations since it is not critical`, frontend/handlers.go): it logs a WARN and renders the page anyway with an empty recommendations section. Every other flow (product pages, cart, setCurrency, checkout/PlaceOrder) is unaffected and returns 200 OK throughout.. Blast radius: (none)."
+          }
+        },
+        "S7-Q3": {
+          "expected_services": {
+            "before": [
+              "Frontend"
+            ],
+            "after": []
+          },
+          "reference": {
+            "before": "Root cause: RecommendationService's memory limit was reduced from 450Mi to 28Mi, below its healthy steady-state RSS (~50MB), causing the kernel OOM killer to kill the container (reason OOMKilled, exit 137) in a permanent restart loop -- the Service ends up with 0 ready endpoints for the whole fault window. Frontend's ListRecommendations calls fail with Unavailable/connection-refused, but the frontend code treats this as non-critical (`// ignores the error retrieving recommendations since it is not critical`, frontend/handlers.go): it logs a WARN and renders the page anyway with an empty recommendations section. Every other flow (product pages, cart, setCurrency, checkout/PlaceOrder) is unaffected and returns 200 OK throughout.. Blast radius: Frontend.",
+            "after": "Root cause: RecommendationService's memory limit was reduced from 450Mi to 28Mi, below its healthy steady-state RSS (~50MB), causing the kernel OOM killer to kill the container (reason OOMKilled, exit 137) in a permanent restart loop -- the Service ends up with 0 ready endpoints for the whole fault window. Frontend's ListRecommendations calls fail with Unavailable/connection-refused, but the frontend code treats this as non-critical (`// ignores the error retrieving recommendations since it is not critical`, frontend/handlers.go): it logs a WARN and renders the page anyway with an empty recommendations section. Every other flow (product pages, cart, setCurrency, checkout/PlaceOrder) is unaffected and returns 200 OK throughout.. Blast radius: (none)."
+          }
+        }
+      },
+      "pilot": {
+        "Q2": {
+          "expected_services": {
+            "before": [
+              "AdService",
+              "CheckoutService",
+              "CurrencyService",
+              "EmailService",
+              "Frontend",
+              "PaymentService",
+              "ShippingService"
+            ],
+            "after": [
+              "AdService",
+              "CartService",
+              "CheckoutService",
+              "CurrencyService",
+              "EmailService",
+              "Frontend",
+              "PaymentService",
+              "ProductCatalogService",
+              "RecommendationService",
+              "ShippingService"
+            ]
+          },
+          "reference": {
+            "before": "Frontend → AdService | Frontend → CheckoutService → PaymentService | Frontend → CheckoutService → EmailService | Frontend → CheckoutService → ShippingService | Frontend → CheckoutService → CurrencyService",
+            "after": "Frontend → AdService | Frontend → CartService | Frontend → CurrencyService | Frontend → ProductCatalogService | Frontend → ShippingService | Frontend → CheckoutService → CartService | Frontend → CheckoutService → CurrencyService | Frontend → CheckoutService → EmailService | Frontend → CheckoutService → PaymentService | Frontend → CheckoutService → ProductCatalogService | Frontend → CheckoutService → ShippingService | Frontend → RecommendationService → ProductCatalogService"
+          }
+        },
+        "Q6": {
+          "expected_services": {
+            "before": [
+              "CartService",
+              "CurrencyService",
+              "ProductCatalogService"
+            ],
+            "after": [
+              "CartService",
+              "CurrencyService",
+              "ProductCatalogService",
+              "ShippingService"
+            ]
+          },
+          "reference": {
+            "before": "ProductCatalogService: 3 dependientes | CurrencyService: 2 dependientes | CartService: 2 dependientes",
+            "after": "ProductCatalogService: 3 dependientes | CartService: 2 dependientes | CurrencyService: 2 dependientes | ShippingService: 2 dependientes"
+          }
+        },
+        "S1": {
+          "expected_services": {
+            "before": [
+              "CheckoutService",
+              "Frontend"
+            ],
+            "after": [
+              "CartService",
+              "CheckoutService",
+              "Frontend"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: CartService cannot connect to redis-cart:6379 — redis-cart pod is down. Blast radius: Frontend, CheckoutService.",
+            "after": "Root cause: CartService cannot connect to redis-cart:6379 — redis-cart pod is down. Blast radius: CartService, CheckoutService, Frontend."
+          }
+        },
+        "S4": {
+          "expected_services": {
+            "before": [
+              "CheckoutService"
+            ],
+            "after": [
+              "CheckoutService",
+              "Frontend"
+            ]
+          },
+          "reference": {
+            "before": "Root cause: PaymentService unavailable (OOMKilled) — CheckoutService.PlaceOrder cannot complete Charge step. Blast radius: CheckoutService.",
+            "after": "Root cause: PaymentService unavailable (OOMKilled) — CheckoutService.PlaceOrder cannot complete Charge step. Blast radius: CheckoutService, Frontend."
+          }
+        },
+        "S5": {
+          "reference": {
+            "before": "Root cause: AdService is a stateless leaf node — no other service depends on it, frontend handles failure gracefully. Blast radius: (none — leaf node).",
+            "after": "Root cause: AdService is a stateless leaf service (no outgoing calls, no database); its only caller, Frontend, handles the failure gracefully (empty ads section, HTTP 200), so there is no functional cascade. Blast radius: (none — leaf node)."
+          }
+        }
+      },
+      "perturbed": {
+        "S7-Q1": {
+          "expected_services": {
+            "before": [
+              "WebEdge"
+            ],
+            "after": []
+          },
+          "reference": {
+            "before": "Root cause: InsightEngine's memory limit was reduced from 450Mi to 28Mi, below its healthy steady-state RSS (~50MB), causing the kernel OOM killer to kill the container (reason OOMKilled, exit 137) in a permanent restart loop -- the Service ends up with 0 ready endpoints for the whole fault window. WebEdge's ListRecommendations calls fail with Unavailable/connection-refused, but the webedge code treats this as non-critical (`// ignores the error retrieving recommendations since it is not critical`, webedge/handlers.go): it logs a WARN and renders the page anyway with an empty recommendations section. Every other flow (product pages, cart, setCurrency, checkout/PlaceOrder) is unaffected and returns 200 OK throughout.. Blast radius: WebEdge.",
+            "after": "Root cause: InsightEngine's memory limit was reduced from 450Mi to 28Mi, below its healthy steady-state RSS (~50MB), causing the kernel OOM killer to kill the container (reason OOMKilled, exit 137) in a permanent restart loop -- the Service ends up with 0 ready endpoints for the whole fault window. WebEdge's ListRecommendations calls fail with Unavailable/connection-refused, but the webedge code treats this as non-critical (`// ignores the error retrieving recommendations since it is not critical`, webedge/handlers.go): it logs a WARN and renders the page anyway with an empty recommendations section. Every other flow (product pages, cart, setCurrency, checkout/PlaceOrder) is unaffected and returns 200 OK throughout.. Blast radius: (none)."
+          }
+        },
+        "S7-Q2": {
+          "expected_services": {
+            "before": [
+              "WebEdge"
+            ],
+            "after": []
+          },
+          "reference": {
+            "before": "Root cause: InsightEngine's memory limit was reduced from 450Mi to 28Mi, below its healthy steady-state RSS (~50MB), causing the kernel OOM killer to kill the container (reason OOMKilled, exit 137) in a permanent restart loop -- the Service ends up with 0 ready endpoints for the whole fault window. WebEdge's ListRecommendations calls fail with Unavailable/connection-refused, but the webedge code treats this as non-critical (`// ignores the error retrieving recommendations since it is not critical`, webedge/handlers.go): it logs a WARN and renders the page anyway with an empty recommendations section. Every other flow (product pages, cart, setCurrency, checkout/PlaceOrder) is unaffected and returns 200 OK throughout.. Blast radius: WebEdge.",
+            "after": "Root cause: InsightEngine's memory limit was reduced from 450Mi to 28Mi, below its healthy steady-state RSS (~50MB), causing the kernel OOM killer to kill the container (reason OOMKilled, exit 137) in a permanent restart loop -- the Service ends up with 0 ready endpoints for the whole fault window. WebEdge's ListRecommendations calls fail with Unavailable/connection-refused, but the webedge code treats this as non-critical (`// ignores the error retrieving recommendations since it is not critical`, webedge/handlers.go): it logs a WARN and renders the page anyway with an empty recommendations section. Every other flow (product pages, cart, setCurrency, checkout/PlaceOrder) is unaffected and returns 200 OK throughout.. Blast radius: (none)."
+          }
+        },
+        "S7-Q3": {
+          "expected_services": {
+            "before": [
+              "WebEdge"
+            ],
+            "after": []
+          },
+          "reference": {
+            "before": "Root cause: InsightEngine's memory limit was reduced from 450Mi to 28Mi, below its healthy steady-state RSS (~50MB), causing the kernel OOM killer to kill the container (reason OOMKilled, exit 137) in a permanent restart loop -- the Service ends up with 0 ready endpoints for the whole fault window. WebEdge's ListRecommendations calls fail with Unavailable/connection-refused, but the webedge code treats this as non-critical (`// ignores the error retrieving recommendations since it is not critical`, webedge/handlers.go): it logs a WARN and renders the page anyway with an empty recommendations section. Every other flow (product pages, cart, setCurrency, checkout/PlaceOrder) is unaffected and returns 200 OK throughout.. Blast radius: WebEdge.",
+            "after": "Root cause: InsightEngine's memory limit was reduced from 450Mi to 28Mi, below its healthy steady-state RSS (~50MB), causing the kernel OOM killer to kill the container (reason OOMKilled, exit 137) in a permanent restart loop -- the Service ends up with 0 ready endpoints for the whole fault window. WebEdge's ListRecommendations calls fail with Unavailable/connection-refused, but the webedge code treats this as non-critical (`// ignores the error retrieving recommendations since it is not critical`, webedge/handlers.go): it logs a WARN and renders the page anyway with an empty recommendations section. Every other flow (product pages, cart, setCurrency, checkout/PlaceOrder) is unaffected and returns 200 OK throughout.. Blast radius: (none)."
+          }
+        }
+      }
+    }
+  }
+}

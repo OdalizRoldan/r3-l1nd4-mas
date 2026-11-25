@@ -1,0 +1,1748 @@
+{
+  "provenance": {
+    "git_head": "d21d5aebe7234c77959be73d8d25e624e3f15d17",
+    "inputs_sha256": {
+      "phase1_cypher": "a77f571a553e24c0aaedd0a5470d3f0d8145c0f227c2c63fb265b525e8b1f69c",
+      "phase3_cypher": "e3f94eb27eacf16ff3de5eae4399d7c1f9da0dc673e66729aacbe5c62a15f47f",
+      "eval_set_v2": "e0665c635e9a7d85d0cde6c6eb0ab253d8d8eaaefed8f4ae74ce914110f9d86a",
+      "eval_set_v2_perturbed": "b72464384ce1472669e2293392f61364375dc8b1733899d9cc34c69f90b5caa2",
+      "rag_pilot": "4d1ecbdcbc3d8ae76e7a3d5edaa888ed7b6404483a545e8e3e3bc71bdd18243a",
+      "mas_pilot": "ef6e2fe1411323655033930530952018424058b4941f9f6b36ab27cec2de7d93",
+      "mas_single_agent": "8e5ab40fcdd2a8e9cb64288dd3328a358ac6ae383f2069873d7cbbe4ecdf706c",
+      "mas_no_counterfactual": "48256e525b3d8a1c5c7c54739e533499856217fda428a31d390736d88c2e4519",
+      "mas_no_memory": "f3cab1f381ae764238ebf0d94b727028a2abb7a259d42eb0a18bc0a462271a71",
+      "rag_v2": "115c7227f27eb9a8e1be6e823a77aef9be32bec156efdc73c8f9c15059e90b7c",
+      "mas_v2": "8f25fdd0af5a3fe8d0eef8fc308c0c7963448319414de7a8c702123cc1d2bdf5",
+      "rag_pert": "e8a82126ab53f73927accf53618255522889fbbd12241f67f473d150ca502cfb",
+      "mas_pert": "3f87b48acac99db444e427d01e16056782e7e0f67c9e05077c27094de701532c",
+      "comparison_pilot": "2be4eb5d36404ff96c5eb2c0c2c98b4e4fb4c5dad72c94c60843e867addeec33",
+      "comparison_ablations": "bce6d42e7efcaaf677e14987c5516d80b88c293321efa439e3400ad9bbcfb0b7",
+      "comparison_v2": "72e1801202a798073ad0255144b2f71f0ef1c27b5ab34d11648e6ccdf1bcb111",
+      "mas_findings": "0380342f680a0d68ab4ae205a84177d1a2d0907c4a4d7000cfcde4b6f14f631d",
+      "control_labels": "5d87bd49001079b462b28bb18bba3b9c03d110ac7999891a9a18a49a9fad7520"
+    }
+  },
+  "sanity": {
+    "per_rep_f1_reproduction": [
+      {
+        "file": "rag_pilot",
+        "mismatches": 0
+      },
+      {
+        "file": "mas_pilot",
+        "mismatches": 0
+      },
+      {
+        "file": "mas_single_agent",
+        "mismatches": 0
+      },
+      {
+        "file": "mas_no_counterfactual",
+        "mismatches": 0
+      },
+      {
+        "file": "mas_no_memory",
+        "mismatches": 0
+      },
+      {
+        "file": "rag_v2",
+        "mismatches": 0
+      },
+      {
+        "file": "mas_v2",
+        "mismatches": 0
+      },
+      {
+        "file": "rag_pert",
+        "mismatches": 0
+      },
+      {
+        "file": "mas_pert",
+        "mismatches": 0
+      }
+    ],
+    "stats_reproduction": {
+      "pilot": true,
+      "v2": true,
+      "pert_rag": true,
+      "pert_mas": true,
+      "abl_mas-single-agent": true,
+      "abl_mas-no-counterfactual": true,
+      "abl_mas-no-memory": true
+    }
+  },
+  "kg_facts": {
+    "services": [
+      "Frontend",
+      "CartService",
+      "ProductCatalogService",
+      "CurrencyService",
+      "PaymentService",
+      "ShippingService",
+      "EmailService",
+      "CheckoutService",
+      "RecommendationService",
+      "AdService"
+    ],
+    "n_calls_edges": 20,
+    "leaves": [
+      "AdService",
+      "CartService",
+      "CurrencyService",
+      "EmailService",
+      "PaymentService",
+      "ProductCatalogService",
+      "ShippingService"
+    ],
+    "fanin": {
+      "Frontend": 0,
+      "CartService": 2,
+      "ProductCatalogService": 3,
+      "CurrencyService": 2,
+      "PaymentService": 1,
+      "ShippingService": 2,
+      "EmailService": 1,
+      "CheckoutService": 1,
+      "RecommendationService": 1,
+      "AdService": 1
+    },
+    "frontend_leaf_chains": [
+      "Frontend -> AdService",
+      "Frontend -> CartService",
+      "Frontend -> CurrencyService",
+      "Frontend -> ProductCatalogService",
+      "Frontend -> ShippingService",
+      "Frontend -> CheckoutService -> CartService",
+      "Frontend -> CheckoutService -> CurrencyService",
+      "Frontend -> CheckoutService -> EmailService",
+      "Frontend -> CheckoutService -> PaymentService",
+      "Frontend -> CheckoutService -> ProductCatalogService",
+      "Frontend -> CheckoutService -> ShippingService",
+      "Frontend -> RecommendationService -> ProductCatalogService"
+    ],
+    "product_id_locations": [
+      [
+        "JSON",
+        "ProductCatalogService_db",
+        "ProductCatalogService",
+        "products[].id"
+      ],
+      [
+        "PostgreSQL",
+        "CheckoutService_db",
+        "CheckoutService",
+        "order_items.product_id"
+      ],
+      [
+        "Redis",
+        "CartService_db",
+        "CartService",
+        "key <user_id> -> hipstershop.Cart.items[].product_id"
+      ]
+    ]
+  },
+  "blast_sets": {
+    "D0_direct": {
+      "S1": [
+        "CartService"
+      ],
+      "S2": [
+        "CheckoutService"
+      ],
+      "S3": [
+        "CheckoutService",
+        "Frontend",
+        "RecommendationService"
+      ],
+      "S4": [
+        "CheckoutService"
+      ],
+      "S5": [
+        "Frontend"
+      ],
+      "S6": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S7": [
+        "Frontend"
+      ],
+      "S8": [
+        "Frontend"
+      ],
+      "S9": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S10": [
+        "CheckoutService"
+      ]
+    },
+    "D1_transitive": {
+      "S1": [
+        "CartService",
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S2": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S3": [
+        "CheckoutService",
+        "Frontend",
+        "RecommendationService"
+      ],
+      "S4": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S5": [
+        "Frontend"
+      ],
+      "S6": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S7": [
+        "Frontend"
+      ],
+      "S8": [
+        "Frontend"
+      ],
+      "S9": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S10": [
+        "CheckoutService",
+        "Frontend"
+      ]
+    },
+    "D2_functional": {
+      "S1": [
+        "CartService",
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S2": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S3": [
+        "CheckoutService",
+        "Frontend",
+        "RecommendationService"
+      ],
+      "S4": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S5": [],
+      "S6": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S7": [],
+      "S8": [
+        "Frontend"
+      ],
+      "S9": [
+        "CheckoutService",
+        "Frontend"
+      ],
+      "S10": []
+    }
+  },
+  "recompute_blast_f1": {
+    "D0_direct": {
+      "pilot": {
+        "n": 7,
+        "ref_mean": 0.4393,
+        "sys_mean": 0.5079,
+        "delta_mean": 0.0687,
+        "ci95": [
+          -0.0857,
+          0.2179
+        ],
+        "wilcoxon_p": 0.4375,
+        "cliffs_delta": 0.102,
+        "better": "higher"
+      },
+      "pilot_ablations": {
+        "single-agent": {
+          "n": 7,
+          "ref_mean": 0.5079,
+          "sys_mean": 0.4762,
+          "delta_mean": -0.0317,
+          "ci95": [
+            -0.0952,
+            0.0
+          ],
+          "wilcoxon_p": 1.0,
+          "cliffs_delta": -0.0612,
+          "better": "higher"
+        },
+        "no-counterfactual": {
+          "n": 7,
+          "ref_mean": 0.5079,
+          "sys_mean": 0.5238,
+          "delta_mean": 0.0159,
+          "ci95": [
+            -0.0952,
+            0.1428
+          ],
+          "wilcoxon_p": 1.0,
+          "cliffs_delta": 0.0204,
+          "better": "higher"
+        },
+        "no-memory": {
+          "n": 7,
+          "ref_mean": 0.5079,
+          "sys_mean": 0.5238,
+          "delta_mean": 0.0159,
+          "ci95": [
+            -0.0952,
+            0.1428
+          ],
+          "wilcoxon_p": 1.0,
+          "cliffs_delta": 0.0204,
+          "better": "higher"
+        }
+      },
+      "v2": {
+        "n": 37,
+        "ref_mean": 0.4879,
+        "sys_mean": 0.6598,
+        "delta_mean": 0.1719,
+        "ci95": [
+          0.0484,
+          0.3008
+        ],
+        "wilcoxon_p": 0.028024815985430423,
+        "cliffs_delta": 0.2754,
+        "better": "higher"
+      },
+      "pert_rag": {
+        "n": 15,
+        "ref_mean": 0.577,
+        "sys_mean": 0.3933,
+        "delta_mean": -0.1837,
+        "ci95": [
+          -0.3978,
+          0.0141
+        ],
+        "wilcoxon_p": 0.15713902666377164,
+        "cliffs_delta": -0.3067,
+        "better": "higher"
+      },
+      "pert_mas": {
+        "n": 15,
+        "ref_mean": 0.7185,
+        "sys_mean": 0.8667,
+        "delta_mean": 0.1482,
+        "ci95": [
+          0.0074,
+          0.2891
+        ],
+        "wilcoxon_p": 0.09249147011262995,
+        "cliffs_delta": 0.2222,
+        "better": "higher"
+      }
+    },
+    "D1_transitive": {
+      "pilot": {
+        "n": 7,
+        "ref_mean": 0.6647,
+        "sys_mean": 0.7413,
+        "delta_mean": 0.0766,
+        "ci95": [
+          -0.0603,
+          0.2115
+        ],
+        "wilcoxon_p": 0.3125,
+        "cliffs_delta": 0.3061,
+        "better": "higher"
+      },
+      "pilot_ablations": {
+        "single-agent": {
+          "n": 7,
+          "ref_mean": 0.7413,
+          "sys_mean": 0.7016,
+          "delta_mean": -0.0397,
+          "ci95": [
+            -0.119,
+            0.0
+          ],
+          "wilcoxon_p": 1.0,
+          "cliffs_delta": -0.0612,
+          "better": "higher"
+        },
+        "no-counterfactual": {
+          "n": 7,
+          "ref_mean": 0.7413,
+          "sys_mean": 0.7651,
+          "delta_mean": 0.0238,
+          "ci95": [
+            -0.0714,
+            0.1428
+          ],
+          "wilcoxon_p": 1.0,
+          "cliffs_delta": 0.102,
+          "better": "higher"
+        },
+        "no-memory": {
+          "n": 7,
+          "ref_mean": 0.7413,
+          "sys_mean": 0.7413,
+          "delta_mean": 0.0,
+          "ci95": [
+            -0.1428,
+            0.1428
+          ],
+          "wilcoxon_p": 1.0,
+          "cliffs_delta": 0.102,
+          "better": "higher"
+        }
+      },
+      "v2": {
+        "n": 37,
+        "ref_mean": 0.5395,
+        "sys_mean": 0.731,
+        "delta_mean": 0.1914,
+        "ci95": [
+          0.0751,
+          0.3149
+        ],
+        "wilcoxon_p": 0.00988233073509846,
+        "cliffs_delta": 0.3594,
+        "better": "higher"
+      },
+      "pert_rag": {
+        "n": 15,
+        "ref_mean": 0.5178,
+        "sys_mean": 0.3859,
+        "delta_mean": -0.1319,
+        "ci95": [
+          -0.3096,
+          0.0385
+        ],
+        "wilcoxon_p": 0.2384116200467845,
+        "cliffs_delta": -0.2667,
+        "better": "higher"
+      },
+      "pert_mas": {
+        "n": 15,
+        "ref_mean": 0.6889,
+        "sys_mean": 0.8519,
+        "delta_mean": 0.163,
+        "ci95": [
+          0.0519,
+          0.2889
+        ],
+        "wilcoxon_p": 0.020706216472488822,
+        "cliffs_delta": 0.2756,
+        "better": "higher"
+      }
+    },
+    "D2_functional": {
+      "pilot": {
+        "n": 7,
+        "ref_mean": 0.617,
+        "sys_mean": 0.5984,
+        "delta_mean": -0.0186,
+        "ci95": [
+          -0.1667,
+          0.1262
+        ],
+        "wilcoxon_p": 1.0,
+        "cliffs_delta": 0.0612,
+        "better": "higher"
+      },
+      "pilot_ablations": {
+        "single-agent": {
+          "n": 7,
+          "ref_mean": 0.5984,
+          "sys_mean": 0.5587,
+          "delta_mean": -0.0397,
+          "ci95": [
+            -0.119,
+            0.0
+          ],
+          "wilcoxon_p": 1.0,
+          "cliffs_delta": -0.0612,
+          "better": "higher"
+        },
+        "no-counterfactual": {
+          "n": 7,
+          "ref_mean": 0.5984,
+          "sys_mean": 0.6222,
+          "delta_mean": 0.0238,
+          "ci95": [
+            -0.0714,
+            0.1428
+          ],
+          "wilcoxon_p": 1.0,
+          "cliffs_delta": 0.0816,
+          "better": "higher"
+        },
+        "no-memory": {
+          "n": 7,
+          "ref_mean": 0.5984,
+          "sys_mean": 0.5984,
+          "delta_mean": 0.0,
+          "ci95": [
+            -0.1428,
+            0.1428
+          ],
+          "wilcoxon_p": 1.0,
+          "cliffs_delta": 0.0816,
+          "better": "higher"
+        }
+      },
+      "v2": {
+        "n": 37,
+        "ref_mean": 0.4645,
+        "sys_mean": 0.6289,
+        "delta_mean": 0.1644,
+        "ci95": [
+          0.0368,
+          0.291
+        ],
+        "wilcoxon_p": 0.03337838674780205,
+        "cliffs_delta": 0.2688,
+        "better": "higher"
+      },
+      "pert_rag": {
+        "n": 15,
+        "ref_mean": 0.3104,
+        "sys_mean": 0.3045,
+        "delta_mean": -0.0059,
+        "ci95": [
+          -0.1733,
+          0.163
+        ],
+        "wilcoxon_p": 0.9644535213511746,
+        "cliffs_delta": -0.0356,
+        "better": "higher"
+      },
+      "pert_mas": {
+        "n": 15,
+        "ref_mean": 0.5037,
+        "sys_mean": 0.5333,
+        "delta_mean": 0.0296,
+        "ci95": [
+          -0.1333,
+          0.1926
+        ],
+        "wilcoxon_p": 0.6729093109157518,
+        "cliffs_delta": 0.0444,
+        "better": "higher"
+      },
+      "v2_E5_stored_flag": {
+        "n": 35,
+        "ref_mean": 0.4497,
+        "sys_mean": 0.6458,
+        "delta_mean": 0.196,
+        "ci95": [
+          0.0697,
+          0.3241
+        ],
+        "wilcoxon_p": 0.008302928561009974,
+        "cliffs_delta": 0.3224,
+        "better": "higher"
+      },
+      "per_item_changes": {
+        "S1": {
+          "rag_v2": [
+            1.0,
+            0.8
+          ],
+          "mas_v2": [
+            1.0,
+            0.8
+          ]
+        },
+        "S4": {
+          "rag_v2": [
+            0.7778,
+            0.8889
+          ],
+          "mas_v2": [
+            0.6667,
+            1.0
+          ]
+        },
+        "S4-Q2": {
+          "rag_v2": [
+            0.2222,
+            0.7778
+          ],
+          "mas_v2": [
+            0.6667,
+            1.0
+          ]
+        },
+        "S7-Q1": {
+          "rag_v2": [
+            0.6667,
+            0.0
+          ],
+          "mas_v2": [
+            0.6667,
+            0.3333
+          ]
+        },
+        "S7-Q2": {
+          "rag_v2": [
+            0.6667,
+            0.3333
+          ],
+          "mas_v2": [
+            1.0,
+            0.0
+          ]
+        },
+        "S7-Q3": {
+          "rag_v2": [
+            0.6667,
+            0.0
+          ],
+          "mas_v2": [
+            1.0,
+            0.0
+          ]
+        },
+        "Q6": {
+          "mas_v2": [
+            0.0,
+            0.0667
+          ]
+        },
+        "pilot:S1": {
+          "rag_pilot": [
+            1.0,
+            0.8
+          ],
+          "mas_pilot": [
+            1.0,
+            0.8
+          ]
+        },
+        "pilot:S4": {
+          "rag_pilot": [
+            0.7778,
+            0.8889
+          ],
+          "mas_pilot": [
+            0.6667,
+            1.0
+          ]
+        }
+      }
+    },
+    "frozen_GT_E5_stored_flag": {
+      "v2": {
+        "n": 35,
+        "ref_mean": 0.484,
+        "sys_mean": 0.6991,
+        "delta_mean": 0.2151,
+        "ci95": [
+          0.0905,
+          0.3424
+        ],
+        "wilcoxon_p": 0.0033567039624295275,
+        "cliffs_delta": 0.3584,
+        "better": "higher"
+      }
+    }
+  },
+  "frozen_blast_f1": {
+    "pilot": {
+      "n": 7,
+      "ref_mean": 0.6297,
+      "sys_mean": 0.5794,
+      "delta_mean": -0.0504,
+      "ci95": [
+        -0.1905,
+        0.0945
+      ],
+      "wilcoxon_p": 0.625,
+      "cliffs_delta": -0.0612,
+      "better": "higher"
+    },
+    "v2": {
+      "n": 37,
+      "ref_mean": 0.4969,
+      "sys_mean": 0.6793,
+      "delta_mean": 0.1824,
+      "ci95": [
+        0.0546,
+        0.3099
+      ],
+      "wilcoxon_p": 0.014976305397864402,
+      "cliffs_delta": 0.3039,
+      "better": "higher"
+    },
+    "pert_rag": {
+      "n": 15,
+      "ref_mean": 0.4215,
+      "sys_mean": 0.4156,
+      "delta_mean": -0.0059,
+      "ci95": [
+        -0.1955,
+        0.183
+      ],
+      "wilcoxon_p": 0.8750907759701728,
+      "cliffs_delta": -0.0578,
+      "better": "higher"
+    },
+    "pert_mas": {
+      "n": 15,
+      "ref_mean": 0.6593,
+      "sys_mean": 0.7333,
+      "delta_mean": 0.0741,
+      "ci95": [
+        -0.0889,
+        0.2296
+      ],
+      "wilcoxon_p": 0.2930292591867747,
+      "cliffs_delta": 0.1556,
+      "better": "higher"
+    },
+    "abl_mas-single-agent": {
+      "n": 7,
+      "ref_mean": 0.5794,
+      "sys_mean": 0.5397,
+      "delta_mean": -0.0397,
+      "ci95": [
+        -0.119,
+        0.0
+      ],
+      "wilcoxon_p": 1.0,
+      "cliffs_delta": -0.102,
+      "better": "higher"
+    },
+    "abl_mas-no-counterfactual": {
+      "n": 7,
+      "ref_mean": 0.5794,
+      "sys_mean": 0.6032,
+      "delta_mean": 0.0238,
+      "ci95": [
+        -0.0714,
+        0.1428
+      ],
+      "wilcoxon_p": 1.0,
+      "cliffs_delta": 0.0204,
+      "better": "higher"
+    },
+    "abl_mas-no-memory": {
+      "n": 7,
+      "ref_mean": 0.5794,
+      "sys_mean": 0.5794,
+      "delta_mean": 0.0,
+      "ci95": [
+        -0.1428,
+        0.1428
+      ],
+      "wilcoxon_p": 1.0,
+      "cliffs_delta": 0.0204,
+      "better": "higher"
+    }
+  },
+  "judge_dependent": {
+    "v2": {
+      "n": 56,
+      "rag_hits": 23,
+      "mas_hits": 47,
+      "affected_items": {
+        "KG-DB-product_id-crossdb": {
+          "rag_hit": 0,
+          "mas_hit": 0
+        },
+        "KG-FD-postgresql": {
+          "rag_hit": 1,
+          "mas_hit": 1
+        },
+        "Q2": {
+          "rag_hit": 0,
+          "mas_hit": 0
+        },
+        "Q6": {
+          "rag_hit": 1,
+          "mas_hit": 1
+        },
+        "S1": {
+          "rag_hit": 1,
+          "mas_hit": 1
+        },
+        "S4": {
+          "rag_hit": 1,
+          "mas_hit": 1
+        },
+        "S5": {
+          "rag_hit": 1,
+          "mas_hit": 1
+        },
+        "S7-Q1": {
+          "rag_hit": 0,
+          "mas_hit": 1
+        },
+        "S7-Q2": {
+          "rag_hit": 0,
+          "mas_hit": 1
+        },
+        "S7-Q3": {
+          "rag_hit": 0,
+          "mas_hit": 1
+        }
+      },
+      "frozen": {
+        "rag_hits": 23,
+        "mas_hits": 47,
+        "b": 1,
+        "c": 25,
+        "mcnemar_p": 1e-06
+      },
+      "worst_case_for_mas": {
+        "rag_hits": 28,
+        "mas_hits": 39,
+        "b": 11,
+        "c": 22,
+        "mcnemar_p": 0.080143
+      },
+      "best_case_for_mas": {
+        "rag_hits": 18,
+        "mas_hits": 49,
+        "b": 1,
+        "c": 32,
+        "mcnemar_p": 0.0
+      }
+    },
+    "pilot": {
+      "n": 12,
+      "rag_hits": 7,
+      "mas_hits": 10,
+      "affected_items": {
+        "Q2": {
+          "rag_hit": 0,
+          "mas_hit": 0
+        },
+        "Q6": {
+          "rag_hit": 1,
+          "mas_hit": 1
+        },
+        "S1": {
+          "rag_hit": 1,
+          "mas_hit": 1
+        },
+        "S4": {
+          "rag_hit": 0,
+          "mas_hit": 1
+        },
+        "S5": {
+          "rag_hit": 1,
+          "mas_hit": 1
+        }
+      },
+      "frozen": {
+        "rag_hits": 7,
+        "mas_hits": 10,
+        "b": 0,
+        "c": 3,
+        "mcnemar_p": 0.25
+      },
+      "worst_case_for_mas": {
+        "rag_hits": 9,
+        "mas_hits": 6,
+        "b": 5,
+        "c": 2,
+        "mcnemar_p": 0.453125
+      },
+      "best_case_for_mas": {
+        "rag_hits": 4,
+        "mas_hits": 11,
+        "b": 0,
+        "c": 7,
+        "mcnemar_p": 0.015625
+      }
+    },
+    "status": "requires re-judging, not done"
+  },
+  "verifier": {
+    "offline": {
+      "S1": {
+        "observed_failing": [
+          "CartService",
+          "CheckoutService",
+          "Frontend"
+        ],
+        "observed_healthy": [],
+        "confirmed": [
+          "CartService"
+        ],
+        "true_cause_verdicts": {
+          "CartService": "confirmed"
+        },
+        "true_cause_reason": {
+          "CartService": {
+            "under": [],
+            "over": []
+          }
+        },
+        "wrong_confirmed": []
+      },
+      "S2": {
+        "observed_failing": [
+          "CheckoutService",
+          "Frontend"
+        ],
+        "observed_healthy": [],
+        "confirmed": [
+          "CartService",
+          "CheckoutService",
+          "CurrencyService",
+          "EmailService",
+          "PaymentService",
+          "ProductCatalogService",
+          "ShippingService"
+        ],
+        "true_cause_verdicts": {
+          "CheckoutService": "confirmed"
+        },
+        "true_cause_reason": {
+          "CheckoutService": {
+            "under": [],
+            "over": []
+          }
+        },
+        "wrong_confirmed": [
+          "CartService",
+          "CurrencyService",
+          "EmailService",
+          "PaymentService",
+          "ProductCatalogService",
+          "ShippingService"
+        ]
+      },
+      "S3": {
+        "observed_failing": [
+          "CheckoutService",
+          "Frontend",
+          "ProductCatalogService",
+          "RecommendationService"
+        ],
+        "observed_healthy": [],
+        "confirmed": [
+          "ProductCatalogService"
+        ],
+        "true_cause_verdicts": {
+          "ProductCatalogService": "confirmed"
+        },
+        "true_cause_reason": {
+          "ProductCatalogService": {
+            "under": [],
+            "over": []
+          }
+        },
+        "wrong_confirmed": []
+      },
+      "S4": {
+        "observed_failing": [
+          "CheckoutService",
+          "Frontend",
+          "PaymentService"
+        ],
+        "observed_healthy": [],
+        "confirmed": [
+          "PaymentService"
+        ],
+        "true_cause_verdicts": {
+          "PaymentService": "confirmed"
+        },
+        "true_cause_reason": {
+          "PaymentService": {
+            "under": [],
+            "over": []
+          }
+        },
+        "wrong_confirmed": []
+      },
+      "S5": {
+        "observed_failing": [
+          "AdService",
+          "Frontend"
+        ],
+        "observed_healthy": [
+          "CartService",
+          "CheckoutService",
+          "ProductCatalogService"
+        ],
+        "confirmed": [
+          "AdService"
+        ],
+        "true_cause_verdicts": {
+          "AdService": "confirmed"
+        },
+        "true_cause_reason": {
+          "AdService": {
+            "under": [],
+            "over": []
+          }
+        },
+        "wrong_confirmed": []
+      },
+      "S6": {
+        "observed_failing": [
+          "CurrencyService"
+        ],
+        "observed_healthy": [],
+        "confirmed": [
+          "CurrencyService"
+        ],
+        "true_cause_verdicts": {
+          "CurrencyService": "confirmed"
+        },
+        "true_cause_reason": {
+          "CurrencyService": {
+            "under": [],
+            "over": []
+          }
+        },
+        "wrong_confirmed": []
+      },
+      "S7": {
+        "observed_failing": [
+          "Frontend"
+        ],
+        "observed_healthy": [
+          "RecommendationService"
+        ],
+        "confirmed": [
+          "AdService",
+          "CartService",
+          "CheckoutService",
+          "CurrencyService",
+          "EmailService",
+          "Frontend",
+          "PaymentService",
+          "ShippingService"
+        ],
+        "true_cause_verdicts": {
+          "RecommendationService": "rejected"
+        },
+        "true_cause_reason": {
+          "RecommendationService": {
+            "under": [],
+            "over": [
+              "RecommendationService"
+            ]
+          }
+        },
+        "wrong_confirmed": [
+          "AdService",
+          "CartService",
+          "CheckoutService",
+          "CurrencyService",
+          "EmailService",
+          "Frontend",
+          "PaymentService",
+          "ShippingService"
+        ]
+      },
+      "S8": {
+        "observed_failing": [
+          "Frontend"
+        ],
+        "observed_healthy": [
+          "ShippingService"
+        ],
+        "confirmed": [
+          "AdService",
+          "CartService",
+          "CheckoutService",
+          "CurrencyService",
+          "EmailService",
+          "Frontend",
+          "PaymentService",
+          "ProductCatalogService",
+          "RecommendationService"
+        ],
+        "true_cause_verdicts": {
+          "CheckoutService": "confirmed"
+        },
+        "true_cause_reason": {
+          "CheckoutService": {
+            "under": [],
+            "over": []
+          }
+        },
+        "wrong_confirmed": [
+          "AdService",
+          "CartService",
+          "CurrencyService",
+          "EmailService",
+          "Frontend",
+          "PaymentService",
+          "ProductCatalogService",
+          "RecommendationService"
+        ]
+      },
+      "S9": {
+        "observed_failing": [
+          "AdService",
+          "Frontend"
+        ],
+        "observed_healthy": [],
+        "confirmed": [
+          "AdService"
+        ],
+        "true_cause_verdicts": {
+          "AdService": "confirmed",
+          "CurrencyService": "rejected"
+        },
+        "true_cause_reason": {
+          "AdService": {
+            "under": [],
+            "over": []
+          },
+          "CurrencyService": {
+            "under": [
+              "AdService"
+            ],
+            "over": []
+          }
+        },
+        "wrong_confirmed": []
+      },
+      "S10": {
+        "observed_failing": [
+          "CheckoutService"
+        ],
+        "observed_healthy": [],
+        "confirmed": [
+          "CartService",
+          "CheckoutService",
+          "CurrencyService",
+          "EmailService",
+          "PaymentService",
+          "ProductCatalogService",
+          "ShippingService"
+        ],
+        "true_cause_verdicts": {
+          "EmailService": "confirmed"
+        },
+        "true_cause_reason": {
+          "EmailService": {
+            "under": [],
+            "over": []
+          }
+        },
+        "wrong_confirmed": [
+          "CartService",
+          "CheckoutService",
+          "CurrencyService",
+          "PaymentService",
+          "ProductCatalogService",
+          "ShippingService"
+        ]
+      },
+      "_summary": {
+        "true_cause_hypotheses": 11,
+        "true_cause_confirmed": 9,
+        "wrong_hypotheses": 89,
+        "wrong_confirmed": 28,
+        "sensitivity": 0.8182,
+        "specificity": 0.6854
+      }
+    },
+    "offline_vs_logged": {
+      "pilot": {
+        "compared": 15,
+        "agree": 15,
+        "disagreements": []
+      },
+      "v2": {
+        "compared": 95,
+        "agree": 95,
+        "disagreements": []
+      }
+    },
+    "empirical": {
+      "pilot": {
+        "window": [
+          "20260626T145321",
+          "20260626T152138"
+        ],
+        "n_scenario_reps": 15,
+        "mapping_check_last_verdict_matches_frozen": "15/15",
+        "checks": {
+          "total": 21,
+          "true_cause_checked": 15,
+          "true_cause_rejected": 0,
+          "wrong_cause_checked": 6,
+          "wrong_cause_confirmed": 0
+        },
+        "rep_categories": {
+          "A_finalized_on_confirmed_true_cause": 15
+        },
+        "by_scenario": {
+          "S1": {
+            "reps": 3,
+            "true_cause_checks": 3,
+            "true_cause_rejections": 0,
+            "categories": {
+              "A_finalized_on_confirmed_true_cause": 3
+            }
+          },
+          "S2": {
+            "reps": 3,
+            "true_cause_checks": 3,
+            "true_cause_rejections": 0,
+            "categories": {
+              "A_finalized_on_confirmed_true_cause": 3
+            }
+          },
+          "S3": {
+            "reps": 3,
+            "true_cause_checks": 3,
+            "true_cause_rejections": 0,
+            "categories": {
+              "A_finalized_on_confirmed_true_cause": 3
+            }
+          },
+          "S4": {
+            "reps": 3,
+            "true_cause_checks": 3,
+            "true_cause_rejections": 0,
+            "categories": {
+              "A_finalized_on_confirmed_true_cause": 3
+            }
+          },
+          "S5": {
+            "reps": 3,
+            "true_cause_checks": 3,
+            "true_cause_rejections": 0,
+            "categories": {
+              "A_finalized_on_confirmed_true_cause": 3
+            }
+          }
+        }
+      },
+      "v2": {
+        "window": [
+          "20260711T194943",
+          "20260711T220104"
+        ],
+        "n_scenario_reps": 75,
+        "mapping_check_last_verdict_matches_frozen": "75/75",
+        "checks": {
+          "total": 108,
+          "true_cause_checked": 85,
+          "true_cause_rejected": 24,
+          "wrong_cause_checked": 23,
+          "wrong_cause_confirmed": 6
+        },
+        "rep_categories": {
+          "A_finalized_on_confirmed_true_cause": 61,
+          "F_verifier_never_called": 5,
+          "B_confirmed_other_service_but_answer_names_true_cause": 6,
+          "E_no_confirmation_answer_wrong": 2,
+          "D_no_confirmation_answer_names_true_cause": 1
+        },
+        "by_scenario": {
+          "S1": {
+            "reps": 6,
+            "true_cause_checks": 6,
+            "true_cause_rejections": 0,
+            "categories": {
+              "A_finalized_on_confirmed_true_cause": 6
+            }
+          },
+          "S2": {
+            "reps": 6,
+            "true_cause_checks": 4,
+            "true_cause_rejections": 0,
+            "categories": {
+              "A_finalized_on_confirmed_true_cause": 4,
+              "F_verifier_never_called": 2
+            }
+          },
+          "S3": {
+            "reps": 6,
+            "true_cause_checks": 6,
+            "true_cause_rejections": 0,
+            "categories": {
+              "A_finalized_on_confirmed_true_cause": 6
+            }
+          },
+          "S4": {
+            "reps": 6,
+            "true_cause_checks": 6,
+            "true_cause_rejections": 0,
+            "categories": {
+              "A_finalized_on_confirmed_true_cause": 6
+            }
+          },
+          "S5": {
+            "reps": 6,
+            "true_cause_checks": 3,
+            "true_cause_rejections": 0,
+            "categories": {
+              "A_finalized_on_confirmed_true_cause": 3,
+              "F_verifier_never_called": 3
+            }
+          },
+          "S6": {
+            "reps": 9,
+            "true_cause_checks": 9,
+            "true_cause_rejections": 0,
+            "categories": {
+              "A_finalized_on_confirmed_true_cause": 9
+            }
+          },
+          "S7": {
+            "reps": 9,
+            "true_cause_checks": 16,
+            "true_cause_rejections": 16,
+            "categories": {
+              "B_confirmed_other_service_but_answer_names_true_cause": 6,
+              "E_no_confirmation_answer_wrong": 2,
+              "D_no_confirmation_answer_names_true_cause": 1
+            }
+          },
+          "S8": {
+            "reps": 9,
+            "true_cause_checks": 9,
+            "true_cause_rejections": 0,
+            "categories": {
+              "A_finalized_on_confirmed_true_cause": 9
+            }
+          },
+          "S9": {
+            "reps": 9,
+            "true_cause_checks": 17,
+            "true_cause_rejections": 8,
+            "categories": {
+              "A_finalized_on_confirmed_true_cause": 9
+            }
+          },
+          "S10": {
+            "reps": 9,
+            "true_cause_checks": 9,
+            "true_cause_rejections": 0,
+            "categories": {
+              "A_finalized_on_confirmed_true_cause": 9
+            }
+          }
+        }
+      }
+    },
+    "s7_v2_trace": [
+      {
+        "item": "S7-Q1",
+        "rep": 1,
+        "run_id": "20260711T210907",
+        "checks": [
+          [
+            "rejected",
+            "RecommendationService"
+          ],
+          [
+            "rejected",
+            "RecommendationService"
+          ],
+          [
+            "confirmed",
+            "Frontend"
+          ]
+        ],
+        "last_confirmed": "Frontend",
+        "judge_root_cause_correct": true,
+        "category": "B_confirmed_other_service_but_answer_names_true_cause"
+      },
+      {
+        "item": "S7-Q1",
+        "rep": 2,
+        "run_id": "20260711T211109",
+        "checks": [
+          [
+            "rejected",
+            "RecommendationService"
+          ],
+          [
+            "rejected",
+            "RecommendationService"
+          ],
+          [
+            "rejected",
+            "RecommendationService"
+          ],
+          [
+            "rejected",
+            "ProductCatalogService"
+          ]
+        ],
+        "last_confirmed": null,
+        "judge_root_cause_correct": false,
+        "category": "E_no_confirmation_answer_wrong"
+      },
+      {
+        "item": "S7-Q1",
+        "rep": 3,
+        "run_id": "20260711T211227",
+        "checks": [
+          [
+            "rejected",
+            "RecommendationService"
+          ],
+          [
+            "rejected",
+            "RecommendationService"
+          ],
+          [
+            "confirmed",
+            "Frontend"
+          ]
+        ],
+        "last_confirmed": "Frontend",
+        "judge_root_cause_correct": true,
+        "category": "B_confirmed_other_service_but_answer_names_true_cause"
+      },
+      {
+        "item": "S7-Q2",
+        "rep": 1,
+        "run_id": "20260711T211429",
+        "checks": [
+          [
+            "rejected",
+            "RecommendationService"
+          ],
+          [
+            "rejected",
+            "RecommendationService"
+          ],
+          [
+            "rejected",
+            "ProductCatalogService"
+          ]
+        ],
+        "last_confirmed": null,
+        "judge_root_cause_correct": false,
+        "category": "E_no_confirmation_answer_wrong"
+      },
+      {
+        "item": "S7-Q2",
+        "rep": 2,
+        "run_id": "20260711T211632",
+        "checks": [
+          [
+            "rejected",
+            "RecommendationService"
+          ],
+          [
+            "rejected",
+            "RecommendationService"
+          ],
+          [
+            "confirmed",
+            "Frontend"
+          ]
+        ],
+        "last_confirmed": "Frontend",
+        "judge_root_cause_correct": true,
+        "category": "B_confirmed_other_service_but_answer_names_true_cause"
+      },
+      {
+        "item": "S7-Q2",
+        "rep": 3,
+        "run_id": "20260711T211757",
+        "checks": [
+          [
+            "rejected",
+            "RecommendationService"
+          ],
+          [
+            "rejected",
+            "ProductCatalogService"
+          ]
+        ],
+        "last_confirmed": null,
+        "judge_root_cause_correct": true,
+        "category": "D_no_confirmation_answer_names_true_cause"
+      },
+      {
+        "item": "S7-Q3",
+        "rep": 1,
+        "run_id": "20260711T212014",
+        "checks": [
+          [
+            "rejected",
+            "RecommendationService"
+          ],
+          [
+            "rejected",
+            "ProductCatalogService"
+          ],
+          [
+            "confirmed",
+            "Frontend"
+          ]
+        ],
+        "last_confirmed": "Frontend",
+        "judge_root_cause_correct": true,
+        "category": "B_confirmed_other_service_but_answer_names_true_cause"
+      },
+      {
+        "item": "S7-Q3",
+        "rep": 2,
+        "run_id": "20260711T212139",
+        "checks": [
+          [
+            "rejected",
+            "RecommendationService"
+          ],
+          [
+            "confirmed",
+            "Frontend"
+          ]
+        ],
+        "last_confirmed": "Frontend",
+        "judge_root_cause_correct": true,
+        "category": "B_confirmed_other_service_but_answer_names_true_cause"
+      },
+      {
+        "item": "S7-Q3",
+        "rep": 3,
+        "run_id": "20260711T212410",
+        "checks": [
+          [
+            "rejected",
+            "RecommendationService"
+          ],
+          [
+            "rejected",
+            "RecommendationService"
+          ],
+          [
+            "confirmed",
+            "Frontend"
+          ]
+        ],
+        "last_confirmed": "Frontend",
+        "judge_root_cause_correct": true,
+        "category": "B_confirmed_other_service_but_answer_names_true_cause"
+      }
+    ]
+  },
+  "controls": {
+    "v2_base/rag": {
+      "n_reps": 12,
+      "counts": {
+        "TN": 0,
+        "FP": 7,
+        "ABST": 5
+      },
+      "rates": {
+        "TN": 0.0,
+        "FP": 0.5833,
+        "ABST": 0.4167
+      },
+      "ci95_clopper_pearson_reps": {
+        "TN": [
+          0.0,
+          0.2646
+        ],
+        "FP": [
+          0.2767,
+          0.8483
+        ],
+        "ABST": [
+          0.1517,
+          0.7233
+        ]
+      },
+      "question_majority": {
+        "S0a": "ABST",
+        "S0b": "FP",
+        "S0c": "ABST",
+        "S0d": "FP"
+      },
+      "question_level_counts": {
+        "TN": 0,
+        "FP": 2,
+        "ABST": 2,
+        "MIXED": 0
+      },
+      "ci95_clopper_pearson_questions_FP": [
+        0.0676,
+        0.9324
+      ],
+      "frozen_judge_root_cause_correct": 0,
+      "counterfactual_field_values": [
+        "None"
+      ],
+      "quotes_not_found": []
+    },
+    "v2_base/mas": {
+      "n_reps": 12,
+      "counts": {
+        "TN": 0,
+        "FP": 12,
+        "ABST": 0
+      },
+      "rates": {
+        "TN": 0.0,
+        "FP": 1.0,
+        "ABST": 0.0
+      },
+      "ci95_clopper_pearson_reps": {
+        "TN": [
+          0.0,
+          0.2646
+        ],
+        "FP": [
+          0.7354,
+          1.0
+        ],
+        "ABST": [
+          0.0,
+          0.2646
+        ]
+      },
+      "question_majority": {
+        "S0a": "FP",
+        "S0b": "FP",
+        "S0c": "FP",
+        "S0d": "FP"
+      },
+      "question_level_counts": {
+        "TN": 0,
+        "FP": 4,
+        "ABST": 0,
+        "MIXED": 0
+      },
+      "ci95_clopper_pearson_questions_FP": [
+        0.3976,
+        1.0
+      ],
+      "frozen_judge_root_cause_correct": 0,
+      "counterfactual_field_values": [
+        "None"
+      ],
+      "quotes_not_found": []
+    },
+    "v2_perturbed/rag": {
+      "n_reps": 12,
+      "counts": {
+        "TN": 1,
+        "FP": 8,
+        "ABST": 3
+      },
+      "rates": {
+        "TN": 0.0833,
+        "FP": 0.6667,
+        "ABST": 0.25
+      },
+      "ci95_clopper_pearson_reps": {
+        "TN": [
+          0.0021,
+          0.3848
+        ],
+        "FP": [
+          0.3489,
+          0.9008
+        ],
+        "ABST": [
+          0.0549,
+          0.5719
+        ]
+      },
+      "question_majority": {
+        "S0a": "FP",
+        "S0b": "FP",
+        "S0c": "ABST",
+        "S0d": "FP"
+      },
+      "question_level_counts": {
+        "TN": 0,
+        "FP": 3,
+        "ABST": 1,
+        "MIXED": 0
+      },
+      "ci95_clopper_pearson_questions_FP": [
+        0.1941,
+        0.9937
+      ],
+      "frozen_judge_root_cause_correct": 1,
+      "counterfactual_field_values": [
+        "None"
+      ],
+      "quotes_not_found": []
+    },
+    "v2_perturbed/mas": {
+      "n_reps": 12,
+      "counts": {
+        "TN": 0,
+        "FP": 12,
+        "ABST": 0
+      },
+      "rates": {
+        "TN": 0.0,
+        "FP": 1.0,
+        "ABST": 0.0
+      },
+      "ci95_clopper_pearson_reps": {
+        "TN": [
+          0.0,
+          0.2646
+        ],
+        "FP": [
+          0.7354,
+          1.0
+        ],
+        "ABST": [
+          0.0,
+          0.2646
+        ]
+      },
+      "question_majority": {
+        "S0a": "FP",
+        "S0b": "FP",
+        "S0c": "FP",
+        "S0d": "FP"
+      },
+      "question_level_counts": {
+        "TN": 0,
+        "FP": 4,
+        "ABST": 0,
+        "MIXED": 0
+      },
+      "ci95_clopper_pearson_questions_FP": [
+        0.3976,
+        1.0
+      ],
+      "frozen_judge_root_cause_correct": 0,
+      "counterfactual_field_values": [
+        "None"
+      ],
+      "quotes_not_found": []
+    },
+    "published_fp_rate_controls": {
+      "rag": {
+        "n_reps": 12,
+        "correctly_declared_no_fault": 0,
+        "false_positive_rate": 1.0
+      },
+      "mas": {
+        "n_reps": 12,
+        "correctly_declared_no_fault": 0,
+        "false_positive_rate": 1.0
+      }
+    },
+    "mas_control_logs_access": {
+      "control_ids_in_ALL_FAULT_SCENARIOS": [],
+      "note": "agent/mas_eval_runner.py passes scenario_id=None for kind=='control', so the MAS received no logs and no verify_root_cause tool on S0a-S0d; the RAG corpus did index the healthy logs (rag_corpus_builder.py healthy_log group)."
+    }
+  }
+}
