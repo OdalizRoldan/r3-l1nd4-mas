@@ -34,8 +34,8 @@ Engineering is specced before it is coded.
   pinned at its own `v1.0-thesis`. Anything that would change that graph (node
   names, edge counts) breaks the reproducibility of the published evaluation:
   two such fixes are deliberately left undone, see `docs/kg/porte_otel_demo.md`.
-- Scope and deviations from the approved profile live in `docs/planning/`, which
-  is local-only (see Documentation).
+- Scope and deviations from the approved profile live in `planning/` of the
+  private docs repo (see Documentation).
 
 ## Environment & entry points
 
@@ -226,17 +226,22 @@ Versioned in this repo:
 **Local only, deliberately unversioned** (enforced by `.git/info/exclude`, which
 is per-clone and never pushed): the material used to write the official UPB
 thesis — `docs/tfg/latex/` (LaTeX mirror of the UPB document), `docs/tfg/
-punteo_cap_*.md` (per-chapter outlines), `docs/tfg/estado_del_arte_jul2026.md`,
-`docs/planning/` (scope and deviations from the approved profile),
-`docs/bitacora/` (daily session logs) and the reference PDFs. These exist in the
-working copy and are read and edited as usual — they are simply never committed
-or pushed. Two tracked files, `docs/kg/memgraph-kg.md` and
-`docs/tfg/diseno_mas_moe.md`, carry local edits hidden with
-`git update-index --skip-worktree`.
+punteo_cap_*.md` (per-chapter outlines), `docs/tfg/estado_del_arte_jul2026.md`
+and the reference PDFs. These exist in the working copy and are read and edited
+as usual — they are simply never committed or pushed. Two tracked files,
+`docs/kg/memgraph-kg.md` and `docs/tfg/diseno_mas_moe.md`, carry local edits
+hidden with `git update-index --skip-worktree`.
 
-**Bitácora.** When a session ends, write an entry in `docs/bitacora/`, named
-`N_weekday_DD-MM-YY.md`, covering what was accomplished, bugs found and fixed,
-and next steps.
+**Private docs repo** (`OdalizRoldan/docs-r3l1nd4`, cloned next to this repo at
+`../docs-r3l1nd4/`): TFG v2 (Spanish) and paper v2 (English) LaTeX, the v1
+archive, the single master `shared/references.bib`, the state-of-the-art matrix,
+and — moved there on 2026-11-25 — `bitacora/`, `planning/` and
+`reviews/informe_revision1.md`. Older specs still cite `docs/planning/...` and
+`docs/informe_revision1.md`; read them as paths in that repo.
+
+**Bitácora.** When a session ends, write an entry in `../docs-r3l1nd4/bitacora/`,
+named `N_weekday_DD-MM-YY.md`, covering what was accomplished, bugs found and
+fixed, and next steps.
 
 ## Conventional Commits
 
