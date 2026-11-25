@@ -1,0 +1,103 @@
+# Tasks — 007 · System redesign v2
+
+> **Source of truth** for this feature's tasks. ID = `RDS-NNN`. Each task has a
+> verifiable **Done**. Governed by `spec.md` / `plan.md`.
+
+**Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked.
+
+---
+
+## M0 — Groundwork → CA16, CA17
+
+- [ ] **RDS-001** Apply the constitution amendment (spec "Constitution
+  amendment"), dated, v1 sections kept as history.
+  **Done:** amendment entry at the foot of `specs/constitution.md`; user approved.
+- [ ] **RDS-002** Create layout of plan §1 (empty packages, `config/v2/`,
+  `experiments/v2/`, `tests/v2/`), add `data/` to `.gitignore`, README line in
+  each v1 folder.
+  **Done:** `git status` shows only new paths and README additions.
+- [ ] **RDS-003** v1 integrity test: checksums of frozen `experiments/*.json`
+  and node/edge counts on 7687 (73/85) and 7688 (67/77).
+  **Done:** `uv run pytest tests/v2/test_v1_frozen.py` passes; in CI the
+  Memgraph part is skipped.
+- [ ] **RDS-004** Memgraph stacks 7689/7690/7691 (Lab 3002-3004) with own
+  volumes; CLAUDE.md table updated.
+  **Done:** each stack up with 0 nodes; 7687/7688 counts unchanged.
+
+## M1 — Providers and models → CA10
+
+- [ ] **RDS-010** `agent_v2/providers/` with anthropic and openai_compat
+  (`VLLM_BASE_URL` from `.env`); `config/v2/models.yaml` per plan §8;
+  `.env.example` updated (no real URL).
+  **Done:** offline unit tests with mocked clients pass.
+- [ ] **RDS-011** Admission gate script; run on the four selected models;
+  record vLLM version, quantization, tool parser.
+  **Done:** `experiments/v2/model_admission.json` with pass/fail per model.
+- [ ] **RDS-012** (optional, blocked on tokens) Google provider.
+  **Done:** gate passed or recorded as deferred.
+
+## M2 — L0 evidence → FR2
+
+- [ ] **RDS-020** Case loader for RCAEval formats (after 008 RCE-002 schema
+  inspection); opaque case ids; no paths reach the LLM.
+- [ ] **RDS-021** Metrics anomalies (robust z, first crossing).
+- [ ] **RDS-022** drain3 log templates, normal vs anomalous counts.
+- [ ] **RDS-023** Trace topology + per-edge stats + disappearing edges.
+- [ ] **RDS-024** Onsets, evidence-only pre-ranking (L0-only arm), evidence ids,
+  cache with sha256.
+  **Done (M2):** tests on 3 fixture cases; cache files identical across two runs.
+
+## M3 — KG multi-source and validator → CA2, CA3, CA4
+
+- [ ] **RDS-030** Pin source versions matching RCAEval deployments (OB
+  upstream, Sock Shop, Train Ticket); record SHAs. Verify whether Sock Shop
+  upstream is one repo per service (R1 poly-repo case).
+- [ ] **RDS-031** S1 config extractor (reuse 003/005 logic in `agent_v2/kg/`).
+- [ ] **RDS-032** S2 tree-sitter extractors (Go, Python, Node.js, Java, C#).
+- [ ] **RDS-033** S3 contracts (proto, OpenAPI). S4 traces. S5 curated YAML
+  with mandatory justification.
+- [ ] **RDS-034** Fusion with `sources`, `rule`, confidence; rules table doc.
+- [ ] **RDS-035** Manual reference annotation per system, done before looking
+  at the fused output; adjudication log; second annotator if available.
+- [ ] **RDS-036** Validator: P/R/F1 (with and without S4), constraint
+  assertions, drift report.
+- [ ] **RDS-037** TODO(lit): integrate applicable methods from the
+  KG-validation literature review.
+  **Done (M3):** `experiments/v2/kg_validation/<system>.{json,md}` for OB first.
+
+## M4 — Knowledge interface → CA1, CA11
+
+- [ ] **RDS-040** Interface + `kg`, `kg_text`, `none` backends.
+- [ ] **RDS-041** RAG corpus over raw artifacts + `rag` backend.
+- [ ] **RDS-042** Labelled retrieval set; nomic vs Qwen3-Embedding-8B
+  recall@5/10; freeze winner.
+- [ ] **RDS-043** Test: prompts and tool schemas identical across backends.
+
+## M5 — Agents, L3, output → CA5, CA7, CA8, CA9, CA15
+
+- [ ] **RDS-050** JSON Schema + validator; `format_failure` logging.
+- [ ] **RDS-051** L3 consistency per plan §7 with unit tests (S7-like case).
+- [ ] **RDS-052** Hierarchical graph (orchestrator + 3 evidence agents).
+- [ ] **RDS-053** Single-agent graph.
+- [ ] **RDS-054** Finalize-only-on-confirmed node + budgets in graph state.
+- [ ] **RDS-055** Test asserting scoring modules import no LLM client.
+- [ ] **RDS-056** (optional) Interventional CIRCA-style variant.
+
+## M6 — Baselines and perturbation → CA12, CA13
+
+- [ ] **RDS-060** RCAEval classical baselines wrapper -> v2 schema.
+- [ ] **RDS-061** Simple-harness agent.
+- [ ] **RDS-062** Check OpenRCA / Flow-of-Action code; adapt one or record why not.
+- [ ] **RDS-063** Rename maps (neutral, plausible), apply to all channels,
+  back-mapping.
+- [ ] **RDS-064** Leak test as hard gate in the runner.
+
+## M7 — Reporting → CA14
+
+- [ ] **RDS-070** `macros.py` with provenance comments; `--out` to the docs repo.
+  **Done:** a fixture JSON produces macros and a table that compile in LaTeX.
+
+## M8 — Freeze
+
+- [ ] **RDS-080** End-to-end smoke on 3 dev cases per arm and model; tag
+  `v2.0-redesign-dev-freeze` (user creates the tag).

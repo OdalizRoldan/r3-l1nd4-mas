@@ -1,0 +1,64 @@
+# Tasks — 008 · Evaluation on RCAEval
+
+> **Source of truth** for this feature's tasks. ID = `RCE-NNN`. Governed by
+> `spec.md` / `plan.md`. Depends on `specs/007-redesign-v2/tasks.md`.
+
+**Legend:** `[ ]` pending · `[~]` in progress · `[x]` done · `[!]` blocked.
+
+---
+
+## E0 — Data and non-LLM baselines → CE1, CE2, CE3
+
+- [ ] **RCE-001** Download RE2-OB first, then RE2-SS, RE2-TT, RE3, RE1 into
+  `data/rcaeval/`; `data_manifest.json` with URLs, sizes, sha256.
+- [ ] **RCE-002** Schema inspection report `data_schema.md` (columns, units,
+  datastore spans present or not, naming per system).
+  **Done:** answers which dependencies are untraced per system.
+- [ ] **RCE-003** Case registry with opaque ids, split and H2/H3 tags.
+- [ ] **RCE-004** L0 cache for all RE2+RE3 cases (007 M2).
+- [ ] **RCE-005** KG per system + validation report (007 M3), OB first.
+- [ ] **RCE-006** Classical baselines B1 on RE2+RE3 (+RE1); compare with
+  RCAEval-reported numbers on RE2-OB.
+- [ ] **RCE-007** B0 chance, A8 L0-only on all cases.
+
+## E1 — Development and freeze → CE4
+
+- [ ] **RCE-010** Admission gate results (007 RDS-011); choose second
+  factorial model (default gpt-oss-120b).
+- [ ] **RCE-011** Tune prompts, budgets, windows, `tol` on dev (30 cases) only.
+- [ ] **RCE-012** Measure tokens/case; refine cost estimate (plan §6); user
+  confirms scope.
+- [ ] **RCE-013** Write `preregistration.md` (H1-H7, metrics, Holm family, TOST
+  margins, budgets, models, arms); user commits and tags
+  `v2.0-redesign-prereg`.
+
+## E2 — Online Boutique test → CE5, CE6, CE7
+
+- [ ] **RCE-020** Factorial A1-A4 x 2 models on OB test (90).
+- [ ] **RCE-021** Extra arms A5-A9 (+A10 if built) x 2 models on OB test.
+- [ ] **RCE-022** Main arms A2, A4, B2 on the other admitted models.
+- [ ] **RCE-023** B2 simple harness and B3 contemporary agent on OB test.
+- [ ] **RCE-024** Healthy controls for all arms run on OB.
+- [ ] **RCE-025** Perturbation (neutral, plausible) for A2/A4 x 2 models;
+  leak gate; TOST.
+- [ ] **RCE-026** Non-determinism subset (20 cases x 3).
+- [ ] **RCE-027** Gate: A2 above chance and compared with BARO; report.
+
+## E3 — Train Ticket (core; needed for H4) → CE8
+
+- [ ] **RCE-030** Train Ticket profile/KG/validation (007), main and factorial
+  arms, healthy controls.
+
+## E4 — Sock Shop no-traces experiment → CE8
+
+- [ ] **RCE-040** Sock Shop profile/KG/validation (007; reference from manual
+  annotation only, since there are no traces). Main arms with the trace evidence
+  agent disabled and L3 in declared-topology fallback mode; healthy controls.
+- [ ] **RCE-041** Implement and test the L3 fallback mode (007) before RCE-040.
+
+## Analysis and artifact → CE9, CE10, CE11
+
+- [ ] **RCE-050** Statistics per plan §4; results JSON.
+- [ ] **RCE-051** Macros and tables via 007 RDS-070 into the docs repo.
+- [ ] **RCE-052** Cost-effectiveness tables (successes per 1k tokens).
+- [ ] **RCE-053** Anonymized artifact bundle ready for a DOI deposit.
