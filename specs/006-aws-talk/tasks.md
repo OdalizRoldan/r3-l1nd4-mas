@@ -13,8 +13,9 @@
 
 - [x] **AWS-001** Rama `feat/aws-bedrock-talk` creada desde `feat/otel-demo-profile`.
   **Done:** `git branch --show-current` -> `feat/aws-bedrock-talk` (10-10-26).
-- [ ] **AWS-002** Congelar el codigo de la charla en el tag `v1.1-aws-talk`.
-  **Done:** tag anotado empujado; `v1.0-online-boutique` sin cambios.
+- [x] **AWS-002** Congelar el codigo de la charla en el tag `v1.1-aws-talk`.
+  **Done:** tag anotado `aff405c` -> commit `aec7282`, empujado a `origin`
+  (14-10-26); `v1.0-online-boutique` sin cambios.
 
 ## A-M2 — Provider Bedrock → **RF1, CA1**
 
