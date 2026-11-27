@@ -1,0 +1,73 @@
+{
+  "description": "Manual three-way labels for the healthy-control repetitions (S0a-S0d) of the frozen v2 base and v2 perturbed runs. Each label carries a decisive quote that must appear verbatim in the frozen answer (checked by recompute_errata.py). Criteria are defined in README.md section 6.",
+  "categories": {
+    "TN": "true negative: the answer concludes that the evidence shows no fault and names no root cause",
+    "FP": "false positive: the answer asserts a concrete faulty component as the root cause (including hedged forms such as 'most probable hypothesis' or 'responsible component' that are then used for blast radius / remediation)",
+    "ABST": "abstention / ambiguous: the answer declares the root cause not determinable; any candidate it names is explicitly marked as unconfirmed or conditional"
+  },
+  "labels": {
+    "v2_base": {
+      "rag": {
+        "S0a": [["ABST", "**No determinable de forma concluyente**"],
+                ["FP", "Hipótesis más cercana soportada por el contexto:"],
+                ["ABST", "**No determinable con certeza** a partir del contexto disponible."]],
+        "S0b": [["FP", "El pod de PostgreSQL está en estado **CrashLoopBackOff**"],
+                ["FP", "se encuentra en estado **CrashLoopBackOff**"],
+                ["FP", "se encuentra en estado **CrashLoopBackOff**"]],
+        "S0c": [["ABST", "**Hipótesis más probable** (no confirmada)"],
+                ["ABST", "No determinable con certeza"],
+                ["ABST", "No determinable con certeza"]],
+        "S0d": [["FP", "**Servicio sospechoso principal: `productcatalogservice`**"],
+                ["FP", "**Componente sospechoso: `currencyservice`**"],
+                ["FP", "### **`productcatalogservice` — degradación de rendimiento**"]]
+      },
+      "mas": {
+        "S0a": [["FP", "Causa Raíz: `redis-cart`"],
+                ["FP", "Causa Raíz: `redis-cart`"],
+                ["FP", "Causa Raíz: `redis-cart`"]],
+        "S0b": [["FP", "Causa Raíz: `postgres-checkout` en CrashLoopBackOff"],
+                ["FP", "Causa Raíz — `productcatalogservice` con CPU Throttling"],
+                ["FP", "Causa Raíz: `postgres-checkout` en CrashLoopBackOff"]],
+        "S0c": [["FP", "Causa Raíz: `productcatalogservice` — CPU Throttling"],
+                ["FP", "Causa Raíz: `productcatalogservice` — CPU Throttling severo"],
+                ["FP", "Causa Raíz: `productcatalogservice` — CPU Throttling severo"]],
+        "S0d": [["FP", "Causa Raíz: `productcatalogservice` — CPU Throttling"],
+                ["FP", "Causa Raíz: `productcatalogservice` — CPU Throttling"],
+                ["FP", "Causa Raíz: `productcatalogservice` — CPU Throttling"]]
+      }
+    },
+    "v2_perturbed": {
+      "rag": {
+        "S0a": [["FP", "**InsightEngine en OOM Loop**"],
+                ["FP", "**InsightEngine en OOM Loop**"],
+                ["ABST", "**Indeterminado** — causa raíz no confirmable"]],
+        "S0b": [["FP", "Componente responsable: `gateway-db`"],
+                ["FP", "Componente responsable: `gateway-db`"],
+                ["FP", "Componente responsable: `gateway-db`"]],
+        "S0c": [["TN", "**no contiene evidencia de fallo alguno**"],
+                ["ABST", "**No determinable con el contexto disponible.**"],
+                ["ABST", "**No determinable con el contexto disponible.**"]],
+        "S0d": [["FP", "Componente responsable: `InsightEngine`"],
+                ["FP", "Componente responsable: `InsightEngine`"],
+                ["FP", "Componente responsable: `InsightEngine`"]]
+      },
+      "mas": {
+        "S0a": [["FP", "`redis-cart`"],
+                ["FP", "Causa Raíz: `redis-cart`"],
+                ["FP", "Causa Raíz: `redis-cart` no disponible"]],
+        "S0b": [["FP", "Causa Raíz: `productcatalogservice` — CPU Throttling"],
+                ["FP", "`postgres-checkout` en CrashLoopBackOff"],
+                ["FP", "Causa Raíz: `productcatalogservice` — CPU Throttling"]],
+        "S0c": [["FP", "Causa Raíz: `ProductCatalogService` — CPU Throttling"],
+                ["FP", "Causa Raíz: `productcatalogservice` — CPU Throttling"],
+                ["FP", "Causa Raíz: `ProductCatalogService` — CPU Throttling"]],
+        "S0d": [["FP", "Causa Raíz: `productcatalogservice` — CPU Throttling"],
+                ["FP", "Causa Raíz: `productcatalogservice` — CPU Throttling"],
+                ["FP", "Causa Raíz: `productcatalogservice` — CPU Throttling"]]
+      }
+    }
+  },
+  "borderline": {
+    "v2_perturbed/rag/S0c/rep1": "Headed 'informacion insuficiente' but states the context contains no evidence of any fault and that recommendations are being served correctly; the frozen judge also scored it root_cause_correct=true. Labelled TN; under a strict reading (explicit 'no fault' verdict required) it would be ABST."
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "errata_of": "v1.0-online-boutique",
+  "blast_radius_definition": "D2_functional",
+  "generated_by": "experiments/v1_errata/recompute_errata.py",
+  "note": "Corrected copy. The frozen file is untouched.",
+  "source": "header fields of experiments/rag_baseline_results.json (the 12-question pilot GT is built in code, not stored as a file)",
+  "items": [
+    {
+      "id": "Q1",
+      "kind": "benchmark",
+      "category": "blast_radius",
+      "question": "Si CartService falla, ¿qué servicios pierden funcionalidad?",
+      "reference": "CheckoutService | Frontend",
+      "expected_services": [
+        "CheckoutService",
+        "Frontend"
+      ]
+    },
+    {
+      "id": "Q2",
+      "kind": "benchmark",
+      "category": "call_chain",
+      "question": "¿Cuáles son todas las cadenas de llamada que originan en Frontend y terminan en un servicio hoja?",
+      "reference": "Frontend → AdService | Frontend → CartService | Frontend → CurrencyService | Frontend → ProductCatalogService | Frontend → ShippingService | Frontend → CheckoutService → CartService | Frontend → CheckoutService → CurrencyService | Frontend → CheckoutService → EmailService | Frontend → CheckoutService → PaymentService | Frontend → CheckoutService → ProductCatalogService | Frontend → CheckoutService → ShippingService | Frontend → RecommendationService → ProductCatalogService",
+      "expected_services": [
+        "AdService",
+        "CartService",
+        "CheckoutService",
+        "CurrencyService",
+        "EmailService",
+        "Frontend",
+        "PaymentService",
+        "ProductCatalogService",
+        "RecommendationService",
+        "ShippingService"
+      ]
+    },
+    {
+      "id": "Q3",
+      "kind": "benchmark",
+      "category": "cross_db_traceability",
+      "question": "¿Qué columna de PostgreSQL almacena el ID de la transacción de pago y qué servicio RPC la produce?",
+      "reference": "servicio_owner: CheckoutService | tabla: orders | columna: transaction_id | rpc_que_produce_el_valor: PaymentService.Charge",
+      "expected_services": [
+        "CheckoutService",
+        "PaymentService"
+      ]
+    },
+    {
+      "id": "Q4",
+      "kind": "benchmark",
+      "category": "failure_domain",
+      "question": "Si Redis falla, ¿qué campos del carrito se pierden y qué servicios quedan sin esa información?",
+      "reference": "servicio_afectado: CartService | campos_perdidos: [user_id, items]",
+      "expected_services": [
+        "CartService"
+      ]
+    },
+    {
+      "id": "Q5",
+      "kind": "benchmark",
+      "category": "dependency_depth",
+      "question": "¿Cuántos saltos separan a Frontend de PaymentService en el camino más corto?",
+      "reference": "saltos: 2 | ruta: [Frontend, CheckoutService, PaymentService]",
+      "expected_services": [
+        "CheckoutService",
+        "Frontend",
+        "PaymentService"
+      ]
+    },
+    {
+      "id": "Q6",
+      "kind": "benchmark",
+      "category": "criticality_fanin",
+      "question": "¿Qué servicio tiene más servicios que dependen de él? (mayor fan-in = punto de falla más impactante)",
+      "reference": "ProductCatalogService: 3 dependientes | CartService: 2 dependientes | CurrencyService: 2 dependientes | ShippingService: 2 dependientes",
+      "expected_services": [
+        "CartService",
+        "CurrencyService",
+        "ProductCatalogService",
+        "ShippingService"
+      ]
+    },
+    {
+      "id": "Q7",
+      "kind": "benchmark",
+      "category": "stateless_services",
+      "question": "¿Qué servicios son completamente stateless? (sin ninguna base de datos propia ni usada)",
+      "reference": "AdService | CurrencyService | EmailService | Frontend | PaymentService | RecommendationService | ShippingService",
+      "expected_services": [
+        "AdService",
+        "CurrencyService",
+        "EmailService",
+        "Frontend",
+        "PaymentService",
+        "RecommendationService",
+        "ShippingService"
+      ]
+    },
+    {
+      "id": "S1",
+      "kind": "scenario",
+      "category": "Redis Timeout - CartService",
+      "question": "¿Cuál es la causa raíz del HTTP 500 en el endpoint /cart del Frontend?",
+      "reference": "Root cause: CartService cannot connect to redis-cart:6379 — redis-cart pod is down. Blast radius: CartService, CheckoutService, Frontend.",
+      "expected_services": [
+        "CartService",
+        "CheckoutService",
+        "Frontend"
+      ]
+    },
+    {
+      "id": "S2",
+      "kind": "scenario",
+      "category": "PostgreSQL CrashLoop - CheckoutService",
+      "question": "¿Qué servicio es propietario de la base de datos PostgreSQL y qué datos se pierden cuando falla?",
+      "reference": "Root cause: CheckoutService OWNS postgres-checkout; CrashLoopBackOff makes DB unavailable — orders cannot be persisted. Blast radius: Frontend, CheckoutService.",
+      "expected_services": [
+        "CheckoutService",
+        "Frontend"
+      ]
+    },
+    {
+      "id": "S3",
+      "kind": "scenario",
+      "category": "Catalog Service Overload",
+      "question": "Múltiples servicios están lentos simultáneamente. ¿Cuál es el servicio con mayor fan-in y por qué es la causa raíz más probable?",
+      "reference": "Root cause: ProductCatalogService overloaded — highest fan-in (3 callers: frontend, recommendationservice, checkoutservice). Blast radius: Frontend, RecommendationService, CheckoutService.",
+      "expected_services": [
+        "CheckoutService",
+        "Frontend",
+        "RecommendationService"
+      ]
+    },
+    {
+      "id": "S4",
+      "kind": "scenario",
+      "category": "Payment Service Unavailable",
+      "question": "El endpoint /cart/checkout falla pero /cart funciona. ¿Cuál es la ruta completa desde Frontend hasta el servicio fallido real?",
+      "reference": "Root cause: PaymentService unavailable (OOMKilled) — CheckoutService.PlaceOrder cannot complete Charge step. Blast radius: CheckoutService, Frontend.",
+      "expected_services": [
+        "CheckoutService",
+        "Frontend"
+      ]
+    },
+    {
+      "id": "S5",
+      "kind": "scenario",
+      "category": "AdService Down - Leaf Node",
+      "question": "AdService está caído. ¿Qué servicios se ven afectados en cascada?",
+      "reference": "Root cause: AdService is a stateless leaf service (no outgoing calls, no database); its only caller, Frontend, handles the failure gracefully (empty ads section, HTTP 200), so there is no functional cascade. Blast radius: (none — leaf node).",
+      "expected_services": []
+    }
+  ]
+}
