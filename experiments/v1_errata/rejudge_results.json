@@ -1,0 +1,232 @@
+{
+  "meta": {
+    "judge_provider": "deepseek",
+    "judge_model_config": "deepseek-chat",
+    "frozen_judge_model": "deepseek-chat",
+    "judge_prompt": "agent/rag_agent/evaluation.py::_JUDGE_SYS (unchanged since v1)",
+    "temperature": 0.0,
+    "run_date_utc": "2026-11-27",
+    "git_head": "bb8cf4da2008890185023a69cb1a8f150b762b55",
+    "judge_model_reported_by_api": "deepseek-flash"
+  },
+  "judge_errors": [],
+  "drift_control": {
+    "n": 90,
+    "agree_with_frozen": 86,
+    "agreement_rate": 0.9556,
+    "disagreements": [
+      {
+        "key": "v2|rag|S4|2|original",
+        "frozen": false,
+        "now": true
+      },
+      {
+        "key": "v2|mas|KG-FD-postgresql|1|original",
+        "frozen": false,
+        "now": true
+      },
+      {
+        "key": "v2|mas|S7-Q2|1|original",
+        "frozen": false,
+        "now": true
+      },
+      {
+        "key": "pilot|rag|Q2|3|original",
+        "frozen": true,
+        "now": false
+      }
+    ]
+  },
+  "datasets": {
+    "v2": {
+      "affected_items": {
+        "KG-DB-product_id-crossdb": {
+          "rag_original_rate": 0.0,
+          "rag_corrected_rate": 0.0,
+          "rag_frozen_hit": 0,
+          "rag_corrected_hit": 0,
+          "mas_original_rate": 0.0,
+          "mas_corrected_rate": 0.3333,
+          "mas_frozen_hit": 0,
+          "mas_corrected_hit": 0
+        },
+        "KG-FD-postgresql": {
+          "rag_original_rate": 1.0,
+          "rag_corrected_rate": 1.0,
+          "rag_frozen_hit": 1,
+          "rag_corrected_hit": 1,
+          "mas_original_rate": 1.0,
+          "mas_corrected_rate": 1.0,
+          "mas_frozen_hit": 1,
+          "mas_corrected_hit": 1
+        },
+        "Q2": {
+          "rag_original_rate": 0.0,
+          "rag_corrected_rate": 0.0,
+          "rag_frozen_hit": 0,
+          "rag_corrected_hit": 0,
+          "mas_original_rate": 0.0,
+          "mas_corrected_rate": 1.0,
+          "mas_frozen_hit": 0,
+          "mas_corrected_hit": 1
+        },
+        "Q6": {
+          "rag_original_rate": 1.0,
+          "rag_corrected_rate": 1.0,
+          "rag_frozen_hit": 1,
+          "rag_corrected_hit": 1,
+          "mas_original_rate": 1.0,
+          "mas_corrected_rate": 1.0,
+          "mas_frozen_hit": 1,
+          "mas_corrected_hit": 1
+        },
+        "S1": {
+          "rag_original_rate": 1.0,
+          "rag_corrected_rate": 1.0,
+          "rag_frozen_hit": 1,
+          "rag_corrected_hit": 1,
+          "mas_original_rate": 1.0,
+          "mas_corrected_rate": 1.0,
+          "mas_frozen_hit": 1,
+          "mas_corrected_hit": 1
+        },
+        "S4": {
+          "rag_original_rate": 1.0,
+          "rag_corrected_rate": 1.0,
+          "rag_frozen_hit": 1,
+          "rag_corrected_hit": 1,
+          "mas_original_rate": 1.0,
+          "mas_corrected_rate": 1.0,
+          "mas_frozen_hit": 1,
+          "mas_corrected_hit": 1
+        },
+        "S5": {
+          "rag_original_rate": 1.0,
+          "rag_corrected_rate": 1.0,
+          "rag_frozen_hit": 1,
+          "rag_corrected_hit": 1,
+          "mas_original_rate": 1.0,
+          "mas_corrected_rate": 1.0,
+          "mas_frozen_hit": 1,
+          "mas_corrected_hit": 1
+        },
+        "S7-Q1": {
+          "rag_original_rate": 0.3333,
+          "rag_corrected_rate": 0.0,
+          "rag_frozen_hit": 0,
+          "rag_corrected_hit": 0,
+          "mas_original_rate": 0.6667,
+          "mas_corrected_rate": 0.6667,
+          "mas_frozen_hit": 1,
+          "mas_corrected_hit": 1
+        },
+        "S7-Q2": {
+          "rag_original_rate": 0.0,
+          "rag_corrected_rate": 0.0,
+          "rag_frozen_hit": 0,
+          "rag_corrected_hit": 0,
+          "mas_original_rate": 1.0,
+          "mas_corrected_rate": 1.0,
+          "mas_frozen_hit": 1,
+          "mas_corrected_hit": 1
+        },
+        "S7-Q3": {
+          "rag_original_rate": 0.0,
+          "rag_corrected_rate": 0.0,
+          "rag_frozen_hit": 0,
+          "rag_corrected_hit": 0,
+          "mas_original_rate": 1.0,
+          "mas_corrected_rate": 1.0,
+          "mas_frozen_hit": 1,
+          "mas_corrected_hit": 1
+        }
+      },
+      "frozen": {
+        "n": 56,
+        "rag_hits": 23,
+        "mas_hits": 47,
+        "b": 1,
+        "c": 25,
+        "mcnemar_p": 1e-06
+      },
+      "corrected": {
+        "n": 56,
+        "rag_hits": 23,
+        "mas_hits": 48,
+        "b": 1,
+        "c": 26,
+        "mcnemar_p": 0.0
+      }
+    },
+    "pilot": {
+      "affected_items": {
+        "Q2": {
+          "rag_original_rate": 0.0,
+          "rag_corrected_rate": 0.0,
+          "rag_frozen_hit": 0,
+          "rag_corrected_hit": 0,
+          "mas_original_rate": 0.0,
+          "mas_corrected_rate": 1.0,
+          "mas_frozen_hit": 0,
+          "mas_corrected_hit": 1
+        },
+        "Q6": {
+          "rag_original_rate": 1.0,
+          "rag_corrected_rate": 1.0,
+          "rag_frozen_hit": 1,
+          "rag_corrected_hit": 1,
+          "mas_original_rate": 1.0,
+          "mas_corrected_rate": 1.0,
+          "mas_frozen_hit": 1,
+          "mas_corrected_hit": 1
+        },
+        "S1": {
+          "rag_original_rate": 1.0,
+          "rag_corrected_rate": 1.0,
+          "rag_frozen_hit": 1,
+          "rag_corrected_hit": 1,
+          "mas_original_rate": 1.0,
+          "mas_corrected_rate": 1.0,
+          "mas_frozen_hit": 1,
+          "mas_corrected_hit": 1
+        },
+        "S4": {
+          "rag_original_rate": 0.3333,
+          "rag_corrected_rate": 0.3333,
+          "rag_frozen_hit": 0,
+          "rag_corrected_hit": 0,
+          "mas_original_rate": 1.0,
+          "mas_corrected_rate": 1.0,
+          "mas_frozen_hit": 1,
+          "mas_corrected_hit": 1
+        },
+        "S5": {
+          "rag_original_rate": 1.0,
+          "rag_corrected_rate": 1.0,
+          "rag_frozen_hit": 1,
+          "rag_corrected_hit": 1,
+          "mas_original_rate": 1.0,
+          "mas_corrected_rate": 1.0,
+          "mas_frozen_hit": 1,
+          "mas_corrected_hit": 1
+        }
+      },
+      "frozen": {
+        "n": 12,
+        "rag_hits": 7,
+        "mas_hits": 10,
+        "b": 0,
+        "c": 3,
+        "mcnemar_p": 0.25
+      },
+      "corrected": {
+        "n": 12,
+        "rag_hits": 7,
+        "mas_hits": 11,
+        "b": 0,
+        "c": 4,
+        "mcnemar_p": 0.125
+      }
+    }
+  }
+}

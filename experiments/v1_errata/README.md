@@ -6,7 +6,7 @@ reclassification (C5 / TFG 3.8, 8.6). No frozen artifact was modified. The corre
 truth (GT) is published as copies in this folder. Every number below comes from
 `recompute_errata.py`, which does pure post-processing:
 
-- no API calls, no LLM judge, no Memgraph;
+- no API calls, no LLM judge, no Memgraph (except `rejudge.py`, see section 4);
 - the topology is parsed from the frozen Cypher in `knowledge_graph/`;
 - blast-F1 is recomputed from the frozen per-repetition `claimed_blast`;
 - the statistics come from the unmodified `agent/mas_vs_baseline.py` (pilot) and
@@ -44,6 +44,9 @@ So any difference below comes from the GT change alone.
 | `gt_diff.json` | Before/after diff of every changed item under each blast definition D0/D1/D2, plus the derived blast sets |
 | `control_labels.json` | Manual TN/FP/ABST labels for the 48 control repetitions, each with a verbatim quote that the script checks against the frozen answer |
 | `errata_results.json` | All recomputed numbers, the verifier replay and the S7 trace |
+| `rejudge.py` | Re-judges the frozen answers of the affected items with original and corrected references (drift control + corrected verdicts) |
+| `rejudge_cache.jsonl` | The 180 cached judge calls (verdict + timestamp per key) |
+| `rejudge_results.json` | Drift agreement, corrected root-cause hits and McNemar per set |
 | (moved) `block_a_numbers_audit.md` | Block A audit of the KGSWC paper numbers; kept in the private docs repo (`reviews/`), not part of this errata |
 
 ## 1. Verdict per review item (checked against the frozen Cypher and the code)
@@ -170,7 +173,7 @@ What changes in the conclusions:
 - **Unchanged metrics.** Structural hallucination and ungrounded rate are verified against
   the KG, not the GT. Latency and tokens do not depend on the GT either.
 
-### Judge-dependent metrics: requires re-judging, not done
+### Judge-dependent metrics: re-judged on 2026-11-27
 
 Score, `root_cause_correct` (and therefore the McNemar root-cause result), Majority@3 and
 Pass@3 use the DeepSeek judge with the `reference` text. Ten v2 items and five pilot items
@@ -179,19 +182,31 @@ have a changed reference:
 - v2: Q2, Q6, KG-DB-product_id-crossdb, KG-FD-postgresql, S1, S4, S5, S7-Q1, S7-Q2, S7-Q3;
 - pilot: Q2, Q6, S1, S4, S5.
 
-These were **not** re-judged. Extreme-case bounds, obtained by flipping every affected item
-against or in favour of MAS:
+`rejudge.py` re-judged only the **frozen answers** of those items (no system was re-run),
+with the unchanged v1 judge prompt at T=0. Every (item, system, repetition) was judged twice:
+with the frozen reference (drift control) and with the corrected one. 180 calls, 0 judge
+errors; calls are cached in `rejudge_cache.jsonl`, so a re-run makes no API call.
 
-| Set | Frozen hits (RAG / MAS), McNemar p | Worst case for MAS | Best case for MAS |
+**Judge drift.** The config still says `deepseek-chat`, but the API now reports the model as
+`deepseek-flash`, so the judge is not the one behind the frozen verdicts. On identical inputs
+(frozen answer + frozen reference) the new judge agrees with the frozen verdict in **86/90**
+repetitions (95.6%). The four disagreements: three v2 repetitions now judged correct (2 MAS,
+1 RAG) and one pilot RAG repetition now judged incorrect. None of them changes an item-level
+hit under the frozen reference.
+
+**Corrected root-cause hits** (v1 rule: an item is a hit when at least half of its repetitions
+are judged correct; only affected items are replaced):
+
+| Set (n) | Frozen (RAG / MAS), McNemar | **Corrected** | Item that changed |
 |---|---|---|---|
-| v2 (56) | 23 / 47, p<1e-5 | 28 / 39, p=0.080 | 18 / 49, p<1e-5 |
-| Pilot (12) | 7 / 10, p=0.25 | 9 / 6, p=0.45 | 4 / 11, p=0.016 |
+| v2 (56) | 23 / 47, b=1 c=25, p=8.0e-7 | **23 / 48, b=1 c=26, p=4.2e-7** | Q2: MAS miss -> hit (it listed the 12 chains the KG has) |
+| Pilot (12) | 7 / 10, b=0 c=3, p=0.25 | **7 / 11, b=0 c=4, p=0.125** | Q2: MAS miss -> hit |
 
-In S1, S4 and S7 only the blast-radius sentence of the reference changes; the root-cause
-statement is the same. In Q2, Q6, product_id and KG-FD the corrected facts extend the old
-ones rather than contradicting them. Large flips are therefore unlikely, but the worst case
-shows that the v2 root-cause significance is not robust **by construction**. Re-judging
-these 10 items (x 3 reps x 2 systems = 60 judge calls) is the recommended follow-up.
+The earlier worst-case bound (28 / 39, p=0.080) did not materialize: the v2 root-cause
+difference stays significant, and the pilot one stays non-significant. The only flips
+favour the system that reported the full chain set, which the old 5-chain reference
+penalized. Limitation: the corrected verdicts come from a newer judge model; the 95.6%
+agreement on the drift control is the evidence that it is an adequate proxy.
 
 ## 5. S7 trace: why L3 rejected the correct cause (10.7)
 
