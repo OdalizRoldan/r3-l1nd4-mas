@@ -9,9 +9,10 @@
 
 ## M0 — Groundwork → CA16, CA17
 
-- [ ] **RDS-001** Apply the constitution amendment (spec "Constitution
+- [x] **RDS-001** Apply the constitution amendment (spec "Constitution
   amendment"), dated, v1 sections kept as history.
-  **Done:** amendment entry at the foot of `specs/constitution.md`; user approved.
+  **Done:** amendment entry at the foot of `specs/constitution.md`; user approved
+  (2026-11-27).
 - [ ] **RDS-002** Create layout of plan §1 (empty packages, `config/v2/`,
   `experiments/v2/`, `tests/v2/`), add `data/` to `.gitignore`, README line in
   each v1 folder.
