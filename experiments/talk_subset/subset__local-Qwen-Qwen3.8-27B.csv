@@ -1,0 +1,6 @@
+provider,model,id,category,kind,rca_correct,control_fp,n_claims,n_verified,n_hallucinated,n_unknown_entity,blast_f1,cf_verdict,specialists,n_tool_calls,latency_s,input_tokens,output_tokens,judge_score
+local,Qwen/Qwen3.8-27B,S4,recurso,scenario,True,,5,5,0,0,0.667,confirmed,logs+topology,12,45.8,11368,2971,1.0
+local,Qwen/Qwen3.8-27B,S6-Q1,red,scenario,True,,4,4,0,0,1.0,rejected,logs+persistence+topology,17,82.2,18391,5156,0.9
+local,Qwen/Qwen3.8-27B,S8-Q1,codigo,scenario,False,,5,5,0,0,0.0,confirmed,logs+topology,16,63.1,11747,3394,0.2
+local,Qwen/Qwen3.8-27B,S9-Q1,multi,scenario,True,,3,2,0,1,0.0,rejected,logs+topology,19,69.7,12778,3897,0.9
+local,Qwen/Qwen3.8-27B,S0a,ninguno,control,False,True,5,4,0,1,,,logs+persistence+topology,14,54.4,12485,4018,0.0
