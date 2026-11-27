@@ -1,0 +1,22 @@
+{
+  "description": "Provenance of the RCAEval archives used by v2 (spec 008, RCE-001). Archives live under data/rcaeval/raw/ (gitignored) and are treated as untrusted input.",
+  "source": {
+    "benchmark": "RCAEval (Pham et al., WWW Companion 2025)",
+    "zenodo_record": "14590730",
+    "doi": "10.5281/zenodo.14590730"
+  },
+  "archives": [
+    {
+      "name": "RE2-OB.zip",
+      "url": "https://zenodo.org/api/records/14590730/files/RE2-OB.zip/content",
+      "bytes": 1191025569,
+      "md5": "b9e23f8842c404b396ffd2becff15de4",
+      "md5_matches_zenodo": true,
+      "sha256": "0605a36cdcad8a6ae0107f2357c9c91ecee2c4ab5d72579bffea0372d9747513",
+      "downloaded": "2026-11-25",
+      "local_path": "data/rcaeval/raw/RE2-OB.zip",
+      "extracted_to": "data/rcaeval/extracted/RE2-OB/"
+    }
+  ],
+  "pending": ["RE2-SS.zip", "RE2-TT.zip", "RE3", "RE1"]
+}
