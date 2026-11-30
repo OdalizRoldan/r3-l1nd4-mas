@@ -82,7 +82,7 @@ def parse_result_name(name: str) -> tuple[str, str, int]:
 def score_results(result_dir: Path, dataset: str, system: str, registry: list[dict]) -> dict:
     index = {(r["dataset"], r["system"], r["service"], r["fault"], int(r["rep"])): r["case_id"]
              for r in registry}
-    per_case, errors = [], []
+    per_case, errors, error_messages = [], [], {}
     for f in sorted(result_dir.glob("*.json")):
         service, fault, rep = parse_result_name(f.name)
         data = json.loads(f.read_text(encoding="utf-8"))
@@ -91,6 +91,7 @@ def score_results(result_dir: Path, dataset: str, system: str, registry: list[di
             raise KeyError(f"{f.name} has no entry in the case registry")
         if "error" in data:
             errors.append(case_id)
+            error_messages[case_id] = str(data["error"])[:300]
             continue
         s_ranks = service_ranks(data["0"])
         per_case.append({"case_id": case_id, "fault": fault, "top_candidates": data["0"][:10],
@@ -100,7 +101,11 @@ def score_results(result_dir: Path, dataset: str, system: str, registry: list[di
     overall = summarize(c["hits"] for c in per_case)
     by_fault = {fault: summarize(c["hits"] for c in per_case if c["fault"] == fault)
                 for fault in sorted({c["fault"] for c in per_case})}
-    return {"overall": overall, "by_fault": by_fault, "errors": errors, "per_case": per_case}
+    # "overall" follows RCAEval (failed cases are dropped from the denominator); the paired
+    # comparison with the v2 arms needs every case, so a failed case also counts as a miss here.
+    overall_all = summarize([c["hits"] for c in per_case] + [[0] * 5 for _ in errors])
+    return {"overall": overall, "overall_errors_as_miss": overall_all, "by_fault": by_fault,
+            "errors": errors, "error_messages": error_messages, "per_case": per_case}
 
 
 def cross_check(by_fault: dict, printed: dict[str, float]) -> dict:

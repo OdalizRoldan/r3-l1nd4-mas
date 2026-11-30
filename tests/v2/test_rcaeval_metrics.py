@@ -63,8 +63,11 @@ class ResultParsingTest(unittest.TestCase):
                     "fault": "mem", "rep": "1"}]
             s = score_results(d, "RE2", "OB", reg)
             self.assertEqual(s["errors"], ["c3"])
+            self.assertEqual(s["error_messages"], {"c3": "x"})
             self.assertEqual([c["case_id"] for c in s["per_case"]], ["c1", "c2"])
             self.assertAlmostEqual(s["overall"]["AC@1"], 0.5)
+            self.assertEqual(s["overall_errors_as_miss"]["n"], 3)
+            self.assertAlmostEqual(s["overall_errors_as_miss"]["AC@1"], 1 / 3)
             ok = cross_check(s["by_fault"], {"cpu": round(s["by_fault"]["cpu"]["Avg@5"], 2)})
             self.assertTrue(ok["matches"])
             bad = cross_check(s["by_fault"], {"cpu": 0.01})

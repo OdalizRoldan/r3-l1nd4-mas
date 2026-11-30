@@ -41,7 +41,8 @@ Reference: RCAEval paper, Table 6 (RE2-TT); BARO reports AC@1 0.67, AC@3 0.82, A
 |---|---|---|---|---|---|
 | BARO | 0.6667 | 0.8222 | 0.8000 | 0.67 / 0.82 / 0.80 | OK |
 | CIRCA | pending | | | | |
-| TraceRCA | pending | | | | n/a (adapter) |
+| TraceRCA (n = 73, failed cases dropped) | 0.6849 | 0.7808 | 0.7781 | ~0.66 AC@1 | n/a (adapter) |
+| TraceRCA (n = 90, failed = miss) | 0.5556 | 0.6333 | 0.6311 | - | n/a (adapter) |
 
 ## Notes on the comparison
 
@@ -70,7 +71,18 @@ Reference: RCAEval paper, Table 6 (RE2-TT); BARO reports AC@1 0.67, AC@3 0.82, A
   (AC@1 0.16, Avg@5 0.31, Table 6). Whether GALA+ reports MicroRank on RE2-OB is still
   to be checked.
 - **The RCAEval paper and GALA+ disagree on TraceRCA for RE2-TT** (about 66% vs 1.1% AC@1).
-  Our TT run is meant to settle which setup we reproduce; see the table above once it lands.
+  Our run reproduces the RCAEval paper: AC@1 0.685 on the 73 cases TraceRCA completes,
+  which is how RCAEval scores (its `main.py` skips result files holding `"error"`).
+- **TraceRCA fails on 17 of the 90 RE2-TT cases** with a `KeyError` inside upstream
+  `RCAEval/e2e/tracerca.py`: an operation that only appears after the injection (15 times a
+  MongoDB client span, `getMore`/`killCursors ts.orders`; once `GET /error`, once a bare
+  `POST`) has no pre-injection mean. The failures cluster on ts-order, ts-route and
+  ts-train under mem and socket faults. Every result JSON now carries both `overall`
+  (RCAEval convention, failed cases dropped) and `overall_errors_as_miss` (all cases, a
+  failure scored as a miss), plus `error_messages`. **The paired comparison with the v2 arms
+  uses `overall_errors_as_miss`**, since the arms answer every case; for TraceRCA on RE2-TT
+  that is AC@1 0.556 / Avg@5 0.631. Results produced before this field existed (all RE2-OB
+  runs, BARO on RE2-TT) had no failed cases, so both views coincide for them.
 
 ## Trace methods: why an adapter
 
