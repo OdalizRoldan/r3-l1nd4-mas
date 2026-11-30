@@ -7,7 +7,8 @@ import unittest
 from pathlib import Path
 
 from agent_v2.baselines.rcaeval_classical import (cross_check, parse_printed_avg5,
-                                                  parse_result_name, score_results)
+                                                  parse_result_name, prepare_run_dir,
+                                                  score_results)
 from agent_v2.scoring.rcaeval_metrics import hits_at, service_ranks, summarize, to_service
 
 
@@ -79,6 +80,43 @@ class ResultParsingTest(unittest.TestCase):
             (d / "adservice_cpu_1.json").write_text(json.dumps({"0": ["adservice_cpu"]}), encoding="utf-8")
             with self.assertRaises(KeyError):
                 score_results(d, "RE2", "OB", [])
+
+
+class ResumeTest(unittest.TestCase):
+    KEY = {"method": "circa", "dataset": "re2-tt", "length": 20, "venv": ".venv"}
+
+    def _setup(self, tmp):
+        run_dir, marker = Path(tmp) / "results", Path(tmp) / "run.json"
+        run_dir.mkdir()
+        (run_dir / "a_cpu_1.json").write_text("{}", encoding="utf-8")
+        return run_dir, marker
+
+    def test_no_marker_starts_fresh(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir, marker = self._setup(tmp)
+            state = prepare_run_dir(run_dir, marker, self.KEY, fresh=False)
+            self.assertEqual(list(run_dir.glob("*.json")), [])
+            self.assertEqual(state["segments"], 1)
+
+    def test_same_key_resumes_and_keeps_results(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir, marker = self._setup(tmp)
+            marker.write_text(json.dumps({"key": self.KEY, "wall_seconds": 12.0, "segments": 1}))
+            state = prepare_run_dir(run_dir, marker, self.KEY, fresh=False)
+            self.assertEqual(len(list(run_dir.glob("*.json"))), 1)
+            self.assertEqual((state["segments"], state["wall_seconds"]), (2, 12.0))
+
+    def test_other_key_refuses_unless_fresh(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir, marker = self._setup(tmp)
+            marker.write_text(json.dumps({"key": {**self.KEY, "method": "rcd"},
+                                          "wall_seconds": 5.0, "segments": 1}))
+            with self.assertRaises(SystemExit):
+                prepare_run_dir(run_dir, marker, self.KEY, fresh=False)
+            self.assertEqual(len(list(run_dir.glob("*.json"))), 1)  # nothing discarded
+            state = prepare_run_dir(run_dir, marker, self.KEY, fresh=True)
+            self.assertEqual(list(run_dir.glob("*.json")), [])
+            self.assertEqual((state["key"], state["segments"]), (self.KEY, 1))
 
 
 if __name__ == "__main__":

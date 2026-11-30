@@ -106,6 +106,26 @@ span frame from `traces.csv` and the injection time converted to microseconds (t
 It writes RCAEval-style result files to a private temp folder, which are then scored by the
 same scorer as the metric methods. There is no RCAEval printout to cross-check against.
 
+## Resuming an interrupted run
+
+Every run is resumable: re-run the same command and it continues where it stopped.
+
+- **Metric methods** go through `agent_v2/baselines/rcaeval_main_resume.py`, which runs the
+  unmodified RCAEval `main.py` but drops from its case list the cases that already have a
+  result file in `output/results`. `main.py`'s final evaluation still reads every result
+  file, so the cross-check covers all 90 cases.
+- **Trace methods** write to `output/trace_runs/<dataset>_<method>/` (removed once scored),
+  and the adapter skips cases already there; each file is written atomically.
+- A marker (`output/.r3l1nd4_run.json`, or `<dataset>_<method>.run` for trace runs) records
+  which method, dataset, window and virtualenv the partial results belong to. Another method
+  refuses to start over them unless `--fresh` is passed, which discards them.
+- A run killed hard (power loss, `taskkill /F`) leaves its lock; `--break-lock` removes it.
+  Check first that no run is alive.
+- `provenance.segments` counts the segments (1 = uninterrupted); `wall_seconds` adds up
+  the segments, except one killed hard, whose time is lost.
+- Verified on BARO / RE2-OB: killed after 37 of 90 cases, resumed, and the result was
+  identical to the uninterrupted run case by case (cross-check OK).
+
 ## Environment notes
 
 - RCAEval runs in its own clone with its own virtualenv (Python 3.13, `.venv`), never in this

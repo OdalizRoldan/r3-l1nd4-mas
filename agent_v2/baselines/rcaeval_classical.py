@@ -29,9 +29,9 @@ import datetime as dt
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
-import tempfile
 import time
 from pathlib import Path
 
@@ -124,6 +124,10 @@ def main(argv: list[str] | None = None) -> int:
                    help="virtualenv inside the RCAEval clone; RCD needs a Python 3.8 one (.venv-rcd)")
     p.add_argument("--registry", type=Path, default=REPO / "experiments/v2/cases.csv")
     p.add_argument("--out-dir", type=Path, default=REPO / "experiments/v2/baselines")
+    p.add_argument("--fresh", action="store_true",
+                   help="discard the partial results of an interrupted run instead of resuming it")
+    p.add_argument("--break-lock", action="store_true",
+                   help="remove a lock left by a run that was killed (check no run is alive first)")
     args = p.parse_args(argv)
     if not args.rcaeval_home:
         p.error("set --rcaeval-home or RCAEVAL_HOME")
@@ -138,10 +142,13 @@ def main(argv: list[str] | None = None) -> int:
     # RCAEval writes every method's results to the same folder, so two runs at once would
     # score each other's files. Refuse to start if another run holds the lock.
     lock = home / "output" / ".r3l1nd4.lock"
+    if args.break_lock:
+        lock.unlink(missing_ok=True)
     try:
         fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     except FileExistsError:
-        raise SystemExit(f"another RCAEval run holds {lock}; wait for it or delete a stale lock")
+        raise SystemExit(f"another RCAEval run holds {lock} ({lock.read_text()!r}); wait for it, "
+                         "or pass --break-lock if that run is no longer alive")
     os.write(fd, f"{os.getpid()} {args.method} {args.dataset}".encode())
     os.close(fd)
     try:
@@ -150,54 +157,95 @@ def main(argv: list[str] | None = None) -> int:
         lock.unlink(missing_ok=True)
 
 
-def _run_locked(args, home: Path, dataset: str, system: str, result_dir: Path) -> int:
-    for stale in result_dir.glob("*.json"):
-        stale.unlink()
+def run_key(args) -> dict:
+    """What a partial result folder must have been produced by to be resumed."""
+    return {"method": args.method, "dataset": args.dataset, "length": args.length,
+            "venv": args.venv}
 
-    cmd = [str(rcaeval_python(home, args.venv)), "main.py", "--method", args.method,
-           "--dataset", args.dataset, "--length", str(args.length)]
+
+def prepare_run_dir(run_dir: Path, marker: Path, key: dict, fresh: bool) -> dict:
+    """Resume or reset a partial run; returns the marker state (key + accumulated wall time).
+
+    - no marker: start fresh (results left by a finished run are deleted);
+    - marker for the same key: resume, keep the results already there;
+    - marker for another key: refuse, unless ``fresh``, so two methods never get mixed.
+    """
+    run_dir.mkdir(parents=True, exist_ok=True)
+    state = json.loads(marker.read_text(encoding="utf-8")) if marker.exists() else None
+    if state is not None and state.get("key") != key and not fresh:
+        raise SystemExit(f"{run_dir} holds a partial run of {state.get('key')}; finish it "
+                         "(re-run that command) or pass --fresh to discard it")
+    if state is None or fresh or state.get("key") != key:
+        for stale in run_dir.glob("*.json"):
+            stale.unlink()
+        state = {"key": key, "wall_seconds": 0.0, "segments": 0}
+    state["segments"] += 1
+    marker.write_text(json.dumps(state), encoding="utf-8")
+    return state
+
+
+def _run_segment(cmd: list[str], cwd: Path, marker: Path, state: dict) -> subprocess.CompletedProcess:
+    """Run one (possibly resumed) segment, adding its wall time to the marker even if it dies."""
     t0 = time.perf_counter()
-    proc = subprocess.run(cmd, cwd=home, capture_output=True, text=True)
-    wall = time.perf_counter() - t0
+    try:
+        proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+    finally:
+        state["wall_seconds"] += time.perf_counter() - t0
+        marker.write_text(json.dumps(state), encoding="utf-8")
     if proc.returncode != 0:
         sys.stderr.write(proc.stdout[-2000:] + proc.stderr[-4000:])
-        raise SystemExit(f"RCAEval exited with {proc.returncode}")
+        raise SystemExit(f"{Path(cmd[1]).name} exited with {proc.returncode}; the cases done so "
+                         "far are kept, re-run the same command to resume")
+    return proc
+
+
+def _run_locked(args, home: Path, dataset: str, system: str, result_dir: Path) -> int:
+    marker = home / "output" / ".r3l1nd4_run.json"
+    state = prepare_run_dir(result_dir, marker, run_key(args), args.fresh)
+    wrapper = Path(__file__).with_name("rcaeval_main_resume.py")
+    cmd = [str(rcaeval_python(home, args.venv)), str(wrapper), "--method", args.method,
+           "--dataset", args.dataset, "--length", str(args.length)]
+    proc = _run_segment(cmd, home, marker, state)
 
     scored = score_results(result_dir, dataset, system, read_csv(args.registry))
     check = cross_check(scored["by_fault"], parse_printed_avg5(proc.stdout))
-    return _write(args, home, "python main.py " + " ".join(cmd[2:]), wall, scored, check)
+    rc = _write(args, home, "python main.py " + " ".join(cmd[2:]), state, scored, check)
+    marker.unlink(missing_ok=True)  # finished: the next run starts fresh
+    return rc
 
 
 def _run_trace(args, home: Path, dataset: str, system: str) -> int:
-    """Trace methods go through rcaeval_trace_adapter.py (see its docstring). They write to a
-    private temp folder, not RCAEval's output/results, so they need no lock."""
+    """Trace methods go through rcaeval_trace_adapter.py (see its docstring). Each method and
+    dataset has its own folder under output/trace_runs, not RCAEval's output/results, so they
+    need no lock; the folder survives an interruption and is removed once scored."""
     adapter = Path(__file__).with_name("rcaeval_trace_adapter.py")
-    with tempfile.TemporaryDirectory(prefix=f"r3_{args.method}_") as tmp:
-        cmd = [str(rcaeval_python(home, args.venv)), str(adapter), "--method", args.method,
-               "--data-root", str(home / "data" / dataset), "--dataset-dir",
-               f"{dataset}-{system}", "--out", tmp]
-        t0 = time.perf_counter()
-        proc = subprocess.run(cmd, cwd=home, capture_output=True, text=True)
-        wall = time.perf_counter() - t0
-        if proc.returncode != 0:
-            sys.stderr.write(proc.stdout[-2000:] + proc.stderr[-4000:])
-            raise SystemExit(f"trace adapter exited with {proc.returncode}")
-        scored = score_results(Path(tmp), dataset, system, read_csv(args.registry))
+    run_dir = home / "output" / "trace_runs" / f"{args.dataset}_{args.method}"
+    marker = run_dir.with_name(run_dir.name + ".run")  # outside run_dir: it holds only cases
+    state = prepare_run_dir(run_dir, marker, run_key(args), args.fresh)
+    cmd = [str(rcaeval_python(home, args.venv)), str(adapter), "--method", args.method,
+           "--data-root", str(home / "data" / dataset), "--dataset-dir",
+           f"{dataset}-{system}", "--out", str(run_dir)]
+    _run_segment(cmd, home, marker, state)
+    scored = score_results(run_dir, dataset, system, read_csv(args.registry))
     check = {"printed_avg5": {}, "matches": None,
              "note": "RCAEval main.py cannot run trace methods on RE2; scored by the project "
                      "scorer only (validated against main.py on the metric methods)"}
-    return _write(args, home, "python agent_v2/baselines/rcaeval_trace_adapter.py "
-                  + " ".join(cmd[2:4]), wall, scored, check)
+    rc = _write(args, home, "python agent_v2/baselines/rcaeval_trace_adapter.py "
+                + " ".join(cmd[2:4]), state, scored, check)
+    shutil.rmtree(run_dir)
+    marker.unlink(missing_ok=True)
+    return rc
 
 
-def _write(args, home: Path, command: str, wall: float, scored: dict, check: dict) -> int:
+def _write(args, home: Path, command: str, state: dict, scored: dict, check: dict) -> int:
     out = {
         "provenance": {
             "method": args.method, "dataset": args.dataset, "length": args.length,
             "rcaeval_revision": rcaeval_revision(home), "rcaeval_venv": args.venv,
             "command": command,
             "run_date_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-            "wall_seconds": round(wall, 1),
+            "wall_seconds": round(state["wall_seconds"], 1),
+            "segments": state["segments"],  # >1 when the run was interrupted and resumed
             "scorer": "agent_v2/scoring/rcaeval_metrics.py",
             "registry": args.registry.relative_to(REPO).as_posix() if args.registry.is_relative_to(REPO)
                         else str(args.registry),
