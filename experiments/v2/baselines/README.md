@@ -30,19 +30,20 @@ metric runs so far match, which validates the scorer used for every other arm.
 | mmBARO (multi-source) | 0.1667 | 0.8778 | 0.7556 | - | OK |
 | mmCIRCA (multi-source) | 0.5111 | 0.7889 | 0.7556 | - | OK |
 | TraceRCA | 0.1000 | 0.6556 | 0.6200 | 0.1319 / 0.6154 | n/a (adapter) |
-| MicroRank | 0.0000 | 0.3778 | 0.3311 | to check | n/a (adapter) |
-| RCD | 0.6778 | 0.7889 | 0.7733 | to check | OK |
+| MicroRank | 0.0000 | 0.3778 | 0.3311 | not reported | n/a (adapter) |
+| RCD | 0.6778 | 0.7889 | 0.7733 | 0.6444 / 0.7222 | OK |
 
 ## RE2-TT (Train Ticket), n = 90
 
-Reference: RCAEval paper, Table 6 (RE2-TT); BARO reports AC@1 0.67, AC@3 0.82, Avg@5 0.80.
+References: RCAEval paper, Table 6 (RE2-TT, AC@1 / AC@3 / Avg@5, two decimals) and GALA+
+Table 1 (Train Ticket, AC@1 / AC@3).
 
-| Method | AC@1 | AC@3 | Avg@5 | RCAEval Table 6 | Cross-check |
-|---|---|---|---|---|---|
-| BARO | 0.6667 | 0.8222 | 0.8000 | 0.67 / 0.82 / 0.80 | OK |
-| CIRCA | pending | | | | |
-| TraceRCA (n = 73, failed cases dropped) | 0.6849 | 0.7808 | 0.7781 | ~0.66 AC@1 | n/a (adapter) |
-| TraceRCA (n = 90, failed = miss) | 0.5556 | 0.6333 | 0.6311 | - | n/a (adapter) |
+| Method | AC@1 | AC@3 | Avg@5 | RCAEval Table 6 | GALA+ Table 1 | Cross-check |
+|---|---|---|---|---|---|---|
+| BARO | 0.6667 | 0.8222 | 0.8000 | 0.67 / 0.82 / 0.80 | 0.6667 / 0.8222 | OK |
+| CIRCA | pending | | | 0.32 / 0.47 / 0.46 | 0.5333 / 0.7111 | |
+| TraceRCA (n = 73, failed cases dropped) | 0.6849 | 0.7808 | 0.7781 | 0.66 / 0.79 / 0.77 | 0.6444 / 0.7556 | n/a (adapter) |
+| TraceRCA (n = 90, failed = miss) | 0.5556 | 0.6333 | 0.6311 | - | - | n/a (adapter) |
 
 ## Notes on the comparison
 
@@ -76,9 +77,14 @@ Reference: RCAEval paper, Table 6 (RE2-TT); BARO reports AC@1 0.67, AC@3 0.82, A
   RCAEval 1.12.3 as released, and the RCAEval paper's own MicroRank on RE2-TT is also weak
   (AC@1 0.16, Avg@5 0.31, Table 6). Whether GALA+ reports MicroRank on RE2-OB is still
   to be checked.
-- **The RCAEval paper and GALA+ disagree on TraceRCA for RE2-TT** (about 66% vs 1.1% AC@1).
-  Our run reproduces the RCAEval paper: AC@1 0.685 on the 73 cases TraceRCA completes,
-  which is how RCAEval scores (its `main.py` skips result files holding `"error"`).
+- **TraceRCA on RE2-TT agrees with both papers.** An earlier note here claimed GALA+
+  reported 1.1% AC@1; that was a misreading of the adjacent PC-PR row. GALA+ reports
+  64.44% / 75.56% and RCAEval Table 6 0.66 / 0.79 / 0.77 (AC@1 / AC@3 / Avg@5). Our run
+  gives 0.685 / 0.781 / 0.778 on the 73 cases TraceRCA completes, which is how RCAEval
+  scores (its `main.py` skips result files holding `"error"`).
+- **RCD on RE2-OB is 3.3 points above GALA+ at AC@1** (0.678 vs 0.644; 0.789 vs 0.722 at
+  AC@3). RCD is unseeded (see the RCD note), so part of the gap may be run-to-run
+  variation; with a single run that is not measured. GALA+ does not report MicroRank.
 - **TraceRCA fails on 17 of the 90 RE2-TT cases** with a `KeyError` inside upstream
   `RCAEval/e2e/tracerca.py`: an operation that only appears after the injection (15 times a
   MongoDB client span, `getMore`/`killCursors ts.orders`; once `GET /error`, once a bare
