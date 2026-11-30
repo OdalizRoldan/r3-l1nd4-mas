@@ -30,7 +30,7 @@ metric runs so far match, which validates the scorer used for every other arm.
 | mmBARO (multi-source) | 0.1667 | 0.8778 | 0.7556 | - | OK |
 | mmCIRCA (multi-source) | 0.5111 | 0.7889 | 0.7556 | - | OK |
 | TraceRCA | 0.1000 | 0.6556 | 0.6200 | 0.1319 / 0.6154 | n/a (adapter) |
-| MicroRank | pending | | | | n/a (adapter) |
+| MicroRank | 0.0000 | 0.3778 | 0.3311 | to check | n/a (adapter) |
 | RCD | pending | | | | |
 
 ## RE2-TT (Train Ticket), n = 90
@@ -55,6 +55,20 @@ Reference: RCAEval paper, Table 6 (RE2-TT); BARO reports AC@1 0.67, AC@3 0.82, A
 - **TraceRCA: 90 vs 91 cases.** GALA+'s 13.19% = 12/91, which suggests it counted one case
   twice; the RCAEval archive ships a stray `multi-source-data/` copy of one case. Our loader
   keeps only numeric repetition folders, so it scores 90 distinct cases.
+- **MicroRank scores AC@1 = 0 on RE2-OB, and this is the method, not the adapter.** It puts
+  `frontendservice` first in 89 of 90 cases (frontend is never the injected service) and
+  never ranks `checkoutservice` or `emailservice`, although their spans are in `traces.csv`
+  (e.g. 9,238 and 1,245 spans in `checkoutservice_cpu/1`). The cause is upstream
+  `RCAEval/e2e/microrank.py`: it returns only the top `top_max + 6` = 11 *operations*, and
+  the many frontend operations take those slots, so after folding to services only 3-4
+  services remain (frontend, currency, productcatalog, recommendation). The 36 cases
+  injected into checkout or email can therefore never be hit; currency (18/18) and
+  productcatalog (16/18) are hit at 3, recommendation never. The same file also resets
+  `operation_operation[op]` on every span (`if op not in operation_trace`, a dict keyed by
+  trace id), which drops most call edges before PageRank. Both are kept as shipped: B1 is
+  RCAEval 1.12.3 as released, and the RCAEval paper's own MicroRank on RE2-TT is also weak
+  (AC@1 0.16, Avg@5 0.31, Table 6). Whether GALA+ reports MicroRank on RE2-OB is still
+  to be checked.
 - **The RCAEval paper and GALA+ disagree on TraceRCA for RE2-TT** (about 66% vs 1.1% AC@1).
   Our TT run is meant to settle which setup we reproduce; see the table above once it lands.
 
