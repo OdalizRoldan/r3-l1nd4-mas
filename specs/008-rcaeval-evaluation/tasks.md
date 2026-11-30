@@ -42,6 +42,13 @@
   `traces.csv`), so they go through `agent_v2/baselines/rcaeval_trace_adapter.py`.
   Pending: RCD and MicroRank on RE2-OB; CIRCA, TraceRCA and the rest on RE2-TT;
   RE2-SS. See `experiments/v2/baselines/README.md`.
+  **Progress (2026-11-30, later):** done on RE2-OB: RCD (AC@1 0.678, one unseeded run)
+  and MicroRank (AC@1 0.000, upstream top-11 truncation); on RE2-TT: TraceRCA (0.685 on
+  the 73 completed cases, 0.556 with the 17 upstream KeyError failures as misses). All
+  within a few points of GALA+ Table 1 / RCAEval Table 6. CIRCA on RE2-TT takes ~36 min
+  per case (~54 h for 90, as GALA+ also reports); it was stopped and is to be run on a
+  machine that stays on. Next, in order: BARO (+ metric methods) on RE2-SS, MicroRank on
+  RE2-TT, then mmBARO/mmCIRCA/RCD on RE2-TT; CIRCA on RE2-TT last.
 - [ ] **RCE-007** B0 chance, A8 L0-only on all cases.
 
 ## E1 — Development and freeze → CE4
