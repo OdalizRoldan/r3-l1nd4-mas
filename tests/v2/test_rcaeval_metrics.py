@@ -1,0 +1,82 @@
+"""Offline tests for the RCAEval-compatible scorer and the baseline result parser."""
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from agent_v2.baselines.rcaeval_classical import (cross_check, parse_printed_avg5,
+                                                  parse_result_name, score_results)
+from agent_v2.scoring.rcaeval_metrics import hits_at, service_ranks, summarize, to_service
+
+
+class ScorerTest(unittest.TestCase):
+    def test_to_service_folds_indicator_and_db_suffix(self):
+        self.assertEqual(to_service("redis_diskio"), "redis")
+        self.assertEqual(to_service("ts-order-service_latency"), "ts-order-service")
+        self.assertEqual(to_service("ts-order-db_cpu"), "ts-order")  # RCAEval rule
+        self.assertEqual(to_service("frontend"), "frontend")
+
+    def test_service_ranks_keep_first_occurrence(self):
+        ranks = ["redis_diskio", "checkoutservice_cpu", "checkoutservice_mem",
+                 "cartservice_latency", "redis_cpu", "emailservice_mem"]
+        self.assertEqual(service_ranks(ranks),
+                         ["redis", "checkoutservice", "cartservice", "emailservice"])
+
+    def test_hits_and_summary(self):
+        r = ["redis", "checkoutservice", "cartservice", "emailservice"]
+        self.assertEqual(hits_at(r, "checkoutservice"), [0, 1, 1, 1, 1])
+        self.assertEqual(hits_at(r, "paymentservice"), [0, 0, 0, 0, 0])
+        s = summarize([[0, 1, 1, 1, 1], [1, 1, 1, 1, 1]])
+        self.assertEqual(s["n"], 2)
+        self.assertAlmostEqual(s["AC@1"], 0.5)
+        self.assertAlmostEqual(s["Avg@5"], (0.5 + 1 + 1 + 1 + 1) / 5)
+
+    def test_summary_rejects_short_rows(self):
+        with self.assertRaises(ValueError):
+            summarize([[1, 1]])
+
+
+class ResultParsingTest(unittest.TestCase):
+    def test_result_name_with_dashed_service(self):
+        self.assertEqual(parse_result_name("ts-order-service_delay_2.json"),
+                         ("ts-order-service", "delay", 2))
+
+    def test_parse_printed_avg5(self):
+        out = "--- Evaluation results ---\nAvg@5-CPU:   0.64\nAvg@5-SOCKET: 0.67\n---\nAvg speed: 0.17\n"
+        self.assertEqual(parse_printed_avg5(out), {"cpu": 0.64, "socket": 0.67})
+
+    def test_score_results_maps_registry_and_cross_checks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "checkoutservice_cpu_1.json").write_text(json.dumps(
+                {"0": ["redis_diskio", "checkoutservice_cpu"]}), encoding="utf-8")
+            (d / "emailservice_cpu_1.json").write_text(json.dumps(
+                {"0": ["emailservice_cpu"]}), encoding="utf-8")
+            (d / "emailservice_mem_1.json").write_text(json.dumps({"error": "x"}), encoding="utf-8")
+            reg = [{"case_id": "c1", "dataset": "RE2", "system": "OB", "service": "checkoutservice",
+                    "fault": "cpu", "rep": "1"},
+                   {"case_id": "c2", "dataset": "RE2", "system": "OB", "service": "emailservice",
+                    "fault": "cpu", "rep": "1"},
+                   {"case_id": "c3", "dataset": "RE2", "system": "OB", "service": "emailservice",
+                    "fault": "mem", "rep": "1"}]
+            s = score_results(d, "RE2", "OB", reg)
+            self.assertEqual(s["errors"], ["c3"])
+            self.assertEqual([c["case_id"] for c in s["per_case"]], ["c1", "c2"])
+            self.assertAlmostEqual(s["overall"]["AC@1"], 0.5)
+            ok = cross_check(s["by_fault"], {"cpu": round(s["by_fault"]["cpu"]["Avg@5"], 2)})
+            self.assertTrue(ok["matches"])
+            bad = cross_check(s["by_fault"], {"cpu": 0.01})
+            self.assertFalse(bad["matches"])
+
+    def test_unknown_case_raises(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "adservice_cpu_1.json").write_text(json.dumps({"0": ["adservice_cpu"]}), encoding="utf-8")
+            with self.assertRaises(KeyError):
+                score_results(d, "RE2", "OB", [])
+
+
+if __name__ == "__main__":
+    unittest.main()
