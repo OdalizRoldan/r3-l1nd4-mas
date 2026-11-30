@@ -31,7 +31,7 @@ metric runs so far match, which validates the scorer used for every other arm.
 | mmCIRCA (multi-source) | 0.5111 | 0.7889 | 0.7556 | - | OK |
 | TraceRCA | 0.1000 | 0.6556 | 0.6200 | 0.1319 / 0.6154 | n/a (adapter) |
 | MicroRank | 0.0000 | 0.3778 | 0.3311 | to check | n/a (adapter) |
-| RCD | pending | | | | |
+| RCD | 0.6778 | 0.7889 | 0.7733 | to check | OK |
 
 ## RE2-TT (Train Ticket), n = 90
 
@@ -56,6 +56,12 @@ Reference: RCAEval paper, Table 6 (RE2-TT); BARO reports AC@1 0.67, AC@3 0.82, A
 - **TraceRCA: 90 vs 91 cases.** GALA+'s 13.19% = 12/91, which suggests it counted one case
   twice; the RCAEval archive ships a stray `multi-source-data/` copy of one case. Our loader
   keeps only numeric repetition folders, so it scores 90 distinct cases.
+- **RCD has the best AC@1 on RE2-OB so far (0.678)**, ahead of CIRCA (0.600) and far ahead
+  of BARO (0.144), though BARO still leads at AC@3. It is perfect on cpu and weakest on loss
+  (AC@1 0.267). It is also the slowest method: 6.5 h of wall time for 90 cases, alongside
+  another run. **RCD is not deterministic:** `RCAEval/e2e/rcd.py` shuffles the columns with
+  `np.random.permutation` and `main.py` passes no seed (`seed=None`). This is a single run
+  with RCAEval's defaults, so its run-to-run variance is not yet measured.
 - **MicroRank scores AC@1 = 0 on RE2-OB, and this is the method, not the adapter.** It puts
   `frontendservice` first in 89 of 90 cases (frontend is never the injected service) and
   never ranks `checkoutservice` or `emailservice`, although their spans are in `traces.csv`
