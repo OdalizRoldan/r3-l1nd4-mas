@@ -49,8 +49,12 @@ Table 1 (Train Ticket, AC@1 / AC@3).
 
 ## RE2-SS (Sock Shop), n = 90
 
+No traces in RE2-SS, so only metric (and log-based multi-source) methods apply. Neither
+GALA+ nor the RCAEval paper reports RE2-SS.
+
 | Method | AC@1 | AC@3 | Avg@5 | Cross-check |
 |---|---|---|---|---|
+| BARO | 0.0667 | 0.9556 | 0.7644 | OK |
 | B0 chance (mean N = 11.02) | 0.0907 | 0.2722 | 0.2722 | n/a (exact) |
 
 ## B0 chance (RCE-007)
