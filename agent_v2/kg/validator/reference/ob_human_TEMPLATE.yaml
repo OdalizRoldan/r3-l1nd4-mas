@@ -1,0 +1,46 @@
+# Plantilla de anotacion humana (H) de la topologia de runtime.
+# Instrucciones completas: ANNOTATION_GUIDE.md (misma carpeta).
+# Copiar este archivo como ob_human.yaml y completar las listas.
+#
+# Campos de cabecera:
+#   system         identificador del sistema (no cambiar).
+#   annotator      quien anota (no cambiar).
+#   annotated_on   fecha en que se termina la anotacion, formato "AAAA-MM-DD".
+#   source_commit  commit del codigo anotado (no cambiar).
+#
+# calls: una entrada por cada llamada gRPC (origen -> destino . metodo).
+#   src       servicio que llama (nombre de la tabla de la guia).
+#   dst       servicio llamado.
+#   method    nombre del metodo RPC tal como aparece en el .proto.
+#   evidence  archivo:linea donde se invoca el metodo.
+#   Ejemplo inventado (no es del sistema):
+#   - {src: ServiceA, dst: ServiceB, method: DoThing, evidence: src/servicea/client.go:42}
+#
+# dependencies: dependencias servicio-a-servicio que NO son gRPC (HTTP, colas...).
+#   kind      tipo de dependencia, por ejemplo HTTP.
+#   Ejemplo inventado:
+#   - {src: ServiceA, dst: ServiceC, kind: HTTP, evidence: src/servicea/poller.py:17}
+#
+# datastores: aristas servicio -> almacen de datos.
+#   relation  USES_DB si el servicio lee/escribe el almacen;
+#             OWNS_DB si ademas es la unica carga de trabajo configurada para usarlo.
+#             Un dueno lleva dos entradas: una USES_DB y una OWNS_DB.
+#   Ejemplo inventado:
+#   - {service: ServiceA, datastore: StoreX, relation: USES_DB, evidence: deploy/servicea.yaml:30}
+#
+# excluded: cosas consideradas y descartadas, con el motivo.
+#   Ejemplo inventado:
+#   - {item: "ServiceA -> StoreY", reason: "solo se activa con la variable USE_STORE_Y, que no esta en el despliegue por defecto"}
+
+system: RE2-OB
+annotator: "H (author)"
+annotated_on: ""
+source_commit: d138db567079e2ef982d46b2993f8349cb18e2b2
+
+calls: []
+
+dependencies: []
+
+datastores: []
+
+excluded: []
