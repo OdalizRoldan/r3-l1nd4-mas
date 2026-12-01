@@ -30,6 +30,19 @@
   `experiments/v2/cases.csv` (RE2-OB: 90 cases, 30 dev / 60 test); leak test in
   `agent_v2/perturbation/leak_test.py`. H2/H3 tags stay `pending` until the KG
   reference exists (RCE-005).
+  **Progress (2026-12-01):** registry rebuilt from `data/rcaeval/full/` for
+  RE2-OB/SS/TT (270 cases). Split: same rule for every system, dev = rep 1
+  (30 dev / 60 test per system, one dev case per (service, fault); deterministic,
+  no split seed); SS/TT reduction of the test set pending user confirmation
+  (plan section 2). Opaque ids unchanged (verified against the previous file,
+  pinned by a test). New column `quality_flag` from `agent_v2/data/quality.py`
+  (rule in plan section 2.1): 5 `truncated` (3 RE2-OB of `data_schema.md` plus
+  RE2-TT ts-order-service_delay/1 and ts-train-service_socket/1), 12
+  `reduced_workload` (the 12 RE2-TT cases of `data_schema.md`), 253 `ok`.
+  Author's decision: flagged cases stay in the main analysis and are also
+  analysed separately (sensitivity); `agent_v2/scoring/sensitivity.py` reports
+  all vs ok-only metrics for any result JSON. Tests in
+  `tests/v2/test_quality_sensitivity.py`. H2/H3 tags still `pending`.
 - [ ] **RCE-004** L0 cache for all RE2+RE3 cases (007 M2).
 - [ ] **RCE-005** KG per system + validation report (007 M3), OB first.
 - [ ] **RCE-006** Classical baselines B1 on RE2+RE3 (+RE1); compare with
