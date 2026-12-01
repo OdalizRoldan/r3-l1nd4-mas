@@ -1,0 +1,298 @@
+"""KG validator (spec 007 FR9, plan section 4): P/R/F1, constraints, drift.
+
+    uv run python -I agent_v2/kg/cli.py validate \
+        --profile config/v2/profiles/ob_upstream.yaml \
+        --kg-dir experiments/v2/kg/ob \
+        --reference agent_v2/kg/validator/reference/ob.yaml \
+        --observed-all experiments/v2/kg/ob/s4_observed_all.json \
+        [--data-root <rcaeval>/full] [--cypher-assertions experiments/v2/kg/ob/memgraph_assertions.json] \
+        --out experiments/v2/kg_validation/ob
+
+Reference = manual annotation UNION normal-window trace topology over all
+cases, minus adjudicated exclusions. Levels: service pair (caller, callee),
+method (caller, callee, method), datastore (type, service, datastore).
+P = |KG & REF| / |KG|, R = |KG & REF| / |REF|.
+
+Variants: each source alone (through the same fusion rules), the fused KG,
+and the fused KG without S4 (the strictly independent comparison, since S4
+is also part of the reference).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from itertools import product
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from agent_v2.kg import fusion
+from agent_v2.kg.build import candidates_from_json, kg_document
+from agent_v2.kg.model import SOURCE_NAMES, Profile, load_profile
+from agent_v2.kg.validator.constraints import run_python_checks
+
+LEVELS = ("service_pair", "method", "datastore")
+
+
+# --- reference ---------------------------------------------------------------
+def trace_reference(observed: dict[str, Any]) -> dict[str, set[tuple]]:
+    pairs, methods = set(), set()
+    for view in ("client", "parent_child"):
+        for e in observed[view]:
+            pairs.add((e["src"], e["dst"]))
+            if e["method"]:
+                methods.add((e["src"], e["dst"], e["method"]))
+    return {"service_pair": pairs, "method": methods, "datastore": set()}
+
+
+def manual_reference(ref: dict[str, Any]) -> dict[str, set[tuple]]:
+    methods = {(c["src"], c["dst"], c["method"]) for c in ref.get("calls", [])}
+    pairs = {(s, d) for s, d, _ in methods} | {(x["src"], x["dst"]) for x in ref.get("dependencies", [])}
+    ds = {(x["type"], x["src"], x["dst"]) for x in ref.get("datastores", [])}
+    return {"service_pair": pairs, "method": methods, "datastore": ds}
+
+
+def build_reference(ref: dict[str, Any], observed_all: dict[str, Any]) -> dict[str, Any]:
+    manual, traces = manual_reference(ref), trace_reference(observed_all)
+    adj = {(a["level"], tuple(a["edge"])): a for a in ref.get("adjudication", [])}
+    final, disagreements, missing = {}, {}, []
+    for lvl in LEVELS:
+        union = manual[lvl] | traces[lvl]
+        dis = sorted(manual[lvl] ^ traces[lvl])
+        disagreements[lvl] = []
+        for e in dis:
+            a = adj.get((lvl, tuple(e)))
+            disagreements[lvl].append({
+                "edge": list(e), "manual": e in manual[lvl], "traces": e in traces[lvl],
+                "decision": a["decision"] if a else None, "rationale": a.get("rationale") if a else None})
+            if a is None:
+                missing.append({"level": lvl, "edge": list(e)})
+        excluded = {e for e in dis if (a := adj.get((lvl, tuple(e)))) and a["decision"] == "exclude"}
+        final[lvl] = union - excluded
+    stale = [{"level": k[0], "edge": list(k[1])} for k in adj
+             if k[0] in LEVELS and tuple(k[1]) not in (manual[k[0]] ^ traces[k[0]])]
+    return {"manual": manual, "traces": traces, "final": final, "disagreements": disagreements,
+            "missing_adjudication": missing, "stale_adjudication": stale}
+
+
+# --- metrics -------------------------------------------------------------------
+def prf(pred: set, ref: set) -> dict[str, Any]:
+    tp = len(pred & ref)
+    p = tp / len(pred) if pred else None
+    r = tp / len(ref) if ref else None
+    f = (2 * p * r / (p + r)) if p is not None and r is not None and (p + r) > 0 else (0.0 if p is not None and r is not None else None)
+    return {"n_kg": len(pred), "n_ref": len(ref), "tp": tp, "fp": len(pred - ref), "fn": len(ref - pred),
+            "precision": p, "recall": r, "f1": f,
+            "fp_items": [list(x) for x in sorted(pred - ref)], "fn_items": [list(x) for x in sorted(ref - pred)]}
+
+
+def cohen_kappa(a: set, b: set, universe: set) -> dict[str, Any]:
+    n = len(universe)
+    if n == 0:
+        return {"kappa": None, "n": 0}
+    both = len(a & b & universe)
+    only_a = len((a - b) & universe)
+    only_b = len((b - a) & universe)
+    neither = n - both - only_a - only_b
+    po = (both + neither) / n
+    pa, pb = len(a & universe) / n, len(b & universe) / n
+    pe = pa * pb + (1 - pa) * (1 - pb)
+    k = (po - pe) / (1 - pe) if pe < 1 else None
+    return {"kappa": k, "n": n, "both": both, "only_manual": only_a, "only_traces": only_b,
+            "neither": neither, "observed_agreement": po}
+
+
+def candidate_universe(profile: Profile, contract: dict[str, list[str]]) -> dict[str, set[tuple]]:
+    svcs = [s["name"] for s in profile.services]
+    pairs = {(a, b) for a, b in product(svcs, svcs) if a != b}
+    by_proto = profile.by_proto_service()
+    methods = {(a, by_proto[p], m) for a in svcs for p, ms in contract.items() if p in by_proto
+               for m in ms if a != by_proto[p]}
+    return {"service_pair": pairs, "method": methods}
+
+
+def variants(profile: Profile, cand_doc: dict[str, Any]) -> dict[str, dict[str, set[tuple]]]:
+    cands = candidates_from_json(cand_doc)
+    out = {}
+    for s in ("S1", "S2", "S3", "S4", "S5"):
+        others = [x for x in SOURCE_NAMES if x != s]
+        out[s] = fusion.projections(fusion.fuse(cands, profile, exclude=others)["edges"])
+    out["fused"] = fusion.projections(fusion.fuse(cands, profile)["edges"])
+    out["fused_without_S4"] = fusion.projections(fusion.fuse(cands, profile, exclude=["S4"])["edges"])
+    return out
+
+
+# --- drift (FR9.3) -------------------------------------------------------------
+def drift(profile: Profile, cand_doc: dict[str, Any], observed: dict[str, Any]) -> dict[str, Any]:
+    cands = candidates_from_json(cand_doc)
+    declared = fusion.projections(fusion.fuse(cands, profile, exclude=["S4", "S5"])["edges"])
+    obs = trace_reference(observed)
+    emitters = {e["src"] for e in observed["client"]} | {e["src"] for e in observed["parent_child"]} \
+        | {e["dst"] for e in observed["parent_child"]}
+    half = {(e["src"], e["dst"]) for e in observed["client"]} - {(e["src"], e["dst"]) for e in observed["parent_child"]}
+    datastores = {d["name"] for d in profile.datastores}
+
+    def why_unobserved(lvl, e):
+        if lvl == "datastore":
+            return "datastore access emits no spans (invisible)"
+        s, d = e[0], e[1]
+        if s not in emitters:
+            return "caller emits no spans (not instrumented)"
+        if lvl == "method" and (s, d) in obs["service_pair"]:
+            return "pair observed, method never exercised by the RCAEval workload"
+        return "not observed"
+
+    out: dict[str, Any] = {"observed_split": observed["split"], "observed_cases": observed["n_cases"],
+                           "span_emitting_services": sorted(emitters),
+                           "half_traced_pairs": [list(x) for x in sorted(half)]}
+    for lvl in LEVELS:
+        dn = sorted(declared[lvl] - obs[lvl])
+        on = sorted(obs[lvl] - declared[lvl])
+        out[lvl] = {
+            "declared": len(declared[lvl]), "observed": len(obs[lvl]),
+            "declared_not_observed": [{"edge": list(e), "explanation": why_unobserved(lvl, e)} for e in dn],
+            "observed_not_declared": [{"edge": list(e)} for e in on],
+        }
+    return out
+
+
+# --- deployment conformance and source-pin checks --------------------------------
+_POD = re.compile(r"^(?P<wl>.+)-[a-z0-9]{8,10}-[a-z0-9]{5}$")
+
+
+def deployment_conformance(data_root: Path, profile: Profile, workloads: list[str]) -> dict[str, Any]:
+    from agent_v2.kg.sources.s4_traces import iter_case_dirs
+    root = data_root / profile.raw["rcaeval"]["dataset_dir"]
+    seen: list[frozenset] = []
+    for case in iter_case_dirs(root):
+        pods = set()
+        for f in sorted(case.glob("pod-node-*.csv")):
+            for line in f.read_text(encoding="utf-8").splitlines()[1:]:
+                pod = line.split(",", 1)[0].strip()
+                m = _POD.match(pod)
+                if pod:
+                    pods.add(m.group("wl") if m else pod)
+        seen.append(frozenset(pods))
+    union = set().union(*seen) if seen else set()
+    return {"n_cases": len(seen), "distinct_pod_sets": len(set(seen)),
+            "rcaeval_workloads": sorted(union), "manifest_workloads": sorted(workloads),
+            "only_rcaeval": sorted(union - set(workloads)), "only_manifests": sorted(set(workloads) - union),
+            "match": union == set(workloads)}
+
+
+# --- driver -----------------------------------------------------------------------
+def _ser(x):
+    if isinstance(x, set):
+        return [list(e) for e in sorted(x)]
+    raise TypeError(type(x))
+
+
+def validate(profile: Profile, kg_dir: Path, ref_path: Path, observed_all_path: Path,
+             data_root: Path | None = None, cypher_assertions: Path | None = None) -> dict[str, Any]:
+    cand_doc = json.loads((kg_dir / "candidates.json").read_text(encoding="utf-8"))
+    observed_all = json.loads(observed_all_path.read_text(encoding="utf-8"))
+    observed_dev = json.loads(Path(cand_doc["s4_input"]["path"]).read_text(encoding="utf-8")) \
+        if Path(cand_doc["s4_input"]["path"]).exists() else None
+    ref_raw = yaml.safe_load(ref_path.read_text(encoding="utf-8"))
+    ref = build_reference(ref_raw, observed_all)
+    kg = kg_document(profile, cand_doc)
+    kg_no_s4 = kg_document(profile, cand_doc, exclude=["S4"])
+
+    var = variants(profile, cand_doc)
+    results: dict[str, Any] = {}
+    for name, proj in var.items():
+        results[name] = {lvl: prf(proj[lvl], ref["final"][lvl]) for lvl in LEVELS}
+    secondary = {
+        f"{name}_vs_{part}": {lvl: prf(var[name][lvl], ref[part][lvl]) for lvl in LEVELS}
+        for name in ("fused", "fused_without_S4") for part in ("manual", "traces")
+    }
+    universe = candidate_universe(profile, cand_doc["s3"]["contract"])
+    kappa = {lvl: cohen_kappa(ref["manual"][lvl], ref["traces"][lvl], universe[lvl]) for lvl in universe}
+
+    pin = {
+        "observed_methods_all_cases": len(ref["traces"]["method"]),
+        "observed_methods_not_in_code": [list(e) for e in sorted(ref["traces"]["method"] - var["S2"]["method"])],
+    }
+    pin["all_observed_calls_are_code_call_sites"] = not pin["observed_methods_not_in_code"]
+
+    out = {
+        "system": profile.system,
+        "profile": profile.path.as_posix(), "profile_sha256": profile.sha256(),
+        "source": cand_doc["source"], "tooling": cand_doc["tooling"],
+        "kg": {"n_nodes": kg["n_nodes"], "n_edges": kg["n_edges"], "edge_counts": kg["edge_counts"],
+               "confidence": _count(kg["edges"], "confidence"), "rules": _count(kg["edges"], "rule"),
+               "without_S4": {"n_nodes": kg_no_s4["n_nodes"], "n_edges": kg_no_s4["n_edges"],
+                              "edge_counts": kg_no_s4["edge_counts"]}},
+        "reference": {
+            "path": ref_path.as_posix(), "annotator": ref_raw.get("annotator"),
+            "traces_input": {"path": observed_all_path.as_posix(), "split": observed_all["split"],
+                             "n_cases": observed_all["n_cases"],
+                             "client_distinct_edge_sets": observed_all["client_distinct_edge_sets"],
+                             "parent_child_distinct_edge_sets": observed_all["parent_child_distinct_edge_sets"],
+                             "datastore_ops_total": observed_all["datastore_ops_total"],
+                             "unmapped_services": observed_all["unmapped_services"]},
+            "sizes": {part: {lvl: len(ref[part][lvl]) for lvl in LEVELS} for part in ("manual", "traces", "final")},
+            "final": {lvl: _ser(ref["final"][lvl]) for lvl in LEVELS},
+            "disagreements": ref["disagreements"],
+            "missing_adjudication": ref["missing_adjudication"],
+            "stale_adjudication": ref["stale_adjudication"],
+            "kappa_manual_vs_traces": kappa,
+            "kappa_note": "agreement between the two reference SOURCES over all candidate items; "
+                          "not inter-annotator agreement (single annotator)",
+        },
+        "prf": results,
+        "prf_secondary": secondary,
+        "constraints": run_python_checks(kg),
+        "drift": drift(profile, cand_doc, observed_dev or observed_all),
+        "source_pin": pin,
+        "s2_dropped": cand_doc["s2"]["dropped"],
+        "s2_unresolved": cand_doc["s2"]["unresolved"],
+        "deployment_notes": profile.raw.get("deployment_notes", []),
+    }
+    out["constraints"].append({
+        "id": "K11", "description": "every manual-vs-trace disagreement is adjudicated",
+        "passed": not ref["missing_adjudication"], "violations": ref["missing_adjudication"]})
+    if data_root is not None:
+        out["deployment_conformance"] = deployment_conformance(data_root, profile, cand_doc["s1"]["workloads"])
+    if cypher_assertions is not None and cypher_assertions.exists():
+        out["memgraph"] = json.loads(cypher_assertions.read_text(encoding="utf-8"))
+    return out
+
+
+def _count(edges, key):
+    c: dict[str, int] = {}
+    for e in edges:
+        c[e[key]] = c.get(e[key], 0) + 1
+    return dict(sorted(c.items()))
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Validate a v2 KG against its reference (spec 007 FR9)")
+    ap.add_argument("--profile", required=True)
+    ap.add_argument("--kg-dir", required=True)
+    ap.add_argument("--reference", required=True)
+    ap.add_argument("--observed-all", required=True)
+    ap.add_argument("--data-root", default=None)
+    ap.add_argument("--cypher-assertions", default=None)
+    ap.add_argument("--out", required=True, help="output path without extension (.json and .md)")
+    a = ap.parse_args(argv)
+
+    from agent_v2.kg.validator.report import render_markdown
+
+    prof = load_profile(a.profile)
+    res = validate(prof, Path(a.kg_dir), Path(a.reference), Path(a.observed_all),
+                   Path(a.data_root) if a.data_root else None,
+                   Path(a.cypher_assertions) if a.cypher_assertions else None)
+    out = Path(a.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.with_suffix(".json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    out.with_suffix(".md").write_text(render_markdown(res), encoding="utf-8")
+    f = res["prf"]["fused"]
+    print("[validate] fused F1 pair/method/datastore: "
+          + " / ".join(f"{f[l]['f1']:.3f}" if f[l]["f1"] is not None else "n/a" for l in LEVELS), file=sys.stderr)
+    failed = [c["id"] for c in res["constraints"] if not c["passed"]]
+    print(f"[validate] constraints failed: {failed or 'none'}", file=sys.stderr)
+    return 0 if not failed else 1

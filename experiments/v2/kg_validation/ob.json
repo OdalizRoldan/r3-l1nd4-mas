@@ -1,0 +1,1628 @@
+{
+  "system": "RE2-OB",
+  "profile": "config/v2/profiles/ob_upstream.yaml",
+  "profile_sha256": "df7ce81268e3b8a7cd7acb03fe7f969fd55e4ba5ec796eaea82bf22ec6269ffb",
+  "source": {
+    "repo": "https://github.com/GoogleCloudPlatform/microservices-demo",
+    "tag": "v0.9.0",
+    "commit": "d138db567079e2ef982d46b2993f8349cb18e2b2"
+  },
+  "tooling": {
+    "tree-sitter": "0.27.0",
+    "tree-sitter-language-pack": "1.28.0"
+  },
+  "kg": {
+    "n_nodes": 27,
+    "n_edges": 38,
+    "edge_counts": {
+      "CALLS": 20,
+      "DEPENDS_ON": 1,
+      "EXPOSES": 15,
+      "OWNS_DB": 1,
+      "USES_DB": 1
+    },
+    "confidence": {
+      "high": 20,
+      "medium": 18
+    },
+    "rules": {
+      "R-CALL-M": 20,
+      "R-DEP": 1,
+      "R-EXP": 15,
+      "R-OWNS": 1,
+      "R-USES": 1
+    },
+    "without_S4": {
+      "n_nodes": 27,
+      "n_edges": 38,
+      "edge_counts": {
+        "CALLS": 20,
+        "DEPENDS_ON": 1,
+        "EXPOSES": 15,
+        "OWNS_DB": 1,
+        "USES_DB": 1
+      }
+    }
+  },
+  "reference": {
+    "path": "agent_v2/kg/validator/reference/ob.yaml",
+    "annotator": "A1 (AI coding agent; pending review by the author)",
+    "traces_input": {
+      "path": "experiments/v2/kg/ob/s4_observed_all.json",
+      "split": "all",
+      "n_cases": 90,
+      "client_distinct_edge_sets": 1,
+      "parent_child_distinct_edge_sets": 1,
+      "datastore_ops_total": 0,
+      "unmapped_services": []
+    },
+    "sizes": {
+      "manual": {
+        "service_pair": 15,
+        "method": 20,
+        "datastore": 2
+      },
+      "traces": {
+        "service_pair": 14,
+        "method": 19,
+        "datastore": 0
+      },
+      "final": {
+        "service_pair": 15,
+        "method": 20,
+        "datastore": 2
+      }
+    },
+    "final": {
+      "service_pair": [
+        [
+          "CheckoutService",
+          "CartService"
+        ],
+        [
+          "CheckoutService",
+          "CurrencyService"
+        ],
+        [
+          "CheckoutService",
+          "EmailService"
+        ],
+        [
+          "CheckoutService",
+          "PaymentService"
+        ],
+        [
+          "CheckoutService",
+          "ProductCatalogService"
+        ],
+        [
+          "CheckoutService",
+          "ShippingService"
+        ],
+        [
+          "Frontend",
+          "AdService"
+        ],
+        [
+          "Frontend",
+          "CartService"
+        ],
+        [
+          "Frontend",
+          "CheckoutService"
+        ],
+        [
+          "Frontend",
+          "CurrencyService"
+        ],
+        [
+          "Frontend",
+          "ProductCatalogService"
+        ],
+        [
+          "Frontend",
+          "RecommendationService"
+        ],
+        [
+          "Frontend",
+          "ShippingService"
+        ],
+        [
+          "LoadGenerator",
+          "Frontend"
+        ],
+        [
+          "RecommendationService",
+          "ProductCatalogService"
+        ]
+      ],
+      "method": [
+        [
+          "CheckoutService",
+          "CartService",
+          "EmptyCart"
+        ],
+        [
+          "CheckoutService",
+          "CartService",
+          "GetCart"
+        ],
+        [
+          "CheckoutService",
+          "CurrencyService",
+          "Convert"
+        ],
+        [
+          "CheckoutService",
+          "EmailService",
+          "SendOrderConfirmation"
+        ],
+        [
+          "CheckoutService",
+          "PaymentService",
+          "Charge"
+        ],
+        [
+          "CheckoutService",
+          "ProductCatalogService",
+          "GetProduct"
+        ],
+        [
+          "CheckoutService",
+          "ShippingService",
+          "GetQuote"
+        ],
+        [
+          "CheckoutService",
+          "ShippingService",
+          "ShipOrder"
+        ],
+        [
+          "Frontend",
+          "AdService",
+          "GetAds"
+        ],
+        [
+          "Frontend",
+          "CartService",
+          "AddItem"
+        ],
+        [
+          "Frontend",
+          "CartService",
+          "EmptyCart"
+        ],
+        [
+          "Frontend",
+          "CartService",
+          "GetCart"
+        ],
+        [
+          "Frontend",
+          "CheckoutService",
+          "PlaceOrder"
+        ],
+        [
+          "Frontend",
+          "CurrencyService",
+          "Convert"
+        ],
+        [
+          "Frontend",
+          "CurrencyService",
+          "GetSupportedCurrencies"
+        ],
+        [
+          "Frontend",
+          "ProductCatalogService",
+          "GetProduct"
+        ],
+        [
+          "Frontend",
+          "ProductCatalogService",
+          "ListProducts"
+        ],
+        [
+          "Frontend",
+          "RecommendationService",
+          "ListRecommendations"
+        ],
+        [
+          "Frontend",
+          "ShippingService",
+          "GetQuote"
+        ],
+        [
+          "RecommendationService",
+          "ProductCatalogService",
+          "ListProducts"
+        ]
+      ],
+      "datastore": [
+        [
+          "OWNS_DB",
+          "CartService",
+          "RedisCart"
+        ],
+        [
+          "USES_DB",
+          "CartService",
+          "RedisCart"
+        ]
+      ]
+    },
+    "disagreements": {
+      "service_pair": [
+        {
+          "edge": [
+            "LoadGenerator",
+            "Frontend"
+          ],
+          "manual": true,
+          "traces": false,
+          "decision": "include",
+          "rationale": "configured target (S1) and the source of all traffic; invisible in traces by instrumentation"
+        }
+      ],
+      "method": [
+        {
+          "edge": [
+            "Frontend",
+            "CartService",
+            "EmptyCart"
+          ],
+          "manual": true,
+          "traces": false,
+          "decision": "include",
+          "rationale": "exists in the deployed code; absence in traces is a workload property, not a topology property"
+        }
+      ],
+      "datastore": [
+        {
+          "edge": [
+            "OWNS_DB",
+            "CartService",
+            "RedisCart"
+          ],
+          "manual": true,
+          "traces": false,
+          "decision": "include",
+          "rationale": "chart declares redis-cart as cartDatabase; cartservice is its only user"
+        },
+        {
+          "edge": [
+            "USES_DB",
+            "CartService",
+            "RedisCart"
+          ],
+          "manual": true,
+          "traces": false,
+          "decision": "include",
+          "rationale": "invisible in traces by instrumentation (cartservice emits no spans)"
+        }
+      ]
+    },
+    "missing_adjudication": [],
+    "stale_adjudication": [],
+    "kappa_manual_vs_traces": {
+      "service_pair": {
+        "kappa": 0.9602888086642601,
+        "n": 110,
+        "both": 14,
+        "only_manual": 1,
+        "only_traces": 0,
+        "neither": 95,
+        "observed_agreement": 0.990909090909091
+      },
+      "method": {
+        "kappa": 0.9705304518664045,
+        "n": 150,
+        "both": 19,
+        "only_manual": 1,
+        "only_traces": 0,
+        "neither": 130,
+        "observed_agreement": 0.9933333333333333
+      }
+    },
+    "kappa_note": "agreement between the two reference SOURCES over all candidate items; not inter-annotator agreement (single annotator)"
+  },
+  "prf": {
+    "S1": {
+      "service_pair": {
+        "n_kg": 15,
+        "n_ref": 15,
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp_items": [],
+        "fn_items": []
+      },
+      "method": {
+        "n_kg": 0,
+        "n_ref": 20,
+        "tp": 0,
+        "fp": 0,
+        "fn": 20,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "fp_items": [],
+        "fn_items": [
+          [
+            "CheckoutService",
+            "CartService",
+            "EmptyCart"
+          ],
+          [
+            "CheckoutService",
+            "CartService",
+            "GetCart"
+          ],
+          [
+            "CheckoutService",
+            "CurrencyService",
+            "Convert"
+          ],
+          [
+            "CheckoutService",
+            "EmailService",
+            "SendOrderConfirmation"
+          ],
+          [
+            "CheckoutService",
+            "PaymentService",
+            "Charge"
+          ],
+          [
+            "CheckoutService",
+            "ProductCatalogService",
+            "GetProduct"
+          ],
+          [
+            "CheckoutService",
+            "ShippingService",
+            "GetQuote"
+          ],
+          [
+            "CheckoutService",
+            "ShippingService",
+            "ShipOrder"
+          ],
+          [
+            "Frontend",
+            "AdService",
+            "GetAds"
+          ],
+          [
+            "Frontend",
+            "CartService",
+            "AddItem"
+          ],
+          [
+            "Frontend",
+            "CartService",
+            "EmptyCart"
+          ],
+          [
+            "Frontend",
+            "CartService",
+            "GetCart"
+          ],
+          [
+            "Frontend",
+            "CheckoutService",
+            "PlaceOrder"
+          ],
+          [
+            "Frontend",
+            "CurrencyService",
+            "Convert"
+          ],
+          [
+            "Frontend",
+            "CurrencyService",
+            "GetSupportedCurrencies"
+          ],
+          [
+            "Frontend",
+            "ProductCatalogService",
+            "GetProduct"
+          ],
+          [
+            "Frontend",
+            "ProductCatalogService",
+            "ListProducts"
+          ],
+          [
+            "Frontend",
+            "RecommendationService",
+            "ListRecommendations"
+          ],
+          [
+            "Frontend",
+            "ShippingService",
+            "GetQuote"
+          ],
+          [
+            "RecommendationService",
+            "ProductCatalogService",
+            "ListProducts"
+          ]
+        ]
+      },
+      "datastore": {
+        "n_kg": 2,
+        "n_ref": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp_items": [],
+        "fn_items": []
+      }
+    },
+    "S2": {
+      "service_pair": {
+        "n_kg": 14,
+        "n_ref": 15,
+        "tp": 14,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1": 0.9655172413793104,
+        "fp_items": [],
+        "fn_items": [
+          [
+            "LoadGenerator",
+            "Frontend"
+          ]
+        ]
+      },
+      "method": {
+        "n_kg": 20,
+        "n_ref": 20,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp_items": [],
+        "fn_items": []
+      },
+      "datastore": {
+        "n_kg": 1,
+        "n_ref": 2,
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "fp_items": [],
+        "fn_items": [
+          [
+            "OWNS_DB",
+            "CartService",
+            "RedisCart"
+          ]
+        ]
+      }
+    },
+    "S3": {
+      "service_pair": {
+        "n_kg": 0,
+        "n_ref": 15,
+        "tp": 0,
+        "fp": 0,
+        "fn": 15,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "fp_items": [],
+        "fn_items": [
+          [
+            "CheckoutService",
+            "CartService"
+          ],
+          [
+            "CheckoutService",
+            "CurrencyService"
+          ],
+          [
+            "CheckoutService",
+            "EmailService"
+          ],
+          [
+            "CheckoutService",
+            "PaymentService"
+          ],
+          [
+            "CheckoutService",
+            "ProductCatalogService"
+          ],
+          [
+            "CheckoutService",
+            "ShippingService"
+          ],
+          [
+            "Frontend",
+            "AdService"
+          ],
+          [
+            "Frontend",
+            "CartService"
+          ],
+          [
+            "Frontend",
+            "CheckoutService"
+          ],
+          [
+            "Frontend",
+            "CurrencyService"
+          ],
+          [
+            "Frontend",
+            "ProductCatalogService"
+          ],
+          [
+            "Frontend",
+            "RecommendationService"
+          ],
+          [
+            "Frontend",
+            "ShippingService"
+          ],
+          [
+            "LoadGenerator",
+            "Frontend"
+          ],
+          [
+            "RecommendationService",
+            "ProductCatalogService"
+          ]
+        ]
+      },
+      "method": {
+        "n_kg": 0,
+        "n_ref": 20,
+        "tp": 0,
+        "fp": 0,
+        "fn": 20,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "fp_items": [],
+        "fn_items": [
+          [
+            "CheckoutService",
+            "CartService",
+            "EmptyCart"
+          ],
+          [
+            "CheckoutService",
+            "CartService",
+            "GetCart"
+          ],
+          [
+            "CheckoutService",
+            "CurrencyService",
+            "Convert"
+          ],
+          [
+            "CheckoutService",
+            "EmailService",
+            "SendOrderConfirmation"
+          ],
+          [
+            "CheckoutService",
+            "PaymentService",
+            "Charge"
+          ],
+          [
+            "CheckoutService",
+            "ProductCatalogService",
+            "GetProduct"
+          ],
+          [
+            "CheckoutService",
+            "ShippingService",
+            "GetQuote"
+          ],
+          [
+            "CheckoutService",
+            "ShippingService",
+            "ShipOrder"
+          ],
+          [
+            "Frontend",
+            "AdService",
+            "GetAds"
+          ],
+          [
+            "Frontend",
+            "CartService",
+            "AddItem"
+          ],
+          [
+            "Frontend",
+            "CartService",
+            "EmptyCart"
+          ],
+          [
+            "Frontend",
+            "CartService",
+            "GetCart"
+          ],
+          [
+            "Frontend",
+            "CheckoutService",
+            "PlaceOrder"
+          ],
+          [
+            "Frontend",
+            "CurrencyService",
+            "Convert"
+          ],
+          [
+            "Frontend",
+            "CurrencyService",
+            "GetSupportedCurrencies"
+          ],
+          [
+            "Frontend",
+            "ProductCatalogService",
+            "GetProduct"
+          ],
+          [
+            "Frontend",
+            "ProductCatalogService",
+            "ListProducts"
+          ],
+          [
+            "Frontend",
+            "RecommendationService",
+            "ListRecommendations"
+          ],
+          [
+            "Frontend",
+            "ShippingService",
+            "GetQuote"
+          ],
+          [
+            "RecommendationService",
+            "ProductCatalogService",
+            "ListProducts"
+          ]
+        ]
+      },
+      "datastore": {
+        "n_kg": 0,
+        "n_ref": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "fp_items": [],
+        "fn_items": [
+          [
+            "OWNS_DB",
+            "CartService",
+            "RedisCart"
+          ],
+          [
+            "USES_DB",
+            "CartService",
+            "RedisCart"
+          ]
+        ]
+      }
+    },
+    "S4": {
+      "service_pair": {
+        "n_kg": 14,
+        "n_ref": 15,
+        "tp": 14,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1": 0.9655172413793104,
+        "fp_items": [],
+        "fn_items": [
+          [
+            "LoadGenerator",
+            "Frontend"
+          ]
+        ]
+      },
+      "method": {
+        "n_kg": 19,
+        "n_ref": 20,
+        "tp": 19,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.95,
+        "f1": 0.9743589743589743,
+        "fp_items": [],
+        "fn_items": [
+          [
+            "Frontend",
+            "CartService",
+            "EmptyCart"
+          ]
+        ]
+      },
+      "datastore": {
+        "n_kg": 0,
+        "n_ref": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "fp_items": [],
+        "fn_items": [
+          [
+            "OWNS_DB",
+            "CartService",
+            "RedisCart"
+          ],
+          [
+            "USES_DB",
+            "CartService",
+            "RedisCart"
+          ]
+        ]
+      }
+    },
+    "S5": {
+      "service_pair": {
+        "n_kg": 0,
+        "n_ref": 15,
+        "tp": 0,
+        "fp": 0,
+        "fn": 15,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "fp_items": [],
+        "fn_items": [
+          [
+            "CheckoutService",
+            "CartService"
+          ],
+          [
+            "CheckoutService",
+            "CurrencyService"
+          ],
+          [
+            "CheckoutService",
+            "EmailService"
+          ],
+          [
+            "CheckoutService",
+            "PaymentService"
+          ],
+          [
+            "CheckoutService",
+            "ProductCatalogService"
+          ],
+          [
+            "CheckoutService",
+            "ShippingService"
+          ],
+          [
+            "Frontend",
+            "AdService"
+          ],
+          [
+            "Frontend",
+            "CartService"
+          ],
+          [
+            "Frontend",
+            "CheckoutService"
+          ],
+          [
+            "Frontend",
+            "CurrencyService"
+          ],
+          [
+            "Frontend",
+            "ProductCatalogService"
+          ],
+          [
+            "Frontend",
+            "RecommendationService"
+          ],
+          [
+            "Frontend",
+            "ShippingService"
+          ],
+          [
+            "LoadGenerator",
+            "Frontend"
+          ],
+          [
+            "RecommendationService",
+            "ProductCatalogService"
+          ]
+        ]
+      },
+      "method": {
+        "n_kg": 0,
+        "n_ref": 20,
+        "tp": 0,
+        "fp": 0,
+        "fn": 20,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "fp_items": [],
+        "fn_items": [
+          [
+            "CheckoutService",
+            "CartService",
+            "EmptyCart"
+          ],
+          [
+            "CheckoutService",
+            "CartService",
+            "GetCart"
+          ],
+          [
+            "CheckoutService",
+            "CurrencyService",
+            "Convert"
+          ],
+          [
+            "CheckoutService",
+            "EmailService",
+            "SendOrderConfirmation"
+          ],
+          [
+            "CheckoutService",
+            "PaymentService",
+            "Charge"
+          ],
+          [
+            "CheckoutService",
+            "ProductCatalogService",
+            "GetProduct"
+          ],
+          [
+            "CheckoutService",
+            "ShippingService",
+            "GetQuote"
+          ],
+          [
+            "CheckoutService",
+            "ShippingService",
+            "ShipOrder"
+          ],
+          [
+            "Frontend",
+            "AdService",
+            "GetAds"
+          ],
+          [
+            "Frontend",
+            "CartService",
+            "AddItem"
+          ],
+          [
+            "Frontend",
+            "CartService",
+            "EmptyCart"
+          ],
+          [
+            "Frontend",
+            "CartService",
+            "GetCart"
+          ],
+          [
+            "Frontend",
+            "CheckoutService",
+            "PlaceOrder"
+          ],
+          [
+            "Frontend",
+            "CurrencyService",
+            "Convert"
+          ],
+          [
+            "Frontend",
+            "CurrencyService",
+            "GetSupportedCurrencies"
+          ],
+          [
+            "Frontend",
+            "ProductCatalogService",
+            "GetProduct"
+          ],
+          [
+            "Frontend",
+            "ProductCatalogService",
+            "ListProducts"
+          ],
+          [
+            "Frontend",
+            "RecommendationService",
+            "ListRecommendations"
+          ],
+          [
+            "Frontend",
+            "ShippingService",
+            "GetQuote"
+          ],
+          [
+            "RecommendationService",
+            "ProductCatalogService",
+            "ListProducts"
+          ]
+        ]
+      },
+      "datastore": {
+        "n_kg": 0,
+        "n_ref": 2,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "fp_items": [],
+        "fn_items": [
+          [
+            "OWNS_DB",
+            "CartService",
+            "RedisCart"
+          ],
+          [
+            "USES_DB",
+            "CartService",
+            "RedisCart"
+          ]
+        ]
+      }
+    },
+    "fused": {
+      "service_pair": {
+        "n_kg": 15,
+        "n_ref": 15,
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp_items": [],
+        "fn_items": []
+      },
+      "method": {
+        "n_kg": 20,
+        "n_ref": 20,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp_items": [],
+        "fn_items": []
+      },
+      "datastore": {
+        "n_kg": 2,
+        "n_ref": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp_items": [],
+        "fn_items": []
+      }
+    },
+    "fused_without_S4": {
+      "service_pair": {
+        "n_kg": 15,
+        "n_ref": 15,
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp_items": [],
+        "fn_items": []
+      },
+      "method": {
+        "n_kg": 20,
+        "n_ref": 20,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp_items": [],
+        "fn_items": []
+      },
+      "datastore": {
+        "n_kg": 2,
+        "n_ref": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp_items": [],
+        "fn_items": []
+      }
+    }
+  },
+  "prf_secondary": {
+    "fused_vs_manual": {
+      "service_pair": {
+        "n_kg": 15,
+        "n_ref": 15,
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp_items": [],
+        "fn_items": []
+      },
+      "method": {
+        "n_kg": 20,
+        "n_ref": 20,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp_items": [],
+        "fn_items": []
+      },
+      "datastore": {
+        "n_kg": 2,
+        "n_ref": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp_items": [],
+        "fn_items": []
+      }
+    },
+    "fused_vs_traces": {
+      "service_pair": {
+        "n_kg": 15,
+        "n_ref": 14,
+        "tp": 14,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9333333333333333,
+        "recall": 1.0,
+        "f1": 0.9655172413793104,
+        "fp_items": [
+          [
+            "LoadGenerator",
+            "Frontend"
+          ]
+        ],
+        "fn_items": []
+      },
+      "method": {
+        "n_kg": 20,
+        "n_ref": 19,
+        "tp": 19,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.95,
+        "recall": 1.0,
+        "f1": 0.9743589743589743,
+        "fp_items": [
+          [
+            "Frontend",
+            "CartService",
+            "EmptyCart"
+          ]
+        ],
+        "fn_items": []
+      },
+      "datastore": {
+        "n_kg": 2,
+        "n_ref": 0,
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "fp_items": [
+          [
+            "OWNS_DB",
+            "CartService",
+            "RedisCart"
+          ],
+          [
+            "USES_DB",
+            "CartService",
+            "RedisCart"
+          ]
+        ],
+        "fn_items": []
+      }
+    },
+    "fused_without_S4_vs_manual": {
+      "service_pair": {
+        "n_kg": 15,
+        "n_ref": 15,
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp_items": [],
+        "fn_items": []
+      },
+      "method": {
+        "n_kg": 20,
+        "n_ref": 20,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp_items": [],
+        "fn_items": []
+      },
+      "datastore": {
+        "n_kg": 2,
+        "n_ref": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp_items": [],
+        "fn_items": []
+      }
+    },
+    "fused_without_S4_vs_traces": {
+      "service_pair": {
+        "n_kg": 15,
+        "n_ref": 14,
+        "tp": 14,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9333333333333333,
+        "recall": 1.0,
+        "f1": 0.9655172413793104,
+        "fp_items": [
+          [
+            "LoadGenerator",
+            "Frontend"
+          ]
+        ],
+        "fn_items": []
+      },
+      "method": {
+        "n_kg": 20,
+        "n_ref": 19,
+        "tp": 19,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.95,
+        "recall": 1.0,
+        "f1": 0.9743589743589743,
+        "fp_items": [
+          [
+            "Frontend",
+            "CartService",
+            "EmptyCart"
+          ]
+        ],
+        "fn_items": []
+      },
+      "datastore": {
+        "n_kg": 2,
+        "n_ref": 0,
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": null,
+        "fp_items": [
+          [
+            "OWNS_DB",
+            "CartService",
+            "RedisCart"
+          ],
+          [
+            "USES_DB",
+            "CartService",
+            "RedisCart"
+          ]
+        ],
+        "fn_items": []
+      }
+    }
+  },
+  "constraints": [
+    {
+      "id": "K1",
+      "description": "every edge has >= 1 source, a known rule, a confidence and evidence",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K2",
+      "description": "every RpcMethod is exposed by exactly one service",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K3",
+      "description": "at most one OWNS_DB per datastore",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K4",
+      "description": "no dangling nodes",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K5",
+      "description": "label/name invariants (constitution section 4): label = PascalCase name, no :Service, unique names",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K6",
+      "description": "every CALLS method is exposed by the callee (contract)",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K7",
+      "description": "OWNS_DB rests only on owner evidence (never derived from USES_DB)",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K8",
+      "description": "edge endpoint kinds (service->service, service->Database, service->RpcMethod)",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K9",
+      "description": "no self loops",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K10",
+      "description": "every curated (S5) evidence item carries a justification",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K11",
+      "description": "every manual-vs-trace disagreement is adjudicated",
+      "passed": true,
+      "violations": []
+    }
+  ],
+  "drift": {
+    "observed_split": "dev",
+    "observed_cases": 30,
+    "span_emitting_services": [
+      "CheckoutService",
+      "CurrencyService",
+      "EmailService",
+      "Frontend",
+      "PaymentService",
+      "ProductCatalogService",
+      "RecommendationService"
+    ],
+    "half_traced_pairs": [
+      [
+        "CheckoutService",
+        "CartService"
+      ],
+      [
+        "CheckoutService",
+        "ShippingService"
+      ],
+      [
+        "Frontend",
+        "AdService"
+      ],
+      [
+        "Frontend",
+        "CartService"
+      ],
+      [
+        "Frontend",
+        "ShippingService"
+      ]
+    ],
+    "service_pair": {
+      "declared": 15,
+      "observed": 14,
+      "declared_not_observed": [
+        {
+          "edge": [
+            "LoadGenerator",
+            "Frontend"
+          ],
+          "explanation": "caller emits no spans (not instrumented)"
+        }
+      ],
+      "observed_not_declared": []
+    },
+    "method": {
+      "declared": 20,
+      "observed": 19,
+      "declared_not_observed": [
+        {
+          "edge": [
+            "Frontend",
+            "CartService",
+            "EmptyCart"
+          ],
+          "explanation": "pair observed, method never exercised by the RCAEval workload"
+        }
+      ],
+      "observed_not_declared": []
+    },
+    "datastore": {
+      "declared": 2,
+      "observed": 0,
+      "declared_not_observed": [
+        {
+          "edge": [
+            "OWNS_DB",
+            "CartService",
+            "RedisCart"
+          ],
+          "explanation": "datastore access emits no spans (invisible)"
+        },
+        {
+          "edge": [
+            "USES_DB",
+            "CartService",
+            "RedisCart"
+          ],
+          "explanation": "datastore access emits no spans (invisible)"
+        }
+      ],
+      "observed_not_declared": []
+    }
+  },
+  "source_pin": {
+    "observed_methods_all_cases": 19,
+    "observed_methods_not_in_code": [],
+    "all_observed_calls_are_code_call_sites": true
+  },
+  "s2_dropped": [
+    {
+      "type": "USES_DB",
+      "src": "CartService",
+      "engine": "alloydb",
+      "ref": "src/cartservice/src/cartstore/AlloyDBCartStore.cs:67",
+      "reason": "driver for an engine the deployment does not run"
+    },
+    {
+      "type": "USES_DB",
+      "src": "CartService",
+      "engine": "alloydb",
+      "ref": "src/cartservice/src/cartstore/AlloyDBCartStore.cs:104",
+      "reason": "driver for an engine the deployment does not run"
+    },
+    {
+      "type": "USES_DB",
+      "src": "CartService",
+      "engine": "alloydb",
+      "ref": "src/cartservice/src/cartstore/AlloyDBCartStore.cs:140",
+      "reason": "driver for an engine the deployment does not run"
+    },
+    {
+      "type": "USES_DB",
+      "src": "CartService",
+      "engine": "spanner",
+      "ref": "src/cartservice/src/cartstore/SpannerCartStore.cs:59",
+      "reason": "driver for an engine the deployment does not run"
+    },
+    {
+      "type": "USES_DB",
+      "src": "CartService",
+      "engine": "spanner",
+      "ref": "src/cartservice/src/cartstore/SpannerCartStore.cs:111",
+      "reason": "driver for an engine the deployment does not run"
+    },
+    {
+      "type": "USES_DB",
+      "src": "CartService",
+      "engine": "spanner",
+      "ref": "src/cartservice/src/cartstore/SpannerCartStore.cs:151",
+      "reason": "driver for an engine the deployment does not run"
+    },
+    {
+      "type": "CALLS",
+      "src": "EmailService",
+      "dst": "EmailService",
+      "method": "SendOrderConfirmation",
+      "ref": "src/emailservice/email_client.py:29",
+      "reason": "self call (demo/test client in the service tree)"
+    },
+    {
+      "type": "CALLS",
+      "src": "RecommendationService",
+      "dst": "RecommendationService",
+      "method": "ListRecommendations",
+      "ref": "src/recommendationservice/client.py:38",
+      "reason": "self call (demo/test client in the service tree)"
+    }
+  ],
+  "s2_unresolved": [],
+  "deployment_notes": [
+    {
+      "topic": "Persistence",
+      "rcaeval": "Only redis-cart (Redis, used by cartservice). No PostgreSQL: no pod, no metric, no log, no span.",
+      "fork_v1": "Adds a PostgreSQL deployment for checkoutservice (Database CheckoutService_db, OWNS_DB + USES_DB, SchemaTable/SchemaColumn nodes).",
+      "evidence": "pod-node-*.csv of all 90 cases; metrics entities; data_schema.md section 6.1"
+    },
+    {
+      "topic": "Embedded data",
+      "rcaeval": "productcatalogservice reads products.json from its image; not a separate datastore node in v2.",
+      "fork_v1": "Database ProductCatalogService_db (engine JSON) with OWNS_DB and nested SchemaField nodes.",
+      "evidence": "v2 rule: datastore = separately deployed stateful workload (RULES.md)"
+    },
+    {
+      "topic": "Load generator",
+      "rcaeval": "loadgenerator pod deployed; KG node LoadGenerator with DEPENDS_ON -> Frontend (S1).",
+      "fork_v1": "No load generator node.",
+      "evidence": "kubernetes-manifests/loadgenerator.yaml; pod-node-*.csv"
+    },
+    {
+      "topic": "Workload coverage",
+      "rcaeval": "Locust tasks: index, setCurrency, browseProduct, addToCart, viewCart, checkout. Frontend -> CartService.EmptyCart is never exercised (0 spans in 90 cases).",
+      "fork_v1": "Same code path; v1 never compared against traces.",
+      "evidence": "src/loadgenerator/locustfile.py; s4_observed_all.json"
+    },
+    {
+      "topic": "Tracing",
+      "rcaeval": "OpenTelemetry tracing enabled; 7 services emit spans (frontend as 'frontendservice'); cartservice, shippingservice, adservice emit none; Redis invisible. Tracing is off in the upstream base manifests (ENABLE_TRACING only in optional kustomize/helm components) and the string 'frontendservice' appears nowhere in upstream v0.9.0, so RCAEval used its own, unpublished tracing configuration.",
+      "fork_v1": "Traces are not a source of the v1 KG.",
+      "evidence": "traces.csv serviceName values; upstream v0.9.0 tree (TODO tracing in adservice/shippingservice, no OTel in cartservice)"
+    },
+    {
+      "topic": "Service mesh",
+      "rcaeval": "Istio sidecars (istio-request-total / istio-latency-* metrics per destination workload; no source/destination pairs).",
+      "fork_v1": "Mesh metrics are not a source of the v1 KG.",
+      "evidence": "metrics.csv columns; data_schema.md section 3.1"
+    },
+    {
+      "topic": "Version",
+      "rcaeval": "Upstream v0.9.0 inferred (not stated by RCAEval); v0.8.1 has the same call graph.",
+      "fork_v1": "Fork of upstream (base version not compared here) plus the PostgreSQL change.",
+      "evidence": "profile source pin; source_pin check in ob.json"
+    },
+    {
+      "topic": "Optional code paths",
+      "rcaeval": "Spanner and AlloyDB cart stores and the frontend packaging-service call exist in v0.9.0 code but are not configured; excluded from the KG and the reference.",
+      "fork_v1": "n/a",
+      "evidence": "candidates.json s2.dropped; reference ob.yaml excluded"
+    }
+  ],
+  "deployment_conformance": {
+    "n_cases": 90,
+    "distinct_pod_sets": 1,
+    "rcaeval_workloads": [
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "frontend",
+      "loadgenerator",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice",
+      "redis-cart",
+      "shippingservice"
+    ],
+    "manifest_workloads": [
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "frontend",
+      "loadgenerator",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice",
+      "redis-cart",
+      "shippingservice"
+    ],
+    "only_rcaeval": [],
+    "only_manifests": [],
+    "match": true
+  },
+  "memgraph": {
+    "bolt_uri": "bolt://localhost:7689",
+    "nodes": 27,
+    "edges": 38,
+    "assertions": [
+      {
+        "id": "K1",
+        "passed": true,
+        "violations": []
+      },
+      {
+        "id": "K2",
+        "passed": true,
+        "violations": []
+      },
+      {
+        "id": "K3",
+        "passed": true,
+        "violations": []
+      },
+      {
+        "id": "K4",
+        "passed": true,
+        "violations": []
+      },
+      {
+        "id": "K5",
+        "passed": true,
+        "violations": []
+      },
+      {
+        "id": "K5b",
+        "passed": true,
+        "violations": []
+      },
+      {
+        "id": "K6",
+        "passed": true,
+        "violations": []
+      },
+      {
+        "id": "K9",
+        "passed": true,
+        "violations": []
+      }
+    ]
+  }
+}

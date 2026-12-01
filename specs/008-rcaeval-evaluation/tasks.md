@@ -16,7 +16,26 @@
   **Done:** answers which dependencies are untraced per system.
 - [ ] **RCE-003** Case registry with opaque ids, split and H2/H3 tags.
 - [ ] **RCE-004** L0 cache for all RE2+RE3 cases (007 M2).
-- [ ] **RCE-005** KG per system + validation report (007 M3), OB first.
+- [~] **RCE-005** KG per system + validation report (007 M3), OB first.
+  - 2026-12-01, OB done (branch of this commit): profile
+    `config/v2/profiles/ob_upstream.yaml` (upstream OB v0.9.0 `d138db5`,
+    pin inferred from data, RCAEval does not state it); builder and validator
+    in `agent_v2/kg/` (S1 manifests/chart values, S2 tree-sitter, S3 proto,
+    S4 normal-window traces of the dev split, S5 curated, empty for OB);
+    rules table `agent_v2/kg/RULES.md` (6 refinements pending author review);
+    stack `infrastructure/memgraph-rcaeval-ob/` (Bolt 7689, Lab 3002).
+    KG 27 nodes / 38 edges (CALLS 20, DEPENDS_ON 1, USES_DB 1, OWNS_DB 1,
+    EXPOSES 15), loaded on 7689, Cypher assertions pass.
+    Report `experiments/v2/kg_validation/ob.{json,md}`: fused and fused
+    without S4, P = R = F1 = 1.000 at service pair (n = 15), method (n = 20)
+    and datastore (n = 2); K1-K11 pass; drift: 4 declared-not-observed
+    (LoadGenerator -> Frontend, Frontend -> CartService.EmptyCart, both
+    Redis edges), 0 observed-not-declared; 90 cases share one trace edge set.
+  - Open: second (human) annotator for the reference and Cohen's kappa
+    (FR9.1); author decision on the RULES.md refinements (esp. S1 owner
+    evidence via `cartDatabase`); TT (RCE-030) and SS (RCE-040) profiles;
+    `tree-sitter-language-pack` is used via `uv run --with`, not added to
+    `pyproject.toml`; CLAUDE.md stack table not updated (outside area).
 - [ ] **RCE-006** Classical baselines B1 on RE2+RE3 (+RE1); compare with
   RCAEval-reported numbers on RE2-OB.
 - [ ] **RCE-007** B0 chance, A8 L0-only on all cases.
