@@ -47,8 +47,15 @@ Table 1 (Train Ticket, AC@1 / AC@3).
 | TraceRCA (n = 90, failed = miss) | 0.5556 | 0.6333 | 0.6311 | - | - | n/a (adapter) |
 | MicroRank (n = 73, failed cases dropped) | 0.1507 | 0.3699 | 0.3014 | 0.16 / 0.37 / 0.31 | - | n/a (adapter) |
 | MicroRank (n = 90, failed = miss) | 0.1222 | 0.3000 | 0.2444 | - | - | n/a (adapter) |
-| mmBARO | pending | | | 0.69 / 0.82 / 0.81 | | |
+| mmBARO (n = 89, failed case dropped) | 0.6966 | 0.8202 | 0.8067 | 0.69 / 0.82 / 0.81 | - | OK |
+| mmBARO (n = 90, failed = miss) | 0.6889 | 0.8111 | 0.7978 | - | - | |
 | B0 chance (mean N = 68.06) | 0.0147 | 0.0441 | 0.0441 | - | - | n/a (exact) |
+
+mmBARO fails on one case, `ts-train-service` socket rep 1: `RobustScaler` gets an empty
+array (`ValueError: Found array with 0 sample(s)`) from that case's log window. RCAEval
+1.12.3 `main.py` re-raises a method's exception, which aborts the whole run; the resume
+wrapper records the case as `{"error": ...}` and continues (see `rcaeval_main_resume.py`).
+RCAEval's printed evaluation skips that file, so the cross-check (n = 89) still holds.
 
 MicroRank fails on the same 17 cases as TraceRCA, with the same `KeyError` on operations
 that appear only after the injection. It ranks `ts-auth-service` first in 51 of the 73
@@ -63,6 +70,7 @@ GALA+ nor the RCAEval paper reports RE2-SS.
 | Method | AC@1 | AC@3 | Avg@5 | Cross-check |
 |---|---|---|---|---|
 | BARO | 0.0667 | 0.9556 | 0.7644 | OK |
+| mmBARO | 0.0667 | 0.9556 | 0.7622 | OK |
 | B0 chance (mean N = 11.02) | 0.0907 | 0.2722 | 0.2722 | n/a (exact) |
 
 ## B0 chance (RCE-007)
