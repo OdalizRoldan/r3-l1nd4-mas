@@ -45,7 +45,15 @@ Table 1 (Train Ticket, AC@1 / AC@3).
 | CIRCA | pending | | | 0.32 / 0.47 / 0.46 | 0.5333 / 0.7111 | |
 | TraceRCA (n = 73, failed cases dropped) | 0.6849 | 0.7808 | 0.7781 | 0.66 / 0.79 / 0.77 | 0.6444 / 0.7556 | n/a (adapter) |
 | TraceRCA (n = 90, failed = miss) | 0.5556 | 0.6333 | 0.6311 | - | - | n/a (adapter) |
+| MicroRank (n = 73, failed cases dropped) | 0.1507 | 0.3699 | 0.3014 | 0.16 / 0.37 / 0.31 | - | n/a (adapter) |
+| MicroRank (n = 90, failed = miss) | 0.1222 | 0.3000 | 0.2444 | - | - | n/a (adapter) |
+| mmBARO | pending | | | 0.69 / 0.82 / 0.81 | | |
 | B0 chance (mean N = 68.06) | 0.0147 | 0.0441 | 0.0441 | - | - | n/a (exact) |
+
+MicroRank fails on the same 17 cases as TraceRCA, with the same `KeyError` on operations
+that appear only after the injection. It ranks `ts-auth-service` first in 51 of the 73
+scored cases and `ts-station-service` in 21. Its AC@1 at n = 73 (0.151) is about ten times
+the chance floor (0.0147), unlike on RE2-OB, where it never ranks the culprit first.
 
 ## RE2-SS (Sock Shop), n = 90
 
