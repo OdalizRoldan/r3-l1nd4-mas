@@ -1624,5 +1624,260 @@
         "violations": []
       }
     ]
+  },
+  "inter_annotator": {
+    "annotators": [
+      {
+        "label": "A1",
+        "path": "agent_v2/kg/validator/reference/ob.yaml",
+        "annotator": "A1 (AI coding agent; pending review by the author)",
+        "annotated_on": "2026-12-01",
+        "sizes": {
+          "service_pair": 15,
+          "method": 20,
+          "datastore": 2
+        }
+      },
+      {
+        "label": "A2",
+        "path": "agent_v2/kg/validator/reference/ob_a2.yaml",
+        "annotator": "A2 (independent AI agent, blind to A1 and to the KG)",
+        "annotated_on": "2026-12-01",
+        "sizes": {
+          "service_pair": 15,
+          "method": 20,
+          "datastore": 2
+        }
+      }
+    ],
+    "universe_sizes": {
+      "service_pair": 110,
+      "method": 150,
+      "datastore": 22
+    },
+    "universe_note": "service_pair and method: the candidate universe of the source kappa; datastore: every (USES_DB|OWNS_DB, service, datastore) of the profile; plus any annotated item outside it",
+    "out_of_universe": {
+      "service_pair": [],
+      "method": [],
+      "datastore": []
+    },
+    "pairs": [
+      {
+        "a": "A1",
+        "b": "A2",
+        "levels": {
+          "service_pair": {
+            "kappa": 1.0,
+            "n": 110,
+            "both": 15,
+            "only_a": 0,
+            "only_b": 0,
+            "neither": 95,
+            "observed_agreement": 1.0,
+            "disagreements": []
+          },
+          "method": {
+            "kappa": 1.0,
+            "n": 150,
+            "both": 20,
+            "only_a": 0,
+            "only_b": 0,
+            "neither": 130,
+            "observed_agreement": 1.0,
+            "disagreements": []
+          },
+          "datastore": {
+            "kappa": 1.0,
+            "n": 22,
+            "both": 2,
+            "only_a": 0,
+            "only_b": 0,
+            "neither": 20,
+            "observed_agreement": 1.0,
+            "disagreements": []
+          }
+        }
+      }
+    ],
+    "prf_vs_annotator": {
+      "A1": {
+        "fused": {
+          "service_pair": {
+            "n_kg": 15,
+            "n_ref": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fp_items": [],
+            "fn_items": []
+          },
+          "method": {
+            "n_kg": 20,
+            "n_ref": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fp_items": [],
+            "fn_items": []
+          },
+          "datastore": {
+            "n_kg": 2,
+            "n_ref": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fp_items": [],
+            "fn_items": []
+          }
+        },
+        "fused_without_S4": {
+          "service_pair": {
+            "n_kg": 15,
+            "n_ref": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fp_items": [],
+            "fn_items": []
+          },
+          "method": {
+            "n_kg": 20,
+            "n_ref": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fp_items": [],
+            "fn_items": []
+          },
+          "datastore": {
+            "n_kg": 2,
+            "n_ref": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fp_items": [],
+            "fn_items": []
+          }
+        }
+      },
+      "A2": {
+        "fused": {
+          "service_pair": {
+            "n_kg": 15,
+            "n_ref": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fp_items": [],
+            "fn_items": []
+          },
+          "method": {
+            "n_kg": 20,
+            "n_ref": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fp_items": [],
+            "fn_items": []
+          },
+          "datastore": {
+            "n_kg": 2,
+            "n_ref": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fp_items": [],
+            "fn_items": []
+          }
+        },
+        "fused_without_S4": {
+          "service_pair": {
+            "n_kg": 15,
+            "n_ref": 15,
+            "tp": 15,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fp_items": [],
+            "fn_items": []
+          },
+          "method": {
+            "n_kg": 20,
+            "n_ref": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fp_items": [],
+            "fn_items": []
+          },
+          "datastore": {
+            "n_kg": 2,
+            "n_ref": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "fp_items": [],
+            "fn_items": []
+          }
+        }
+      }
+    },
+    "adjudication_path": "agent_v2/kg/validator/reference/ob_annotator_adjudication.yaml",
+    "adjudication": [],
+    "notes": [
+      {
+        "topic": "excluded: packaging service",
+        "text": "A1 excludes Frontend -> packaging service (HTTP); A2 does not list it. Checked: src/frontend/packaging_info.go:43 reads PACKAGING_SERVICE_URL, which is commented out in kubernetes-manifests/frontend.yaml:92-93, so the call is inactive by default. Neither file has the edge; omission in A2's excluded list only, no item correction."
+      },
+      {
+        "topic": "excluded: lists differ, edges do not",
+        "text": "A2 additionally lists test clients (AdServiceClient, currencyservice/client.js, emailservice/email_client.py), kubelet probes, the GCE metadata server, the profiler, the unused Cloud Mail class of emailservice and the in-memory cart fallback; A1 additionally lists AdService in-memory ads, Istio sidecars and the frontend-external LoadBalancer Service. None of these is an edge in either file."
+      },
+      {
+        "topic": "evidence style",
+        "text": "Same call sites in both files. A1 cites line ranges for chained Go calls (e.g. rpc.go:31-32), A2 the line of the method invocation (rpc.go:32). OWNS_DB: A1 cites helm-chart/values.yaml cartDatabase, A2 the grep of kubernetes-manifests (redis-cart only in cartservice.yaml); same conclusion."
+      },
+      {
+        "topic": "schema",
+        "text": "A1 writes datastores as {type, src, dst} and LoadGenerator -> Frontend without kind; A2 uses {service, datastore, relation} and kind HTTP. The validator normalises both to (type, service, datastore)."
+      }
+    ],
+    "missing_adjudication": [],
+    "stale_adjudication": []
   }
 }

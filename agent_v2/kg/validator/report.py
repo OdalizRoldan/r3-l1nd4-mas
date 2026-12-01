@@ -177,4 +177,90 @@ def render_markdown(r: dict[str, Any]) -> str:
     for n in r["deployment_notes"]:
         a(f"| {n['topic']} | {n['rcaeval']} | {n['fork_v1']} | {n['evidence']} |")
     a("")
+    if "inter_annotator" in r:
+        _inter_annotator(r["inter_annotator"], a)
     return "\n".join(L)
+
+
+def _inter_annotator(ia: dict[str, Any], a) -> None:
+    a("## 9. Inter-annotator agreement")
+    a("")
+    a("Each annotation file is compared item by item (spec 007 FR9.1). Cohen's kappa is computed per "
+      "pair of annotators and level over the candidate universe "
+      f"({', '.join(f'{l} {n}' for l, n in ia['universe_sizes'].items())} items; {ia['universe_note']}). "
+      "Annotation files are discovered next to the reference, so a new one (e.g. `ob_human.yaml`) "
+      "enters this section with no code change.")
+    a("")
+    a("| label | annotator | file | annotated on | service pairs | methods | datastore edges |")
+    a("|---|---|---|---|---|---|---|")
+    for x in ia["annotators"]:
+        s = x["sizes"]
+        a(f"| {x['label']} | {x['annotator']} | `{x['path']}` | {x['annotated_on']} | {s['service_pair']} | "
+          f"{s['method']} | {s['datastore']} |")
+    a("")
+    if not any(x["label"].startswith("H") for x in ia["annotators"]):
+        a("No human annotation yet (`ob_human.yaml` absent): every annotator above is an AI agent, so "
+          "this agreement does not yet replace the human kappa required by FR9.1.")
+        a("")
+    if not ia["pairs"]:
+        a("Only one annotation file: no agreement to compute.")
+        a("")
+    else:
+        a("| annotators | level | n | both | only first | only second | neither | observed agreement | kappa |")
+        a("|---|---|---|---|---|---|---|---|---|")
+        for p in ia["pairs"]:
+            for lvl in LEVELS:
+                k = p["levels"][lvl]
+                a(f"| {p['a']} vs {p['b']} | {lvl} | {k['n']} | {k['both']} | {k['only_a']} | {k['only_b']} | "
+                  f"{k['neither']} | {_f(k['observed_agreement'])} | {_f(k['kappa'])} |")
+        a("")
+        a("Disagreements, item by item:")
+        a("")
+        rows = [(p, lvl, d) for p in ia["pairs"] for lvl in LEVELS for d in p["levels"][lvl]["disagreements"]]
+        if rows:
+            a("| annotators | level | edge | present in | absent in | adjudication | rationale |")
+            a("|---|---|---|---|---|---|---|")
+            for p, lvl, d in rows:
+                a(f"| {p['a']} vs {p['b']} | {lvl} | {_edge(d['edge'])} | {d['present_in']} | {d['absent_in']} | "
+                  f"{d['decision'] or 'MISSING'} | {d['rationale'] or ''} |")
+        else:
+            a("- none: the annotations contain exactly the same items at every level.")
+        a("")
+    if ia["out_of_universe"] and any(ia["out_of_universe"].values()):
+        a("Annotated items outside the candidate universe (added to it): "
+          + "; ".join(f"{l}: {[_edge(e) for e in v]}" for l, v in ia["out_of_universe"].items() if v) + ".")
+        a("")
+    a(f"Adjudication file: `{ia['adjudication_path']}`. Unadjudicated disagreements: "
+      f"{[_edge(x['edge']) for x in ia['missing_adjudication']] or 'none'}; stale adjudication entries: "
+      f"{[_edge(x['edge']) for x in ia['stale_adjudication']] or 'none'}.")
+    a("")
+    if ia["adjudication"]:
+        a("| level | edge | decision | corrects | evidence | rationale |")
+        a("|---|---|---|---|---|---|")
+        for x in ia["adjudication"]:
+            a(f"| {x['level']} | {_edge(x['edge'])} | {x['decision']} | {x.get('corrects') or ''} | "
+              f"{x.get('evidence') or ''} | {x.get('rationale') or ''} |")
+        a("")
+    for n in ia["notes"]:
+        a(f"- Note ({n.get('topic', '')}): {n.get('text', '')}")
+    if ia["notes"]:
+        a("")
+    a("P/R/F1 of the KG against each annotator's reference alone (no trace part, no adjudication); "
+      "a non-author annotator alone is the independent check:")
+    a("")
+    a("| annotator | variant | level | n KG | n REF | TP | FP | FN | P | R | F1 |")
+    a("|---|---|---|---|---|---|---|---|---|---|---|")
+    for lab, by_v in ia["prf_vs_annotator"].items():
+        for v, by_l in by_v.items():
+            for lvl in LEVELS:
+                m = by_l[lvl]
+                a(f"| {lab} | {v} | {lvl} | {m['n_kg']} | {m['n_ref']} | {m['tp']} | {m['fp']} | {m['fn']} | "
+                  f"{_f(m['precision'])} | {_f(m['recall'])} | {_f(m['f1'])} |")
+    errs = [(lab, v, lvl, m) for lab, by_v in ia["prf_vs_annotator"].items() for v, by_l in by_v.items()
+            for lvl, m in by_l.items() if m["fp_items"] or m["fn_items"]]
+    a("")
+    for lab, v, lvl, m in errs:
+        a(f"- {lab} / {v} / {lvl}: FP {[_edge(x) for x in m['fp_items']]}, FN {[_edge(x) for x in m['fn_items']]}")
+    if not errs:
+        a("- KG errors against any annotator alone: none.")
+    a("")

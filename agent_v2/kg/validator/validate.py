@@ -16,6 +16,12 @@ P = |KG & REF| / |KG|, R = |KG & REF| / |REF|.
 Variants: each source alone (through the same fusion rules), the fused KG,
 and the fused KG without S4 (the strictly independent comparison, since S4
 is also part of the reference).
+
+Inter-annotator agreement (FR9.1): every annotation file next to the reference
+(`<stem>*.yaml` with `annotator` and `calls`, TEMPLATE skipped; or --annotators)
+is compared pairwise with Cohen's kappa per level, disagreements are listed with
+their adjudication (`<stem>_annotator_adjudication.yaml`), and the KG gets P/R/F1
+against each annotator alone. Report section 9; the other sections are unchanged.
 """
 from __future__ import annotations
 
@@ -48,10 +54,17 @@ def trace_reference(observed: dict[str, Any]) -> dict[str, set[tuple]]:
     return {"service_pair": pairs, "method": methods, "datastore": set()}
 
 
+def _ds_item(x: dict[str, Any]) -> tuple:
+    """Datastore edge as (type, service, datastore). Accepts the A1 schema
+    {type, src, dst} and the annotation-template schema {relation, service, datastore}."""
+    return (x.get("type") or x.get("relation"), x.get("src") or x.get("service"),
+            x.get("dst") or x.get("datastore"))
+
+
 def manual_reference(ref: dict[str, Any]) -> dict[str, set[tuple]]:
-    methods = {(c["src"], c["dst"], c["method"]) for c in ref.get("calls", [])}
-    pairs = {(s, d) for s, d, _ in methods} | {(x["src"], x["dst"]) for x in ref.get("dependencies", [])}
-    ds = {(x["type"], x["src"], x["dst"]) for x in ref.get("datastores", [])}
+    methods = {(c["src"], c["dst"], c["method"]) for c in ref.get("calls") or []}
+    pairs = {(s, d) for s, d, _ in methods} | {(x["src"], x["dst"]) for x in ref.get("dependencies") or []}
+    ds = {_ds_item(x) for x in ref.get("datastores") or []}
     return {"service_pair": pairs, "method": methods, "datastore": ds}
 
 
@@ -112,6 +125,113 @@ def candidate_universe(profile: Profile, contract: dict[str, list[str]]) -> dict
     methods = {(a, by_proto[p], m) for a in svcs for p, ms in contract.items() if p in by_proto
                for m in ms if a != by_proto[p]}
     return {"service_pair": pairs, "method": methods}
+
+
+DS_TYPES = ("USES_DB", "OWNS_DB")
+
+
+def annotation_universe(profile: Profile, contract: dict[str, list[str]]) -> dict[str, set[tuple]]:
+    """candidate_universe plus a datastore level: every (type, service, datastore)."""
+    u = candidate_universe(profile, contract)
+    u["datastore"] = {(t, s["name"], d["name"]) for t in DS_TYPES for s in profile.services
+                      for d in profile.datastores}
+    return u
+
+
+# --- inter-annotator agreement (FR9.1) --------------------------------------------
+def discover_annotations(ref_path: Path, explicit: list[Path] | None = None) -> list[Path]:
+    """Annotation files to compare. Default: the main reference plus every
+    `<stem>*.yaml` next to it that has `annotator` and `calls` keys and is not a
+    TEMPLATE, so a new file (e.g. ob_human.yaml) is picked up with no code change."""
+    if explicit:
+        return [Path(p) for p in explicit]
+    found = [ref_path]
+    for p in sorted(ref_path.parent.glob(f"{ref_path.stem}*.yaml")):
+        if p.resolve() == ref_path.resolve() or "TEMPLATE" in p.name.upper():
+            continue
+        doc = yaml.safe_load(p.read_text(encoding="utf-8"))
+        if isinstance(doc, dict) and "calls" in doc and "annotator" in doc:
+            found.append(p)
+    return found
+
+
+def annotator_label(doc: dict[str, Any], path: Path, taken: set[str]) -> str:
+    raw = str(doc.get("annotator") or "").split()
+    label = raw[0] if raw else path.stem
+    while label in taken:
+        label = f"{label}:{path.stem}"
+    return label
+
+
+def default_annotator_adjudication(ref_path: Path) -> Path:
+    return ref_path.parent / f"{ref_path.stem}_annotator_adjudication.yaml"
+
+
+def inter_annotator(profile: Profile, contract: dict[str, list[str]], var: dict[str, dict[str, set[tuple]]],
+                    paths: list[Path], adjudication_path: Path | None = None) -> dict[str, Any]:
+    """Pairwise Cohen's kappa per level, item-level disagreements (with their
+    adjudication, if any), and P/R/F1 of the KG against each annotator alone."""
+    universe = annotation_universe(profile, contract)
+    anns: list[dict[str, Any]] = []
+    taken: set[str] = set()
+    for p in paths:
+        doc = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        lab = annotator_label(doc, p, taken)
+        taken.add(lab)
+        anns.append({"label": lab, "path": p.as_posix(), "annotator": doc.get("annotator"),
+                     "annotated_on": str(doc.get("annotated_on") or ""), "sets": manual_reference(doc)})
+    # items annotated outside the candidate universe still count (they are real disagreements)
+    out_of_universe = {lvl: sorted({e for a in anns for e in a["sets"][lvl]} - universe[lvl]) for lvl in LEVELS}
+    full = {lvl: universe[lvl] | set(out_of_universe[lvl]) for lvl in LEVELS}
+
+    adj_doc: dict[str, Any] = {}
+    if adjudication_path is not None and adjudication_path.exists():
+        adj_doc = yaml.safe_load(adjudication_path.read_text(encoding="utf-8")) or {}
+    adj = {(a["level"], tuple(a["edge"])): a for a in adj_doc.get("adjudication") or []}
+
+    pairs_out, all_dis = [], set()
+    for i in range(len(anns)):
+        for j in range(i + 1, len(anns)):
+            a, b = anns[i], anns[j]
+            levels = {}
+            for lvl in LEVELS:
+                k = cohen_kappa(a["sets"][lvl], b["sets"][lvl], full[lvl])
+                dis = []
+                for e in sorted(a["sets"][lvl] ^ b["sets"][lvl]):
+                    all_dis.add((lvl, e))
+                    d = adj.get((lvl, e))
+                    in_a = e in a["sets"][lvl]
+                    dis.append({"edge": list(e), "present_in": a["label"] if in_a else b["label"],
+                                "absent_in": b["label"] if in_a else a["label"],
+                                "decision": d["decision"] if d else None,
+                                "rationale": d.get("rationale") if d else None})
+                levels[lvl] = {"kappa": k["kappa"], "n": k["n"], "both": k["both"],
+                               "only_a": k["only_manual"], "only_b": k["only_traces"],
+                               "neither": k["neither"], "observed_agreement": k["observed_agreement"],
+                               "disagreements": dis}
+            pairs_out.append({"a": a["label"], "b": b["label"], "levels": levels})
+
+    prf_by = {a["label"]: {v: {lvl: prf(var[v][lvl], a["sets"][lvl]) for lvl in LEVELS}
+                           for v in ("fused", "fused_without_S4")} for a in anns}
+    missing = [{"level": lv, "edge": list(e)} for lv, e in sorted(all_dis) if (lv, e) not in adj]
+    stale = [{"level": k[0], "edge": list(k[1])} for k in adj if k not in all_dis]
+    return {
+        "annotators": [{"label": a["label"], "path": a["path"], "annotator": a["annotator"],
+                        "annotated_on": a["annotated_on"],
+                        "sizes": {lvl: len(a["sets"][lvl]) for lvl in LEVELS}} for a in anns],
+        "universe_sizes": {lvl: len(full[lvl]) for lvl in LEVELS},
+        "universe_note": "service_pair and method: the candidate universe of the source kappa; datastore: "
+                         "every (USES_DB|OWNS_DB, service, datastore) of the profile; plus any annotated item "
+                         "outside it",
+        "out_of_universe": {lvl: [list(e) for e in v] for lvl, v in out_of_universe.items()},
+        "pairs": pairs_out,
+        "prf_vs_annotator": prf_by,
+        "adjudication_path": adjudication_path.as_posix() if adjudication_path else None,
+        "adjudication": adj_doc.get("adjudication") or [],
+        "notes": adj_doc.get("notes") or [],
+        "missing_adjudication": missing,
+        "stale_adjudication": stale,
+    }
 
 
 def variants(profile: Profile, cand_doc: dict[str, Any]) -> dict[str, dict[str, set[tuple]]]:
@@ -191,7 +311,8 @@ def _ser(x):
 
 
 def validate(profile: Profile, kg_dir: Path, ref_path: Path, observed_all_path: Path,
-             data_root: Path | None = None, cypher_assertions: Path | None = None) -> dict[str, Any]:
+             data_root: Path | None = None, cypher_assertions: Path | None = None,
+             annotators: list[Path] | None = None, annotator_adjudication: Path | None = None) -> dict[str, Any]:
     cand_doc = json.loads((kg_dir / "candidates.json").read_text(encoding="utf-8"))
     observed_all = json.loads(observed_all_path.read_text(encoding="utf-8"))
     observed_dev = json.loads(Path(cand_doc["s4_input"]["path"]).read_text(encoding="utf-8")) \
@@ -259,6 +380,9 @@ def validate(profile: Profile, kg_dir: Path, ref_path: Path, observed_all_path: 
         out["deployment_conformance"] = deployment_conformance(data_root, profile, cand_doc["s1"]["workloads"])
     if cypher_assertions is not None and cypher_assertions.exists():
         out["memgraph"] = json.loads(cypher_assertions.read_text(encoding="utf-8"))
+    out["inter_annotator"] = inter_annotator(
+        profile, cand_doc["s3"]["contract"], var, discover_annotations(ref_path, annotators),
+        annotator_adjudication or default_annotator_adjudication(ref_path))
     return out
 
 
@@ -277,6 +401,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--observed-all", required=True)
     ap.add_argument("--data-root", default=None)
     ap.add_argument("--cypher-assertions", default=None)
+    ap.add_argument("--annotators", nargs="*", default=None,
+                    help="annotation files for inter-annotator agreement; default: the reference plus every "
+                         "<stem>*.yaml next to it with annotator+calls keys (TEMPLATE files skipped)")
+    ap.add_argument("--annotator-adjudication", default=None,
+                    help="adjudication of inter-annotator disagreements; default <stem>_annotator_adjudication.yaml")
     ap.add_argument("--out", required=True, help="output path without extension (.json and .md)")
     a = ap.parse_args(argv)
 
@@ -285,7 +414,9 @@ def main(argv: list[str] | None = None) -> int:
     prof = load_profile(a.profile)
     res = validate(prof, Path(a.kg_dir), Path(a.reference), Path(a.observed_all),
                    Path(a.data_root) if a.data_root else None,
-                   Path(a.cypher_assertions) if a.cypher_assertions else None)
+                   Path(a.cypher_assertions) if a.cypher_assertions else None,
+                   [Path(x) for x in a.annotators] if a.annotators else None,
+                   Path(a.annotator_adjudication) if a.annotator_adjudication else None)
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.with_suffix(".json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
@@ -293,6 +424,10 @@ def main(argv: list[str] | None = None) -> int:
     f = res["prf"]["fused"]
     print("[validate] fused F1 pair/method/datastore: "
           + " / ".join(f"{f[l]['f1']:.3f}" if f[l]["f1"] is not None else "n/a" for l in LEVELS), file=sys.stderr)
+    for pr in res["inter_annotator"]["pairs"]:
+        print(f"[validate] kappa {pr['a']} vs {pr['b']} pair/method/datastore: "
+              + " / ".join(f"{pr['levels'][l]['kappa']:.3f}" if pr["levels"][l]["kappa"] is not None else "n/a"
+                           for l in LEVELS), file=sys.stderr)
     failed = [c["id"] for c in res["constraints"] if not c["passed"]]
     print(f"[validate] constraints failed: {failed or 'none'}", file=sys.stderr)
     return 0 if not failed else 1

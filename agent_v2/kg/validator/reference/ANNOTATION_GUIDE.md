@@ -10,7 +10,8 @@ la anotacion debe ser **independiente**.
 
 Hasta terminar y guardar `ob_human.yaml`, **no abrir**:
 
-- `ob.yaml` (anotador A1) ni `ob_a2.yaml` (anotador A2) de esta carpeta;
+- `ob.yaml` (anotador A1), `ob_a2.yaml` (anotador A2) ni
+  `ob_annotator_adjudication.yaml` de esta carpeta;
 - el KG (Memgraph, los Cypher generados, `experiments/v2/kg/`,
   `experiments/v2/kg_validation/`);
 - el codigo de los extractores (`agent_v2/kg/`), los perfiles

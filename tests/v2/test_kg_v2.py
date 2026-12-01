@@ -15,6 +15,8 @@ import textwrap
 import unittest
 from pathlib import Path
 
+import yaml
+
 from agent_v2.kg import fusion
 from agent_v2.kg.build import candidates_from_json, kg_document
 from agent_v2.kg.cypher import statements, to_cypher
@@ -317,6 +319,96 @@ class ValidatorTest(unittest.TestCase):
         r = V.build_reference(ref, observed)
         self.assertEqual(r["final"]["method"], {("A", "B", "m")})
         self.assertEqual(r["missing_adjudication"], [{"level": "service_pair", "edge": ["L", "A"]}])
+
+
+class InterAnnotatorTest(unittest.TestCase):
+    """Inter-annotator agreement (FR9.1): discovery, schemas, kappa, per-annotator P/R/F1."""
+
+    def setUp(self):
+        self.prof = load_profile(PROFILE)
+        self.cand = json.loads((KG_DIR / "candidates.json").read_text(encoding="utf-8"))
+        self.contract = self.cand["s3"]["contract"]
+
+    def _write(self, d: Path, name: str, doc) -> Path:
+        p = d / name
+        p.write_text(yaml.safe_dump(doc), encoding="utf-8")
+        return p
+
+    def test_datastore_schemas_are_equivalent(self):
+        a = V.manual_reference({"datastores": [{"type": "USES_DB", "src": "S", "dst": "D"}]})
+        b = V.manual_reference({"datastores": [{"relation": "USES_DB", "service": "S", "datastore": "D"}]})
+        self.assertEqual(a["datastore"], b["datastore"])
+        self.assertEqual(V.manual_reference({"calls": [], "dependencies": None})["method"], set())
+
+    def test_discovery_picks_new_files_and_skips_template(self):
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            ref = self._write(d, "ob.yaml", {"annotator": "A1", "calls": []})
+            self._write(d, "ob_a2.yaml", {"annotator": "A2", "calls": []})
+            self._write(d, "ob_human_TEMPLATE.yaml", {"annotator": "H (author)", "calls": []})
+            self._write(d, "ob_annotator_adjudication.yaml", {"adjudication": []})
+            self.assertEqual([p.name for p in V.discover_annotations(ref)], ["ob.yaml", "ob_a2.yaml"])
+            self._write(d, "ob_human.yaml", {"annotator": "H (author)", "calls": []})
+            self.assertEqual([p.name for p in V.discover_annotations(ref)],
+                             ["ob.yaml", "ob_a2.yaml", "ob_human.yaml"])
+            self.assertEqual(V.discover_annotations(ref, [d / "ob_a2.yaml"]), [d / "ob_a2.yaml"])
+
+    def test_kappa_disagreements_and_adjudication(self):
+        call = {"src": "Frontend", "dst": "CartService", "method": "GetCart"}
+        extra = {"src": "Frontend", "dst": "CartService", "method": "AddItem"}
+        ds = {"type": "USES_DB", "src": "CartService", "dst": "RedisCart"}
+        var = {v: {"service_pair": {("Frontend", "CartService")}, "method": {("Frontend", "CartService", "GetCart")},
+                   "datastore": {("USES_DB", "CartService", "RedisCart")}} for v in ("fused", "fused_without_S4")}
+        with tempfile.TemporaryDirectory() as t:
+            d = Path(t)
+            a = self._write(d, "x.yaml", {"annotator": "A1 (x)", "calls": [call], "datastores": [ds]})
+            b = self._write(d, "x_b.yaml", {"annotator": "H (author)", "calls": [call, extra],
+                                            "datastores": [{"relation": "USES_DB", "service": "CartService",
+                                                            "datastore": "RedisCart"}]})
+            adj = self._write(d, "adj.yaml", {"adjudication": [
+                {"level": "method", "edge": ["Frontend", "CartService", "AddItem"], "decision": "include",
+                 "corrects": "A1", "rationale": "r"},
+                {"level": "method", "edge": ["X", "Y", "Z"], "decision": "exclude", "rationale": "stale"}]})
+            r = V.inter_annotator(self.prof, self.contract, var, [a, b], adj)
+        self.assertEqual([x["label"] for x in r["annotators"]], ["A1", "H"])
+        lv = r["pairs"][0]["levels"]
+        self.assertAlmostEqual(lv["service_pair"]["kappa"], 1.0)
+        self.assertAlmostEqual(lv["datastore"]["kappa"], 1.0)
+        self.assertEqual(lv["datastore"]["n"], 2 * len(self.prof.services) * len(self.prof.datastores))
+        m = lv["method"]
+        self.assertEqual((m["both"], m["only_a"], m["only_b"]), (1, 0, 1))
+        n = m["n"]
+        po, pe = (n - 1) / n, (1 / n) * (2 / n) + (1 - 1 / n) * (1 - 2 / n)
+        self.assertAlmostEqual(m["kappa"], (po - pe) / (1 - pe))
+        self.assertEqual(m["disagreements"], [{"edge": ["Frontend", "CartService", "AddItem"], "present_in": "H",
+                                               "absent_in": "A1", "decision": "include", "rationale": "r"}])
+        self.assertEqual(r["missing_adjudication"], [])
+        self.assertEqual(r["stale_adjudication"], [{"level": "method", "edge": ["X", "Y", "Z"]}])
+        self.assertEqual(r["prf_vs_annotator"]["A1"]["fused"]["method"]["f1"], 1.0)
+        self.assertAlmostEqual(r["prf_vs_annotator"]["H"]["fused"]["method"]["recall"], 0.5)
+
+    def test_frozen_report_inter_annotator_reproduces(self):
+        res = V.validate(self.prof, KG_DIR, REFERENCE, KG_DIR / "s4_observed_all.json")
+        frozen = json.loads(REPORT.read_text(encoding="utf-8"))["inter_annotator"]
+        ia = res["inter_annotator"]
+        self.assertEqual(ia["pairs"], frozen["pairs"])
+        self.assertEqual(ia["prf_vs_annotator"], frozen["prf_vs_annotator"])
+        self.assertEqual(ia["missing_adjudication"], [])
+        labels = [x["label"] for x in ia["annotators"]]
+        self.assertEqual(labels[:2], ["A1", "A2"])
+
+    def test_template_holds_no_answers(self):
+        ref_dir = REFERENCE.parent
+        tpl = yaml.safe_load((ref_dir / "ob_human_TEMPLATE.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(tpl["annotator"], "H (author)")
+        for k in ("calls", "dependencies", "datastores", "excluded"):
+            self.assertEqual(tpl[k], [], k)
+        a2 = yaml.safe_load((ref_dir / "ob_a2.yaml").read_text(encoding="utf-8"))
+        self.assertEqual(set(tpl), set(a2))
+        text = (ref_dir / "ob_human_TEMPLATE.yaml").read_text(encoding="utf-8") \
+            + (ref_dir / "ANNOTATION_GUIDE.md").read_text(encoding="utf-8")
+        for c in a2["calls"]:
+            self.assertNotIn(c["evidence"], text)
 
 
 class LoaderGuardTest(unittest.TestCase):

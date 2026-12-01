@@ -138,3 +138,50 @@ Observed = S4 input of the KG (split dev, 30 cases). Services emitting spans: Ch
 | Service mesh | Istio sidecars (istio-request-total / istio-latency-* metrics per destination workload; no source/destination pairs). | Mesh metrics are not a source of the v1 KG. | metrics.csv columns; data_schema.md section 3.1 |
 | Version | Upstream v0.9.0 inferred (not stated by RCAEval); v0.8.1 has the same call graph. | Fork of upstream (base version not compared here) plus the PostgreSQL change. | profile source pin; source_pin check in ob.json |
 | Optional code paths | Spanner and AlloyDB cart stores and the frontend packaging-service call exist in v0.9.0 code but are not configured; excluded from the KG and the reference. | n/a | candidates.json s2.dropped; reference ob.yaml excluded |
+
+## 9. Inter-annotator agreement
+
+Each annotation file is compared item by item (spec 007 FR9.1). Cohen's kappa is computed per pair of annotators and level over the candidate universe (service_pair 110, method 150, datastore 22 items; service_pair and method: the candidate universe of the source kappa; datastore: every (USES_DB|OWNS_DB, service, datastore) of the profile; plus any annotated item outside it). Annotation files are discovered next to the reference, so a new one (e.g. `ob_human.yaml`) enters this section with no code change.
+
+| label | annotator | file | annotated on | service pairs | methods | datastore edges |
+|---|---|---|---|---|---|---|
+| A1 | A1 (AI coding agent; pending review by the author) | `agent_v2/kg/validator/reference/ob.yaml` | 2026-12-01 | 15 | 20 | 2 |
+| A2 | A2 (independent AI agent, blind to A1 and to the KG) | `agent_v2/kg/validator/reference/ob_a2.yaml` | 2026-12-01 | 15 | 20 | 2 |
+
+No human annotation yet (`ob_human.yaml` absent): every annotator above is an AI agent, so this agreement does not yet replace the human kappa required by FR9.1.
+
+| annotators | level | n | both | only first | only second | neither | observed agreement | kappa |
+|---|---|---|---|---|---|---|---|---|
+| A1 vs A2 | service_pair | 110 | 15 | 0 | 0 | 95 | 1.000 | 1.000 |
+| A1 vs A2 | method | 150 | 20 | 0 | 0 | 130 | 1.000 | 1.000 |
+| A1 vs A2 | datastore | 22 | 2 | 0 | 0 | 20 | 1.000 | 1.000 |
+
+Disagreements, item by item:
+
+- none: the annotations contain exactly the same items at every level.
+
+Adjudication file: `agent_v2/kg/validator/reference/ob_annotator_adjudication.yaml`. Unadjudicated disagreements: none; stale adjudication entries: none.
+
+- Note (excluded: packaging service): A1 excludes Frontend -> packaging service (HTTP); A2 does not list it. Checked: src/frontend/packaging_info.go:43 reads PACKAGING_SERVICE_URL, which is commented out in kubernetes-manifests/frontend.yaml:92-93, so the call is inactive by default. Neither file has the edge; omission in A2's excluded list only, no item correction.
+- Note (excluded: lists differ, edges do not): A2 additionally lists test clients (AdServiceClient, currencyservice/client.js, emailservice/email_client.py), kubelet probes, the GCE metadata server, the profiler, the unused Cloud Mail class of emailservice and the in-memory cart fallback; A1 additionally lists AdService in-memory ads, Istio sidecars and the frontend-external LoadBalancer Service. None of these is an edge in either file.
+- Note (evidence style): Same call sites in both files. A1 cites line ranges for chained Go calls (e.g. rpc.go:31-32), A2 the line of the method invocation (rpc.go:32). OWNS_DB: A1 cites helm-chart/values.yaml cartDatabase, A2 the grep of kubernetes-manifests (redis-cart only in cartservice.yaml); same conclusion.
+- Note (schema): A1 writes datastores as {type, src, dst} and LoadGenerator -> Frontend without kind; A2 uses {service, datastore, relation} and kind HTTP. The validator normalises both to (type, service, datastore).
+
+P/R/F1 of the KG against each annotator's reference alone (no trace part, no adjudication); a non-author annotator alone is the independent check:
+
+| annotator | variant | level | n KG | n REF | TP | FP | FN | P | R | F1 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A1 | fused | service_pair | 15 | 15 | 15 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| A1 | fused | method | 20 | 20 | 20 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| A1 | fused | datastore | 2 | 2 | 2 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| A1 | fused_without_S4 | service_pair | 15 | 15 | 15 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| A1 | fused_without_S4 | method | 20 | 20 | 20 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| A1 | fused_without_S4 | datastore | 2 | 2 | 2 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| A2 | fused | service_pair | 15 | 15 | 15 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| A2 | fused | method | 20 | 20 | 20 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| A2 | fused | datastore | 2 | 2 | 2 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| A2 | fused_without_S4 | service_pair | 15 | 15 | 15 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| A2 | fused_without_S4 | method | 20 | 20 | 20 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| A2 | fused_without_S4 | datastore | 2 | 2 | 2 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+
+- KG errors against any annotator alone: none.
