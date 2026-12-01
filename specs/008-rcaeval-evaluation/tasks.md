@@ -50,6 +50,14 @@
   machine that stays on. Next, in order: BARO (+ metric methods) on RE2-SS, MicroRank on
   RE2-TT, then mmBARO/mmCIRCA/RCD on RE2-TT; CIRCA on RE2-TT last.
 - [ ] **RCE-007** B0 chance, A8 L0-only on all cases.
+  **Progress (2026-11-30):** B0 done on RE2-OB, RE2-SS and RE2-TT (90 cases each) by
+  `agent_v2/baselines/chance.py` -> `experiments/v2/baselines/<dataset>/b0_chance.json`.
+  Same rule as RCAEval 1.12.3 `Evaluator.chance_accuracy` (expected AC@k = min(k, N)/N),
+  at service level over the services in each case's `simple_metrics.csv` header; the
+  injected service is a candidate in all 270 cases. RCAEval's own `--report-chance`
+  count (after windowing and dropping constant columns) and, for OB/TT, the trace-service
+  set are stored as secondary figures. See `experiments/v2/baselines/README.md`. A8 is
+  pending (needs the L0 cache, RCE-004).
 
 ## E1 — Development and freeze → CE4
 

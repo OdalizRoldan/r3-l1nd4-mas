@@ -32,6 +32,7 @@ metric runs so far match, which validates the scorer used for every other arm.
 | TraceRCA | 0.1000 | 0.6556 | 0.6200 | 0.1319 / 0.6154 | n/a (adapter) |
 | MicroRank | 0.0000 | 0.3778 | 0.3311 | not reported | n/a (adapter) |
 | RCD | 0.6778 | 0.7889 | 0.7733 | 0.6444 / 0.7222 | OK |
+| B0 chance (mean N = 12.02) | 0.0832 | 0.2497 | 0.2497 | - | n/a (exact) |
 
 ## RE2-TT (Train Ticket), n = 90
 
@@ -44,6 +45,45 @@ Table 1 (Train Ticket, AC@1 / AC@3).
 | CIRCA | pending | | | 0.32 / 0.47 / 0.46 | 0.5333 / 0.7111 | |
 | TraceRCA (n = 73, failed cases dropped) | 0.6849 | 0.7808 | 0.7781 | 0.66 / 0.79 / 0.77 | 0.6444 / 0.7556 | n/a (adapter) |
 | TraceRCA (n = 90, failed = miss) | 0.5556 | 0.6333 | 0.6311 | - | - | n/a (adapter) |
+| B0 chance (mean N = 68.06) | 0.0147 | 0.0441 | 0.0441 | - | - | n/a (exact) |
+
+## RE2-SS (Sock Shop), n = 90
+
+| Method | AC@1 | AC@3 | Avg@5 | Cross-check |
+|---|---|---|---|---|
+| B0 chance (mean N = 11.02) | 0.0907 | 0.2722 | 0.2722 | n/a (exact) |
+
+## B0 chance (RCE-007)
+
+B0 is the expected score of a uniformly random service ranking, computed exactly (no
+sampling) by `agent_v2/baselines/chance.py` into `<dataset>/b0_chance.json`. It uses the
+rule of RCAEval 1.12.3 `Evaluator.chance_accuracy` (the floor behind `main.py
+--report-chance`): a case with N candidate services and the answer among them has expected
+hit@k = min(k, N) / N, a case whose answer is not a candidate counts 0, and AC@k / Avg@5 are
+the means over cases, as for every other method. The candidate set of a case is every
+service in its `simple_metrics.csv` header, folded like the scorer (`to_service`: text
+before the first `_`, `-db` removed; `time` and the `_latency-50` columns RCAEval drops are
+ignored). This is what the metric methods rank, so B0 is the floor for the B1 rows above.
+The injected service is a candidate in all 270 cases. Since N barely varies, B0 is the same
+for every fault (per-fault values in the JSON).
+
+- N includes a few non-service columns that some headers carry and RCAEval also counts
+  (`istio-init`, `PassthroughCluster`, `InboundPassthroughClusterIpv4`, `frontend-check` in
+  RE2-OB; `istio-init` in some RE2-SS and RE2-TT cases), and on RE2-TT the `-mongo` / `-mysql` datastores, which
+  the `-db` rule does not fold. That is why N is 12 (OB), 11 (SS) and 68 (TT) rather than
+  the number of application services.
+- Secondary figures, stored under `secondary` in each JSON:
+  - `rcaeval_window`: N as RCAEval's own `--report-chance` counts it, after its 20-minute
+    window and dropping columns constant in it. Avg@5 = 0.2505 (OB), 0.2727 (SS), 0.0441
+    (TT), within 0.001 of the header-based figure.
+  - `trace_services`: candidates restricted to the services in `traces.csv`
+    (`serviceName`), i.e. what TraceRCA and MicroRank can rank. RE2-OB: N = 7 in every
+    case, AC@1 0.1429 / AC@3 0.4286 / Avg@5 0.4286. RE2-TT: N = 20-27 (mean 26.08),
+    AC@1 0.0387 / AC@3 0.1162 / Avg@5 0.1162. The injected service appears in the traces
+    of every case. RE2-SS has no traces.
+- The JSON keeps the shape of the B1 results (`overall`, `overall_errors_as_miss` equal to
+  it, `by_fault`, empty `errors`, `per_case` with `case_id`, `fault`, `n_candidates` and
+  the expected `hits`), so it pairs with any arm by case id.
 
 ## Notes on the comparison
 
