@@ -39,7 +39,7 @@ D=<repo>/data/rcaeval/full
 uv run python -I agent_v2/kg/cli.py s4 --profile $P --data-root $D --split dev --out experiments/v2/kg/ob/s4_observed_dev.json
 uv run python -I agent_v2/kg/cli.py s4 --profile $P --data-root $D --split all --out experiments/v2/kg/ob/s4_observed_all.json
 # 2. S1-S5 + fusion (tree-sitter is optional for the rest, so it is not a project dependency)
-uv run --with tree-sitter-language-pack python -I agent_v2/kg/cli.py build --profile $P \
+uv run python -I agent_v2/kg/cli.py build --profile $P \
     --source-root ob-src --s4 experiments/v2/kg/ob/s4_observed_dev.json --out-dir experiments/v2/kg/ob
 # 3. Load into the RE2-OB stack (Bolt 7689); dry run without --execute
 (cd infrastructure/memgraph-rcaeval-ob && docker compose up -d)
@@ -55,7 +55,7 @@ uv run python -I agent_v2/kg/cli.py validate --profile $P --kg-dir experiments/v
 `candidates.json` without tree-sitter or the source checkout.
 
 Tests: `uv run python -m unittest discover -s tests/v2` (tree-sitter tests
-are skipped unless run with `uv run --with tree-sitter-language-pack`).
+are skipped if tree-sitter-language-pack is not installed; it is a pinned project dependency).
 
 ## Graph schema (v2)
 

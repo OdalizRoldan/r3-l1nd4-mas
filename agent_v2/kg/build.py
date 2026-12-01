@@ -1,6 +1,6 @@
 """Build the v2 KG for one system: S1-S5 extraction, fusion, JSON + Cypher artifacts.
 
-    uv run --with tree-sitter-language-pack python -I agent_v2/kg/cli.py build \
+    uv run python -I agent_v2/kg/cli.py build \
         --profile config/v2/profiles/ob_upstream.yaml \
         --source-root <checkout of profile source.commit> \
         --s4 experiments/v2/kg/ob/s4_observed_dev.json \
@@ -33,7 +33,7 @@ def _get_parser_factory():
         import tree_sitter_language_pack as tslp
     except ImportError as exc:  # pragma: no cover - environment dependent
         raise SystemExit(
-            "S2/S3 need tree-sitter: run with `uv run --with tree-sitter-language-pack ...` "
+            "S2/S3 need tree-sitter: run `uv sync` (tree-sitter-language-pack is a project dependency) "
             "or rebuild from frozen candidates with --from-candidates") from exc
     return tslp.get_parser
 
