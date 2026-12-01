@@ -8,9 +8,19 @@ Opaque ids are ``c`` + the first 10 hex digits of sha256(salt + ":" + case key).
 are stable when new datasets are added (no renumbering), and the salt keeps them from
 revealing the key by inspection.
 
+Split rule (spec 008 plan section 2, author's decision 2026-12-01): development =
+RE2-OB repetition 1 (30 cases, one per (service, fault) cell, so stratified by
+construction); everything else, including all of RE2-SS and RE2-TT, is test. The rule
+is deterministic, so there is no split seed; the only seeded element of the registry
+is the opaque-id salt (``DEFAULT_SALT``).
+
+``quality_flag`` (``ok`` | ``truncated`` | ``reduced_workload``) comes from
+``agent_v2/data/quality.py``; it needs the full case files, so it is computed by the
+CLI and is ``unchecked`` when ``build_rows`` gets no flags (synthetic tests).
+
 Usage::
 
-    uv run python agent_v2/data/registry.py --root data/rcaeval/extracted \
+    uv run python -I agent_v2/data/registry.py --root data/rcaeval/full \
         --out experiments/v2/cases.csv
 """
 from __future__ import annotations
@@ -33,7 +43,7 @@ COLUMNS = ["case_id", "dataset", "system", "service", "fault", "rep", "split",
 # H2/H3 tags need the KG reference (spec 007 M3); until then they are "pending".
 PENDING = "pending"
 UNCHECKED = "unchecked"
-DEV_REP = 1
+DEV_CELL = ("RE2", "OB", 1)  # (dataset, system, rep) of the development split
 
 
 def opaque_id(case: Case, salt: str = DEFAULT_SALT) -> str:
@@ -41,8 +51,8 @@ def opaque_id(case: Case, salt: str = DEFAULT_SALT) -> str:
 
 
 def split_of(case: Case) -> str:
-    """Development split = RE2 repetition 1 of every system; everything else is test."""
-    return "dev" if (case.dataset, case.rep) == ("RE2", DEV_REP) else "test"
+    """Development split = RE2-OB repetition 1 (30 cases); everything else is test."""
+    return "dev" if (case.dataset, case.system, case.rep) == DEV_CELL else "test"
 
 
 def build_rows(cases: list[Case], salt: str = DEFAULT_SALT,

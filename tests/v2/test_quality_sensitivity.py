@@ -124,13 +124,13 @@ class CommittedRegistryTest(unittest.TestCase):
 
     def test_split_counts_and_rule(self):
         counts = Counter((r["system"], r["split"]) for r in self.rows)
-        for system in ("OB", "SS", "TT"):
-            self.assertEqual(counts[(system, "dev")], 30)
-            self.assertEqual(counts[(system, "test")], 60)
+        self.assertEqual(counts, Counter({("OB", "dev"): 30, ("OB", "test"): 60,
+                                          ("SS", "test"): 90, ("TT", "test"): 90}))
         for r in self.rows:
             self.assertEqual(r["split"], split_of(self.case(r)))
-        dev_cells = Counter((r["system"], r["service"], r["fault"])
+        dev_cells = Counter((r["service"], r["fault"])
                             for r in self.rows if r["split"] == "dev")
+        self.assertEqual(len(dev_cells), 30)
         self.assertEqual(set(dev_cells.values()), {1})  # one dev case per (service, fault)
 
     def test_quality_flags_match_data_schema(self):

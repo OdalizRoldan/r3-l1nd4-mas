@@ -27,19 +27,16 @@ Split: dev = RE2-OB rep 1 (30 cases); test = everything else. Dev and test
 share (service, fault) combinations in OB; reported as a limitation, and SS/TT
 are untouched by development.
 
-**Update (2026-12-01, RCE-003).** The same rule now applies to RE2-SS and
-RE2-TT: dev = rep 1 of each system, test = reps 2-3, i.e. 30 dev / 60 test per
-system. Rep 1 has exactly one case per (service, fault) cell, so the dev split
-is stratified by (service, fault) by construction; the rule is deterministic
-and needs no split seed (the only seeded element is the opaque-id salt
-`r3l1nd4-v2`, `agent_v2/data/registry.py`). Opaque ids did not change (checked
-against the previous `cases.csv`; pinned by `tests/v2/test_quality_sensitivity.py`).
-The SS/TT dev cases exist so that system-specific parts (TT profile, SS L3
-fallback, RDS-080 smoke runs) can be exercised without touching test cases.
-**Pending user confirmation:** this shrinks the SS/TT test sets from 90 to 60
-RE2 cases each, which changes the counts in spec section 6 (E3, E4) and the
-test total in section 6 below (330 -> 270 with RE3); spec.md is not edited until
-the user confirms. Reverting is a one-line change in `split_of`.
+**Decision (author, 2026-12-01, RCE-003).** The split stays as specified:
+RE2-OB 30 dev (rep 1) / 60 test; RE2-SS and RE2-TT are entirely test (90 + 90),
+so the two systems remain untouched by development. A proposal to apply the
+rep-1 rule to SS/TT was considered and rejected. Rep 1 of OB has exactly one
+case per (service, fault) cell, so the dev split is stratified by construction;
+the rule is deterministic and needs no split seed (the only seeded element is
+the opaque-id salt `r3l1nd4-v2`, `agent_v2/data/registry.py`). Opaque ids are
+the salted hash of the case key; they did not change when SS/TT were added and
+the quality flag was introduced, and `tests/v2/test_quality_sensitivity.py`
+pins every id, the split counts and the flags of the committed `cases.csv`.
 
 ### 2.1 Data-quality flag and sensitivity analysis
 
@@ -64,8 +61,15 @@ The truncated set is the 3 RE2-OB cases named there plus 2 RE2-TT cases:
 ts-order-service_delay/1 (logs and traces end at +425 s; `data_schema.md` had
 flagged it from a last-line check only) and ts-train-service_socket/1 (no log
 line before +113 s, traces end at +563 s). The next-worst case,
-ts-order-service_cpu/3 (traces end at +624 s), stays `ok`. The 600 s margin is
-the only free parameter and was set before any LLM run.
+ts-order-service_cpu/3 (traces end at +624 s), stays `ok`.
+Decision (author, 2026-12-01): the two extra RE2-TT truncated cases are
+confirmed and enter the sensitivity analysis under the rule as is (5 truncated
++ 12 reduced_workload). The 600 s coverage margin is the rule's single
+parameter; it was chosen so that the three RE2-OB cases named by the schema
+inspection are caught, and the nearest case left `ok` is RE2-TT
+ts-order-service_cpu/3 (+624 s). It was fixed before any LLM run and is not
+tuned further. (The 90 % span-service share of the reduced-workload rule is
+not binding: flagged cases have 20-21 of 27 services, all others 27.)
 
 `agent_v2/scoring/sensitivity.py` recomputes AC@1..5 / Avg@5 of any result
 JSON with `per_case[].hits` on all cases and on `ok` cases only (completed

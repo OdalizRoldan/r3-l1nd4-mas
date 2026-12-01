@@ -69,12 +69,12 @@ class RegistryTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def test_split_dev_is_re2_rep1_of_every_system(self):
+    def test_split_dev_is_re2_ob_rep1_only(self):
         rows = build_rows(self.cases)
         dev = sorted((r["system"], r["rep"]) for r in rows if r["split"] == "dev")
-        self.assertEqual(dev, [("OB", 1), ("OB", 1), ("TT", 1)])
+        self.assertEqual(dev, [("OB", 1), ("OB", 1)])
         test = sorted((r["system"], r["rep"]) for r in rows if r["split"] == "test")
-        self.assertEqual(test, [("OB", 2), ("OB", 2), ("OB", 3), ("OB", 3)])
+        self.assertEqual(test, [("OB", 2), ("OB", 2), ("OB", 3), ("OB", 3), ("TT", 1)])
 
     def test_quality_flag_defaults_to_unchecked_and_takes_given_flags(self):
         rows = build_rows(self.cases)
