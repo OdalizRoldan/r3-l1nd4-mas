@@ -71,6 +71,9 @@ GALA+ nor the RCAEval paper reports RE2-SS.
 |---|---|---|---|---|
 | BARO | 0.0667 | 0.9556 | 0.7644 | OK |
 | mmBARO | 0.0667 | 0.9556 | 0.7622 | OK |
+| CIRCA | 0.7889 | 0.9444 | 0.9222 | OK |
+| mmCIRCA | 0.6111 | 0.8778 | 0.8311 | OK |
+| RCD (unseeded, single run) | 0.5000 | 0.6889 | 0.6689 | OK |
 | B0 chance (mean N = 11.02) | 0.0907 | 0.2722 | 0.2722 | n/a (exact) |
 
 ## B0 chance (RCE-007)

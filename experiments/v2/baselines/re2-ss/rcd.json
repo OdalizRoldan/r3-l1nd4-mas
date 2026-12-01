@@ -1,0 +1,2640 @@
+{
+  "provenance": {
+    "method": "rcd",
+    "dataset": "re2-ss",
+    "length": 20,
+    "rcaeval_revision": "1.12.3",
+    "rcaeval_venv": ".venv-rcd",
+    "command": "python main.py --method rcd --dataset re2-ss --length 20",
+    "run_date_utc": "2026-12-01T14:37:01+00:00",
+    "wall_seconds": 1851.3,
+    "segments": 1,
+    "scorer": "agent_v2/scoring/rcaeval_metrics.py",
+    "registry": "experiments/v2/cases.csv"
+  },
+  "cross_check_vs_rcaeval_output": {
+    "printed_avg5": {
+      "cpu": 0.81,
+      "mem": 0.61,
+      "disk": 0.73,
+      "socket": 0.72,
+      "delay": 0.67,
+      "loss": 0.47
+    },
+    "matches": true,
+    "mismatches": {}
+  },
+  "overall": {
+    "n": 90,
+    "AC@1": 0.5,
+    "AC@2": 0.5888888888888889,
+    "AC@3": 0.6888888888888889,
+    "AC@4": 0.7666666666666667,
+    "AC@5": 0.8,
+    "Avg@5": 0.6688888888888889
+  },
+  "overall_errors_as_miss": {
+    "n": 90,
+    "AC@1": 0.5,
+    "AC@2": 0.5888888888888889,
+    "AC@3": 0.6888888888888889,
+    "AC@4": 0.7666666666666667,
+    "AC@5": 0.8,
+    "Avg@5": 0.6688888888888889
+  },
+  "by_fault": {
+    "cpu": {
+      "n": 15,
+      "AC@1": 0.6666666666666666,
+      "AC@2": 0.8,
+      "AC@3": 0.8,
+      "AC@4": 0.8666666666666667,
+      "AC@5": 0.9333333333333333,
+      "Avg@5": 0.8133333333333332
+    },
+    "delay": {
+      "n": 15,
+      "AC@1": 0.5333333333333333,
+      "AC@2": 0.6,
+      "AC@3": 0.7333333333333333,
+      "AC@4": 0.7333333333333333,
+      "AC@5": 0.7333333333333333,
+      "Avg@5": 0.6666666666666666
+    },
+    "disk": {
+      "n": 15,
+      "AC@1": 0.6,
+      "AC@2": 0.6,
+      "AC@3": 0.7333333333333333,
+      "AC@4": 0.8666666666666667,
+      "AC@5": 0.8666666666666667,
+      "Avg@5": 0.7333333333333333
+    },
+    "loss": {
+      "n": 15,
+      "AC@1": 0.2,
+      "AC@2": 0.26666666666666666,
+      "AC@3": 0.4666666666666667,
+      "AC@4": 0.6666666666666666,
+      "AC@5": 0.7333333333333333,
+      "Avg@5": 0.4666666666666666
+    },
+    "mem": {
+      "n": 15,
+      "AC@1": 0.4,
+      "AC@2": 0.6666666666666666,
+      "AC@3": 0.6666666666666666,
+      "AC@4": 0.6666666666666666,
+      "AC@5": 0.6666666666666666,
+      "Avg@5": 0.6133333333333333
+    },
+    "socket": {
+      "n": 15,
+      "AC@1": 0.6,
+      "AC@2": 0.6,
+      "AC@3": 0.7333333333333333,
+      "AC@4": 0.8,
+      "AC@5": 0.8666666666666667,
+      "Avg@5": 0.72
+    }
+  },
+  "errors": [],
+  "error_messages": {},
+  "per_case": [
+    {
+      "case_id": "c7b2476d4bb",
+      "fault": "cpu",
+      "top_candidates": [
+        "user-db_mem",
+        "front-end_socket",
+        "orders-db_diskio",
+        "catalogue_latency",
+        "catalogue_cpu",
+        "carts_workload",
+        "queue-master_diskio",
+        "queue-master_mem"
+      ],
+      "service_ranking": [
+        "user",
+        "front-end",
+        "orders",
+        "catalogue",
+        "carts"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "case_id": "cc0aa4421b1",
+      "fault": "cpu",
+      "top_candidates": [
+        "carts_mem",
+        "shipping_mem",
+        "catalogue-db_cpu",
+        "catalogue_mem",
+        "orders_socket",
+        "user_latency",
+        "front-end_mem",
+        "carts_socket",
+        "payment_mem",
+        "orders_workload"
+      ],
+      "service_ranking": [
+        "carts",
+        "shipping",
+        "catalogue",
+        "orders",
+        "user"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c999697750c",
+      "fault": "cpu",
+      "top_candidates": [
+        "orders-db_mem",
+        "orders_latency",
+        "front-end_latency",
+        "user-db_diskio",
+        "carts-db_cpu",
+        "catalogue_workload",
+        "front-end_socket",
+        "shipping_workload",
+        "carts_mem",
+        "orders-db_diskio"
+      ],
+      "service_ranking": [
+        "orders",
+        "front-end",
+        "user",
+        "carts",
+        "catalogue"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c3c249484aa",
+      "fault": "delay",
+      "top_candidates": [
+        "carts_mem",
+        "carts_cpu",
+        "carts_latency"
+      ],
+      "service_ranking": [
+        "carts"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c051cab2320",
+      "fault": "delay",
+      "top_candidates": [
+        "carts_socket",
+        "rabbitmq_mem",
+        "shipping_workload",
+        "user-db_mem",
+        "user_latency",
+        "catalogue_cpu",
+        "catalogue_mem",
+        "catalogue_latency"
+      ],
+      "service_ranking": [
+        "carts",
+        "rabbitmq",
+        "shipping",
+        "user",
+        "catalogue"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c2ab419efca",
+      "fault": "delay",
+      "top_candidates": [
+        "orders_latency",
+        "catalogue_mem",
+        "front-end_workload",
+        "user_cpu",
+        "front-end_socket",
+        "shipping_workload",
+        "rabbitmq-exporter_cpu"
+      ],
+      "service_ranking": [
+        "orders",
+        "catalogue",
+        "front-end",
+        "user",
+        "shipping"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c8bdcb2e863",
+      "fault": "disk",
+      "top_candidates": [
+        "carts_cpu",
+        "shipping_latency",
+        "carts-db_diskio",
+        "payment_mem",
+        "front-end_workload",
+        "carts-db_cpu",
+        "rabbitmq-exporter_cpu",
+        "catalogue_workload"
+      ],
+      "service_ranking": [
+        "carts",
+        "shipping",
+        "payment",
+        "front-end",
+        "rabbitmq-exporter"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c8d5cb1418c",
+      "fault": "disk",
+      "top_candidates": [
+        "carts_cpu",
+        "user-db_mem",
+        "orders-db_diskio",
+        "user-db_diskio",
+        "catalogue-db_cpu",
+        "payment_cpu",
+        "shipping_workload"
+      ],
+      "service_ranking": [
+        "carts",
+        "user",
+        "orders",
+        "catalogue",
+        "payment"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c398b1210f6",
+      "fault": "disk",
+      "top_candidates": [
+        "user-db_mem",
+        "queue-master_mem",
+        "carts-db_diskio",
+        "orders_latency",
+        "orders-db_mem",
+        "front-end_workload",
+        "shipping_mem",
+        "catalogue-db_mem",
+        "session-db_mem",
+        "carts_socket"
+      ],
+      "service_ranking": [
+        "user",
+        "queue-master",
+        "carts",
+        "orders",
+        "front-end"
+      ],
+      "hits": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c086a0e88d8",
+      "fault": "loss",
+      "top_candidates": [
+        "front-end_socket",
+        "user-db_mem",
+        "payment_cpu",
+        "carts-db_cpu",
+        "session-db_cpu",
+        "carts_socket",
+        "orders_cpu",
+        "rabbitmq-exporter_cpu"
+      ],
+      "service_ranking": [
+        "front-end",
+        "user",
+        "payment",
+        "carts",
+        "session"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cdda08f47f6",
+      "fault": "loss",
+      "top_candidates": [
+        "front-end_socket",
+        "user-db_mem",
+        "carts_mem",
+        "carts_workload",
+        "front-end_mem",
+        "user_workload",
+        "orders-db_diskio",
+        "catalogue-db_cpu",
+        "carts_cpu",
+        "catalogue_latency"
+      ],
+      "service_ranking": [
+        "front-end",
+        "user",
+        "carts",
+        "orders",
+        "catalogue"
+      ],
+      "hits": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cf24f1894b0",
+      "fault": "loss",
+      "top_candidates": [
+        "carts_socket",
+        "catalogue_latency",
+        "carts_workload",
+        "payment_workload",
+        "orders_workload",
+        "orders_cpu",
+        "front-end_workload",
+        "carts-db_cpu",
+        "user_workload",
+        "catalogue_workload"
+      ],
+      "service_ranking": [
+        "carts",
+        "catalogue",
+        "payment",
+        "orders",
+        "front-end"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ca8a50e3fe0",
+      "fault": "mem",
+      "top_candidates": [
+        "user_mem",
+        "payment_latency",
+        "payment_socket",
+        "session-db_cpu",
+        "payment_cpu",
+        "catalogue_workload",
+        "shipping_latency"
+      ],
+      "service_ranking": [
+        "user",
+        "payment",
+        "session",
+        "catalogue",
+        "shipping"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "cf81983bc06",
+      "fault": "mem",
+      "top_candidates": [
+        "carts_cpu",
+        "catalogue_mem",
+        "payment_latency",
+        "session-db_mem",
+        "orders_latency",
+        "carts_workload",
+        "user_workload",
+        "carts_mem",
+        "user-db_diskio",
+        "carts_socket"
+      ],
+      "service_ranking": [
+        "carts",
+        "catalogue",
+        "payment",
+        "session",
+        "orders"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ca6cc3cef56",
+      "fault": "mem",
+      "top_candidates": [
+        "rabbitmq_mem",
+        "carts-db_diskio",
+        "session-db_cpu",
+        "catalogue-db_cpu",
+        "user_cpu",
+        "front-end_mem",
+        "orders-db_cpu",
+        "catalogue_workload",
+        "queue-master_cpu"
+      ],
+      "service_ranking": [
+        "rabbitmq",
+        "carts",
+        "session",
+        "catalogue",
+        "user"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cfd03526eb4",
+      "fault": "socket",
+      "top_candidates": [
+        "carts_mem",
+        "catalogue-db_cpu",
+        "orders_socket",
+        "shipping_mem",
+        "payment_latency",
+        "carts_socket",
+        "carts-db_mem",
+        "orders_latency",
+        "carts-db_cpu",
+        "orders_cpu"
+      ],
+      "service_ranking": [
+        "carts",
+        "catalogue",
+        "orders",
+        "shipping",
+        "payment"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c6fa9bf8da4",
+      "fault": "socket",
+      "top_candidates": [
+        "carts_socket",
+        "user-db_mem",
+        "catalogue_cpu",
+        "carts_mem",
+        "front-end_workload"
+      ],
+      "service_ranking": [
+        "carts",
+        "user",
+        "catalogue",
+        "front-end"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c8baed45318",
+      "fault": "socket",
+      "top_candidates": [
+        "user-db_mem",
+        "front-end_socket",
+        "carts_workload",
+        "carts_mem",
+        "front-end_workload",
+        "carts_socket",
+        "rabbitmq_cpu",
+        "front-end_cpu",
+        "shipping_latency",
+        "orders-db_diskio"
+      ],
+      "service_ranking": [
+        "user",
+        "front-end",
+        "carts",
+        "rabbitmq",
+        "shipping"
+      ],
+      "hits": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c8652a9945d",
+      "fault": "cpu",
+      "top_candidates": [
+        "catalogue_mem",
+        "carts_workload",
+        "catalogue-db_mem",
+        "orders-db_mem",
+        "user-db_mem",
+        "queue-master_diskio",
+        "orders-db_cpu"
+      ],
+      "service_ranking": [
+        "catalogue",
+        "carts",
+        "orders",
+        "user",
+        "queue-master"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cad3bb45736",
+      "fault": "cpu",
+      "top_candidates": [
+        "user-db_mem",
+        "catalogue_mem",
+        "user_latency",
+        "carts-db_diskio",
+        "session-db_mem",
+        "rabbitmq_mem"
+      ],
+      "service_ranking": [
+        "user",
+        "catalogue",
+        "carts",
+        "session",
+        "rabbitmq"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c6a2c360128",
+      "fault": "cpu",
+      "top_candidates": [
+        "catalogue_mem",
+        "carts_latency",
+        "front-end_latency",
+        "payment_workload",
+        "payment_cpu",
+        "user_latency",
+        "carts_cpu",
+        "carts-db_diskio",
+        "user_cpu",
+        "user-db_diskio"
+      ],
+      "service_ranking": [
+        "catalogue",
+        "carts",
+        "front-end",
+        "payment",
+        "user"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c3a7ee3ce1f",
+      "fault": "delay",
+      "top_candidates": [
+        "user-db_mem",
+        "user_mem",
+        "front-end_latency",
+        "catalogue_workload",
+        "front-end_socket",
+        "queue-master_cpu",
+        "queue-master_mem",
+        "orders_latency",
+        "orders_workload",
+        "orders-db_diskio"
+      ],
+      "service_ranking": [
+        "user",
+        "front-end",
+        "catalogue",
+        "queue-master",
+        "orders"
+      ],
+      "hits": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ca871de33c4",
+      "fault": "delay",
+      "top_candidates": [
+        "catalogue_mem",
+        "rabbitmq_mem",
+        "carts_latency",
+        "front-end_latency",
+        "catalogue_cpu",
+        "payment_workload",
+        "queue-master_mem",
+        "queue-master_diskio",
+        "front-end_socket",
+        "carts-db_cpu"
+      ],
+      "service_ranking": [
+        "catalogue",
+        "rabbitmq",
+        "carts",
+        "front-end",
+        "payment"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ca51e11072c",
+      "fault": "delay",
+      "top_candidates": [
+        "user-db_mem",
+        "carts_cpu",
+        "carts-db_mem",
+        "shipping_latency",
+        "payment_cpu",
+        "carts-db_diskio",
+        "orders_mem",
+        "queue-master_diskio"
+      ],
+      "service_ranking": [
+        "user",
+        "carts",
+        "shipping",
+        "payment",
+        "orders"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "ca015c8ed2a",
+      "fault": "disk",
+      "top_candidates": [
+        "catalogue_mem",
+        "orders_mem",
+        "queue-master_mem",
+        "orders_cpu",
+        "catalogue_socket",
+        "user_latency",
+        "shipping_mem",
+        "rabbitmq_cpu",
+        "catalogue_cpu",
+        "shipping_cpu"
+      ],
+      "service_ranking": [
+        "catalogue",
+        "orders",
+        "queue-master",
+        "user",
+        "shipping"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c79fe172ae2",
+      "fault": "disk",
+      "top_candidates": [
+        "shipping_mem",
+        "queue-master_mem",
+        "carts_mem",
+        "user_mem"
+      ],
+      "service_ranking": [
+        "shipping",
+        "queue-master",
+        "carts",
+        "user"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c47a9f4a72c",
+      "fault": "disk",
+      "top_candidates": [
+        "catalogue_mem",
+        "carts-db_mem",
+        "payment_latency",
+        "shipping_mem",
+        "front-end_latency",
+        "orders-db_diskio",
+        "front-end_workload",
+        "rabbitmq_cpu",
+        "catalogue_cpu",
+        "user-db_mem"
+      ],
+      "service_ranking": [
+        "catalogue",
+        "carts",
+        "payment",
+        "shipping",
+        "front-end"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cbb282b3a34",
+      "fault": "loss",
+      "top_candidates": [
+        "orders-db_mem",
+        "session-db_diskio",
+        "orders-db_cpu",
+        "queue-master_cpu"
+      ],
+      "service_ranking": [
+        "orders",
+        "session",
+        "queue-master"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "ceccf70c421",
+      "fault": "loss",
+      "top_candidates": [
+        "shipping_mem",
+        "rabbitmq_mem",
+        "orders_latency",
+        "carts-db_cpu",
+        "session-db_diskio"
+      ],
+      "service_ranking": [
+        "shipping",
+        "rabbitmq",
+        "orders",
+        "carts",
+        "session"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c6f72361331",
+      "fault": "loss",
+      "top_candidates": [
+        "shipping_mem",
+        "orders_workload",
+        "catalogue-db_mem",
+        "rabbitmq-exporter_cpu",
+        "orders_mem",
+        "carts_latency",
+        "catalogue_cpu",
+        "carts-db_diskio"
+      ],
+      "service_ranking": [
+        "shipping",
+        "orders",
+        "catalogue",
+        "rabbitmq-exporter",
+        "carts"
+      ],
+      "hits": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cb97e40dd45",
+      "fault": "mem",
+      "top_candidates": [
+        "user-db_mem",
+        "queue-master_mem",
+        "payment_cpu",
+        "payment_latency",
+        "shipping_workload",
+        "carts_latency",
+        "front-end_mem",
+        "catalogue_mem",
+        "front-end_cpu",
+        "carts_workload"
+      ],
+      "service_ranking": [
+        "user",
+        "queue-master",
+        "payment",
+        "shipping",
+        "carts"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c65c52355b1",
+      "fault": "mem",
+      "top_candidates": [
+        "carts-db_mem",
+        "orders_mem",
+        "shipping_mem",
+        "payment_mem",
+        "payment_cpu",
+        "queue-master_diskio",
+        "catalogue_cpu"
+      ],
+      "service_ranking": [
+        "carts",
+        "orders",
+        "shipping",
+        "payment",
+        "queue-master"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c0fe76ca4cc",
+      "fault": "mem",
+      "top_candidates": [
+        "rabbitmq_mem",
+        "front-end_socket",
+        "carts_socket",
+        "payment_cpu",
+        "user_mem",
+        "carts_cpu",
+        "rabbitmq-exporter_cpu",
+        "catalogue_workload"
+      ],
+      "service_ranking": [
+        "rabbitmq",
+        "front-end",
+        "carts",
+        "payment",
+        "user"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "ce4e0fa7d9e",
+      "fault": "socket",
+      "top_candidates": [
+        "orders-db_mem",
+        "user_latency",
+        "queue-master_diskio",
+        "front-end_mem",
+        "orders_cpu",
+        "user-db_diskio",
+        "shipping_workload",
+        "rabbitmq-exporter_cpu",
+        "carts_workload",
+        "payment_workload"
+      ],
+      "service_ranking": [
+        "orders",
+        "user",
+        "queue-master",
+        "front-end",
+        "shipping"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c42354b82b0",
+      "fault": "socket",
+      "top_candidates": [
+        "carts_latency",
+        "rabbitmq_mem",
+        "orders-db_mem",
+        "carts-db_diskio",
+        "catalogue_mem",
+        "orders_socket",
+        "front-end_mem",
+        "shipping_workload"
+      ],
+      "service_ranking": [
+        "carts",
+        "rabbitmq",
+        "orders",
+        "catalogue",
+        "front-end"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cc450d1408a",
+      "fault": "socket",
+      "top_candidates": [
+        "catalogue_mem",
+        "front-end_socket",
+        "session-db_mem",
+        "orders-db_mem",
+        "orders-db_cpu",
+        "user_latency",
+        "orders-db_diskio"
+      ],
+      "service_ranking": [
+        "catalogue",
+        "front-end",
+        "session",
+        "orders",
+        "user"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c71d7ad313d",
+      "fault": "cpu",
+      "top_candidates": [
+        "orders_cpu",
+        "orders-db_mem",
+        "carts_workload",
+        "orders_mem",
+        "carts_mem",
+        "catalogue_workload",
+        "orders-db_diskio",
+        "carts_latency",
+        "front-end_latency",
+        "payment_workload"
+      ],
+      "service_ranking": [
+        "orders",
+        "carts",
+        "catalogue",
+        "front-end",
+        "payment"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ce18272031f",
+      "fault": "cpu",
+      "top_candidates": [
+        "orders_mem",
+        "orders-db_mem",
+        "carts_mem",
+        "payment_cpu",
+        "front-end_cpu"
+      ],
+      "service_ranking": [
+        "orders",
+        "carts",
+        "payment",
+        "front-end"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c5ed0d5fb10",
+      "fault": "cpu",
+      "top_candidates": [
+        "orders_mem",
+        "carts_socket",
+        "front-end_mem",
+        "user_cpu",
+        "payment_workload",
+        "front-end_workload",
+        "catalogue_workload",
+        "user-db_diskio",
+        "user-db_cpu",
+        "queue-master_cpu"
+      ],
+      "service_ranking": [
+        "orders",
+        "carts",
+        "front-end",
+        "user",
+        "payment"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cdc1ad38239",
+      "fault": "delay",
+      "top_candidates": [
+        "shipping_latency",
+        "queue-master_mem",
+        "catalogue_latency",
+        "carts-db_mem",
+        "rabbitmq-exporter_cpu",
+        "orders-db_mem",
+        "shipping_socket",
+        "carts_socket",
+        "shipping_cpu",
+        "user-db_mem"
+      ],
+      "service_ranking": [
+        "shipping",
+        "queue-master",
+        "catalogue",
+        "carts",
+        "rabbitmq-exporter"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c21ba3d7470",
+      "fault": "delay",
+      "top_candidates": [
+        "orders_socket",
+        "catalogue_mem",
+        "front-end_mem",
+        "user_mem",
+        "carts_socket",
+        "shipping_workload",
+        "payment_latency",
+        "carts_cpu",
+        "session-db_cpu",
+        "rabbitmq-exporter_cpu"
+      ],
+      "service_ranking": [
+        "orders",
+        "catalogue",
+        "front-end",
+        "user",
+        "carts"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ca41657abe3",
+      "fault": "delay",
+      "top_candidates": [
+        "payment_latency",
+        "carts-db_mem",
+        "orders_socket",
+        "catalogue_mem",
+        "carts-db_cpu",
+        "front-end_socket",
+        "queue-master_mem",
+        "user_workload",
+        "shipping_workload",
+        "front-end_workload"
+      ],
+      "service_ranking": [
+        "payment",
+        "carts",
+        "orders",
+        "catalogue",
+        "front-end"
+      ],
+      "hits": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c84cc0c9e0c",
+      "fault": "disk",
+      "top_candidates": [
+        "user_latency",
+        "session-db_cpu",
+        "front-end_socket",
+        "orders-db_diskio",
+        "catalogue_workload",
+        "user_cpu",
+        "carts_socket"
+      ],
+      "service_ranking": [
+        "user",
+        "session",
+        "front-end",
+        "orders",
+        "catalogue"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c58be42b2b5",
+      "fault": "disk",
+      "top_candidates": [
+        "user-db_mem",
+        "carts_latency",
+        "front-end_mem",
+        "carts_mem",
+        "orders-db_diskio",
+        "orders-db_cpu",
+        "front-end_cpu",
+        "carts-db_diskio",
+        "rabbitmq-exporter_cpu",
+        "carts-db_cpu"
+      ],
+      "service_ranking": [
+        "user",
+        "carts",
+        "front-end",
+        "orders",
+        "rabbitmq-exporter"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c3aab6ccd93",
+      "fault": "disk",
+      "top_candidates": [
+        "orders-db_mem",
+        "carts_mem",
+        "orders_mem",
+        "orders-db_diskio",
+        "catalogue-db_mem",
+        "orders_cpu",
+        "orders_latency"
+      ],
+      "service_ranking": [
+        "orders",
+        "carts",
+        "catalogue"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cbe6e94a4ca",
+      "fault": "loss",
+      "top_candidates": [
+        "carts-db_mem",
+        "orders_socket",
+        "user-db_cpu",
+        "rabbitmq_cpu",
+        "catalogue-db_cpu",
+        "user_workload",
+        "user-db_diskio"
+      ],
+      "service_ranking": [
+        "carts",
+        "orders",
+        "user",
+        "rabbitmq",
+        "catalogue"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cd757f5e143",
+      "fault": "loss",
+      "top_candidates": [
+        "orders_latency",
+        "user-db_mem",
+        "orders_workload",
+        "shipping_workload",
+        "user_workload",
+        "carts-db_diskio",
+        "front-end_workload",
+        "front-end_socket",
+        "catalogue_cpu",
+        "queue-master_diskio"
+      ],
+      "service_ranking": [
+        "orders",
+        "user",
+        "shipping",
+        "carts",
+        "front-end"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cf9b0495af7",
+      "fault": "loss",
+      "top_candidates": [
+        "orders-db_mem",
+        "catalogue_latency",
+        "front-end_latency",
+        "carts-db_diskio",
+        "queue-master_diskio",
+        "orders_cpu",
+        "orders_socket",
+        "catalogue-db_cpu",
+        "carts_workload",
+        "user-db_cpu"
+      ],
+      "service_ranking": [
+        "orders",
+        "catalogue",
+        "front-end",
+        "carts",
+        "queue-master"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c1d58c187b1",
+      "fault": "mem",
+      "top_candidates": [
+        "shipping_mem",
+        "orders_socket",
+        "payment_latency",
+        "session-db_mem",
+        "rabbitmq_cpu",
+        "front-end_mem",
+        "front-end_cpu"
+      ],
+      "service_ranking": [
+        "shipping",
+        "orders",
+        "payment",
+        "session",
+        "rabbitmq"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ca1d94ecf6c",
+      "fault": "mem",
+      "top_candidates": [
+        "orders_mem",
+        "orders-db_mem",
+        "user_latency",
+        "carts-db_mem",
+        "carts-db_cpu",
+        "orders_socket",
+        "payment_workload",
+        "user-db_diskio",
+        "front-end_latency",
+        "payment_mem"
+      ],
+      "service_ranking": [
+        "orders",
+        "user",
+        "carts",
+        "payment",
+        "front-end"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c4df958d7b6",
+      "fault": "mem",
+      "top_candidates": [
+        "orders-db_mem",
+        "shipping_mem",
+        "orders_socket",
+        "carts-db_cpu",
+        "carts-db_diskio",
+        "front-end_socket",
+        "rabbitmq-exporter_cpu"
+      ],
+      "service_ranking": [
+        "orders",
+        "shipping",
+        "carts",
+        "front-end",
+        "rabbitmq-exporter"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c1ac581508f",
+      "fault": "socket",
+      "top_candidates": [
+        "orders_mem",
+        "shipping_cpu",
+        "user_latency",
+        "user-db_mem",
+        "orders-db_diskio",
+        "queue-master_cpu",
+        "orders-db_mem",
+        "session-db_mem",
+        "payment_latency",
+        "carts_socket"
+      ],
+      "service_ranking": [
+        "orders",
+        "shipping",
+        "user",
+        "queue-master",
+        "session"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c2c8a1e017a",
+      "fault": "socket",
+      "top_candidates": [
+        "orders-db_mem",
+        "orders_socket",
+        "orders_mem",
+        "user-db_mem",
+        "catalogue_latency",
+        "carts-db_cpu",
+        "catalogue_workload",
+        "orders_cpu",
+        "orders-db_cpu"
+      ],
+      "service_ranking": [
+        "orders",
+        "user",
+        "catalogue",
+        "carts"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c8293c488e3",
+      "fault": "socket",
+      "top_candidates": [
+        "carts_latency",
+        "user_mem"
+      ],
+      "service_ranking": [
+        "carts",
+        "user"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c248a7abfd0",
+      "fault": "cpu",
+      "top_candidates": [
+        "payment_mem",
+        "carts_cpu",
+        "queue-master_cpu",
+        "orders-db_mem",
+        "shipping_mem",
+        "front-end_latency",
+        "queue-master_diskio",
+        "payment_cpu",
+        "catalogue_workload",
+        "rabbitmq-exporter_cpu"
+      ],
+      "service_ranking": [
+        "payment",
+        "carts",
+        "queue-master",
+        "orders",
+        "shipping"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cc9967e4c7d",
+      "fault": "cpu",
+      "top_candidates": [
+        "user-db_mem",
+        "carts_latency",
+        "user_latency",
+        "queue-master_cpu",
+        "queue-master_diskio",
+        "orders_workload",
+        "carts_workload",
+        "user_mem",
+        "user_cpu",
+        "front-end_latency"
+      ],
+      "service_ranking": [
+        "user",
+        "carts",
+        "queue-master",
+        "orders",
+        "front-end"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c37f1544f12",
+      "fault": "cpu",
+      "top_candidates": [
+        "payment_mem",
+        "user_mem",
+        "carts-db_cpu",
+        "shipping_workload",
+        "catalogue_latency",
+        "catalogue_cpu",
+        "orders-db_diskio",
+        "orders-db_mem",
+        "shipping_socket",
+        "carts_workload"
+      ],
+      "service_ranking": [
+        "payment",
+        "user",
+        "carts",
+        "shipping",
+        "catalogue"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cffb53c93b1",
+      "fault": "delay",
+      "top_candidates": [
+        "payment_latency",
+        "queue-master_mem",
+        "catalogue_latency",
+        "user-db_diskio",
+        "rabbitmq_mem",
+        "shipping_latency",
+        "front-end_socket",
+        "orders_workload",
+        "user-db_cpu"
+      ],
+      "service_ranking": [
+        "payment",
+        "queue-master",
+        "catalogue",
+        "user",
+        "rabbitmq"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cc549269521",
+      "fault": "delay",
+      "top_candidates": [
+        "orders-db_mem",
+        "orders_socket",
+        "payment_cpu",
+        "payment_latency",
+        "catalogue_mem",
+        "catalogue_latency",
+        "session-db_mem",
+        "user_workload",
+        "shipping_socket",
+        "user-db_diskio"
+      ],
+      "service_ranking": [
+        "orders",
+        "payment",
+        "catalogue",
+        "session",
+        "user"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cae54bdb3a5",
+      "fault": "delay",
+      "top_candidates": [
+        "payment_latency",
+        "shipping_latency",
+        "carts_latency",
+        "user_mem",
+        "carts-db_cpu",
+        "shipping_workload",
+        "orders_socket",
+        "orders-db_diskio",
+        "rabbitmq_mem",
+        "carts_cpu"
+      ],
+      "service_ranking": [
+        "payment",
+        "shipping",
+        "carts",
+        "user",
+        "orders"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c3f36228c8c",
+      "fault": "disk",
+      "top_candidates": [
+        "payment_cpu",
+        "user-db_mem",
+        "shipping_mem",
+        "front-end_mem",
+        "payment_mem",
+        "orders-db_diskio",
+        "carts_socket",
+        "catalogue_latency",
+        "user_workload",
+        "catalogue_workload"
+      ],
+      "service_ranking": [
+        "payment",
+        "user",
+        "shipping",
+        "front-end",
+        "orders"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c15867f6309",
+      "fault": "disk",
+      "top_candidates": [
+        "carts-db_mem",
+        "catalogue_cpu",
+        "payment_socket",
+        "user_latency",
+        "user-db_cpu",
+        "user_cpu",
+        "orders-db_cpu",
+        "user_workload",
+        "orders-db_diskio",
+        "orders_mem"
+      ],
+      "service_ranking": [
+        "carts",
+        "catalogue",
+        "payment",
+        "user",
+        "orders"
+      ],
+      "hits": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c8aa9f3ebb7",
+      "fault": "disk",
+      "top_candidates": [
+        "payment_mem",
+        "user-db_mem",
+        "front-end_socket",
+        "carts_workload",
+        "shipping_socket",
+        "catalogue-db_cpu",
+        "session-db_cpu",
+        "front-end_latency"
+      ],
+      "service_ranking": [
+        "payment",
+        "user",
+        "front-end",
+        "carts",
+        "shipping"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c906bfea603",
+      "fault": "loss",
+      "top_candidates": [
+        "carts-db_mem",
+        "orders_mem",
+        "orders-db_diskio",
+        "shipping_cpu",
+        "catalogue_mem",
+        "payment_mem",
+        "carts-db_diskio",
+        "rabbitmq-exporter_cpu",
+        "front-end_mem"
+      ],
+      "service_ranking": [
+        "carts",
+        "orders",
+        "shipping",
+        "catalogue",
+        "payment"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "case_id": "c1fdaa723b9",
+      "fault": "loss",
+      "top_candidates": [
+        "carts_mem",
+        "front-end_socket",
+        "carts-db_mem",
+        "orders-db_diskio",
+        "orders_workload",
+        "payment_workload",
+        "front-end_cpu",
+        "carts-db_diskio",
+        "user_workload",
+        "shipping_workload"
+      ],
+      "service_ranking": [
+        "carts",
+        "front-end",
+        "orders",
+        "payment",
+        "user"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cf6e82ce62a",
+      "fault": "loss",
+      "top_candidates": [
+        "orders-db_mem",
+        "catalogue_mem",
+        "carts_latency",
+        "orders_workload",
+        "session-db_diskio"
+      ],
+      "service_ranking": [
+        "orders",
+        "catalogue",
+        "carts",
+        "session"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c68dacf6f1d",
+      "fault": "mem",
+      "top_candidates": [
+        "payment_mem",
+        "user-db_mem",
+        "carts-db_diskio",
+        "user_mem",
+        "payment_workload",
+        "shipping_mem",
+        "front-end_workload",
+        "orders-db_mem",
+        "front-end_latency",
+        "carts_workload"
+      ],
+      "service_ranking": [
+        "payment",
+        "user",
+        "carts",
+        "shipping",
+        "front-end"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cef2ea1f502",
+      "fault": "mem",
+      "top_candidates": [
+        "payment_cpu",
+        "orders_mem",
+        "queue-master_mem",
+        "catalogue-db_cpu",
+        "user-db_diskio",
+        "shipping_socket",
+        "front-end_latency",
+        "orders_workload",
+        "catalogue_workload",
+        "carts_latency"
+      ],
+      "service_ranking": [
+        "payment",
+        "orders",
+        "queue-master",
+        "catalogue",
+        "user"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c8a7370d8ec",
+      "fault": "mem",
+      "top_candidates": [
+        "payment_cpu",
+        "front-end_socket",
+        "front-end_mem",
+        "rabbitmq_cpu",
+        "catalogue_cpu",
+        "front-end_latency",
+        "user-db_diskio",
+        "rabbitmq-exporter_cpu",
+        "orders-db_diskio",
+        "orders_mem"
+      ],
+      "service_ranking": [
+        "payment",
+        "front-end",
+        "rabbitmq",
+        "catalogue",
+        "user"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c723c250ccb",
+      "fault": "socket",
+      "top_candidates": [
+        "payment_latency",
+        "shipping_socket",
+        "catalogue_mem",
+        "payment_workload",
+        "orders-db_cpu",
+        "orders-db_diskio",
+        "queue-master_mem",
+        "orders_latency",
+        "carts-db_diskio",
+        "shipping_workload"
+      ],
+      "service_ranking": [
+        "payment",
+        "shipping",
+        "catalogue",
+        "orders",
+        "queue-master"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c938c65fddc",
+      "fault": "socket",
+      "top_candidates": [
+        "payment_latency",
+        "user_mem",
+        "session-db_cpu",
+        "carts-db_mem",
+        "shipping_mem",
+        "orders-db_diskio",
+        "front-end_socket",
+        "user_latency",
+        "user_cpu",
+        "front-end_mem"
+      ],
+      "service_ranking": [
+        "payment",
+        "user",
+        "session",
+        "carts",
+        "shipping"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cde2e7d9f4a",
+      "fault": "socket",
+      "top_candidates": [
+        "payment_mem",
+        "orders_mem",
+        "front-end_latency",
+        "shipping_mem",
+        "rabbitmq_mem"
+      ],
+      "service_ranking": [
+        "payment",
+        "orders",
+        "front-end",
+        "shipping",
+        "rabbitmq"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c87c36eec5d",
+      "fault": "cpu",
+      "top_candidates": [
+        "user_mem",
+        "carts_mem",
+        "shipping_mem",
+        "user-db_diskio",
+        "shipping_latency",
+        "payment_workload",
+        "orders-db_diskio",
+        "carts_latency",
+        "rabbitmq-exporter_cpu",
+        "front-end_cpu"
+      ],
+      "service_ranking": [
+        "user",
+        "carts",
+        "shipping",
+        "payment",
+        "orders"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c3bbcb6e552",
+      "fault": "cpu",
+      "top_candidates": [
+        "shipping_mem",
+        "user_socket",
+        "orders-db_diskio",
+        "shipping_cpu"
+      ],
+      "service_ranking": [
+        "shipping",
+        "user",
+        "orders"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c718355087b",
+      "fault": "cpu",
+      "top_candidates": [
+        "user_socket",
+        "orders_cpu",
+        "payment_workload",
+        "catalogue-db_cpu",
+        "user-db_cpu",
+        "user_mem",
+        "shipping_workload",
+        "front-end_cpu"
+      ],
+      "service_ranking": [
+        "user",
+        "orders",
+        "payment",
+        "catalogue",
+        "shipping"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c257f2375b2",
+      "fault": "delay",
+      "top_candidates": [
+        "user_latency",
+        "user-db_mem",
+        "shipping_latency",
+        "rabbitmq_cpu",
+        "front-end_latency",
+        "shipping_cpu",
+        "user_mem",
+        "carts-db_diskio",
+        "rabbitmq_mem",
+        "payment_mem"
+      ],
+      "service_ranking": [
+        "user",
+        "shipping",
+        "rabbitmq",
+        "front-end",
+        "carts"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c8d261be251",
+      "fault": "delay",
+      "top_candidates": [
+        "user-db_mem",
+        "rabbitmq_mem",
+        "front-end_workload",
+        "front-end_socket",
+        "payment_workload",
+        "orders-db_mem",
+        "payment_cpu",
+        "rabbitmq-exporter_cpu",
+        "shipping_cpu",
+        "orders-db_cpu"
+      ],
+      "service_ranking": [
+        "user",
+        "rabbitmq",
+        "front-end",
+        "payment",
+        "orders"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cc5e870b063",
+      "fault": "delay",
+      "top_candidates": [
+        "front-end_socket",
+        "payment_mem",
+        "catalogue_cpu",
+        "orders_socket"
+      ],
+      "service_ranking": [
+        "front-end",
+        "payment",
+        "catalogue",
+        "orders"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c1f47a961e0",
+      "fault": "disk",
+      "top_candidates": [
+        "user_mem",
+        "carts_socket",
+        "orders-db_diskio",
+        "orders-db_mem",
+        "rabbitmq_mem"
+      ],
+      "service_ranking": [
+        "user",
+        "carts",
+        "orders",
+        "rabbitmq"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c36a75c47a7",
+      "fault": "disk",
+      "top_candidates": [
+        "carts-db_mem",
+        "catalogue_latency",
+        "orders_workload",
+        "orders-db_mem",
+        "catalogue_mem",
+        "payment_workload",
+        "payment_mem",
+        "shipping_workload",
+        "shipping_mem",
+        "carts-db_cpu"
+      ],
+      "service_ranking": [
+        "carts",
+        "catalogue",
+        "orders",
+        "payment",
+        "shipping"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c8ed7fdb245",
+      "fault": "disk",
+      "top_candidates": [
+        "user_cpu",
+        "catalogue_latency",
+        "user_mem",
+        "front-end_latency",
+        "orders_socket",
+        "payment_mem",
+        "orders_workload",
+        "session-db_cpu",
+        "queue-master_diskio",
+        "user-db_diskio"
+      ],
+      "service_ranking": [
+        "user",
+        "catalogue",
+        "front-end",
+        "orders",
+        "payment"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c8250c7254d",
+      "fault": "loss",
+      "top_candidates": [
+        "front-end_socket",
+        "catalogue-db_mem",
+        "queue-master_diskio",
+        "orders-db_diskio",
+        "front-end_cpu",
+        "catalogue_latency"
+      ],
+      "service_ranking": [
+        "front-end",
+        "catalogue",
+        "queue-master",
+        "orders"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "cb51b22c92a",
+      "fault": "loss",
+      "top_candidates": [
+        "payment_mem",
+        "carts_mem",
+        "user-db_diskio",
+        "front-end_socket",
+        "shipping_workload",
+        "catalogue-db_cpu",
+        "session-db_diskio",
+        "orders-db_mem",
+        "catalogue_latency",
+        "user-db_cpu"
+      ],
+      "service_ranking": [
+        "payment",
+        "carts",
+        "user",
+        "front-end",
+        "shipping"
+      ],
+      "hits": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cddf94d1a8d",
+      "fault": "loss",
+      "top_candidates": [
+        "carts-db_mem",
+        "orders_socket",
+        "orders-db_diskio",
+        "queue-master_mem",
+        "orders_mem",
+        "user_cpu",
+        "orders_latency",
+        "catalogue_mem",
+        "user-db_diskio",
+        "shipping_latency"
+      ],
+      "service_ranking": [
+        "carts",
+        "orders",
+        "queue-master",
+        "user",
+        "catalogue"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c19e2eacc7c",
+      "fault": "mem",
+      "top_candidates": [
+        "payment_mem",
+        "front-end_socket",
+        "front-end_mem",
+        "carts_latency",
+        "front-end_workload",
+        "shipping_workload",
+        "carts-db_diskio",
+        "catalogue_cpu",
+        "carts_cpu",
+        "session-db_mem"
+      ],
+      "service_ranking": [
+        "payment",
+        "front-end",
+        "carts",
+        "shipping",
+        "catalogue"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "cac98507fc0",
+      "fault": "mem",
+      "top_candidates": [
+        "shipping_mem",
+        "user_socket",
+        "front-end_workload",
+        "user_cpu",
+        "front-end_mem",
+        "rabbitmq_cpu"
+      ],
+      "service_ranking": [
+        "shipping",
+        "user",
+        "front-end",
+        "rabbitmq"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c5f0d657158",
+      "fault": "mem",
+      "top_candidates": [
+        "catalogue-db_mem",
+        "user-db_mem",
+        "carts-db_cpu",
+        "front-end_socket",
+        "orders_mem",
+        "front-end_workload",
+        "shipping_workload",
+        "user-db_diskio",
+        "catalogue_mem",
+        "front-end_mem"
+      ],
+      "service_ranking": [
+        "catalogue",
+        "user",
+        "carts",
+        "front-end",
+        "orders"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c86abbdedab",
+      "fault": "socket",
+      "top_candidates": [
+        "carts-db_socket",
+        "orders_latency",
+        "front-end_latency",
+        "payment_cpu",
+        "user_socket",
+        "shipping_cpu",
+        "carts-db_diskio",
+        "orders-db_diskio",
+        "shipping_latency",
+        "catalogue_latency"
+      ],
+      "service_ranking": [
+        "carts",
+        "orders",
+        "front-end",
+        "payment",
+        "user"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "case_id": "cdd9a9e2a6f",
+      "fault": "socket",
+      "top_candidates": [
+        "orders_latency",
+        "carts_latency",
+        "user-db_diskio",
+        "catalogue_mem",
+        "user-db_mem",
+        "front-end_mem"
+      ],
+      "service_ranking": [
+        "orders",
+        "carts",
+        "user",
+        "catalogue",
+        "front-end"
+      ],
+      "hits": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c055c3cd481",
+      "fault": "socket",
+      "top_candidates": [
+        "user-db_mem",
+        "shipping_latency",
+        "user-db_diskio",
+        "user-db_cpu",
+        "queue-master_mem",
+        "orders_workload",
+        "payment_latency",
+        "carts_workload",
+        "orders_cpu"
+      ],
+      "service_ranking": [
+        "user",
+        "shipping",
+        "queue-master",
+        "orders",
+        "payment"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}
