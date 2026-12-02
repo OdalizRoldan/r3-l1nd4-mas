@@ -25,6 +25,10 @@ jobs:
         run: uv sync --locked
       - name: Check Python syntax
         run: uv run --locked python -m compileall -q agent
+      - name: Check v2 syntax
+        run: uv run --locked python -m compileall -q agent_v2
+      - name: v2 offline tests
+        run: uv run --locked python -m unittest discover -s tests/v2 -t .
       - name: Check system profiles
         run: |
           uv run --locked python agent/kg_pipeline/system_profile.py --selftest

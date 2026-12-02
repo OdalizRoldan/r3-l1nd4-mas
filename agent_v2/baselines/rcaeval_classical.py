@@ -1,0 +1,213 @@
+"""Run an RCAEval classical baseline and store its results with provenance (spec 008 RCE-006).
+
+RCAEval is third-party code with its own pinned dependencies, so it is not installed in
+this project's environment. It lives in a separate clone with its own virtualenv,
+pointed to by ``--rcaeval-home`` or ``RCAEVAL_HOME``::
+
+    git clone --depth 1 --branch 1.12.3 https://github.com/phamquiluan/RCAEval.git
+    cd RCAEval && uv venv --python 3.13 .venv
+    uv pip install --python .venv torch --index-url https://download.pytorch.org/whl/cpu
+    uv pip install --python .venv -e ".[default]"
+    # RCD only: uv venv --python 3.8 .venv-rcd && uv pip install --python .venv-rcd -r requirements_rcd.lock
+    #           && uv pip install --python .venv-rcd --no-deps -e .      (then pass --venv .venv-rcd)
+    # data: link data/RE2/RE2-OB to the extracted archive instead of re-downloading
+
+Then, from this repo::
+
+    uv run python agent_v2/baselines/rcaeval_classical.py --method baro --dataset re2-ob
+
+The script clears RCAEval's ``output/results`` first (RCAEval globs every JSON there, so
+results of an earlier method would otherwise be scored again), runs ``main.py``, scores
+each case with ``agent_v2.scoring.rcaeval_metrics``, cross-checks the per-fault Avg@5
+against what RCAEval printed, maps each case to its opaque id from
+``experiments/v2/cases.csv``, and writes ``experiments/v2/baselines/<dataset>/<method>.json``.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from agent_v2.data.registry import read_csv  # noqa: E402
+from agent_v2.baselines.rcaeval_trace_adapter import TRACE_METHODS  # noqa: E402
+from agent_v2.scoring.rcaeval_metrics import hits_at, service_ranks, summarize  # noqa: E402
+
+REPO = Path(__file__).resolve().parents[2]
+DATASETS = {"re2-ob": ("RE2", "OB"), "re2-ss": ("RE2", "SS"), "re2-tt": ("RE2", "TT")}
+_PRINTED = re.compile(r"^Avg@5-(?P<fault>[A-Z]+):\s+(?P<val>[0-9.]+)\s*$")
+
+
+def rcaeval_python(home: Path, venv: str = ".venv") -> Path:
+    for rel in ("Scripts/python.exe", "bin/python"):
+        p = home / venv / rel
+        if p.exists():
+            return p
+    raise FileNotFoundError(f"no {venv} python under {home}")
+
+
+def rcaeval_revision(home: Path) -> str:
+    try:
+        return subprocess.run(["git", "-C", str(home), "describe", "--tags", "--always"],
+                              capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def parse_printed_avg5(stdout: str) -> dict[str, float]:
+    out = {}
+    for line in stdout.splitlines():
+        m = _PRINTED.match(line.strip())
+        if m:
+            out[m.group("fault").lower()] = float(m.group("val"))
+    return out
+
+
+def parse_result_name(name: str) -> tuple[str, str, int]:
+    """``checkoutservice_cpu_1.json`` -> (service, fault, rep); service may contain '-'."""
+    stem = name[:-5] if name.endswith(".json") else name
+    service, fault, rep = stem.rsplit("_", 2)
+    return service, fault, int(rep)
+
+
+def score_results(result_dir: Path, dataset: str, system: str, registry: list[dict]) -> dict:
+    index = {(r["dataset"], r["system"], r["service"], r["fault"], int(r["rep"])): r["case_id"]
+             for r in registry}
+    per_case, errors = [], []
+    for f in sorted(result_dir.glob("*.json")):
+        service, fault, rep = parse_result_name(f.name)
+        data = json.loads(f.read_text(encoding="utf-8"))
+        case_id = index.get((dataset, system, service, fault, rep))
+        if case_id is None:
+            raise KeyError(f"{f.name} has no entry in the case registry")
+        if "error" in data:
+            errors.append(case_id)
+            continue
+        s_ranks = service_ranks(data["0"])
+        per_case.append({"case_id": case_id, "fault": fault, "top_candidates": data["0"][:10],
+                         "service_ranking": s_ranks[:5], "hits": hits_at(s_ranks, service)})
+    if not per_case:
+        raise RuntimeError(f"no scorable results in {result_dir}")
+    overall = summarize(c["hits"] for c in per_case)
+    by_fault = {fault: summarize(c["hits"] for c in per_case if c["fault"] == fault)
+                for fault in sorted({c["fault"] for c in per_case})}
+    return {"overall": overall, "by_fault": by_fault, "errors": errors, "per_case": per_case}
+
+
+def cross_check(by_fault: dict, printed: dict[str, float]) -> dict:
+    mism = {f: {"ours": round(v["Avg@5"], 2), "rcaeval": printed.get(f)}
+            for f, v in by_fault.items() if printed.get(f) != round(v["Avg@5"], 2)}
+    return {"printed_avg5": printed, "matches": not mism and bool(printed), "mismatches": mism}
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    p.add_argument("--method", required=True, help="RCAEval method key, e.g. baro, circa, rcd")
+    p.add_argument("--dataset", required=True, choices=sorted(DATASETS))
+    p.add_argument("--length", type=int, default=20, help="RCAEval --length (minutes of window)")
+    p.add_argument("--rcaeval-home", type=Path, default=os.environ.get("RCAEVAL_HOME"))
+    p.add_argument("--venv", default=".venv",
+                   help="virtualenv inside the RCAEval clone; RCD needs a Python 3.8 one (.venv-rcd)")
+    p.add_argument("--registry", type=Path, default=REPO / "experiments/v2/cases.csv")
+    p.add_argument("--out-dir", type=Path, default=REPO / "experiments/v2/baselines")
+    args = p.parse_args(argv)
+    if not args.rcaeval_home:
+        p.error("set --rcaeval-home or RCAEVAL_HOME")
+    home = Path(args.rcaeval_home).resolve()
+    dataset, system = DATASETS[args.dataset]
+
+    if args.method in TRACE_METHODS:
+        return _run_trace(args, home, dataset, system)
+
+    result_dir = home / "output" / "results"
+    result_dir.mkdir(parents=True, exist_ok=True)
+    # RCAEval writes every method's results to the same folder, so two runs at once would
+    # score each other's files. Refuse to start if another run holds the lock.
+    lock = home / "output" / ".r3l1nd4.lock"
+    try:
+        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    except FileExistsError:
+        raise SystemExit(f"another RCAEval run holds {lock}; wait for it or delete a stale lock")
+    os.write(fd, f"{os.getpid()} {args.method} {args.dataset}".encode())
+    os.close(fd)
+    try:
+        return _run_locked(args, home, dataset, system, result_dir)
+    finally:
+        lock.unlink(missing_ok=True)
+
+
+def _run_locked(args, home: Path, dataset: str, system: str, result_dir: Path) -> int:
+    for stale in result_dir.glob("*.json"):
+        stale.unlink()
+
+    cmd = [str(rcaeval_python(home, args.venv)), "main.py", "--method", args.method,
+           "--dataset", args.dataset, "--length", str(args.length)]
+    t0 = time.perf_counter()
+    proc = subprocess.run(cmd, cwd=home, capture_output=True, text=True)
+    wall = time.perf_counter() - t0
+    if proc.returncode != 0:
+        sys.stderr.write(proc.stdout[-2000:] + proc.stderr[-4000:])
+        raise SystemExit(f"RCAEval exited with {proc.returncode}")
+
+    scored = score_results(result_dir, dataset, system, read_csv(args.registry))
+    check = cross_check(scored["by_fault"], parse_printed_avg5(proc.stdout))
+    return _write(args, home, "python main.py " + " ".join(cmd[2:]), wall, scored, check)
+
+
+def _run_trace(args, home: Path, dataset: str, system: str) -> int:
+    """Trace methods go through rcaeval_trace_adapter.py (see its docstring). They write to a
+    private temp folder, not RCAEval's output/results, so they need no lock."""
+    adapter = Path(__file__).with_name("rcaeval_trace_adapter.py")
+    with tempfile.TemporaryDirectory(prefix=f"r3_{args.method}_") as tmp:
+        cmd = [str(rcaeval_python(home, args.venv)), str(adapter), "--method", args.method,
+               "--data-root", str(home / "data" / dataset), "--dataset-dir",
+               f"{dataset}-{system}", "--out", tmp]
+        t0 = time.perf_counter()
+        proc = subprocess.run(cmd, cwd=home, capture_output=True, text=True)
+        wall = time.perf_counter() - t0
+        if proc.returncode != 0:
+            sys.stderr.write(proc.stdout[-2000:] + proc.stderr[-4000:])
+            raise SystemExit(f"trace adapter exited with {proc.returncode}")
+        scored = score_results(Path(tmp), dataset, system, read_csv(args.registry))
+    check = {"printed_avg5": {}, "matches": None,
+             "note": "RCAEval main.py cannot run trace methods on RE2; scored by the project "
+                     "scorer only (validated against main.py on the metric methods)"}
+    return _write(args, home, "python agent_v2/baselines/rcaeval_trace_adapter.py "
+                  + " ".join(cmd[2:4]), wall, scored, check)
+
+
+def _write(args, home: Path, command: str, wall: float, scored: dict, check: dict) -> int:
+    out = {
+        "provenance": {
+            "method": args.method, "dataset": args.dataset, "length": args.length,
+            "rcaeval_revision": rcaeval_revision(home), "rcaeval_venv": args.venv,
+            "command": command,
+            "run_date_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "wall_seconds": round(wall, 1),
+            "scorer": "agent_v2/scoring/rcaeval_metrics.py",
+            "registry": args.registry.relative_to(REPO).as_posix() if args.registry.is_relative_to(REPO)
+                        else str(args.registry),
+        },
+        "cross_check_vs_rcaeval_output": check,
+        **scored,
+    }
+    out_path = args.out_dir / args.dataset / f"{args.method}.json"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    o = scored["overall"]
+    status = {True: "OK", None: "n/a"}.get(check["matches"], check.get("mismatches"))
+    print(f"{args.method} {args.dataset}: n={o['n']} AC@1={o['AC@1']:.4f} AC@3={o['AC@3']:.4f} "
+          f"Avg@5={o['Avg@5']:.4f} errors={len(scored['errors'])} cross-check={status} -> {out_path}")
+    return 2 if check["matches"] is False else 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

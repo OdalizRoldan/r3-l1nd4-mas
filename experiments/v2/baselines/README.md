@@ -1,0 +1,85 @@
+# RCAEval classical baselines (spec 008, RCE-006)
+
+Results of the non-LLM RCA methods shipped with RCAEval 1.12.3, run on the same RE2 cases
+as the v2 arms and scored by the project scorer (`agent_v2/scoring/rcaeval_metrics.py`).
+One JSON per method and dataset: `<dataset>/<method>.json`, holding provenance (RCAEval
+revision, virtualenv, command, date, wall time), the overall and per-fault AC@1..5 / Avg@5,
+the per-case service ranking keyed by opaque case id (`experiments/v2/cases.csv`), and the
+cross-check against the per-fault Avg@5 that RCAEval itself prints.
+
+Reproduce with `agent_v2/baselines/rcaeval_classical.py` (setup in its docstring).
+
+## Scoring
+
+Service-level, as RCAEval does: each ranked candidate `<service>_<indicator>` is folded to
+`<service>` (with the `-db` suffix removed), duplicates keep the first occurrence, and a case
+hits at k when the injected service is among the first k. AC@k is the share of cases hit at
+k; Avg@5 is the mean of AC@1..5. The unit of analysis is the case (90 per system: 5
+services x 6 faults x 3 reps for RE2).
+
+For the metric methods, the per-fault Avg@5 of our scorer is compared with RCAEval's printed
+output (`cross_check_vs_rcaeval_output`); a mismatch makes the script exit with code 2. All
+metric runs so far match, which validates the scorer used for every other arm.
+
+## RE2-OB (Online Boutique), n = 90
+
+| Method | AC@1 | AC@3 | Avg@5 | GALA+ Table 1 (AC@1 / AC@3) | Cross-check |
+|---|---|---|---|---|---|
+| BARO | 0.1444 | 0.8778 | 0.7422 | 0.1444 / 0.8778 | OK |
+| CIRCA | 0.6000 | 0.8778 | 0.8200 | 0.6667 / 0.9000 | OK |
+| mmBARO (multi-source) | 0.1667 | 0.8778 | 0.7556 | - | OK |
+| mmCIRCA (multi-source) | 0.5111 | 0.7889 | 0.7556 | - | OK |
+| TraceRCA | 0.1000 | 0.6556 | 0.6200 | 0.1319 / 0.6154 | n/a (adapter) |
+| MicroRank | pending | | | | n/a (adapter) |
+| RCD | pending | | | | |
+
+## RE2-TT (Train Ticket), n = 90
+
+Reference: RCAEval paper, Table 6 (RE2-TT); BARO reports AC@1 0.67, AC@3 0.82, Avg@5 0.80.
+
+| Method | AC@1 | AC@3 | Avg@5 | RCAEval Table 6 | Cross-check |
+|---|---|---|---|---|---|
+| BARO | 0.6667 | 0.8222 | 0.8000 | 0.67 / 0.82 / 0.80 | OK |
+| CIRCA | pending | | | | |
+| TraceRCA | pending | | | | n/a (adapter) |
+
+## Notes on the comparison
+
+- **BARO on RE2-OB reproduces GALA+ exactly**, so data, case set and scoring agree with
+  the published setup.
+- **CIRCA is 6.7 points lower at AC@1 than GALA+.** The likely cause is a fix listed in the
+  RCAEval changelog: earlier versions of CIRCA (and PageRank) silently returned candidates in
+  column order when scores tied, which inflates AC@k on datasets whose column order happens
+  to favour the answer. GALA+ does not state the RCAEval revision it used. Our number is the
+  one produced by the tagged 1.12.3 release.
+- **TraceRCA: 90 vs 91 cases.** GALA+'s 13.19% = 12/91, which suggests it counted one case
+  twice; the RCAEval archive ships a stray `multi-source-data/` copy of one case. Our loader
+  keeps only numeric repetition folders, so it scores 90 distinct cases.
+- **The RCAEval paper and GALA+ disagree on TraceRCA for RE2-TT** (about 66% vs 1.1% AC@1).
+  Our TT run is meant to settle which setup we reproduce; see the table above once it lands.
+
+## Trace methods: why an adapter
+
+RCAEval 1.12.3 `main.py` passes every method the per-case metrics frame
+(`simple_metrics.csv`), so TraceRCA and MicroRank fail on RE2 with `KeyError: 'methodName'`.
+`agent_v2/baselines/rcaeval_trace_adapter.py` calls the same RCAEval functions with the
+span frame from `traces.csv` and the injection time converted to microseconds (the unit of
+`startTime`/`duration`; the conversion inside these functions is commented out upstream).
+It writes RCAEval-style result files to a private temp folder, which are then scored by the
+same scorer as the metric methods. There is no RCAEval printout to cross-check against.
+
+## Environment notes
+
+- RCAEval runs in its own clone with its own virtualenv (Python 3.13, `.venv`), never in this
+  project's environment; downloaded data is linked into its `data/RE2/` folder.
+- **RCD** needs Python 3.8 and RCAEval's patched `causallearn` files. The upstream lockfile
+  does not install on Windows, so `.venv-rcd` uses minimal binary pins (numpy 1.23.5,
+  pandas 2.0.1, networkx 2.5, scikit-learn 1.2.2, scipy 1.10.1, causal-learn 0.1.2.3) plus
+  the four patched files from `lib/causallearn` copied over the installed package
+  (the equivalent of `script/link.sh`).
+- RCAEval writes every method's results to one shared `output/results` folder, so the
+  runner takes an exclusive lock (`output/.r3l1nd4.lock`) for metric methods; two metric
+  runs at once would score each other's files. Trace methods use a temp folder and need no
+  lock.
+- Train Ticket traces are large (about 250 MB per case); trace runs on RE2-TT should not be
+  run alongside other memory-heavy jobs.
