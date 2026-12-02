@@ -27,6 +27,55 @@ Split: dev = RE2-OB rep 1 (30 cases); test = everything else. Dev and test
 share (service, fault) combinations in OB; reported as a limitation, and SS/TT
 are untouched by development.
 
+**Decision (author, 2026-12-01, RCE-003).** The split stays as specified:
+RE2-OB 30 dev (rep 1) / 60 test; RE2-SS and RE2-TT are entirely test (90 + 90),
+so the two systems remain untouched by development. A proposal to apply the
+rep-1 rule to SS/TT was considered and rejected. Rep 1 of OB has exactly one
+case per (service, fault) cell, so the dev split is stratified by construction;
+the rule is deterministic and needs no split seed (the only seeded element is
+the opaque-id salt `r3l1nd4-v2`, `agent_v2/data/registry.py`). Opaque ids are
+the salted hash of the case key; they did not change when SS/TT were added and
+the quality flag was introduced, and `tests/v2/test_quality_sensitivity.py`
+pins every id, the split counts and the flags of the committed `cases.csv`.
+
+### 2.1 Data-quality flag and sensitivity analysis
+
+Decision (author, 2026-12-01): cases with degraded telemetry are **kept in the
+main analysis** and **also analysed separately** as a pre-declared sensitivity
+analysis (all cases vs `quality_flag == ok`). `cases.csv` carries
+`quality_flag` in {`ok`, `truncated`, `reduced_workload`}, computed from the
+data by `agent_v2/data/quality.py` (never hand-listed), precedence
+truncated > reduced_workload > ok:
+
+- `truncated`: some modality (metrics = `metrics.csv` rows with a time,
+  logs = `logts.csv`, traces = `tracets_lat.csv`) starts after
+  `inject_time - 600 s` or ends before `inject_time + 600 s`, i.e. more than
+  120 s of a 720 s half-window missing.
+- `reduced_workload`: the services that emit spans (prefixes of the
+  `tracets_lat.csv` columns) cover less than 90 % of the system's reference set
+  (services present in more than half of that system's cases).
+
+Result on RE2 (270 cases): 5 `truncated`, 12 `reduced_workload`, 253 `ok`.
+The 12 reduced cases are exactly the RE2-TT cases of `data_schema.md` section 5.
+The truncated set is the 3 RE2-OB cases named there plus 2 RE2-TT cases:
+ts-order-service_delay/1 (logs and traces end at +425 s; `data_schema.md` had
+flagged it from a last-line check only) and ts-train-service_socket/1 (no log
+line before +113 s, traces end at +563 s). The next-worst case,
+ts-order-service_cpu/3 (traces end at +624 s), stays `ok`.
+Decision (author, 2026-12-01): the two extra RE2-TT truncated cases are
+confirmed and enter the sensitivity analysis under the rule as is (5 truncated
++ 12 reduced_workload). The 600 s coverage margin is the rule's single
+parameter; it was chosen so that the three RE2-OB cases named by the schema
+inspection are caught, and the nearest case left `ok` is RE2-TT
+ts-order-service_cpu/3 (+624 s). It was fixed before any LLM run and is not
+tuned further. (The 90 % span-service share of the reduced-workload rule is
+not binding: flagged cases have 20-21 of 27 services, all others 27.)
+
+`agent_v2/scoring/sensitivity.py` recomputes AC@1..5 / Avg@5 of any result
+JSON with `per_case[].hits` on all cases and on `ok` cases only (completed
+cases and failures-as-misses), optionally per split. It is post-processing
+only and is part of the analysis in section 4.
+
 ## 3. Runner
 
 `agent_v2/run.py --system --arm --model --split [--perturbation]`:
@@ -48,6 +97,9 @@ are untouched by development.
 - Secondary metrics per spec §3.
 - `agent_v2/stats/`: case-level aggregation, cluster bootstrap by
   (system, service, fault), McNemar, logistic regression / GEE, Holm, TOST.
+- Data-quality sensitivity (section 2.1): every primary result is reported on
+  all cases (main analysis) and on `quality_flag == ok` cases
+  (`agent_v2/scoring/sensitivity.py`); both versions are in the results JSON.
 - Output `experiments/v2/results/*.json`, then 007 `macros.py`.
 
 ## 5. Healthy controls
