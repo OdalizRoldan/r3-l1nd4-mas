@@ -126,6 +126,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out-dir", type=Path, default=REPO / "experiments/v2/baselines")
     p.add_argument("--fresh", action="store_true",
                    help="discard the partial results of an interrupted run instead of resuming it")
+    p.add_argument("--case-timeout-min", type=float, default=60,
+                   help="record a case that runs longer than this as an error and move on (0: no limit)")
     p.add_argument("--break-lock", action="store_true",
                    help="remove a lock left by a run that was killed (check no run is alive first)")
     args = p.parse_args(argv)
@@ -184,11 +186,12 @@ def prepare_run_dir(run_dir: Path, marker: Path, key: dict, fresh: bool) -> dict
     return state
 
 
-def _run_segment(cmd: list[str], cwd: Path, marker: Path, state: dict) -> subprocess.CompletedProcess:
+def _run_segment(cmd: list[str], cwd: Path, marker: Path, state: dict,
+                 env: dict | None = None) -> subprocess.CompletedProcess:
     """Run one (possibly resumed) segment, adding its wall time to the marker even if it dies."""
     t0 = time.perf_counter()
     try:
-        proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+        proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, env=env)
     finally:
         state["wall_seconds"] += time.perf_counter() - t0
         marker.write_text(json.dumps(state), encoding="utf-8")
@@ -205,7 +208,8 @@ def _run_locked(args, home: Path, dataset: str, system: str, result_dir: Path) -
     wrapper = Path(__file__).with_name("rcaeval_main_resume.py")
     cmd = [str(rcaeval_python(home, args.venv)), str(wrapper), "--method", args.method,
            "--dataset", args.dataset, "--length", str(args.length)]
-    proc = _run_segment(cmd, home, marker, state)
+    env = {**os.environ, "R3L1NDA_CASE_TIMEOUT_MIN": str(args.case_timeout_min)}
+    proc = _run_segment(cmd, home, marker, state, env)
 
     scored = score_results(result_dir, dataset, system, read_csv(args.registry))
     check = cross_check(scored["by_fault"], parse_printed_avg5(proc.stdout))
@@ -246,6 +250,7 @@ def _write(args, home: Path, command: str, state: dict, scored: dict, check: dic
             "run_date_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "wall_seconds": round(state["wall_seconds"], 1),
             "segments": state["segments"],  # >1 when the run was interrupted and resumed
+            "case_timeout_min": getattr(args, "case_timeout_min", None),
             "scorer": "agent_v2/scoring/rcaeval_metrics.py",
             "registry": args.registry.relative_to(REPO).as_posix() if args.registry.is_relative_to(REPO)
                         else str(args.registry),
