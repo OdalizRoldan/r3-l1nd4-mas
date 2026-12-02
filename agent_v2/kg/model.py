@@ -18,9 +18,9 @@ import yaml
 
 SOURCES = ("S1", "S2", "S3", "S4", "S5")
 SOURCE_NAMES = {
-    "S1": "config (k8s manifests, chart values)",
+    "S1": "config (k8s manifests, chart values, service config files)",
     "S2": "code (tree-sitter AST)",
-    "S3": "contract (proto)",
+    "S3": "contract (proto services or REST controller mappings)",
     "S4": "observed (normal-window traces, dev split)",
     "S5": "curated (YAML with justification)",
 }
@@ -117,6 +117,19 @@ class Profile:
     def by_proto_service(self) -> dict[str, str]:
         return {s["proto_service"]: s["name"] for s in self.services if s.get("proto_service")}
 
+    @property
+    def contract_kind(self) -> str:
+        """`proto` (gRPC .proto files, default) or `spring_mvc` (REST controller mappings)."""
+        return (self.raw.get("contract") or {}).get("kind", "proto")
+
+    def by_contract_unit(self) -> dict[str, str]:
+        """Contract unit -> KG node. A unit is a proto service (gRPC) or, for REST
+        contracts, the workload itself (its k8s name), since every workload serves
+        its own endpoints."""
+        if self.contract_kind == "proto":
+            return self.by_proto_service()
+        return {s["k8s"]: s["name"] for s in self.services if s.get("src") is not None}
+
     def by_src_dir(self) -> dict[str, dict[str, Any]]:
         return {s["src"]: s for s in self.services if s.get("src")}
 
@@ -158,7 +171,7 @@ def load_profile(path: str | Path) -> Profile:
 
 def validate_profile(raw: dict[str, Any]) -> None:
     """Fail fast on missing keys and on invariant violations."""
-    for key in ("system", "kg_version", "memgraph", "source", "services", "trace"):
+    for key in ("system", "kg_version", "memgraph", "source", "services"):
         if key not in raw:
             raise ProfileError(f"profile missing key {key!r}")
     if raw["kg_version"] != "v2":
@@ -188,8 +201,13 @@ def validate_profile(raw: dict[str, Any]) -> None:
     protos = [s["proto_service"] for s in raw["services"] if s.get("proto_service")]
     if len(protos) != len(set(protos)):
         raise ProfileError("a proto service is mapped to two workloads")
-    for key in ("client_op_regex", "server_op_regex", "noise_op_regex"):
-        re.compile(raw["trace"][key])
+    kind = (raw.get("contract") or {}).get("kind", "proto")
+    if kind not in ("proto", "spring_mvc"):
+        raise ProfileError(f"unknown contract kind {kind!r}")
+    # `trace` describes the S4 grammar; a profile without S4 (RE2-TT, for now) omits it.
+    if "trace" in raw:
+        for key in ("client_op_regex", "server_op_regex", "noise_op_regex"):
+            re.compile(raw["trace"][key])
 
 
 def file_sha256(path: Path) -> str:

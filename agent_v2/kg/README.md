@@ -8,9 +8,10 @@ Rules table: [`RULES.md`](RULES.md).
 | Module | Content |
 |---|---|
 | `model.py` | Candidate / KgEdge / Evidence, profile loader with fail-fast validation, Bolt port guard (7687/7688 refused) |
-| `sources/s1_config.py` | S1: k8s manifests and chart values |
-| `sources/s2_code.py` | S2: tree-sitter AST (client stubs, drivers, DDL) |
-| `sources/s3_contract.py` | S3: proto contracts (tree-sitter) |
+| `sources/s1_config.py` | S1: k8s manifests, chart values, service config files (Spring YAML, nginx) |
+| `sources/s2_code.py` | S2: tree-sitter AST (gRPC client stubs, REST client calls, drivers, DDL) |
+| `sources/s3_contract.py` | S3: proto contracts or Spring MVC controller mappings (tree-sitter) |
+| `sources/rest.py` | REST helpers: endpoint ids `"VERB /path"`, URL evaluation on the AST, endpoint matching |
 | `sources/s4_traces.py` | S4: normal-window trace topology, aggregated without case names |
 | `sources/s5_curated.py` | S5: curated YAML with mandatory justification |
 | `fusion.py` | rules R-CALL-M, R-DEP, R-USES, R-OWNS, R-EXP, R-CUR; confidence |
@@ -51,6 +52,24 @@ uv run python -I agent_v2/kg/cli.py validate --profile $P --kg-dir experiments/v
     --data-root $D --cypher-assertions experiments/v2/kg/ob/memgraph_assertions.json --out experiments/v2/kg_validation/ob
 ```
 
+## Pipeline (RE2-TT, static part)
+
+Train Ticket v0.1.0 (`config/v2/profiles/tt_v010.yaml`, pin evidence in the
+profile header). No S4: spec 008 keeps RE2-TT in the test split; open points in
+[`RULES.md`](RULES.md) (RE2-TT section).
+
+```bash
+git clone --depth 1 --branch v0.1.0 https://github.com/FudanSELab/train-ticket tt-src   # 56b95d7
+P=config/v2/profiles/tt_v010.yaml
+uv run python -I agent_v2/kg/cli.py build --profile $P --source-root tt-src --no-s4 --out-dir experiments/v2/kg/tt
+uv run python -I agent_v2/kg/cli.py validate --profile $P --kg-dir experiments/v2/kg/tt \
+    --reference agent_v2/kg/validator/reference/tt.yaml --data-root <rcaeval>/data/RE2 \
+    --out experiments/v2/kg_validation/tt          # no --observed-all: manual reference only
+# Load (not done yet): stack infrastructure/memgraph-rcaeval-tt (Bolt 7690, Lab 3003)
+```
+
+`--data-root` is read only for `pod-node-*.csv` (deployment conformance).
+
 `build --from-candidates` regenerates `kg.json`/`kg.cypher` from the frozen
 `candidates.json` without tree-sitter or the source checkout.
 
@@ -65,6 +84,8 @@ are skipped if tree-sitter-language-pack is not installed; it is a pinned projec
 <ServiceName> -[:USES_DB | :OWNS_DB {...}]-> :Database
 <ServiceName> -[:EXPOSES {...}]-> :RpcMethod {name: "<Service>.<Method>", service, method}
 ```
+
+For REST systems (RE2-TT) `method` is the callee's endpoint, `"VERB /path/{var}"`.
 
 Constitution section 4 holds: no `:Service` label, label = PascalCase `name`,
 one `CALLS` per method. Every node has `kg_version: "v2"` and `system`; the

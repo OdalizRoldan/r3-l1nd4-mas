@@ -1,0 +1,20 @@
+# Adjudication of inter-annotator disagreements for RE2-TT (spec 007 FR9.1,
+# spec 008 RCE-030). Read by the validator (section 9 of the report); the
+# annotation files themselves are never edited to resolve a disagreement.
+#
+# Same schema as ob_annotator_adjudication.yaml:
+#   level      service_pair | method | datastore
+#   edge       [src, dst], [src, dst, method] or [USES_DB|OWNS_DB, service, datastore]
+#   decision   include | exclude (what the code says)
+#   corrects   label of the annotator whose file is wrong on this item
+#   evidence   path:line in the upstream checkout (56b95d7)
+#   rationale  one line
+#   who        who adjudicated
+#
+# 2026-12-02: only A1 (tt.yaml) exists. A blind second annotation (tt_a2.yaml,
+# by an agent that has not seen tt.yaml, the KG or the extractors) and the
+# author's tt_human.yaml are pending; adjudicate here once they are committed.
+
+adjudication: []
+
+notes: []

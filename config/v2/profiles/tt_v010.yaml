@@ -1,0 +1,213 @@
+# System profile v2 -- Train Ticket as deployed by RCAEval RE2-TT.
+# ---------------------------------------------------------------------------
+# Spec 007 (FR7-FR9, plan section 3) and spec 008 (RCE-030). Static part only:
+# S1 (manifests + service config files), S2 (code), S3 (REST controller
+# mappings), S5 (curated). S4 is NOT built for RE2-TT: spec 008 keeps every
+# RE2-TT case in the test split (author decision 2026-12-01), so the OB recipe
+# (normal window of dev-split cases) has no TT equivalent. Open point for the
+# author, see agent_v2/kg/RULES.md (RE2-TT section).
+#
+# All system-specific knowledge used by agent_v2/kg lives in this file.
+#
+# Memgraph: v2 stack for RE2-TT is infrastructure/memgraph-rcaeval-tt/
+# (Bolt 7690, Lab 3003). The loader refuses 7687 (v1, frozen) and 7688 (OTel).
+# ---------------------------------------------------------------------------
+
+system: RE2-TT
+display_name: Train Ticket (FudanSELab), RCAEval RE2
+kg_version: v2
+
+memgraph:
+  bolt_uri: bolt://localhost:7690
+  lab_url: http://localhost:3003
+
+# Source pin (RDS-030). RCAEval does not state the Train Ticket version (the
+# paper cites the bare repository URL). The pin is inferred from the RE2-TT
+# metadata files only (pod-node-*.csv, cluster_info.json log templates); no
+# trace, metric or log CSV was loaded:
+#   - application workloads: the 42 non-datastore pods of RE2-TT are exactly the
+#     service directories of v0.1.0 (ts-common is a library). 0.0.4 lacks
+#     ts-avatar-service; v0.2.0/v0.2.1 add ts-delivery-service (+ rabbitmq,
+#     ts-delivery-mongo in their manifests); v1.0.0 replaces ts-food-map-service
+#     and ts-ticketinfo-service and moves to MySQL + nacos + a gateway service;
+#   - persistence: one MongoDB pod per service plus ts-voucher-mysql, the
+#     pre-1.0 layout;
+#   - log templates: 101 of 141 literal fragments of the cluster_info.json log
+#     templates occur verbatim in the v0.1.0 code of the emitting service (the
+#     40 misses are runtime values, Mongo driver messages or concatenations);
+#     v0.2.0 matches 41 and v1.0.0 9. Strings such as
+#     "[SeatService getLeftTicketOfInterval] TrainNumber start with other capital"
+#     exist up to v0.1.0 and were removed by the v0.2.0 release commit.
+# Tag 0.1.0 (d7e18261, 2021-04-20) has the same service code as v0.1.0; the
+# two differ only in manifests, docker-compose and build scripts. v0.1.0 is
+# the published release (2021-05-05), pinned here.
+# RCAEval's exact manifests are unpublished: its pod set has four datastores
+# that the v0.1.0 quickstart manifests do not deploy (deployment_notes).
+source:
+  repo: https://github.com/FudanSELab/train-ticket
+  tag: v0.1.0
+  commit: 56b95d722806f608a212ab5dfc5005f2130d814d
+  # Paths relative to a checkout of `commit`.
+  manifests_dir: deployment/kubernetes-manifests/quickstart-k8s
+  proto_files: []
+  src_dir: .
+  s2_exclude:
+    - "**/src/test/**"
+    - "**/node_modules/**"
+    - "**/old-docs/**"
+    # Browser code served by nginx: it runs in the client, not in the pod; the
+    # pod's own dependencies are its proxy routes (config_files below).
+    - "ts-ui-dashboard/static/**"
+
+rcaeval:
+  dataset_dir: RE2-TT
+  # spec 008 plan section 2: RE2-TT is entirely in the test split. No dev reps.
+  dev_reps: []
+
+# REST contract (S3): Spring MVC controller mappings; method = "VERB /path".
+# Non-Java workloads (ts-avatar-service Flask, ts-voucher-service Tornado,
+# ts-ticket-office-service Express, ts-news-service Go, ts-ui-dashboard nginx)
+# expose no extracted endpoints: no service calls them by method, they are
+# reached through the nginx gateway (service-level DEPENDS_ON).
+contract:
+  kind: spring_mvc
+
+# Service registry. `name` = PascalCase of the k8s name (constitution section
+# 4: label = name, no :Service label; lowercase(name) equals the k8s name
+# without hyphens, so lowercase answers normalize mechanically). `k8s` is the
+# deployment / Service name and the RCAEval metrics/logs entity. `trace_names`
+# are the serviceName values RCAEval traces use (equal to the k8s name); unused
+# while there is no S4.
+services:
+  - {name: TsAdminBasicInfoService,    k8s: ts-admin-basic-info-service,     language: java,       src: ts-admin-basic-info-service,     trace_names: [ts-admin-basic-info-service]}
+  - {name: TsAdminOrderService,        k8s: ts-admin-order-service,          language: java,       src: ts-admin-order-service,          trace_names: [ts-admin-order-service]}
+  - {name: TsAdminRouteService,        k8s: ts-admin-route-service,          language: java,       src: ts-admin-route-service,          trace_names: [ts-admin-route-service]}
+  - {name: TsAdminTravelService,       k8s: ts-admin-travel-service,         language: java,       src: ts-admin-travel-service,         trace_names: [ts-admin-travel-service]}
+  - {name: TsAdminUserService,         k8s: ts-admin-user-service,           language: java,       src: ts-admin-user-service,           trace_names: [ts-admin-user-service]}
+  - {name: TsAssuranceService,         k8s: ts-assurance-service,            language: java,       src: ts-assurance-service,            trace_names: [ts-assurance-service]}
+  - {name: TsAuthService,              k8s: ts-auth-service,                 language: java,       src: ts-auth-service,                 trace_names: [ts-auth-service]}
+  - {name: TsAvatarService,            k8s: ts-avatar-service,               language: python,     src: ts-avatar-service,               trace_names: [ts-avatar-service]}
+  - {name: TsBasicService,             k8s: ts-basic-service,                language: java,       src: ts-basic-service,                trace_names: [ts-basic-service]}
+  - {name: TsCancelService,            k8s: ts-cancel-service,               language: java,       src: ts-cancel-service,               trace_names: [ts-cancel-service]}
+  - {name: TsConfigService,            k8s: ts-config-service,               language: java,       src: ts-config-service,               trace_names: [ts-config-service]}
+  - {name: TsConsignPriceService,      k8s: ts-consign-price-service,        language: java,       src: ts-consign-price-service,        trace_names: [ts-consign-price-service]}
+  - {name: TsConsignService,           k8s: ts-consign-service,              language: java,       src: ts-consign-service,              trace_names: [ts-consign-service]}
+  - {name: TsContactsService,          k8s: ts-contacts-service,             language: java,       src: ts-contacts-service,             trace_names: [ts-contacts-service]}
+  - {name: TsExecuteService,           k8s: ts-execute-service,              language: java,       src: ts-execute-service,              trace_names: [ts-execute-service]}
+  - {name: TsFoodMapService,           k8s: ts-food-map-service,             language: java,       src: ts-food-map-service,             trace_names: [ts-food-map-service]}
+  - {name: TsFoodService,              k8s: ts-food-service,                 language: java,       src: ts-food-service,                 trace_names: [ts-food-service]}
+  - {name: TsInsidePaymentService,     k8s: ts-inside-payment-service,       language: java,       src: ts-inside-payment-service,       trace_names: [ts-inside-payment-service]}
+  - {name: TsNewsService,              k8s: ts-news-service,                 language: go,         src: ts-news-service,                 trace_names: [ts-news-service]}
+  - {name: TsNotificationService,      k8s: ts-notification-service,         language: java,       src: ts-notification-service,         trace_names: [ts-notification-service]}
+  - {name: TsOrderOtherService,        k8s: ts-order-other-service,          language: java,       src: ts-order-other-service,          trace_names: [ts-order-other-service]}
+  - {name: TsOrderService,             k8s: ts-order-service,                language: java,       src: ts-order-service,                trace_names: [ts-order-service]}
+  - {name: TsPaymentService,           k8s: ts-payment-service,              language: java,       src: ts-payment-service,              trace_names: [ts-payment-service]}
+  - {name: TsPreserveOtherService,     k8s: ts-preserve-other-service,       language: java,       src: ts-preserve-other-service,       trace_names: [ts-preserve-other-service]}
+  - {name: TsPreserveService,          k8s: ts-preserve-service,             language: java,       src: ts-preserve-service,             trace_names: [ts-preserve-service]}
+  - {name: TsPriceService,             k8s: ts-price-service,                language: java,       src: ts-price-service,                trace_names: [ts-price-service]}
+  - {name: TsRebookService,            k8s: ts-rebook-service,               language: java,       src: ts-rebook-service,               trace_names: [ts-rebook-service]}
+  - {name: TsRoutePlanService,         k8s: ts-route-plan-service,           language: java,       src: ts-route-plan-service,           trace_names: [ts-route-plan-service]}
+  - {name: TsRouteService,             k8s: ts-route-service,                language: java,       src: ts-route-service,                trace_names: [ts-route-service]}
+  - {name: TsSeatService,              k8s: ts-seat-service,                 language: java,       src: ts-seat-service,                 trace_names: [ts-seat-service]}
+  - {name: TsSecurityService,          k8s: ts-security-service,             language: java,       src: ts-security-service,             trace_names: [ts-security-service]}
+  - {name: TsStationService,           k8s: ts-station-service,              language: java,       src: ts-station-service,              trace_names: [ts-station-service]}
+  - {name: TsTicketinfoService,        k8s: ts-ticketinfo-service,           language: java,       src: ts-ticketinfo-service,           trace_names: [ts-ticketinfo-service]}
+  - {name: TsTicketOfficeService,      k8s: ts-ticket-office-service,        language: javascript, src: ts-ticket-office-service,        trace_names: [ts-ticket-office-service]}
+  - {name: TsTrainService,             k8s: ts-train-service,                language: java,       src: ts-train-service,                trace_names: [ts-train-service]}
+  - {name: TsTravel2Service,           k8s: ts-travel2-service,              language: java,       src: ts-travel2-service,              trace_names: [ts-travel2-service]}
+  - {name: TsTravelPlanService,        k8s: ts-travel-plan-service,          language: java,       src: ts-travel-plan-service,          trace_names: [ts-travel-plan-service]}
+  - {name: TsTravelService,            k8s: ts-travel-service,               language: java,       src: ts-travel-service,               trace_names: [ts-travel-service]}
+  - {name: TsUiDashboard,              k8s: ts-ui-dashboard,                 language: nginx,      src: ts-ui-dashboard,                 trace_names: [ts-ui-dashboard]}
+  - {name: TsUserService,              k8s: ts-user-service,                 language: java,       src: ts-user-service,                 trace_names: [ts-user-service]}
+  - {name: TsVerificationCodeService,  k8s: ts-verification-code-service,    language: java,       src: ts-verification-code-service,    trace_names: [ts-verification-code-service]}
+  - {name: TsVoucherService,           k8s: ts-voucher-service,              language: python,     src: ts-voucher-service,              trace_names: [ts-voucher-service]}
+
+# Separately deployed stateful components that some workload of v0.1.0 is
+# configured to use (manifests quickstart-k8s). The four extra datastores
+# RCAEval ran are not nodes (deployment_notes).
+datastores:
+  - {name: TsAssuranceMongo,          k8s: ts-assurance-mongo,        engine: mongodb, metric_entity: ts-assurance-mongo}
+  - {name: TsAuthMongo,               k8s: ts-auth-mongo,             engine: mongodb, metric_entity: ts-auth-mongo}
+  - {name: TsConfigMongo,             k8s: ts-config-mongo,           engine: mongodb, metric_entity: ts-config-mongo}
+  - {name: TsConsignMongo,            k8s: ts-consign-mongo,          engine: mongodb, metric_entity: ts-consign-mongo}
+  - {name: TsConsignPriceMongo,       k8s: ts-consign-price-mongo,    engine: mongodb, metric_entity: ts-consign-price-mongo}
+  - {name: TsContactsMongo,           k8s: ts-contacts-mongo,         engine: mongodb, metric_entity: ts-contacts-mongo}
+  - {name: TsFoodMapMongo,            k8s: ts-food-map-mongo,         engine: mongodb, metric_entity: ts-food-map-mongo}
+  - {name: TsFoodMongo,               k8s: ts-food-mongo,             engine: mongodb, metric_entity: ts-food-mongo}
+  - {name: TsInsidePaymentMongo,      k8s: ts-inside-payment-mongo,   engine: mongodb, metric_entity: ts-inside-payment-mongo}
+  - {name: TsOrderMongo,              k8s: ts-order-mongo,            engine: mongodb, metric_entity: ts-order-mongo}
+  - {name: TsOrderOtherMongo,         k8s: ts-order-other-mongo,      engine: mongodb, metric_entity: ts-order-other-mongo}
+  - {name: TsPaymentMongo,            k8s: ts-payment-mongo,          engine: mongodb, metric_entity: ts-payment-mongo}
+  - {name: TsPriceMongo,              k8s: ts-price-mongo,            engine: mongodb, metric_entity: ts-price-mongo}
+  - {name: TsRouteMongo,              k8s: ts-route-mongo,            engine: mongodb, metric_entity: ts-route-mongo}
+  - {name: TsSecurityMongo,           k8s: ts-security-mongo,         engine: mongodb, metric_entity: ts-security-mongo}
+  - {name: TsStationMongo,            k8s: ts-station-mongo,          engine: mongodb, metric_entity: ts-station-mongo}
+  - {name: TsTicketOfficeMongo,       k8s: ts-ticket-office-mongo,    engine: mongodb, metric_entity: ts-ticket-office-mongo}
+  - {name: TsTrainMongo,              k8s: ts-train-mongo,            engine: mongodb, metric_entity: ts-train-mongo}
+  - {name: TsTravel2Mongo,            k8s: ts-travel2-mongo,          engine: mongodb, metric_entity: ts-travel2-mongo}
+  - {name: TsTravelMongo,             k8s: ts-travel-mongo,           engine: mongodb, metric_entity: ts-travel-mongo}
+  - {name: TsUserMongo,               k8s: ts-user-mongo,             engine: mongodb, metric_entity: ts-user-mongo}
+  - {name: TsVoucherMysql,            k8s: ts-voucher-mysql,          engine: mysql,   metric_entity: ts-voucher-mysql}
+
+# Service configuration files (S1). Train Ticket hardcodes datastore hosts in
+# each Spring application.yml and the gateway routes in the nginx config of
+# ts-ui-dashboard; the k8s manifests carry no address env vars.
+config_files:
+  - {kind: spring_yaml, glob: "ts-*/src/main/resources/application.y*ml", service_dir_part: 0, host_keys: [host]}
+  - {kind: nginx, glob: "ts-ui-dashboard/nginx.conf", service: ts-ui-dashboard}
+
+# S2 code signatures (tree-sitter AST; identifier text only).
+code:
+  java:
+    # restTemplate.exchange(url, HttpMethod.X, ...), getForObject(url, ...), ...
+    rest_client:
+      receiver: '(?i)^(this\.)?resttemplate$'
+      verb_arg: 1
+      methods: {exchange: arg, getForObject: GET, getForEntity: GET, postForObject: POST,
+                postForEntity: POST, put: PUT, delete: DELETE, patchForObject: PATCH}
+  python:
+    # urllib.request.Request(url=...) (no data argument in this code base: GET)
+    rest_client:
+      url_keyword: url
+      functions: {"urllib.request.Request": GET, "requests.get": GET, "requests.post": POST,
+                  "requests.put": PUT, "requests.delete": DELETE}
+  drivers:
+    java:
+      # Spring Data. CrudRepository is store-agnostic; in v0.1.0 the only Spring
+      # Data starter of every pom.xml that uses it is spring-boot-starter-data-mongodb.
+      - {kind: type, name: MongoRepository, engine: mongodb}
+      - {kind: type, name: MongoTemplate,   engine: mongodb}
+      - {kind: type, name: CrudRepository,  engine: mongodb}
+    javascript:
+      - {kind: invocation, name: MongoClient.connect, engine: mongodb}
+    python:
+      - {kind: invocation, name: pymysql.connect, engine: mysql}
+
+# How the system RCAEval ran relates to the pinned upstream. Rendered into
+# experiments/v2/kg_validation/tt.md by the validator. (The `fork_v1` column of
+# the report is "n/a": v1 profiled Online Boutique only.)
+deployment_notes:
+  - topic: Version
+    rcaeval: "Upstream v0.1.0 inferred (not stated by RCAEval); same service code as tag 0.1.0."
+    fork_v1: "n/a"
+    evidence: "profile source pin; pod-node-*.csv; cluster_info.json log templates vs code"
+  - topic: Persistence
+    rcaeval: "21 MongoDB pods, each named by the config or code of exactly one service, and ts-voucher-mysql (MySQL, ts-voucher-service). Hosts are hardcoded in application.yml or code, not in the manifests."
+    fork_v1: "n/a"
+    evidence: "ts-*/src/main/resources/application.y*ml; ts-ticket-office-service/bin/db.js; ts-voucher-service/server.py"
+  - topic: Unused datastores
+    rcaeval: "ts-food-mysql, ts-notification-mongo, ts-preserve-mongo, ts-preserve-other-mongo are deployed (pods, metrics) but named by no v0.1.0 code or config (the mongodb host is commented out in the notification, preserve and preserve-other application.yml). Not KG nodes."
+    fork_v1: "n/a"
+    evidence: "pod-node-*.csv; application.yml comments; deployment conformance in tt.json"
+  - topic: Gateway
+    rcaeval: "ts-ui-dashboard (nginx) is the entry point: static UI plus proxy_pass routes to 38 services. The RCAEval SLI for Train Ticket is ts-ui-dashboard latency."
+    fork_v1: "n/a"
+    evidence: "ts-ui-dashboard/nginx.conf; RCAEval/benchmark/sli.py"
+  - topic: Communication
+    rcaeval: "Synchronous REST (Spring RestTemplate, one Python urllib client). No message broker: rabbitmq is commented out in v0.1.0."
+    fork_v1: "n/a"
+    evidence: "S2 rest_call candidates; application.yml comments"
+  - topic: Tracing
+    rcaeval: "RCAEval traces carry Spring MVC route templates as operation names, plus Mongo client spans; the instrumentation is RCAEval's own (quickstart-k8s has no tracing). Not used: no S4 for RE2-TT."
+    fork_v1: "n/a"
+    evidence: "tracets_lat.csv header of one case (column names only)"

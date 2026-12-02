@@ -49,17 +49,30 @@ def _ts_versions() -> dict[str, str]:
     return out
 
 
-def extract_all(profile: Profile, source_root: Path, s4_path: Path, get_parser=None) -> dict[str, Any]:
+def extract_all(profile: Profile, source_root: Path, s4_path: Path | None, get_parser=None) -> dict[str, Any]:
+    """S1-S5 candidates. `s4_path` None builds without S4 (RE2-TT: no trace
+    source until the author decides how to build one, see RULES.md)."""
     get_parser = get_parser or _get_parser_factory()
     s3 = s3_contract.extract(source_root, profile, get_parser)
     s1 = s1_config.extract(source_root, profile)
-    s2 = s2_code.extract(source_root, profile, s3["contract"], get_parser)
-    observed = json.loads(s4_path.read_text(encoding="utf-8"))
-    s4 = s4_traces.candidates(observed, f"traces.csv normal window, split={observed['split']}, "
-                                        f"n={observed['n_cases']} cases")
+    config_targets: dict[str, set[str]] = {}
+    for c in s1["candidates"]:
+        if c.type == "USES_DB":
+            config_targets.setdefault(c.src, set()).add(c.dst)
+    s2 = s2_code.extract(source_root, profile, s3["contract"], get_parser, config_targets)
+    if s4_path is not None:
+        observed = json.loads(s4_path.read_text(encoding="utf-8"))
+        s4 = s4_traces.candidates(observed, f"traces.csv normal window, split={observed['split']}, "
+                                            f"n={observed['n_cases']} cases")
+        s4_input = {"path": s4_path.as_posix(), "sha256": file_sha256(s4_path),
+                    "split": observed["split"], "n_cases": observed["n_cases"],
+                    "unmapped_services": observed["unmapped_services"],
+                    "datastore_ops_total": observed["datastore_ops_total"]}
+    else:
+        s4, s4_input = [], None
     s5 = s5_curated.load(curated_path(profile), profile.node_names())
 
-    inputs = sorted(set(s1["files"]) | set(profile.raw["source"]["proto_files"])
+    inputs = sorted(set(s1["files"]) | set(profile.raw["source"]["proto_files"]) | set(s3.get("files", []))
                     | ({profile.raw["source"]["helm_values"]} if profile.raw["source"].get("helm_values") else set()))
     cands = s1["candidates"] + s2["candidates"] + s3["candidates"] + s4 + s5["candidates"]
     return {
@@ -69,13 +82,11 @@ def extract_all(profile: Profile, source_root: Path, s4_path: Path, get_parser=N
         "source": {k: profile.raw["source"][k] for k in ("repo", "tag", "commit")},
         "tooling": _ts_versions(),
         "input_sha256": {rel: file_sha256(source_root / rel) for rel in inputs},
-        "s4_input": {"path": s4_path.as_posix(), "sha256": file_sha256(s4_path),
-                     "split": observed["split"], "n_cases": observed["n_cases"],
-                     "unmapped_services": observed["unmapped_services"],
-                     "datastore_ops_total": observed["datastore_ops_total"]},
+        "s4_input": s4_input,
         "s1": {"workloads": s1["workloads"], "unresolved_env": s1["unresolved_env"]},
         "s2": {"files_scanned": s2["files_scanned"], "dropped": s2["dropped"], "unresolved": s2["unresolved"]},
-        "s3": {"contract": s3["contract"], "unmapped_proto_services": s3["unmapped_proto_services"]},
+        "s3": {"contract": s3["contract"], "unmapped_proto_services": s3["unmapped_proto_services"],
+               **({k: s3[k] for k in ("unresolved_mappings", "services_without_contract") if k in s3})},
         "s5": {"path": s5["path"], "n": len(s5["candidates"])},
         "candidates": [
             {"type": c.type, "src": c.src, "dst": c.dst, "method": c.method, **c.evidence.as_dict()}
@@ -118,7 +129,9 @@ def main(argv: list[str] | None = None) -> int:
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--source-root", help="checkout of the profile's source.commit")
     g.add_argument("--from-candidates", action="store_true", help="reuse <out-dir>/candidates.json")
-    ap.add_argument("--s4", help="S4 aggregate (dev split); required with --source-root")
+    ap.add_argument("--s4", help="S4 aggregate (dev split); required with --source-root unless --no-s4")
+    ap.add_argument("--no-s4", action="store_true",
+                    help="build without S4 (no trace source for this system, e.g. RE2-TT)")
     a = ap.parse_args(argv)
 
     prof = load_profile(a.profile)
@@ -126,9 +139,9 @@ def main(argv: list[str] | None = None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     cpath = out / "candidates.json"
     if a.source_root:
-        if not a.s4:
-            ap.error("--s4 is required with --source-root")
-        doc = extract_all(prof, Path(a.source_root), Path(a.s4))
+        if not a.s4 and not a.no_s4:
+            ap.error("--s4 is required with --source-root (or --no-s4)")
+        doc = extract_all(prof, Path(a.source_root), None if a.no_s4 else Path(a.s4))
         cpath.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
         print(f"[build] {len(doc['candidates'])} candidates -> {cpath}", file=sys.stderr)
     else:

@@ -17,6 +17,11 @@ Variants: each source alone (through the same fusion rules), the fused KG,
 and the fused KG without S4 (the strictly independent comparison, since S4
 is also part of the reference).
 
+Without a trace source (RE2-TT: no S4 until the author decides how to build
+one), `--observed-all` is omitted: the reference is the manual annotation
+alone, there is no manual-vs-trace adjudication (K11 passes vacuously), and the
+drift and observed-calls sections are reported as not applicable.
+
 Inter-annotator agreement (FR9.1): every annotation file next to the reference
 (`<stem>*.yaml` with `annotator` and `calls`, TEMPLATE skipped; or --annotators)
 is compared pairwise with Cohen's kappa per level, disagreements are listed with
@@ -68,8 +73,14 @@ def manual_reference(ref: dict[str, Any]) -> dict[str, set[tuple]]:
     return {"service_pair": pairs, "method": methods, "datastore": ds}
 
 
-def build_reference(ref: dict[str, Any], observed_all: dict[str, Any]) -> dict[str, Any]:
-    manual, traces = manual_reference(ref), trace_reference(observed_all)
+def build_reference(ref: dict[str, Any], observed_all: dict[str, Any] | None) -> dict[str, Any]:
+    manual = manual_reference(ref)
+    if observed_all is None:  # no trace part: the manual annotation is the reference
+        empty: dict[str, set] = {lvl: set() for lvl in LEVELS}
+        return {"manual": manual, "traces": empty, "final": {lvl: set(manual[lvl]) for lvl in LEVELS},
+                "disagreements": {lvl: [] for lvl in LEVELS}, "missing_adjudication": [],
+                "stale_adjudication": [{"level": a["level"], "edge": a["edge"]} for a in ref.get("adjudication", [])]}
+    traces = trace_reference(observed_all)
     adj = {(a["level"], tuple(a["edge"])): a for a in ref.get("adjudication", [])}
     final, disagreements, missing = {}, {}, []
     for lvl in LEVELS:
@@ -121,7 +132,7 @@ def cohen_kappa(a: set, b: set, universe: set) -> dict[str, Any]:
 def candidate_universe(profile: Profile, contract: dict[str, list[str]]) -> dict[str, set[tuple]]:
     svcs = [s["name"] for s in profile.services]
     pairs = {(a, b) for a, b in product(svcs, svcs) if a != b}
-    by_proto = profile.by_proto_service()
+    by_proto = profile.by_contract_unit()
     methods = {(a, by_proto[p], m) for a in svcs for p, ms in contract.items() if p in by_proto
                for m in ms if a != by_proto[p]}
     return {"service_pair": pairs, "method": methods}
@@ -280,7 +291,7 @@ def drift(profile: Profile, cand_doc: dict[str, Any], observed: dict[str, Any]) 
 
 
 # --- deployment conformance and source-pin checks --------------------------------
-_POD = re.compile(r"^(?P<wl>.+)-[a-z0-9]{8,10}-[a-z0-9]{5}$")
+_POD = re.compile(r"^(?P<wl>.+)-[a-z0-9]{6,10}-[a-z0-9]{5}$")  # pod-template-hash is 6-10 chars
 
 
 def deployment_conformance(data_root: Path, profile: Profile, workloads: list[str]) -> dict[str, Any]:
@@ -310,13 +321,14 @@ def _ser(x):
     raise TypeError(type(x))
 
 
-def validate(profile: Profile, kg_dir: Path, ref_path: Path, observed_all_path: Path,
+def validate(profile: Profile, kg_dir: Path, ref_path: Path, observed_all_path: Path | None,
              data_root: Path | None = None, cypher_assertions: Path | None = None,
              annotators: list[Path] | None = None, annotator_adjudication: Path | None = None) -> dict[str, Any]:
     cand_doc = json.loads((kg_dir / "candidates.json").read_text(encoding="utf-8"))
-    observed_all = json.loads(observed_all_path.read_text(encoding="utf-8"))
-    observed_dev = json.loads(Path(cand_doc["s4_input"]["path"]).read_text(encoding="utf-8")) \
-        if Path(cand_doc["s4_input"]["path"]).exists() else None
+    observed_all = json.loads(observed_all_path.read_text(encoding="utf-8")) if observed_all_path else None
+    s4_in = cand_doc.get("s4_input")
+    observed_dev = json.loads(Path(s4_in["path"]).read_text(encoding="utf-8")) \
+        if s4_in and Path(s4_in["path"]).exists() else None
     ref_raw = yaml.safe_load(ref_path.read_text(encoding="utf-8"))
     ref = build_reference(ref_raw, observed_all)
     kg = kg_document(profile, cand_doc)
@@ -326,18 +338,21 @@ def validate(profile: Profile, kg_dir: Path, ref_path: Path, observed_all_path: 
     results: dict[str, Any] = {}
     for name, proj in var.items():
         results[name] = {lvl: prf(proj[lvl], ref["final"][lvl]) for lvl in LEVELS}
+    parts = ("manual", "traces") if observed_all is not None else ("manual",)
     secondary = {
         f"{name}_vs_{part}": {lvl: prf(var[name][lvl], ref[part][lvl]) for lvl in LEVELS}
-        for name in ("fused", "fused_without_S4") for part in ("manual", "traces")
+        for name in ("fused", "fused_without_S4") for part in parts
     }
     universe = candidate_universe(profile, cand_doc["s3"]["contract"])
-    kappa = {lvl: cohen_kappa(ref["manual"][lvl], ref["traces"][lvl], universe[lvl]) for lvl in universe}
-
-    pin = {
-        "observed_methods_all_cases": len(ref["traces"]["method"]),
-        "observed_methods_not_in_code": [list(e) for e in sorted(ref["traces"]["method"] - var["S2"]["method"])],
-    }
-    pin["all_observed_calls_are_code_call_sites"] = not pin["observed_methods_not_in_code"]
+    kappa = None
+    pin = None
+    if observed_all is not None:
+        kappa = {lvl: cohen_kappa(ref["manual"][lvl], ref["traces"][lvl], universe[lvl]) for lvl in universe}
+        pin = {
+            "observed_methods_all_cases": len(ref["traces"]["method"]),
+            "observed_methods_not_in_code": [list(e) for e in sorted(ref["traces"]["method"] - var["S2"]["method"])],
+        }
+        pin["all_observed_calls_are_code_call_sites"] = not pin["observed_methods_not_in_code"]
 
     out = {
         "system": profile.system,
@@ -354,7 +369,7 @@ def validate(profile: Profile, kg_dir: Path, ref_path: Path, observed_all_path: 
                              "client_distinct_edge_sets": observed_all["client_distinct_edge_sets"],
                              "parent_child_distinct_edge_sets": observed_all["parent_child_distinct_edge_sets"],
                              "datastore_ops_total": observed_all["datastore_ops_total"],
-                             "unmapped_services": observed_all["unmapped_services"]},
+                             "unmapped_services": observed_all["unmapped_services"]} if observed_all else None,
             "sizes": {part: {lvl: len(ref[part][lvl]) for lvl in LEVELS} for part in ("manual", "traces", "final")},
             "final": {lvl: _ser(ref["final"][lvl]) for lvl in LEVELS},
             "disagreements": ref["disagreements"],
@@ -367,14 +382,15 @@ def validate(profile: Profile, kg_dir: Path, ref_path: Path, observed_all_path: 
         "prf": results,
         "prf_secondary": secondary,
         "constraints": run_python_checks(kg),
-        "drift": drift(profile, cand_doc, observed_dev or observed_all),
+        "drift": drift(profile, cand_doc, observed_dev or observed_all) if (observed_dev or observed_all) else None,
         "source_pin": pin,
         "s2_dropped": cand_doc["s2"]["dropped"],
         "s2_unresolved": cand_doc["s2"]["unresolved"],
         "deployment_notes": profile.raw.get("deployment_notes", []),
     }
     out["constraints"].append({
-        "id": "K11", "description": "every manual-vs-trace disagreement is adjudicated",
+        "id": "K11", "description": "every manual-vs-trace disagreement is adjudicated"
+                                  + ("" if observed_all is not None else " (no trace part: vacuous)"),
         "passed": not ref["missing_adjudication"], "violations": ref["missing_adjudication"]})
     if data_root is not None:
         out["deployment_conformance"] = deployment_conformance(data_root, profile, cand_doc["s1"]["workloads"])
@@ -398,7 +414,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--profile", required=True)
     ap.add_argument("--kg-dir", required=True)
     ap.add_argument("--reference", required=True)
-    ap.add_argument("--observed-all", required=True)
+    ap.add_argument("--observed-all", default=None,
+                    help="S4 aggregate over all cases (trace part of the reference); omit when the system "
+                         "has no trace source (the manual annotation is then the whole reference)")
     ap.add_argument("--data-root", default=None)
     ap.add_argument("--cypher-assertions", default=None)
     ap.add_argument("--annotators", nargs="*", default=None,
@@ -412,7 +430,7 @@ def main(argv: list[str] | None = None) -> int:
     from agent_v2.kg.validator.report import render_markdown
 
     prof = load_profile(a.profile)
-    res = validate(prof, Path(a.kg_dir), Path(a.reference), Path(a.observed_all),
+    res = validate(prof, Path(a.kg_dir), Path(a.reference), Path(a.observed_all) if a.observed_all else None,
                    Path(a.data_root) if a.data_root else None,
                    Path(a.cypher_assertions) if a.cypher_assertions else None,
                    [Path(x) for x in a.annotators] if a.annotators else None,

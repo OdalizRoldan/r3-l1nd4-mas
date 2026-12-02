@@ -8,6 +8,17 @@ Produces:
   in-cluster datastore and switches it on (profile `helm_owner_blocks`);
 - the list of deployed workloads (for the deployment-conformance check).
 
+Service configuration files shipped with a workload (profile `config_files`,
+spec 008 RCE-030; Train Ticket keeps its datastore hosts in Spring
+`application.yml` and its gateway routes in an nginx config, not in the
+manifests):
+- `spring_yaml`: every scalar whose key is in `host_keys` and whose value is a
+  bare k8s name, or any scalar that is a `host:port`/URL address, naming a
+  deployed workload -> `USES_DB` / `DEPENDS_ON` from the owning workload.
+  YAML comments are not data, so commented-out hosts produce nothing.
+- `nginx`: every `proxy_pass` URL inside a `location` block -> `DEPENDS_ON`
+  from the gateway workload (service level: a location prefix is not a method).
+
 Reuses the idea of the v1/005 env-var parsers (DSN, URL, specific before
 generic) without importing v1 code.
 """
@@ -128,9 +139,111 @@ def extract(source_root: Path, profile: Profile) -> dict[str, Any]:
                     "S1", "chart_owner", f"{rel}#{blk['key']}." + ".".join(blk["name_path"]),
                     f"{blk['key']} declares in-cluster {name} (create=true)")))
 
+    cfg = extract_config_files(source_root, profile)
+    candidates += cfg["candidates"]
     return {
         "candidates": candidates,
         "workloads": sorted(workloads),
-        "unresolved_env": unresolved,
-        "files": sorted({f.relative_to(source_root).as_posix() for f, _ in docs}),
+        "unresolved_env": unresolved + cfg["unresolved"],
+        "files": sorted({f.relative_to(source_root).as_posix() for f, _ in docs} | set(cfg["files"])),
     }
+
+
+# --- service configuration files ------------------------------------------------
+def _yaml_leaves(node, path=()):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            yield from _yaml_leaves(v, path + (str(k),))
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            yield from _yaml_leaves(v, path + (str(i),))
+    elif isinstance(node, str):
+        yield path, node
+
+
+def _yaml_line(text: str, key: str, value: str) -> int | None:
+    for i, line in enumerate(text.splitlines(), 1):
+        s = line.split("#", 1)[0]
+        if s.strip().startswith(f"{key}:") and value in s:
+            return i
+    return None
+
+
+def _nginx_proxies(text: str) -> list[tuple[int, str, str]]:
+    """(line, location, proxy_pass URL) of an nginx config, by tokens (comments dropped)."""
+    out, stack, pending = [], [], []
+    for ln, raw in enumerate(text.splitlines(), 1):
+        line = raw.split("#", 1)[0]
+        for tok in line.replace("{", " { ").replace("}", " } ").replace(";", " ; ").split():
+            if tok == "{":
+                stack.append(pending)
+                pending = []
+            elif tok == "}":
+                if stack:
+                    stack.pop()
+                pending = []
+            elif tok == ";":
+                if len(pending) >= 2 and pending[0] == "proxy_pass":
+                    loc = next((" ".join(b[1:]) for b in reversed(stack) if b and b[0] == "location"), "")
+                    out.append((ln, loc, pending[1]))
+                pending = []
+            else:
+                pending.append(tok)
+    return out
+
+
+def extract_config_files(source_root: Path, profile: Profile) -> dict[str, Any]:
+    reg = profile.by_k8s()
+    candidates: list[Candidate] = []
+    unresolved: list[dict[str, str]] = []
+    files: list[str] = []
+    seen: set[tuple[str, str, str]] = set()
+
+    def add(etype, caller, tgt, ref, detail, kind):
+        if (etype, caller, tgt) in seen:
+            return
+        seen.add((etype, caller, tgt))
+        candidates.append(Candidate(etype, caller, tgt, None, Evidence("S1", kind, ref, detail)))
+
+    for spec in profile.raw.get("config_files", []):
+        for f in sorted(source_root.glob(spec["glob"])):
+            rel = f.relative_to(source_root).as_posix()
+            owner_k8s = spec.get("service") or f.relative_to(source_root).parts[int(spec.get("service_dir_part", 0))]
+            if owner_k8s not in reg or reg[owner_k8s]["_node"] != "service":
+                continue
+            owner = reg[owner_k8s]["name"]
+            text = f.read_text(encoding="utf-8")
+            files.append(rel)
+            if spec["kind"] == "spring_yaml":
+                host_keys = set(spec.get("host_keys", ["host"]))
+                for doc in yaml.safe_load_all(text):
+                    for path, val in _yaml_leaves(doc):
+                        host = val.strip() if path and path[-1] in host_keys else _host_of(val)
+                        if not host:
+                            continue
+                        tgt = reg.get(_short_host(host))
+                        if tgt is None:
+                            if path and path[-1] in host_keys or ":" in val:
+                                unresolved.append({"workload": owner_k8s, "env": ".".join(path), "value": val,
+                                                   "file": rel})
+                            continue
+                        if tgt["name"] == owner:
+                            continue
+                        line = _yaml_line(text, path[-1], val.strip())
+                        etype = "USES_DB" if tgt["_node"] == "datastore" else "DEPENDS_ON"
+                        add(etype, owner, tgt["name"], f"{rel}:{line}" if line else rel,
+                            f"{'.'.join(path)}={val.strip()}", "config_file")
+            elif spec["kind"] == "nginx":
+                for line, loc, url in _nginx_proxies(text):
+                    host = _host_of(url)
+                    tgt = reg.get(_short_host(host)) if host else None
+                    if tgt is None:
+                        unresolved.append({"workload": owner_k8s, "env": f"location {loc}", "value": url, "file": rel})
+                        continue
+                    if tgt["name"] == owner:
+                        continue
+                    etype = "USES_DB" if tgt["_node"] == "datastore" else "DEPENDS_ON"
+                    add(etype, owner, tgt["name"], f"{rel}:{line}", f"location {loc} proxy_pass {url}", "proxy_pass")
+            else:
+                raise ValueError(f"unknown config file kind {spec['kind']!r}")
+    return {"candidates": candidates, "unresolved": unresolved, "files": files}
