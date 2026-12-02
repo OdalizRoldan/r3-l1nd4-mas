@@ -236,6 +236,20 @@ operation columns (including noise operations `traceservice_Export` and
   only; not confirmed with a full read.
 - `metrics_postprocess.log` warns about series one or two samples short in most
   cases (padded by preprocessing).
+- **Update 2026-12-01 (RCE-003).** The registry now flags these cases with the
+  deterministic rule of spec 008 plan section 2.1 (`agent_v2/data/quality.py`,
+  column `quality_flag` of `cases.csv`). It reproduces the three truncated
+  RE2-OB cases and the 12 reduced-workload RE2-TT cases above, and confirms two
+  more truncated RE2-TT cases: ts-order-service_delay/1 (logs and tracets end at
+  +425 s; logs.csv ends at +429 s) and ts-train-service_socket/1 (logs.csv
+  starts at +123 s, so no pre-failure log baseline; tracets end at +563 s).
+  ts-order-service_cpu/3 (tracets end at +624 s) is within the 600 s margin
+  and stays `ok`. Author's decision (2026-12-01): all 17 flagged cases (5
+  truncated, 12 reduced workload) stay in the main analysis and are also
+  analysed separately; the two extra RE2-TT truncated cases are confirmed.
+  The 600 s margin is the rule's single parameter, chosen to catch the three
+  RE2-OB cases above. The two partial-workload cases keep the full set of span
+  services and are `ok` (ts-train-service_socket/1 is `truncated` anyway).
 
 ## 6. Untraced dependencies per system (RCE-002 answer)
 
