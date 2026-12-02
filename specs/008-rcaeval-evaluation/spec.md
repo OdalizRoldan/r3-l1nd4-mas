@@ -151,7 +151,7 @@ budgets, windows, model list and arms frozen in
 |---|---|---|
 | CE1 | GT comes only from RCAEval labels; no KG or LLM in scoring. | C2, C6 |
 | CE2 | No directory name or path reaches any model (test over logged inputs). | C11 (leak) |
-| CE3 | Classical baselines reproduce RCAEval-reported AC@k within a stated tolerance on RE2-OB, or the discrepancy is documented. | C9 |
+| CE3 | Classical baselines reproduce published AC@k within a stated tolerance (RE2-TT: RCAEval paper Table 6; RE2-OB: GALA+ Table 1, since RCAEval publishes no RE2-OB table), or the discrepancy is documented. | C9 |
 | CE4 | Pre-registration tagged before any E2 run. | C4, C8 |
 | CE5 | All tests use case as unit, clustered resampling, model as factor; Holm applied. | C4 |
 | CE6 | Healthy-control FP rate reported per arm. | C5 |

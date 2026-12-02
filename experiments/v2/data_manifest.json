@@ -1,0 +1,47 @@
+{
+  "description": "Provenance of the RCAEval archives used by v2 (spec 008, RCE-001). Archives live under data/rcaeval/raw/ (gitignored) and are treated as untrusted input.",
+  "source": {
+    "benchmark": "RCAEval (Pham et al., WWW Companion 2025)",
+    "zenodo_record": "14590730",
+    "doi": "10.5281/zenodo.14590730"
+  },
+  "archives": [
+    {
+      "name": "RE2-OB.zip",
+      "url": "https://zenodo.org/api/records/14590730/files/RE2-OB.zip/content",
+      "bytes": 1191025569,
+      "md5": "b9e23f8842c404b396ffd2becff15de4",
+      "md5_matches_zenodo": true,
+      "sha256": "0605a36cdcad8a6ae0107f2357c9c91ecee2c4ab5d72579bffea0372d9747513",
+      "downloaded": "2026-11-25",
+      "local_path": "data/rcaeval/raw/RE2-OB.zip",
+      "extracted_to": "data/rcaeval/full/RE2-OB/ (complete); data/rcaeval/extracted/RE2-OB/ (partial first look)"
+    },
+    {
+      "name": "RE2-TT.zip",
+      "url": "https://zenodo.org/api/records/14590730/files/RE2-TT.zip/content",
+      "bytes": 2801345134,
+      "md5": "a7fbcd1ada406067dcc50771ae398408",
+      "md5_matches_zenodo": true,
+      "sha256": "6706311d2c00d9f5a335f73f6a11f4ad4417522abed7e7ee8c88b8e898088805",
+      "downloaded": "2026-11-27",
+      "local_path": "data/rcaeval/raw/RE2-TT.zip",
+      "extracted_to": "data/rcaeval/full/RE2-TT/"
+    },
+    {
+      "name": "RE2-SS.zip",
+      "url": "https://zenodo.org/api/records/14590730/files/RE2-SS.zip/content",
+      "bytes": 245629018,
+      "md5": "bd747a8fc7c5be00c613e13fbf9dd74b",
+      "md5_matches_zenodo": true,
+      "sha256": "7aff9a3a0df7e2febbce4f75f0b7ba332da943aacadbffe6d5113a588ef6e295",
+      "downloaded": "2026-11-27",
+      "local_path": "data/rcaeval/raw/RE2-SS.zip",
+      "extracted_to": "data/rcaeval/full/RE2-SS/"
+    }
+  ],
+  "pending": [
+    "RE3",
+    "RE1"
+  ]
+}
