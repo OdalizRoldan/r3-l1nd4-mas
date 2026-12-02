@@ -79,9 +79,13 @@
 - [ ] **RCE-011** Tune prompts, budgets, windows, `tol` on dev (30 cases) only.
 - [ ] **RCE-012** Measure tokens/case; refine cost estimate (plan §6); user
   confirms scope.
-- [ ] **RCE-013** Write `preregistration.md` (H1-H7, metrics, Holm family, TOST
+- [~] **RCE-013** Write `preregistration.md` (H1-H7, metrics, Holm family, TOST
   margins, budgets, models, arms); user commits and tags
   `v2.0-redesign-prereg`.
+  **Progress (2026-12-02):** draft written in `experiments/v2/preregistration.md`
+  (values taken from 007/008 only; section 12 lists 27 open points for the
+  author). Pending: author approval, resolution of the open points, frozen
+  config values from RCE-010..012, and the tag. Not frozen until tagged.
 
 ## E2 — Online Boutique test → CE5, CE6, CE7
 
