@@ -1,0 +1,2323 @@
+{
+  "provenance": {
+    "method": "tracerca",
+    "dataset": "re2-tt",
+    "length": 20,
+    "rcaeval_revision": "1.12.3",
+    "rcaeval_venv": ".venv",
+    "command": "python agent_v2/baselines/rcaeval_trace_adapter.py --method tracerca",
+    "run_date_utc": "2026-11-30T21:26:02+00:00",
+    "wall_seconds": 1905.1,
+    "scorer": "agent_v2/scoring/rcaeval_metrics.py",
+    "registry": "experiments/v2/cases.csv"
+  },
+  "cross_check_vs_rcaeval_output": {
+    "printed_avg5": {},
+    "matches": null,
+    "note": "RCAEval main.py cannot run trace methods on RE2; scored by the project scorer only (validated against main.py on the metric methods)"
+  },
+  "overall": {
+    "n": 73,
+    "AC@1": 0.684931506849315,
+    "AC@2": 0.7671232876712328,
+    "AC@3": 0.7808219178082192,
+    "AC@4": 0.821917808219178,
+    "AC@5": 0.8356164383561644,
+    "Avg@5": 0.7780821917808219
+  },
+  "overall_errors_as_miss": {
+    "n": 90,
+    "AC@1": 0.5555555555555556,
+    "AC@2": 0.6222222222222222,
+    "AC@3": 0.6333333333333333,
+    "AC@4": 0.6666666666666666,
+    "AC@5": 0.6777777777777778,
+    "Avg@5": 0.6311111111111111
+  },
+  "by_fault": {
+    "cpu": {
+      "n": 14,
+      "AC@1": 0.7142857142857143,
+      "AC@2": 0.7857142857142857,
+      "AC@3": 0.7857142857142857,
+      "AC@4": 0.7857142857142857,
+      "AC@5": 0.7857142857142857,
+      "Avg@5": 0.7714285714285715
+    },
+    "delay": {
+      "n": 13,
+      "AC@1": 0.8461538461538461,
+      "AC@2": 0.8461538461538461,
+      "AC@3": 0.8461538461538461,
+      "AC@4": 1.0,
+      "AC@5": 1.0,
+      "Avg@5": 0.9076923076923077
+    },
+    "disk": {
+      "n": 14,
+      "AC@1": 0.6428571428571429,
+      "AC@2": 0.7142857142857143,
+      "AC@3": 0.7142857142857143,
+      "AC@4": 0.7857142857142857,
+      "AC@5": 0.8571428571428571,
+      "Avg@5": 0.7428571428571429
+    },
+    "loss": {
+      "n": 14,
+      "AC@1": 0.5714285714285714,
+      "AC@2": 0.6428571428571429,
+      "AC@3": 0.7142857142857143,
+      "AC@4": 0.7142857142857143,
+      "AC@5": 0.7142857142857143,
+      "Avg@5": 0.6714285714285715
+    },
+    "mem": {
+      "n": 8,
+      "AC@1": 0.75,
+      "AC@2": 0.875,
+      "AC@3": 0.875,
+      "AC@4": 0.875,
+      "AC@5": 0.875,
+      "Avg@5": 0.85
+    },
+    "socket": {
+      "n": 10,
+      "AC@1": 0.6,
+      "AC@2": 0.8,
+      "AC@3": 0.8,
+      "AC@4": 0.8,
+      "AC@5": 0.8,
+      "Avg@5": 0.76
+    }
+  },
+  "errors": [
+    "ccb79fdff7e",
+    "c102c2ff7e2",
+    "c374ab77bda",
+    "cf0a2d99524",
+    "c0d94b64c86",
+    "c67ea72cdd5",
+    "ca6174c494c",
+    "c692297017e",
+    "c2f997609aa",
+    "c3a7df491f0",
+    "c23fd47e2b7",
+    "c6b49d86f9e",
+    "c5ef6d2f8a4",
+    "c3fdd32ee6f",
+    "c5db8996fae",
+    "cd72d4e1231",
+    "ceb2a0bb08d"
+  ],
+  "error_messages": {
+    "ccb79fdff7e": "KeyError: 'ts-order-service_getMore ts.orders'",
+    "c102c2ff7e2": "KeyError: 'ts-order-service_getMore ts.orders'",
+    "c374ab77bda": "KeyError: 'ts-order-other-service_killCursors ts.orders'",
+    "cf0a2d99524": "KeyError: 'ts-order-service_getMore ts.orders'",
+    "c0d94b64c86": "KeyError: 'ts-order-service_getMore ts.orders'",
+    "c67ea72cdd5": "KeyError: 'ts-order-other-service_getMore ts.orders'",
+    "ca6174c494c": "KeyError: 'ts-auth-service_GET /error'",
+    "c692297017e": "KeyError: 'ts-order-other-service_getMore ts.orders'",
+    "c2f997609aa": "KeyError: 'ts-order-service_getMore ts.orders'",
+    "c3a7df491f0": "KeyError: 'ts-order-other-service_getMore ts.orders'",
+    "c23fd47e2b7": "KeyError: 'ts-order-other-service_getMore ts.orders'",
+    "c6b49d86f9e": "KeyError: 'ts-order-other-service_getMore ts.orders'",
+    "c5ef6d2f8a4": "KeyError: 'ts-preserve-other-service_POST'",
+    "c3fdd32ee6f": "KeyError: 'ts-order-other-service_killCursors ts.orders'",
+    "c5db8996fae": "KeyError: 'ts-order-service_getMore ts.orders'",
+    "cd72d4e1231": "KeyError: 'ts-order-service_getMore ts.orders'",
+    "ceb2a0bb08d": "KeyError: 'ts-order-other-service_getMore ts.orders'"
+  },
+  "per_case": [
+    {
+      "case_id": "c01cc6254bb",
+      "fault": "cpu",
+      "top_candidates": [
+        "ts-auth-service_POST /api/v1/users/login",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-basic-service_GET",
+        "ts-ticketinfo-service_GET",
+        "ts-ticketinfo-service_GET /api/v1/ticketinfoservice/ticketinfo/{name}",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-travel-service_GET /api/v1/travelservice/routes/{tripId}",
+        "ts-config-service_GET /api/v1/configservice/configs/{configName}",
+        "ts-travel-service_GET"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-basic-service",
+        "ts-ticketinfo-service",
+        "ts-station-service",
+        "ts-route-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cdd98bff248",
+      "fault": "cpu",
+      "top_candidates": [
+        "ts-auth-service_POST /api/v1/users/login",
+        "ts-ticketinfo-service_GET /api/v1/ticketinfoservice/ticketinfo/{name}",
+        "ts-ticketinfo-service_GET",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-auth-service_UserRepository.findByUsername",
+        "ts-basic-service_GET",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-auth-service_find ts-auth-mongo.user",
+        "ts-travel2-service_GET",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-ticketinfo-service",
+        "ts-basic-service",
+        "ts-station-service",
+        "ts-travel2-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c361cda0595",
+      "fault": "cpu",
+      "top_candidates": [
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-basic-service_GET",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-ticketinfo-service_GET",
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-order-other-service_OrderOtherRepository.findByTravelDateAndTrainNumber",
+        "ts-order-service_OrderRepository.findByTravelDateAndTrainNumber",
+        "ts-travel2-service_GET /api/v1/travel2service/train_types/{tripId}",
+        "ts-train-service_find ts.trainType"
+      ],
+      "service_ranking": [
+        "ts-basic-service",
+        "ts-route-service",
+        "ts-station-service",
+        "ts-ticketinfo-service",
+        "ts-train-service"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c4587afda9f",
+      "fault": "delay",
+      "top_candidates": [
+        "ts-auth-service_UserRepository.findByUsername",
+        "ts-auth-service_find ts-auth-mongo.user",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-basic-service_GET",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-ticketinfo-service_GET",
+        "ts-ticketinfo-service_GET /api/v1/ticketinfoservice/ticketinfo/{name}",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-travel2-service_GET /api/v1/travel2service/routes/{tripId}"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-basic-service",
+        "ts-station-service",
+        "ts-ticketinfo-service",
+        "ts-route-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cde595bb330",
+      "fault": "delay",
+      "top_candidates": [
+        "ts-auth-service_UserRepository.findByUsername",
+        "ts-auth-service_find ts-auth-mongo.user",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-auth-service_POST /api/v1/users/login",
+        "ts-seat-service_POST",
+        "ts-seat-service_GET",
+        "ts-config-service_GET /api/v1/configservice/configs/{configName}",
+        "ts-order-other-service_POST /api/v1/orderOtherService/orderOther/tickets",
+        "ts-station-service_StationRepository.findByName",
+        "ts-station-service_find ts.station"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-station-service",
+        "ts-seat-service",
+        "ts-config-service",
+        "ts-order-other-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c5fe41d72c1",
+      "fault": "disk",
+      "top_candidates": [
+        "ts-auth-service_POST /api/v1/users/login",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-seat-service_GET",
+        "ts-config-service_GET /api/v1/configservice/configs/{configName}",
+        "ts-seat-service_POST",
+        "ts-order-other-service_POST /api/v1/orderOtherService/orderOther/tickets",
+        "ts-order-other-service_find ts.orders",
+        "ts-config-service_ConfigRepository.findByName",
+        "ts-travel2-service_GET /api/v1/travel2service/routes/{tripId}",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-station-service",
+        "ts-seat-service",
+        "ts-config-service",
+        "ts-order-other-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c0696ff9850",
+      "fault": "disk",
+      "top_candidates": [
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-train-service_find ts.trainType",
+        "ts-route-service_find ts.routes",
+        "ts-station-service_find ts.station",
+        "ts-basic-service_GET",
+        "ts-train-service_TrainTypeRepository.findById",
+        "ts-route-service_RouteRepository.findById",
+        "ts-station-service_StationRepository.findById"
+      ],
+      "service_ranking": [
+        "ts-train-service",
+        "ts-station-service",
+        "ts-route-service",
+        "ts-basic-service",
+        "ts-ticketinfo-service"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c1b8a0a5b73",
+      "fault": "loss",
+      "top_candidates": [
+        "ts-auth-service_UserRepository.findByUsername",
+        "ts-auth-service_find ts-auth-mongo.user",
+        "ts-ticketinfo-service_GET /api/v1/ticketinfoservice/ticketinfo/{name}",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-ticketinfo-service_GET",
+        "ts-travel2-service_GET",
+        "ts-travel-service_GET /api/v1/travelservice/routes/{tripId}",
+        "ts-route-service_find ts.routes"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-ticketinfo-service",
+        "ts-station-service",
+        "ts-train-service",
+        "ts-route-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cac60e6f4f5",
+      "fault": "loss",
+      "top_candidates": [
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-order-other-service_OrderOtherRepository.findByTravelDateAndTrainNumber",
+        "ts-route-service_RouteRepository.findById",
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-route-service_find ts.routes",
+        "ts-order-other-service_getMore ts.orders",
+        "ts-station-service_find ts.station",
+        "ts-station-service_StationRepository.findByName",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-order-other-service_find ts.orders"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-order-other-service",
+        "ts-train-service",
+        "ts-station-service",
+        "ts-seat-service"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c826143f041",
+      "fault": "loss",
+      "top_candidates": [
+        "ts-auth-service_UserRepository.findByUsername",
+        "ts-ticketinfo-service_GET /api/v1/ticketinfoservice/ticketinfo/{name}",
+        "ts-ticketinfo-service_GET",
+        "ts-auth-service_find ts-auth-mongo.user",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-basic-service_GET",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-order-other-service_OrderOtherRepository.findByTravelDateAndTrainNumber"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-ticketinfo-service",
+        "ts-basic-service",
+        "ts-station-service",
+        "ts-route-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c20a77c025a",
+      "fault": "mem",
+      "top_candidates": [
+        "ts-auth-service_POST /api/v1/users/login",
+        "ts-basic-service_GET",
+        "ts-ticketinfo-service_GET",
+        "ts-ticketinfo-service_GET /api/v1/ticketinfoservice/ticketinfo/{name}",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-travel2-service_GET",
+        "ts-route-service_find ts.routes",
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-basic-service",
+        "ts-ticketinfo-service",
+        "ts-station-service",
+        "ts-route-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c2066dde5b4",
+      "fault": "mem",
+      "top_candidates": [
+        "ts-auth-service_POST /api/v1/users/login",
+        "ts-auth-service_UserRepository.findByUsername",
+        "ts-auth-service_find ts-auth-mongo.user",
+        "ts-station-service_POST /api/v1/stationservice/stations/namelist",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-order-other-service_POST",
+        "ts-config-service_find ts.config",
+        "ts-seat-service_GET",
+        "ts-travel2-service_GET",
+        "ts-order-other-service_find ts.orders"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-station-service",
+        "ts-order-other-service",
+        "ts-config-service",
+        "ts-seat-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c3e1b33369d",
+      "fault": "socket",
+      "top_candidates": [
+        "ts-auth-service_POST /api/v1/users/login",
+        "ts-auth-service_UserRepository.findByUsername",
+        "ts-auth-service_find ts-auth-mongo.user",
+        "ts-basic-service_GET",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-train-service_find ts.trainType",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-order-other-service_OrderOtherRepository.findByTravelDateAndTrainNumber"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-basic-service",
+        "ts-route-service",
+        "ts-train-service",
+        "ts-station-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c50ce07d951",
+      "fault": "socket",
+      "top_candidates": [
+        "ts-auth-service_POST /api/v1/users/login",
+        "ts-auth-service_UserRepository.findByUsername",
+        "ts-auth-service_find ts-auth-mongo.user",
+        "ts-ticketinfo-service_GET /api/v1/ticketinfoservice/ticketinfo/{name}",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-ticketinfo-service_GET",
+        "ts-basic-service_GET",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-ticketinfo-service",
+        "ts-basic-service",
+        "ts-station-service",
+        "ts-route-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c9d8e49b3b2",
+      "fault": "socket",
+      "top_candidates": [
+        "ts-auth-service_POST /api/v1/users/login",
+        "ts-auth-service_UserRepository.findByUsername",
+        "ts-auth-service_find ts-auth-mongo.user",
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-train-service_find ts.trainType",
+        "ts-price-service_find ts.price_config",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-train-service_TrainTypeRepository.findById",
+        "ts-order-other-service_getMore ts.orders",
+        "ts-order-other-service_find ts.orders"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-train-service",
+        "ts-price-service",
+        "ts-station-service",
+        "ts-order-other-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c14274dfb23",
+      "fault": "cpu",
+      "top_candidates": [
+        "ts-inside-payment-service_GET",
+        "ts-travel-service_GET",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-route-service_RouteRepository.findById",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-station-service_StationRepository.findByName",
+        "ts-station-service_find ts.station",
+        "ts-food-map-service_POST /api/v1/foodmapservice/foodstores",
+        "ts-travel-service_TripRepository.findByTripId",
+        "ts-food-map-service_GET /api/v1/foodmapservice/trainfoods/{tripId}"
+      ],
+      "service_ranking": [
+        "ts-inside-payment-service",
+        "ts-travel-service",
+        "ts-route-service",
+        "ts-station-service",
+        "ts-food-map-service"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "cce0cce1d99",
+      "fault": "cpu",
+      "top_candidates": [
+        "ts-order-service_POST /api/v1/orderservice/order/tickets",
+        "ts-order-service_OrderRepository.findByTravelDateAndTrainNumber",
+        "ts-basic-service_GET",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-route-service_find ts.routes",
+        "ts-route-service_RouteRepository.findById",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-order-service_find ts.orders",
+        "ts-inside-payment-service_GET"
+      ],
+      "service_ranking": [
+        "ts-order-service",
+        "ts-basic-service",
+        "ts-station-service",
+        "ts-route-service",
+        "ts-inside-payment-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cc66c5b2923",
+      "fault": "cpu",
+      "top_candidates": [
+        "ts-seat-service_POST",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-ticketinfo-service_GET /api/v1/ticketinfoservice/ticketinfo/{name}",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-ticketinfo-service_GET",
+        "ts-basic-service_GET",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-order-service_find ts.orders",
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}"
+      ],
+      "service_ranking": [
+        "ts-seat-service",
+        "ts-ticketinfo-service",
+        "ts-basic-service",
+        "ts-station-service",
+        "ts-route-service"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "ce397a7a9b8",
+      "fault": "delay",
+      "top_candidates": [
+        "ts-assurance-service_AssuranceRepository.findByOrderId",
+        "ts-consign-price-service_GET /api/v1/consignpriceservice/consignprice/{weight}/{isWithinRegion}",
+        "ts-consign-service_GET",
+        "ts-order-service_find ts.orders",
+        "ts-order-service_OrderRepository.findByTravelDateAndTrainNumber",
+        "ts-order-service_POST /api/v1/orderservice/order/tickets",
+        "ts-travel-service_POST",
+        "ts-order-service_getMore ts.orders",
+        "ts-travel-service_GET",
+        "ts-basic-service_GET"
+      ],
+      "service_ranking": [
+        "ts-assurance-service",
+        "ts-consign-price-service",
+        "ts-consign-service",
+        "ts-order-service",
+        "ts-travel-service"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cc28de4de3a",
+      "fault": "delay",
+      "top_candidates": [
+        "ts-order-service_find ts.orders",
+        "ts-order-service_POST /api/v1/orderservice/order/refresh",
+        "ts-order-service_OrderRepository.findByAccountId",
+        "ts-travel2-service_POST /api/v1/travel2service/trips/left",
+        "ts-basic-service_GET",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-auth-service_UserRepository.findByUsername",
+        "ts-travel2-service_GET",
+        "ts-ticketinfo-service_GET /api/v1/ticketinfoservice/ticketinfo/{name}",
+        "ts-ticketinfo-service_GET"
+      ],
+      "service_ranking": [
+        "ts-order-service",
+        "ts-travel2-service",
+        "ts-basic-service",
+        "ts-station-service",
+        "ts-auth-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cf36f4e1135",
+      "fault": "delay",
+      "top_candidates": [
+        "ts-order-service_find ts.orders",
+        "ts-order-service_POST /api/v1/orderservice/order/refresh",
+        "ts-order-service_OrderRepository.findByAccountId",
+        "ts-order-service_POST",
+        "ts-basic-service_GET",
+        "ts-auth-service_UserRepository.findByUsername",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-travel-service_find ts.trip",
+        "ts-travel-service_TripRepository.findAll",
+        "ts-travel2-service_POST /api/v1/travel2service/trips/left"
+      ],
+      "service_ranking": [
+        "ts-order-service",
+        "ts-basic-service",
+        "ts-auth-service",
+        "ts-station-service",
+        "ts-travel-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c6f20acbde9",
+      "fault": "disk",
+      "top_candidates": [
+        "ts-seat-service_POST",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-basic-service_GET",
+        "ts-ticketinfo-service_GET",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-ticketinfo-service_GET /api/v1/ticketinfoservice/ticketinfo/{name}",
+        "ts-route-service_find ts.routes"
+      ],
+      "service_ranking": [
+        "ts-seat-service",
+        "ts-basic-service",
+        "ts-ticketinfo-service",
+        "ts-station-service",
+        "ts-train-service"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c83f9d8e07b",
+      "fault": "disk",
+      "top_candidates": [
+        "ts-travel-service_GET /api/v1/travelservice/routes/{tripId}",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-basic-service_GET",
+        "ts-auth-service_UserRepository.findByUsername",
+        "ts-auth-service_POST /api/v1/users/login",
+        "ts-order-service_POST /api/v1/orderservice/order/refresh",
+        "ts-food-service_GET /api/v1/foodservice/foods/{date}/{startStation}/{endStation}/{tripId}",
+        "ts-order-service_find ts.orders",
+        "ts-auth-service_find ts-auth-mongo.user",
+        "ts-route-service_find ts.routes"
+      ],
+      "service_ranking": [
+        "ts-travel-service",
+        "ts-station-service",
+        "ts-basic-service",
+        "ts-auth-service",
+        "ts-order-service"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "case_id": "cc710fdf18c",
+      "fault": "disk",
+      "top_candidates": [
+        "ts-order-service_POST /api/v1/orderservice/order/refresh",
+        "ts-inside-payment-service_POST /api/v1/inside_pay_service/inside_payment",
+        "ts-order-service_POST",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-auth-service_UserRepository.findByUsername",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-inside-payment-service_GET",
+        "ts-order-service_GET /api/v1/orderservice/order/{orderId}",
+        "ts-travel-service_TripRepository.findAll",
+        "ts-auth-service_find ts-auth-mongo.user"
+      ],
+      "service_ranking": [
+        "ts-order-service",
+        "ts-inside-payment-service",
+        "ts-route-service",
+        "ts-auth-service",
+        "ts-station-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c9083c129fa",
+      "fault": "loss",
+      "top_candidates": [
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-order-service_OrderRepository.findByTravelDateAndTrainNumber",
+        "ts-travel-service_POST",
+        "ts-order-service_find ts.orders",
+        "ts-seat-service_POST",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-order-service_POST /api/v1/orderservice/order/tickets",
+        "ts-basic-service_GET",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-ticketinfo-service_GET"
+      ],
+      "service_ranking": [
+        "ts-seat-service",
+        "ts-order-service",
+        "ts-travel-service",
+        "ts-basic-service",
+        "ts-route-service"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c34af1dabe9",
+      "fault": "loss",
+      "top_candidates": [
+        "ts-ticketinfo-service_GET /api/v1/ticketinfoservice/ticketinfo/{name}",
+        "ts-ticketinfo-service_GET",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-order-service_POST /api/v1/orderservice/order/refresh",
+        "ts-order-service_POST",
+        "ts-auth-service_UserRepository.findByUsername",
+        "ts-basic-service_GET",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-auth-service_POST /api/v1/users/login"
+      ],
+      "service_ranking": [
+        "ts-ticketinfo-service",
+        "ts-basic-service",
+        "ts-order-service",
+        "ts-auth-service",
+        "ts-station-service"
+      ],
+      "hits": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c23152a4293",
+      "fault": "loss",
+      "top_candidates": [
+        "ts-ticketinfo-service_GET /api/v1/ticketinfoservice/ticketinfo/{name}",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-ticketinfo-service_GET",
+        "ts-auth-service_POST /api/v1/users/login",
+        "ts-auth-service_UserRepository.findByUsername",
+        "ts-basic-service_GET",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-inside-payment-service_POST /api/v1/inside_pay_service/inside_payment",
+        "ts-inside-payment-service_GET"
+      ],
+      "service_ranking": [
+        "ts-ticketinfo-service",
+        "ts-basic-service",
+        "ts-auth-service",
+        "ts-route-service",
+        "ts-station-service"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c4ef5d9aa91",
+      "fault": "socket",
+      "top_candidates": [
+        "ts-order-service_getMore ts.orders",
+        "ts-order-service_OrderRepository.findByTravelDateAndTrainNumber",
+        "ts-order-service_POST /api/v1/orderservice/order/tickets",
+        "ts-seat-service_POST",
+        "ts-travel-service_POST",
+        "ts-order-service_GET /api/v1/orderservice/order/{travelDate}/{trainNumber}",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-travel-service_GET",
+        "ts-order-service_OrderRepository.findByAccountId",
+        "ts-basic-service_GET"
+      ],
+      "service_ranking": [
+        "ts-order-service",
+        "ts-seat-service",
+        "ts-travel-service",
+        "ts-basic-service",
+        "ts-station-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c3442456de4",
+      "fault": "socket",
+      "top_candidates": [
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-auth-service_POST /api/v1/users/login",
+        "ts-auth-service_UserRepository.findByUsername",
+        "ts-auth-service_find ts-auth-mongo.user",
+        "ts-travel-service_find ts.trip",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-basic-service_GET",
+        "ts-ticketinfo-service_GET",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-route-service_RouteRepository.findById"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-auth-service",
+        "ts-travel-service",
+        "ts-station-service",
+        "ts-basic-service"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "ca8527a4c5d",
+      "fault": "socket",
+      "top_candidates": [
+        "ts-seat-service_POST",
+        "ts-travel-service_GET",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-route-service_find ts.routes",
+        "ts-travel-service_GET /api/v1/travelservice/routes/{tripId}",
+        "ts-travel-service_find ts.trip",
+        "ts-travel-service_TripRepository.findByTripId",
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-station-service_StationRepository.findByName",
+        "ts-train-service_find ts.trainType"
+      ],
+      "service_ranking": [
+        "ts-seat-service",
+        "ts-travel-service",
+        "ts-route-service",
+        "ts-train-service",
+        "ts-station-service"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c04828ae352",
+      "fault": "cpu",
+      "top_candidates": [
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-travel2-service_GET",
+        "ts-travel-service_GET",
+        "ts-basic-service_POST /api/v1/basicservice/basic/travel",
+        "ts-ticketinfo-service_POST",
+        "ts-ticketinfo-service_POST /api/v1/ticketinfoservice/ticketinfo",
+        "ts-route-service_RouteRepository.findById",
+        "ts-seat-service_GET",
+        "ts-basic-service_GET",
+        "ts-travel2-service_GET /api/v1/travel2service/routes/{tripId}"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-travel2-service",
+        "ts-travel-service",
+        "ts-basic-service",
+        "ts-ticketinfo-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ce6c20979cf",
+      "fault": "cpu",
+      "top_candidates": [
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-travel2-service_GET",
+        "ts-travel2-service_POST /api/v1/travel2service/trips/left",
+        "ts-route-service_RouteRepository.findById",
+        "ts-route-service_find ts.routes",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-basic-service_GET",
+        "ts-auth-service_UserRepository.findByUsername",
+        "ts-auth-service_find ts-auth-mongo.user",
+        "ts-station-service_StationRepository.findByName"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-travel2-service",
+        "ts-station-service",
+        "ts-basic-service",
+        "ts-auth-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c55ebdfcde5",
+      "fault": "cpu",
+      "top_candidates": [
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-travel2-service_GET",
+        "ts-travel2-service_POST /api/v1/travel2service/trips/left",
+        "ts-travel-service_GET",
+        "ts-route-service_RouteRepository.findById",
+        "ts-route-service_find ts.routes",
+        "ts-travel-service_GET /api/v1/travelservice/routes/{tripId}",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-food-service_GET",
+        "ts-ticketinfo-service_GET"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-travel2-service",
+        "ts-travel-service",
+        "ts-basic-service",
+        "ts-food-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c69b7d35530",
+      "fault": "delay",
+      "top_candidates": [
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-route-service_find ts.routes",
+        "ts-route-service_RouteRepository.findById",
+        "ts-travel2-service_GET",
+        "ts-travel-service_GET",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-seat-service_GET",
+        "ts-travel2-service_POST",
+        "ts-travel2-service_GET /api/v1/travel2service/routes/{tripId}",
+        "ts-travel-service_POST"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-travel2-service",
+        "ts-travel-service",
+        "ts-seat-service",
+        "ts-ticketinfo-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c81d1dddd00",
+      "fault": "delay",
+      "top_candidates": [
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-route-service_RouteRepository.findById",
+        "ts-route-service_find ts.routes",
+        "ts-travel2-service_GET",
+        "ts-travel-service_GET",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-seat-service_GET",
+        "ts-travel2-service_POST",
+        "ts-travel-service_POST",
+        "ts-ticketinfo-service_POST /api/v1/ticketinfoservice/ticketinfo"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-travel2-service",
+        "ts-travel-service",
+        "ts-seat-service",
+        "ts-ticketinfo-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c20d8bdf8a9",
+      "fault": "delay",
+      "top_candidates": [
+        "ts-travel-service_GET",
+        "ts-basic-service_GET",
+        "ts-travel-service_POST /api/v1/travelservice/trips/left",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-route-service_find ts.routes",
+        "ts-route-service_RouteRepository.findById",
+        "ts-travel2-service_GET",
+        "ts-travel-service_POST",
+        "ts-travel2-service_POST /api/v1/travel2service/trips/left"
+      ],
+      "service_ranking": [
+        "ts-travel-service",
+        "ts-basic-service",
+        "ts-station-service",
+        "ts-route-service",
+        "ts-travel2-service"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cb00191b43d",
+      "fault": "disk",
+      "top_candidates": [
+        "ts-basic-service_GET",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-ticketinfo-service_GET",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-route-service_RouteRepository.findById",
+        "ts-route-service_find ts.routes",
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-station-service_find ts.station",
+        "ts-train-service_find ts.trainType",
+        "ts-price-service_find ts.price_config"
+      ],
+      "service_ranking": [
+        "ts-basic-service",
+        "ts-ticketinfo-service",
+        "ts-station-service",
+        "ts-route-service",
+        "ts-train-service"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ce03301c5a2",
+      "fault": "disk",
+      "top_candidates": [
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-seat-service_GET",
+        "ts-travel2-service_GET",
+        "ts-travel2-service_POST",
+        "ts-travel-service_GET",
+        "ts-travel-service_GET /api/v1/travelservice/routes/{tripId}",
+        "ts-travel2-service_GET /api/v1/travel2service/routes/{tripId}",
+        "ts-basic-service_POST /api/v1/basicservice/basic/travel",
+        "ts-travel-service_POST"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-seat-service",
+        "ts-travel2-service",
+        "ts-travel-service",
+        "ts-basic-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cc829b40d47",
+      "fault": "disk",
+      "top_candidates": [
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-route-service_RouteRepository.findById",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-basic-service_GET",
+        "ts-travel-service_GET",
+        "ts-route-service_find ts.routes",
+        "ts-order-service_find ts.orders",
+        "ts-station-service_POST /api/v1/stationservice/stations/namelist",
+        "ts-seat-service_GET",
+        "ts-travel-service_GET /api/v1/travelservice/routes/{tripId}"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-station-service",
+        "ts-basic-service",
+        "ts-travel-service",
+        "ts-order-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c0df76c4823",
+      "fault": "loss",
+      "top_candidates": [
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-route-service_find ts.routes",
+        "ts-route-service_RouteRepository.findById",
+        "ts-travel2-service_GET",
+        "ts-travel2-service_POST /api/v1/travel2service/trips/left",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-seat-service_GET",
+        "ts-travel2-service_POST",
+        "ts-basic-service_GET",
+        "ts-travel2-service_GET /api/v1/travel2service/routes/{tripId}"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-travel2-service",
+        "ts-seat-service",
+        "ts-basic-service",
+        "ts-travel-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cfa062433d4",
+      "fault": "loss",
+      "top_candidates": [
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-route-service_RouteRepository.findById",
+        "ts-route-service_find ts.routes",
+        "ts-travel2-service_POST /api/v1/travel2service/trips/left",
+        "ts-travel2-service_GET",
+        "ts-travel-service_GET",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-travel2-service_POST",
+        "ts-basic-service_GET",
+        "ts-travel2-service_GET /api/v1/travel2service/routes/{tripId}"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-travel2-service",
+        "ts-travel-service",
+        "ts-seat-service",
+        "ts-basic-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c699fa2df4b",
+      "fault": "loss",
+      "top_candidates": [
+        "ts-route-service_find ts.routes",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-route-service_RouteRepository.findById",
+        "ts-travel2-service_GET",
+        "ts-travel2-service_POST",
+        "ts-travel-service_GET",
+        "ts-travel2-service_GET /api/v1/travel2service/routes/{tripId}",
+        "ts-seat-service_GET",
+        "ts-travel-service_GET /api/v1/travelservice/routes/{tripId}",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-travel2-service",
+        "ts-travel-service",
+        "ts-seat-service",
+        "ts-station-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ce9bad068a5",
+      "fault": "mem",
+      "top_candidates": [
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-travel2-service_GET",
+        "ts-seat-service_GET",
+        "ts-travel2-service_POST",
+        "ts-travel-service_GET",
+        "ts-travel2-service_GET /api/v1/travel2service/routes/{tripId}",
+        "ts-route-service_RouteRepository.findById",
+        "ts-basic-service_GET",
+        "ts-travel-service_GET /api/v1/travelservice/routes/{tripId}",
+        "ts-travel2-service_POST /api/v1/travel2service/trips/left"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-travel2-service",
+        "ts-seat-service",
+        "ts-travel-service",
+        "ts-basic-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c8ea9ee7666",
+      "fault": "socket",
+      "top_candidates": [
+        "ts-travel2-service_GET",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-travel-service_GET",
+        "ts-seat-service_GET",
+        "ts-travel2-service_POST",
+        "ts-travel2-service_GET /api/v1/travel2service/routes/{tripId}",
+        "ts-ticketinfo-service_POST /api/v1/ticketinfoservice/ticketinfo",
+        "ts-ticketinfo-service_POST",
+        "ts-basic-service_POST /api/v1/basicservice/basic/travel",
+        "ts-route-service_RouteRepository.findById"
+      ],
+      "service_ranking": [
+        "ts-travel2-service",
+        "ts-route-service",
+        "ts-travel-service",
+        "ts-seat-service",
+        "ts-ticketinfo-service"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c3e86d381a6",
+      "fault": "cpu",
+      "top_candidates": [
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-travel2-service_POST",
+        "ts-basic-service_POST /api/v1/basicservice/basic/travel",
+        "ts-ticketinfo-service_POST",
+        "ts-ticketinfo-service_POST /api/v1/ticketinfoservice/ticketinfo",
+        "ts-travel2-service_GET /api/v1/travel2service/train_types/{tripId}",
+        "ts-seat-service_GET",
+        "ts-train-service_TrainTypeRepository.findById",
+        "ts-basic-service_GET",
+        "ts-train-service_find ts.trainType"
+      ],
+      "service_ranking": [
+        "ts-train-service",
+        "ts-travel2-service",
+        "ts-basic-service",
+        "ts-ticketinfo-service",
+        "ts-seat-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c89839fb031",
+      "fault": "cpu",
+      "top_candidates": [
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-seat-service_GET",
+        "ts-train-service_TrainTypeRepository.findById",
+        "ts-basic-service_POST /api/v1/basicservice/basic/travel",
+        "ts-ticketinfo-service_POST",
+        "ts-basic-service_GET",
+        "ts-ticketinfo-service_POST /api/v1/ticketinfoservice/ticketinfo",
+        "ts-travel2-service_GET /api/v1/travel2service/train_types/{tripId}",
+        "ts-travel2-service_POST",
+        "ts-travel2-service_GET"
+      ],
+      "service_ranking": [
+        "ts-train-service",
+        "ts-seat-service",
+        "ts-basic-service",
+        "ts-ticketinfo-service",
+        "ts-travel2-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c42ca9306b9",
+      "fault": "cpu",
+      "top_candidates": [
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-seat-service_GET",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-train-service_TrainTypeRepository.findById",
+        "ts-travel2-service_POST",
+        "ts-travel2-service_GET /api/v1/travel2service/train_types/{tripId}",
+        "ts-basic-service_POST /api/v1/basicservice/basic/travel",
+        "ts-train-service_find ts.trainType",
+        "ts-travel2-service_POST /api/v1/travel2service/trips/left",
+        "ts-basic-service_GET"
+      ],
+      "service_ranking": [
+        "ts-train-service",
+        "ts-seat-service",
+        "ts-travel2-service",
+        "ts-basic-service",
+        "ts-ticketinfo-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cdbe1f34e19",
+      "fault": "delay",
+      "top_candidates": [
+        "ts-train-service_find ts.trainType",
+        "ts-train-service_TrainTypeRepository.findById",
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-seat-service_GET",
+        "ts-travel-service_GET",
+        "ts-travel2-service_GET /api/v1/travel2service/train_types/{tripId}",
+        "ts-travel-service_POST",
+        "ts-ticketinfo-service_POST /api/v1/ticketinfoservice/ticketinfo",
+        "ts-ticketinfo-service_POST"
+      ],
+      "service_ranking": [
+        "ts-train-service",
+        "ts-seat-service",
+        "ts-travel-service",
+        "ts-travel2-service",
+        "ts-ticketinfo-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c69da5d5ed5",
+      "fault": "delay",
+      "top_candidates": [
+        "ts-train-service_find ts.trainType",
+        "ts-train-service_TrainTypeRepository.findById",
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-seat-service_GET",
+        "ts-travel2-service_GET",
+        "ts-travel2-service_POST",
+        "ts-travel2-service_GET /api/v1/travel2service/train_types/{tripId}",
+        "ts-ticketinfo-service_POST /api/v1/ticketinfoservice/ticketinfo",
+        "ts-ticketinfo-service_POST"
+      ],
+      "service_ranking": [
+        "ts-train-service",
+        "ts-seat-service",
+        "ts-travel2-service",
+        "ts-ticketinfo-service",
+        "ts-basic-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ced03e674b2",
+      "fault": "disk",
+      "top_candidates": [
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-seat-service_GET",
+        "ts-travel2-service_GET /api/v1/travel2service/train_types/{tripId}",
+        "ts-travel2-service_POST",
+        "ts-travel2-service_GET",
+        "ts-travel-service_GET",
+        "ts-train-service_TrainTypeRepository.findById",
+        "ts-ticketinfo-service_POST",
+        "ts-basic-service_POST /api/v1/basicservice/basic/travel",
+        "ts-basic-service_GET"
+      ],
+      "service_ranking": [
+        "ts-train-service",
+        "ts-seat-service",
+        "ts-travel2-service",
+        "ts-travel-service",
+        "ts-ticketinfo-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ce78edeafce",
+      "fault": "disk",
+      "top_candidates": [
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-travel2-service_GET",
+        "ts-travel-service_GET",
+        "ts-train-service_TrainTypeRepository.findById",
+        "ts-travel-service_GET /api/v1/travelservice/train_types/{tripId}",
+        "ts-train-service_find ts.trainType",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-admin-travel-service_GET",
+        "ts-station-service_find ts.station",
+        "ts-station-service_StationRepository.findById"
+      ],
+      "service_ranking": [
+        "ts-train-service",
+        "ts-travel2-service",
+        "ts-travel-service",
+        "ts-route-service",
+        "ts-admin-travel-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c5564f33227",
+      "fault": "disk",
+      "top_candidates": [
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-seat-service_GET",
+        "ts-travel2-service_POST",
+        "ts-travel2-service_GET /api/v1/travel2service/train_types/{tripId}",
+        "ts-train-service_TrainTypeRepository.findById",
+        "ts-travel2-service_GET",
+        "ts-basic-service_GET",
+        "ts-travel-service_GET",
+        "ts-basic-service_POST /api/v1/basicservice/basic/travel"
+      ],
+      "service_ranking": [
+        "ts-train-service",
+        "ts-seat-service",
+        "ts-travel2-service",
+        "ts-basic-service",
+        "ts-travel-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c07611c73c9",
+      "fault": "loss",
+      "top_candidates": [
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-train-service_find ts.trainType",
+        "ts-train-service_TrainTypeRepository.findById",
+        "ts-travel2-service_POST",
+        "ts-travel2-service_POST /api/v1/travel2service/trips/left",
+        "ts-travel2-service_GET",
+        "ts-travel-service_GET",
+        "ts-travel-service_POST",
+        "ts-basic-service_GET",
+        "ts-ticketinfo-service_POST /api/v1/ticketinfoservice/ticketinfo"
+      ],
+      "service_ranking": [
+        "ts-train-service",
+        "ts-travel2-service",
+        "ts-travel-service",
+        "ts-basic-service",
+        "ts-ticketinfo-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c5523a7f490",
+      "fault": "loss",
+      "top_candidates": [
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-train-service_find ts.trainType",
+        "ts-train-service_TrainTypeRepository.findById",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-seat-service_GET",
+        "ts-travel2-service_GET /api/v1/travel2service/train_types/{tripId}",
+        "ts-travel2-service_GET",
+        "ts-travel-service_GET",
+        "ts-travel-service_POST",
+        "ts-basic-service_GET"
+      ],
+      "service_ranking": [
+        "ts-train-service",
+        "ts-seat-service",
+        "ts-travel2-service",
+        "ts-travel-service",
+        "ts-basic-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cf36f6ffd76",
+      "fault": "loss",
+      "top_candidates": [
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-train-service_TrainTypeRepository.findById",
+        "ts-train-service_find ts.trainType",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-travel2-service_POST",
+        "ts-travel2-service_POST /api/v1/travel2service/trips/left",
+        "ts-seat-service_GET",
+        "ts-travel2-service_GET /api/v1/travel2service/train_types/{tripId}",
+        "ts-travel2-service_GET",
+        "ts-basic-service_GET"
+      ],
+      "service_ranking": [
+        "ts-train-service",
+        "ts-seat-service",
+        "ts-travel2-service",
+        "ts-basic-service",
+        "ts-travel-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ca98f4c1b3f",
+      "fault": "mem",
+      "top_candidates": [
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-travel2-service_GET",
+        "ts-train-service_TrainTypeRepository.findById",
+        "ts-travel-service_GET",
+        "ts-seat-service_GET",
+        "ts-basic-service_GET",
+        "ts-train-service_find ts.trainType",
+        "ts-ticketinfo-service_POST",
+        "ts-travel2-service_POST",
+        "ts-ticketinfo-service_POST /api/v1/ticketinfoservice/ticketinfo"
+      ],
+      "service_ranking": [
+        "ts-train-service",
+        "ts-travel2-service",
+        "ts-travel-service",
+        "ts-seat-service",
+        "ts-basic-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c9cfc2e4434",
+      "fault": "mem",
+      "top_candidates": [
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-train-service_TrainTypeRepository.findById",
+        "ts-basic-service_GET",
+        "ts-travel2-service_GET",
+        "ts-ticketinfo-service_POST",
+        "ts-basic-service_POST /api/v1/basicservice/basic/travel",
+        "ts-ticketinfo-service_POST /api/v1/ticketinfoservice/ticketinfo",
+        "ts-travel-service_GET",
+        "ts-train-service_find ts.trainType",
+        "ts-travel2-service_POST"
+      ],
+      "service_ranking": [
+        "ts-train-service",
+        "ts-basic-service",
+        "ts-travel2-service",
+        "ts-ticketinfo-service",
+        "ts-travel-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cc5843296fb",
+      "fault": "cpu",
+      "top_candidates": [
+        "ts-travel-service_POST",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-seat-service_GET",
+        "ts-travel-service_GET /api/v1/travelservice/routes/{tripId}",
+        "ts-travel-service_GET",
+        "ts-travel-service_GET /api/v1/travelservice/train_types/{tripId}",
+        "ts-travel-service_TripRepository.findByTripId",
+        "ts-travel-service_POST /api/v1/travelservice/trips/left",
+        "ts-food-service_GET",
+        "ts-travel-service_find ts.trip"
+      ],
+      "service_ranking": [
+        "ts-travel-service",
+        "ts-seat-service",
+        "ts-food-service",
+        "ts-station-service",
+        "ts-basic-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cbfa59f7292",
+      "fault": "cpu",
+      "top_candidates": [
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-seat-service_GET",
+        "ts-travel-service_GET",
+        "ts-ticketinfo-service_GET /api/v1/ticketinfoservice/ticketinfo/{name}",
+        "ts-ticketinfo-service_GET",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-travel-service_find ts.trip",
+        "ts-basic-service_GET",
+        "ts-travel-service_POST /api/v1/travelservice/trips/left",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}"
+      ],
+      "service_ranking": [
+        "ts-seat-service",
+        "ts-travel-service",
+        "ts-ticketinfo-service",
+        "ts-basic-service",
+        "ts-station-service"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c1d41e32bfe",
+      "fault": "delay",
+      "top_candidates": [
+        "ts-travel-service_GET",
+        "ts-travel-service_find ts.trip",
+        "ts-travel-service_TripRepository.findByTripId",
+        "ts-seat-service_GET",
+        "ts-travel-service_POST",
+        "ts-travel-service_GET /api/v1/travelservice/routes/{tripId}",
+        "ts-travel-service_GET /api/v1/travelservice/train_types/{tripId}",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-travel-service_TripRepository.findAll",
+        "ts-station-service_find ts.station"
+      ],
+      "service_ranking": [
+        "ts-travel-service",
+        "ts-seat-service",
+        "ts-station-service",
+        "ts-basic-service",
+        "ts-ticketinfo-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c2e58d496ef",
+      "fault": "delay",
+      "top_candidates": [
+        "ts-travel-service_GET",
+        "ts-travel-service_find ts.trip",
+        "ts-travel-service_TripRepository.findByTripId",
+        "ts-seat-service_GET",
+        "ts-travel-service_POST",
+        "ts-travel-service_GET /api/v1/travelservice/routes/{tripId}",
+        "ts-travel-service_GET /api/v1/travelservice/train_types/{tripId}",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-travel-service_TripRepository.findAll",
+        "ts-basic-service_GET"
+      ],
+      "service_ranking": [
+        "ts-travel-service",
+        "ts-seat-service",
+        "ts-basic-service",
+        "ts-food-service",
+        "ts-route-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c995f1ab681",
+      "fault": "delay",
+      "top_candidates": [
+        "ts-travel-service_GET",
+        "ts-travel-service_find ts.trip",
+        "ts-travel-service_TripRepository.findByTripId",
+        "ts-travel-service_POST",
+        "ts-travel-service_GET /api/v1/travelservice/routes/{tripId}",
+        "ts-travel-service_GET /api/v1/travelservice/train_types/{tripId}",
+        "ts-food-service_GET /api/v1/foodservice/foods/{date}/{startStation}/{endStation}/{tripId}",
+        "ts-food-service_GET",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-station-service_StationRepository.findById"
+      ],
+      "service_ranking": [
+        "ts-travel-service",
+        "ts-food-service",
+        "ts-route-service",
+        "ts-station-service",
+        "ts-order-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c45c544ddc8",
+      "fault": "disk",
+      "top_candidates": [
+        "ts-seat-service_GET",
+        "ts-travel-service_GET",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-travel-service_POST",
+        "ts-basic-service_GET",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-ticketinfo-service_GET",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}"
+      ],
+      "service_ranking": [
+        "ts-seat-service",
+        "ts-travel-service",
+        "ts-basic-service",
+        "ts-station-service",
+        "ts-train-service"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ca2b3eb99d1",
+      "fault": "disk",
+      "top_candidates": [
+        "ts-travel-service_GET",
+        "ts-food-service_GET",
+        "ts-food-service_GET /api/v1/foodservice/foods/{date}/{startStation}/{endStation}/{tripId}",
+        "ts-travel-service_TripRepository.findAll",
+        "ts-travel-service_GET /api/v1/travelservice/admin_trip",
+        "ts-auth-service_UserRepository.findByUsername",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-auth-service_POST /api/v1/users/login",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-basic-service_GET"
+      ],
+      "service_ranking": [
+        "ts-travel-service",
+        "ts-food-service",
+        "ts-auth-service",
+        "ts-route-service",
+        "ts-station-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c30e4db01fd",
+      "fault": "disk",
+      "top_candidates": [
+        "ts-travel-service_POST /api/v1/travelservice/trips/left",
+        "ts-travel-service_GET",
+        "ts-food-service_GET /api/v1/foodservice/foods/{date}/{startStation}/{endStation}/{tripId}",
+        "ts-travel-service_GET /api/v1/travelservice/routes/{tripId}",
+        "ts-food-service_GET",
+        "ts-travel-service_GET /api/v1/travelservice/admin_trip",
+        "ts-admin-travel-service_GET",
+        "ts-admin-travel-service_GET /api/v1/admintravelservice/admintravel",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-ticketinfo-service_GET /api/v1/ticketinfoservice/ticketinfo/{name}"
+      ],
+      "service_ranking": [
+        "ts-travel-service",
+        "ts-food-service",
+        "ts-admin-travel-service",
+        "ts-basic-service",
+        "ts-ticketinfo-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c3b9512eee5",
+      "fault": "loss",
+      "top_candidates": [
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-seat-service_GET",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-basic-service_GET",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-ticketinfo-service_GET",
+        "ts-ticketinfo-service_GET /api/v1/ticketinfoservice/ticketinfo/{name}",
+        "ts-station-service_find ts.station",
+        "ts-station-service_StationRepository.findById"
+      ],
+      "service_ranking": [
+        "ts-seat-service",
+        "ts-basic-service",
+        "ts-station-service",
+        "ts-route-service",
+        "ts-ticketinfo-service"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "cf164c7ab6e",
+      "fault": "loss",
+      "top_candidates": [
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-seat-service_GET",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-basic-service_GET",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-ticketinfo-service_GET",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-travel2-service_POST",
+        "ts-ticketinfo-service_GET /api/v1/ticketinfoservice/ticketinfo/{name}",
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}"
+      ],
+      "service_ranking": [
+        "ts-seat-service",
+        "ts-basic-service",
+        "ts-station-service",
+        "ts-ticketinfo-service",
+        "ts-route-service"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c1c9eff92bc",
+      "fault": "mem",
+      "top_candidates": [
+        "ts-travel-service_POST",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-seat-service_GET",
+        "ts-travel-service_GET",
+        "ts-travel-service_GET /api/v1/travelservice/train_types/{tripId}",
+        "ts-travel-service_GET /api/v1/travelservice/routes/{tripId}",
+        "ts-travel-service_TripRepository.findByTripId",
+        "ts-ticketinfo-service_GET /api/v1/ticketinfoservice/ticketinfo/{name}",
+        "ts-basic-service_GET",
+        "ts-ticketinfo-service_GET"
+      ],
+      "service_ranking": [
+        "ts-travel-service",
+        "ts-seat-service",
+        "ts-ticketinfo-service",
+        "ts-basic-service",
+        "ts-route-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ca778a951d7",
+      "fault": "mem",
+      "top_candidates": [
+        "ts-ticketinfo-service_GET /api/v1/ticketinfoservice/ticketinfo/{name}",
+        "ts-ticketinfo-service_GET",
+        "ts-basic-service_GET",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-travel2-service_GET",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}",
+        "ts-travel2-service_POST",
+        "ts-train-service_find ts.trainType",
+        "ts-route-service_find ts.routes"
+      ],
+      "service_ranking": [
+        "ts-ticketinfo-service",
+        "ts-basic-service",
+        "ts-travel2-service",
+        "ts-route-service",
+        "ts-train-service"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c5a4b18e13f",
+      "fault": "mem",
+      "top_candidates": [
+        "ts-seat-service_GET",
+        "ts-travel-service_GET",
+        "ts-travel-service_TripRepository.findByTripId",
+        "ts-travel-service_GET /api/v1/travelservice/routes/{tripId}",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-travel2-service_GET /api/v1/travel2service/routes/{tripId}",
+        "ts-travel2-service_GET /api/v1/travel2service/train_types/{tripId}",
+        "ts-config-service_ConfigRepository.findByName",
+        "ts-seat-service_POST",
+        "ts-config-service_find ts.config"
+      ],
+      "service_ranking": [
+        "ts-seat-service",
+        "ts-travel-service",
+        "ts-travel2-service",
+        "ts-config-service",
+        "ts-order-service"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c7fab3b7891",
+      "fault": "socket",
+      "top_candidates": [
+        "ts-travel-service_GET",
+        "ts-travel-service_POST /api/v1/travelservice/trips/left",
+        "ts-travel-service_GET /api/v1/travelservice/routes/{tripId}",
+        "ts-food-service_GET",
+        "ts-admin-travel-service_GET",
+        "ts-admin-travel-service_GET /api/v1/admintravelservice/admintravel",
+        "ts-travel-service_GET /api/v1/travelservice/admin_trip",
+        "ts-food-service_GET /api/v1/foodservice/foods/{date}/{startStation}/{endStation}/{tripId}",
+        "ts-travel-service_TripRepository.findAll",
+        "ts-travel-service_find ts.trip"
+      ],
+      "service_ranking": [
+        "ts-travel-service",
+        "ts-food-service",
+        "ts-admin-travel-service",
+        "ts-basic-service",
+        "ts-ticketinfo-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cf71d00ddc6",
+      "fault": "socket",
+      "top_candidates": [
+        "ts-travel-service_GET",
+        "ts-seat-service_GET",
+        "ts-travel-service_POST",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-travel-service_POST /api/v1/travelservice/trips/left",
+        "ts-travel-service_TripRepository.findByTripId",
+        "ts-travel-service_GET /api/v1/travelservice/routes/{tripId}",
+        "ts-travel-service_find ts.trip",
+        "ts-travel-service_GET /api/v1/travelservice/train_types/{tripId}",
+        "ts-auth-service_UserRepository.findByUsername"
+      ],
+      "service_ranking": [
+        "ts-travel-service",
+        "ts-seat-service",
+        "ts-auth-service",
+        "ts-station-service",
+        "ts-travel2-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c84dde8ed02",
+      "fault": "socket",
+      "top_candidates": [
+        "ts-seat-service_GET",
+        "ts-travel-service_GET",
+        "ts-seat-service_POST /api/v1/seatservice/seats/left_tickets",
+        "ts-travel-service_POST",
+        "ts-basic-service_GET",
+        "ts-travel-service_POST /api/v1/travelservice/trips/left",
+        "ts-station-service_GET /api/v1/stationservice/stations/id/{stationNameForId}",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-station-service_find ts.station",
+        "ts-route-service_find ts.routes"
+      ],
+      "service_ranking": [
+        "ts-seat-service",
+        "ts-travel-service",
+        "ts-basic-service",
+        "ts-station-service",
+        "ts-route-service"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}
