@@ -11,14 +11,28 @@
 
 - [ ] **RCE-001** Download RE2-OB first, then RE2-SS, RE2-TT, RE3, RE1 into
   `data/rcaeval/`; `data_manifest.json` with URLs, sizes, sha256.
+  **Progress (2026-11-27):** RE2-OB downloaded and recorded in
+  `experiments/v2/data_manifest.json` (md5 matches Zenodo); the rest pending.
 - [ ] **RCE-002** Schema inspection report `data_schema.md` (columns, units,
   datastore spans present or not, naming per system).
   **Done:** answers which dependencies are untraced per system.
 - [ ] **RCE-003** Case registry with opaque ids, split and H2/H3 tags.
+  **Progress (2026-11-27):** `agent_v2/data/registry.py` builds
+  `experiments/v2/cases.csv` (RE2-OB: 90 cases, 30 dev / 60 test); leak test in
+  `agent_v2/perturbation/leak_test.py`. H2/H3 tags stay `pending` until the KG
+  reference exists (RCE-005).
 - [ ] **RCE-004** L0 cache for all RE2+RE3 cases (007 M2).
 - [ ] **RCE-005** KG per system + validation report (007 M3), OB first.
 - [ ] **RCE-006** Classical baselines B1 on RE2+RE3 (+RE1); compare with
-  RCAEval-reported numbers on RE2-OB.
+  published numbers.
+  **Progress (2026-11-30):** the RCAEval paper reports only RE2-TT (Table 6), so
+  the published reference for RE2-OB is GALA+ (Tian et al., ASE'26, Table 1).
+  Done: RE2-OB BARO (exact match with GALA+), CIRCA, multi-source BARO and CIRCA,
+  TraceRCA; RE2-TT BARO (exact match with Table 6). Trace methods do not run
+  through RCAEval 1.12.3 `main.py` on RE2 (it passes the metrics frame, not
+  `traces.csv`), so they go through `agent_v2/baselines/rcaeval_trace_adapter.py`.
+  Pending: RCD and MicroRank on RE2-OB; CIRCA, TraceRCA and the rest on RE2-TT;
+  RE2-SS. See `experiments/v2/baselines/README.md`.
 - [ ] **RCE-007** B0 chance, A8 L0-only on all cases.
 
 ## E1 — Development and freeze → CE4
