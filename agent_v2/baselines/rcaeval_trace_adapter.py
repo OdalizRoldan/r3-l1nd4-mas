@@ -12,7 +12,8 @@ they expect a span frame. This adapter calls the same RCAEval functions
   so the caller must do it).
 
 It runs inside the RCAEval virtualenv (it imports RCAEval) and writes one RCAEval-style
-result file per case (``{"0": ranks}`` or ``{"error": ...}``) into ``--out``. Scoring is done
+result file per case (``{"0": ranks}`` or ``{"error": ...}``) into ``--out``, skipping cases
+whose file is already there, so an interrupted run resumes where it stopped. Scoring is done
 afterwards by ``rcaeval_classical.py`` with the project scorer, so trace and metric
 baselines are scored by identical code. Normally invoked by
 ``rcaeval_classical.py --method tracerca|microrank``, not by hand.
@@ -21,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import traceback
 from pathlib import Path
@@ -48,9 +50,12 @@ def main(argv: list[str] | None = None) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     cases = [c for c in discover_cases(args.data_root)
              if f"{c.dataset}-{c.system}" == args.dataset_dir]
-    n_err = 0
+    n_err = n_done = 0
     for i, case in enumerate(cases, 1):
         name = f"{case.service}_{case.fault}_{case.rep}.json"
+        if (args.out / name).exists():  # done in an earlier, interrupted segment
+            n_done += 1
+            continue
         try:
             spans = pd.read_csv(case.path / "traces.csv")
             out = func(spans, inject_time=read_inject_time(case.path) * 1_000_000,
@@ -60,9 +65,11 @@ def main(argv: list[str] | None = None) -> int:
             n_err += 1
             result = {"error": f"{type(exc).__name__}: {exc}",
                       "trace": traceback.format_exc(limit=3)}
-        (args.out / name).write_text(json.dumps(result), encoding="utf-8")
+        tmp = args.out / (name + ".part")  # atomic: a kill mid-write leaves no half file
+        tmp.write_text(json.dumps(result), encoding="utf-8")
+        os.replace(tmp, args.out / name)
         print(f"[{i}/{len(cases)}] {name}{'  ERROR' if 'error' in result else ''}", flush=True)
-    print(f"{len(cases)} cases, {n_err} errors -> {args.out}")
+    print(f"{len(cases)} cases ({n_done} already done), {n_err} new errors -> {args.out}")
     return 0
 
 
