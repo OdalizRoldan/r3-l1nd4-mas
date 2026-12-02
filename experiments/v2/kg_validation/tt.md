@@ -112,12 +112,28 @@ Each annotation file is compared item by item (spec 007 FR9.1). Cohen's kappa is
 | label | annotator | file | annotated on | service pairs | methods | datastore edges |
 |---|---|---|---|---|---|---|
 | A1 | A1 (AI coding agent; pending review by the author) | `agent_v2/kg/validator/reference/tt.yaml` | 2026-12-02 | 132 | 153 | 44 |
+| A2 | A2 (independent AI agent, blind to A1 and to the KG) | `agent_v2/kg/validator/reference/tt_a2.yaml` | 2026-12-02 | 129 | 150 | 44 |
 
 No human annotation yet (`tt_human.yaml` absent): every annotator above is an AI agent, so this agreement does not yet replace the human kappa required by FR9.1.
 
-Only one annotation file: no agreement to compute.
+| annotators | level | n | both | only first | only second | neither | observed agreement | kappa |
+|---|---|---|---|---|---|---|---|---|
+| A1 vs A2 | service_pair | 1722 | 129 | 3 | 0 | 1590 | 0.998 | 0.988 |
+| A1 vs A2 | method | 9881 | 150 | 3 | 0 | 9728 | 1.000 | 0.990 |
+| A1 vs A2 | datastore | 1848 | 44 | 0 | 0 | 1804 | 1.000 | 1.000 |
 
-Adjudication file: `agent_v2/kg/validator/reference/tt_annotator_adjudication.yaml`. Unadjudicated disagreements: none; stale adjudication entries: none.
+Disagreements, item by item:
+
+| annotators | level | edge | present in | absent in | adjudication | rationale |
+|---|---|---|---|---|---|---|
+| A1 vs A2 | service_pair | TsCancelService -> TsNotificationService | A1 | A2 | MISSING |  |
+| A1 vs A2 | service_pair | TsPreserveOtherService -> TsNotificationService | A1 | A2 | MISSING |  |
+| A1 vs A2 | service_pair | TsPreserveService -> TsNotificationService | A1 | A2 | MISSING |  |
+| A1 vs A2 | method | TsCancelService -> TsNotificationService.POST /api/v1/notifyservice/notification/order_cancel_success | A1 | A2 | MISSING |  |
+| A1 vs A2 | method | TsPreserveOtherService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success | A1 | A2 | MISSING |  |
+| A1 vs A2 | method | TsPreserveService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success | A1 | A2 | MISSING |  |
+
+Adjudication file: `agent_v2/kg/validator/reference/tt_annotator_adjudication.yaml`. Unadjudicated disagreements: ['TsCancelService -> TsNotificationService.POST /api/v1/notifyservice/notification/order_cancel_success', 'TsPreserveOtherService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success', 'TsPreserveService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success', 'TsCancelService -> TsNotificationService', 'TsPreserveOtherService -> TsNotificationService', 'TsPreserveService -> TsNotificationService']; stale adjudication entries: none.
 
 P/R/F1 of the KG against each annotator's reference alone (no trace part, no adjudication); a non-author annotator alone is the independent check:
 
@@ -129,6 +145,18 @@ P/R/F1 of the KG against each annotator's reference alone (no trace part, no adj
 | A1 | fused_without_S4 | service_pair | 132 | 132 | 132 | 0 | 0 | 1.000 | 1.000 | 1.000 |
 | A1 | fused_without_S4 | method | 153 | 153 | 153 | 0 | 0 | 1.000 | 1.000 | 1.000 |
 | A1 | fused_without_S4 | datastore | 23 | 44 | 23 | 0 | 21 | 1.000 | 0.523 | 0.687 |
+| A2 | fused | service_pair | 132 | 129 | 129 | 3 | 0 | 0.977 | 1.000 | 0.989 |
+| A2 | fused | method | 153 | 150 | 150 | 3 | 0 | 0.980 | 1.000 | 0.990 |
+| A2 | fused | datastore | 23 | 44 | 23 | 0 | 21 | 1.000 | 0.523 | 0.687 |
+| A2 | fused_without_S4 | service_pair | 132 | 129 | 129 | 3 | 0 | 0.977 | 1.000 | 0.989 |
+| A2 | fused_without_S4 | method | 153 | 150 | 150 | 3 | 0 | 0.980 | 1.000 | 0.990 |
+| A2 | fused_without_S4 | datastore | 23 | 44 | 23 | 0 | 21 | 1.000 | 0.523 | 0.687 |
 
 - A1 / fused / datastore: FP [], FN ['TsAssuranceService -[OWNS_DB]-> TsAssuranceMongo', 'TsAuthService -[OWNS_DB]-> TsAuthMongo', 'TsConfigService -[OWNS_DB]-> TsConfigMongo', 'TsConsignPriceService -[OWNS_DB]-> TsConsignPriceMongo', 'TsConsignService -[OWNS_DB]-> TsConsignMongo', 'TsContactsService -[OWNS_DB]-> TsContactsMongo', 'TsFoodMapService -[OWNS_DB]-> TsFoodMapMongo', 'TsFoodService -[OWNS_DB]-> TsFoodMongo', 'TsInsidePaymentService -[OWNS_DB]-> TsInsidePaymentMongo', 'TsOrderOtherService -[OWNS_DB]-> TsOrderOtherMongo', 'TsOrderService -[OWNS_DB]-> TsOrderMongo', 'TsPaymentService -[OWNS_DB]-> TsPaymentMongo', 'TsPriceService -[OWNS_DB]-> TsPriceMongo', 'TsRouteService -[OWNS_DB]-> TsRouteMongo', 'TsSecurityService -[OWNS_DB]-> TsSecurityMongo', 'TsStationService -[OWNS_DB]-> TsStationMongo', 'TsTicketOfficeService -[OWNS_DB]-> TsTicketOfficeMongo', 'TsTrainService -[OWNS_DB]-> TsTrainMongo', 'TsTravel2Service -[OWNS_DB]-> TsTravel2Mongo', 'TsTravelService -[OWNS_DB]-> TsTravelMongo', 'TsUserService -[OWNS_DB]-> TsUserMongo']
 - A1 / fused_without_S4 / datastore: FP [], FN ['TsAssuranceService -[OWNS_DB]-> TsAssuranceMongo', 'TsAuthService -[OWNS_DB]-> TsAuthMongo', 'TsConfigService -[OWNS_DB]-> TsConfigMongo', 'TsConsignPriceService -[OWNS_DB]-> TsConsignPriceMongo', 'TsConsignService -[OWNS_DB]-> TsConsignMongo', 'TsContactsService -[OWNS_DB]-> TsContactsMongo', 'TsFoodMapService -[OWNS_DB]-> TsFoodMapMongo', 'TsFoodService -[OWNS_DB]-> TsFoodMongo', 'TsInsidePaymentService -[OWNS_DB]-> TsInsidePaymentMongo', 'TsOrderOtherService -[OWNS_DB]-> TsOrderOtherMongo', 'TsOrderService -[OWNS_DB]-> TsOrderMongo', 'TsPaymentService -[OWNS_DB]-> TsPaymentMongo', 'TsPriceService -[OWNS_DB]-> TsPriceMongo', 'TsRouteService -[OWNS_DB]-> TsRouteMongo', 'TsSecurityService -[OWNS_DB]-> TsSecurityMongo', 'TsStationService -[OWNS_DB]-> TsStationMongo', 'TsTicketOfficeService -[OWNS_DB]-> TsTicketOfficeMongo', 'TsTrainService -[OWNS_DB]-> TsTrainMongo', 'TsTravel2Service -[OWNS_DB]-> TsTravel2Mongo', 'TsTravelService -[OWNS_DB]-> TsTravelMongo', 'TsUserService -[OWNS_DB]-> TsUserMongo']
+- A2 / fused / service_pair: FP ['TsCancelService -> TsNotificationService', 'TsPreserveOtherService -> TsNotificationService', 'TsPreserveService -> TsNotificationService'], FN []
+- A2 / fused / method: FP ['TsCancelService -> TsNotificationService.POST /api/v1/notifyservice/notification/order_cancel_success', 'TsPreserveOtherService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success', 'TsPreserveService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success'], FN []
+- A2 / fused / datastore: FP [], FN ['TsAssuranceService -[OWNS_DB]-> TsAssuranceMongo', 'TsAuthService -[OWNS_DB]-> TsAuthMongo', 'TsConfigService -[OWNS_DB]-> TsConfigMongo', 'TsConsignPriceService -[OWNS_DB]-> TsConsignPriceMongo', 'TsConsignService -[OWNS_DB]-> TsConsignMongo', 'TsContactsService -[OWNS_DB]-> TsContactsMongo', 'TsFoodMapService -[OWNS_DB]-> TsFoodMapMongo', 'TsFoodService -[OWNS_DB]-> TsFoodMongo', 'TsInsidePaymentService -[OWNS_DB]-> TsInsidePaymentMongo', 'TsOrderOtherService -[OWNS_DB]-> TsOrderOtherMongo', 'TsOrderService -[OWNS_DB]-> TsOrderMongo', 'TsPaymentService -[OWNS_DB]-> TsPaymentMongo', 'TsPriceService -[OWNS_DB]-> TsPriceMongo', 'TsRouteService -[OWNS_DB]-> TsRouteMongo', 'TsSecurityService -[OWNS_DB]-> TsSecurityMongo', 'TsStationService -[OWNS_DB]-> TsStationMongo', 'TsTicketOfficeService -[OWNS_DB]-> TsTicketOfficeMongo', 'TsTrainService -[OWNS_DB]-> TsTrainMongo', 'TsTravel2Service -[OWNS_DB]-> TsTravel2Mongo', 'TsTravelService -[OWNS_DB]-> TsTravelMongo', 'TsUserService -[OWNS_DB]-> TsUserMongo']
+- A2 / fused_without_S4 / service_pair: FP ['TsCancelService -> TsNotificationService', 'TsPreserveOtherService -> TsNotificationService', 'TsPreserveService -> TsNotificationService'], FN []
+- A2 / fused_without_S4 / method: FP ['TsCancelService -> TsNotificationService.POST /api/v1/notifyservice/notification/order_cancel_success', 'TsPreserveOtherService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success', 'TsPreserveService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success'], FN []
+- A2 / fused_without_S4 / datastore: FP [], FN ['TsAssuranceService -[OWNS_DB]-> TsAssuranceMongo', 'TsAuthService -[OWNS_DB]-> TsAuthMongo', 'TsConfigService -[OWNS_DB]-> TsConfigMongo', 'TsConsignPriceService -[OWNS_DB]-> TsConsignPriceMongo', 'TsConsignService -[OWNS_DB]-> TsConsignMongo', 'TsContactsService -[OWNS_DB]-> TsContactsMongo', 'TsFoodMapService -[OWNS_DB]-> TsFoodMapMongo', 'TsFoodService -[OWNS_DB]-> TsFoodMongo', 'TsInsidePaymentService -[OWNS_DB]-> TsInsidePaymentMongo', 'TsOrderOtherService -[OWNS_DB]-> TsOrderOtherMongo', 'TsOrderService -[OWNS_DB]-> TsOrderMongo', 'TsPaymentService -[OWNS_DB]-> TsPaymentMongo', 'TsPriceService -[OWNS_DB]-> TsPriceMongo', 'TsRouteService -[OWNS_DB]-> TsRouteMongo', 'TsSecurityService -[OWNS_DB]-> TsSecurityMongo', 'TsStationService -[OWNS_DB]-> TsStationMongo', 'TsTicketOfficeService -[OWNS_DB]-> TsTicketOfficeMongo', 'TsTrainService -[OWNS_DB]-> TsTrainMongo', 'TsTravel2Service -[OWNS_DB]-> TsTravel2Mongo', 'TsTravelService -[OWNS_DB]-> TsTravelMongo', 'TsUserService -[OWNS_DB]-> TsUserMongo']

@@ -8728,6 +8728,17 @@
           "method": 153,
           "datastore": 44
         }
+      },
+      {
+        "label": "A2",
+        "path": "agent_v2/kg/validator/reference/tt_a2.yaml",
+        "annotator": "A2 (independent AI agent, blind to A1 and to the KG)",
+        "annotated_on": "2026-12-02",
+        "sizes": {
+          "service_pair": 129,
+          "method": 150,
+          "datastore": 44
+        }
       }
     ],
     "universe_sizes": {
@@ -8741,7 +8752,109 @@
       "method": [],
       "datastore": []
     },
-    "pairs": [],
+    "pairs": [
+      {
+        "a": "A1",
+        "b": "A2",
+        "levels": {
+          "service_pair": {
+            "kappa": 0.9875633747887508,
+            "n": 1722,
+            "both": 129,
+            "only_a": 3,
+            "only_b": 0,
+            "neither": 1590,
+            "observed_agreement": 0.9982578397212544,
+            "disagreements": [
+              {
+                "edge": [
+                  "TsCancelService",
+                  "TsNotificationService"
+                ],
+                "present_in": "A1",
+                "absent_in": "A2",
+                "decision": null,
+                "rationale": null
+              },
+              {
+                "edge": [
+                  "TsPreserveOtherService",
+                  "TsNotificationService"
+                ],
+                "present_in": "A1",
+                "absent_in": "A2",
+                "decision": null,
+                "rationale": null
+              },
+              {
+                "edge": [
+                  "TsPreserveService",
+                  "TsNotificationService"
+                ],
+                "present_in": "A1",
+                "absent_in": "A2",
+                "decision": null,
+                "rationale": null
+              }
+            ]
+          },
+          "method": {
+            "kappa": 0.9899448549427521,
+            "n": 9881,
+            "both": 150,
+            "only_a": 3,
+            "only_b": 0,
+            "neither": 9728,
+            "observed_agreement": 0.9996963870053638,
+            "disagreements": [
+              {
+                "edge": [
+                  "TsCancelService",
+                  "TsNotificationService",
+                  "POST /api/v1/notifyservice/notification/order_cancel_success"
+                ],
+                "present_in": "A1",
+                "absent_in": "A2",
+                "decision": null,
+                "rationale": null
+              },
+              {
+                "edge": [
+                  "TsPreserveOtherService",
+                  "TsNotificationService",
+                  "POST /api/v1/notifyservice/notification/preserve_success"
+                ],
+                "present_in": "A1",
+                "absent_in": "A2",
+                "decision": null,
+                "rationale": null
+              },
+              {
+                "edge": [
+                  "TsPreserveService",
+                  "TsNotificationService",
+                  "POST /api/v1/notifyservice/notification/preserve_success"
+                ],
+                "present_in": "A1",
+                "absent_in": "A2",
+                "decision": null,
+                "rationale": null
+              }
+            ]
+          },
+          "datastore": {
+            "kappa": 1.0,
+            "n": 1848,
+            "both": 44,
+            "only_a": 0,
+            "only_b": 0,
+            "neither": 1804,
+            "observed_agreement": 1.0,
+            "disagreements": []
+          }
+        }
+      }
+    ],
     "prf_vs_annotator": {
       "A1": {
         "fused": {
@@ -9032,12 +9145,406 @@
             ]
           }
         }
+      },
+      "A2": {
+        "fused": {
+          "service_pair": {
+            "n_kg": 132,
+            "n_ref": 129,
+            "tp": 129,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.9772727272727273,
+            "recall": 1.0,
+            "f1": 0.9885057471264368,
+            "fp_items": [
+              [
+                "TsCancelService",
+                "TsNotificationService"
+              ],
+              [
+                "TsPreserveOtherService",
+                "TsNotificationService"
+              ],
+              [
+                "TsPreserveService",
+                "TsNotificationService"
+              ]
+            ],
+            "fn_items": []
+          },
+          "method": {
+            "n_kg": 153,
+            "n_ref": 150,
+            "tp": 150,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.9803921568627451,
+            "recall": 1.0,
+            "f1": 0.99009900990099,
+            "fp_items": [
+              [
+                "TsCancelService",
+                "TsNotificationService",
+                "POST /api/v1/notifyservice/notification/order_cancel_success"
+              ],
+              [
+                "TsPreserveOtherService",
+                "TsNotificationService",
+                "POST /api/v1/notifyservice/notification/preserve_success"
+              ],
+              [
+                "TsPreserveService",
+                "TsNotificationService",
+                "POST /api/v1/notifyservice/notification/preserve_success"
+              ]
+            ],
+            "fn_items": []
+          },
+          "datastore": {
+            "n_kg": 23,
+            "n_ref": 44,
+            "tp": 23,
+            "fp": 0,
+            "fn": 21,
+            "precision": 1.0,
+            "recall": 0.5227272727272727,
+            "f1": 0.6865671641791045,
+            "fp_items": [],
+            "fn_items": [
+              [
+                "OWNS_DB",
+                "TsAssuranceService",
+                "TsAssuranceMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsAuthService",
+                "TsAuthMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsConfigService",
+                "TsConfigMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsConsignPriceService",
+                "TsConsignPriceMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsConsignService",
+                "TsConsignMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsContactsService",
+                "TsContactsMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsFoodMapService",
+                "TsFoodMapMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsFoodService",
+                "TsFoodMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsInsidePaymentService",
+                "TsInsidePaymentMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsOrderOtherService",
+                "TsOrderOtherMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsOrderService",
+                "TsOrderMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsPaymentService",
+                "TsPaymentMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsPriceService",
+                "TsPriceMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsRouteService",
+                "TsRouteMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsSecurityService",
+                "TsSecurityMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsStationService",
+                "TsStationMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsTicketOfficeService",
+                "TsTicketOfficeMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsTrainService",
+                "TsTrainMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsTravel2Service",
+                "TsTravel2Mongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsTravelService",
+                "TsTravelMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsUserService",
+                "TsUserMongo"
+              ]
+            ]
+          }
+        },
+        "fused_without_S4": {
+          "service_pair": {
+            "n_kg": 132,
+            "n_ref": 129,
+            "tp": 129,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.9772727272727273,
+            "recall": 1.0,
+            "f1": 0.9885057471264368,
+            "fp_items": [
+              [
+                "TsCancelService",
+                "TsNotificationService"
+              ],
+              [
+                "TsPreserveOtherService",
+                "TsNotificationService"
+              ],
+              [
+                "TsPreserveService",
+                "TsNotificationService"
+              ]
+            ],
+            "fn_items": []
+          },
+          "method": {
+            "n_kg": 153,
+            "n_ref": 150,
+            "tp": 150,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.9803921568627451,
+            "recall": 1.0,
+            "f1": 0.99009900990099,
+            "fp_items": [
+              [
+                "TsCancelService",
+                "TsNotificationService",
+                "POST /api/v1/notifyservice/notification/order_cancel_success"
+              ],
+              [
+                "TsPreserveOtherService",
+                "TsNotificationService",
+                "POST /api/v1/notifyservice/notification/preserve_success"
+              ],
+              [
+                "TsPreserveService",
+                "TsNotificationService",
+                "POST /api/v1/notifyservice/notification/preserve_success"
+              ]
+            ],
+            "fn_items": []
+          },
+          "datastore": {
+            "n_kg": 23,
+            "n_ref": 44,
+            "tp": 23,
+            "fp": 0,
+            "fn": 21,
+            "precision": 1.0,
+            "recall": 0.5227272727272727,
+            "f1": 0.6865671641791045,
+            "fp_items": [],
+            "fn_items": [
+              [
+                "OWNS_DB",
+                "TsAssuranceService",
+                "TsAssuranceMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsAuthService",
+                "TsAuthMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsConfigService",
+                "TsConfigMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsConsignPriceService",
+                "TsConsignPriceMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsConsignService",
+                "TsConsignMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsContactsService",
+                "TsContactsMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsFoodMapService",
+                "TsFoodMapMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsFoodService",
+                "TsFoodMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsInsidePaymentService",
+                "TsInsidePaymentMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsOrderOtherService",
+                "TsOrderOtherMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsOrderService",
+                "TsOrderMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsPaymentService",
+                "TsPaymentMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsPriceService",
+                "TsPriceMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsRouteService",
+                "TsRouteMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsSecurityService",
+                "TsSecurityMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsStationService",
+                "TsStationMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsTicketOfficeService",
+                "TsTicketOfficeMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsTrainService",
+                "TsTrainMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsTravel2Service",
+                "TsTravel2Mongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsTravelService",
+                "TsTravelMongo"
+              ],
+              [
+                "OWNS_DB",
+                "TsUserService",
+                "TsUserMongo"
+              ]
+            ]
+          }
+        }
       }
     },
     "adjudication_path": "agent_v2/kg/validator/reference/tt_annotator_adjudication.yaml",
     "adjudication": [],
     "notes": [],
-    "missing_adjudication": [],
+    "missing_adjudication": [
+      {
+        "level": "method",
+        "edge": [
+          "TsCancelService",
+          "TsNotificationService",
+          "POST /api/v1/notifyservice/notification/order_cancel_success"
+        ]
+      },
+      {
+        "level": "method",
+        "edge": [
+          "TsPreserveOtherService",
+          "TsNotificationService",
+          "POST /api/v1/notifyservice/notification/preserve_success"
+        ]
+      },
+      {
+        "level": "method",
+        "edge": [
+          "TsPreserveService",
+          "TsNotificationService",
+          "POST /api/v1/notifyservice/notification/preserve_success"
+        ]
+      },
+      {
+        "level": "service_pair",
+        "edge": [
+          "TsCancelService",
+          "TsNotificationService"
+        ]
+      },
+      {
+        "level": "service_pair",
+        "edge": [
+          "TsPreserveOtherService",
+          "TsNotificationService"
+        ]
+      },
+      {
+        "level": "service_pair",
+        "edge": [
+          "TsPreserveService",
+          "TsNotificationService"
+        ]
+      }
+    ],
     "stale_adjudication": []
   }
 }
