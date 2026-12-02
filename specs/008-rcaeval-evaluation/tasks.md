@@ -13,9 +13,18 @@
   `data/rcaeval/`; `data_manifest.json` with URLs, sizes, sha256.
   **Progress (2026-11-27):** RE2-OB downloaded and recorded in
   `experiments/v2/data_manifest.json` (md5 matches Zenodo); the rest pending.
-- [ ] **RCE-002** Schema inspection report `data_schema.md` (columns, units,
+  **Progress (2026-11-30):** RE2-SS and RE2-TT are downloaded, extracted to
+  `data/rcaeval/full/` and recorded in `data_manifest.json`; size, md5 and
+  sha256 re-computed from the local zips and md5 re-checked against the Zenodo
+  API (record 14590730): all match. RE3 and RE1 still pending.
+- [x] **RCE-002** Schema inspection report `data_schema.md` (columns, units,
   datastore spans present or not, naming per system).
   **Done:** answers which dependencies are untraced per system.
+  **Progress (2026-11-30):** `experiments/v2/data_schema.md` covers RE2-OB,
+  RE2-SS and RE2-TT (headers of all 270 cases, full reads of 19 sampled
+  cases); section 6 answers the untraced-dependency question per system.
+  Flags three truncated RE2-OB cases and 12 RE2-TT cases with a reduced
+  workload. RE3 and RE1 to be appended when downloaded.
 - [ ] **RCE-003** Case registry with opaque ids, split and H2/H3 tags.
   **Progress (2026-11-27):** `agent_v2/data/registry.py` builds
   `experiments/v2/cases.csv` (RE2-OB: 90 cases, 30 dev / 60 test); leak test in
@@ -33,7 +42,22 @@
   `traces.csv`), so they go through `agent_v2/baselines/rcaeval_trace_adapter.py`.
   Pending: RCD and MicroRank on RE2-OB; CIRCA, TraceRCA and the rest on RE2-TT;
   RE2-SS. See `experiments/v2/baselines/README.md`.
+  **Progress (2026-11-30, later):** done on RE2-OB: RCD (AC@1 0.678, one unseeded run)
+  and MicroRank (AC@1 0.000, upstream top-11 truncation); on RE2-TT: TraceRCA (0.685 on
+  the 73 completed cases, 0.556 with the 17 upstream KeyError failures as misses). All
+  within a few points of GALA+ Table 1 / RCAEval Table 6. CIRCA on RE2-TT takes ~36 min
+  per case (~54 h for 90, as GALA+ also reports); it was stopped and is to be run on a
+  machine that stays on. Next, in order: BARO (+ metric methods) on RE2-SS, MicroRank on
+  RE2-TT, then mmBARO/mmCIRCA/RCD on RE2-TT; CIRCA on RE2-TT last.
 - [ ] **RCE-007** B0 chance, A8 L0-only on all cases.
+  **Progress (2026-11-30):** B0 done on RE2-OB, RE2-SS and RE2-TT (90 cases each) by
+  `agent_v2/baselines/chance.py` -> `experiments/v2/baselines/<dataset>/b0_chance.json`.
+  Same rule as RCAEval 1.12.3 `Evaluator.chance_accuracy` (expected AC@k = min(k, N)/N),
+  at service level over the services in each case's `simple_metrics.csv` header; the
+  injected service is a candidate in all 270 cases. RCAEval's own `--report-chance`
+  count (after windowing and dropping constant columns) and, for OB/TT, the trace-service
+  set are stored as secondary figures. See `experiments/v2/baselines/README.md`. A8 is
+  pending (needs the L0 cache, RCE-004).
 
 ## E1 — Development and freeze → CE4
 

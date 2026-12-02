@@ -30,18 +30,83 @@ metric runs so far match, which validates the scorer used for every other arm.
 | mmBARO (multi-source) | 0.1667 | 0.8778 | 0.7556 | - | OK |
 | mmCIRCA (multi-source) | 0.5111 | 0.7889 | 0.7556 | - | OK |
 | TraceRCA | 0.1000 | 0.6556 | 0.6200 | 0.1319 / 0.6154 | n/a (adapter) |
-| MicroRank | pending | | | | n/a (adapter) |
-| RCD | pending | | | | |
+| MicroRank | 0.0000 | 0.3778 | 0.3311 | not reported | n/a (adapter) |
+| RCD | 0.6778 | 0.7889 | 0.7733 | 0.6444 / 0.7222 | OK |
+| B0 chance (mean N = 12.02) | 0.0832 | 0.2497 | 0.2497 | - | n/a (exact) |
 
 ## RE2-TT (Train Ticket), n = 90
 
-Reference: RCAEval paper, Table 6 (RE2-TT); BARO reports AC@1 0.67, AC@3 0.82, Avg@5 0.80.
+References: RCAEval paper, Table 6 (RE2-TT, AC@1 / AC@3 / Avg@5, two decimals) and GALA+
+Table 1 (Train Ticket, AC@1 / AC@3).
 
-| Method | AC@1 | AC@3 | Avg@5 | RCAEval Table 6 | Cross-check |
-|---|---|---|---|---|---|
-| BARO | 0.6667 | 0.8222 | 0.8000 | 0.67 / 0.82 / 0.80 | OK |
-| CIRCA | pending | | | | |
-| TraceRCA | pending | | | | n/a (adapter) |
+| Method | AC@1 | AC@3 | Avg@5 | RCAEval Table 6 | GALA+ Table 1 | Cross-check |
+|---|---|---|---|---|---|---|
+| BARO | 0.6667 | 0.8222 | 0.8000 | 0.67 / 0.82 / 0.80 | 0.6667 / 0.8222 | OK |
+| CIRCA | pending | | | 0.32 / 0.47 / 0.46 | 0.5333 / 0.7111 | |
+| TraceRCA (n = 73, failed cases dropped) | 0.6849 | 0.7808 | 0.7781 | 0.66 / 0.79 / 0.77 | 0.6444 / 0.7556 | n/a (adapter) |
+| TraceRCA (n = 90, failed = miss) | 0.5556 | 0.6333 | 0.6311 | - | - | n/a (adapter) |
+| MicroRank (n = 73, failed cases dropped) | 0.1507 | 0.3699 | 0.3014 | 0.16 / 0.37 / 0.31 | - | n/a (adapter) |
+| MicroRank (n = 90, failed = miss) | 0.1222 | 0.3000 | 0.2444 | - | - | n/a (adapter) |
+| mmBARO (n = 89, failed case dropped) | 0.6966 | 0.8202 | 0.8067 | 0.69 / 0.82 / 0.81 | - | OK |
+| mmBARO (n = 90, failed = miss) | 0.6889 | 0.8111 | 0.7978 | - | - | |
+| B0 chance (mean N = 68.06) | 0.0147 | 0.0441 | 0.0441 | - | - | n/a (exact) |
+
+mmBARO fails on one case, `ts-train-service` socket rep 1: `RobustScaler` gets an empty
+array (`ValueError: Found array with 0 sample(s)`) from that case's log window. RCAEval
+1.12.3 `main.py` re-raises a method's exception, which aborts the whole run; the resume
+wrapper records the case as `{"error": ...}` and continues (see `rcaeval_main_resume.py`).
+RCAEval's printed evaluation skips that file, so the cross-check (n = 89) still holds.
+
+MicroRank fails on the same 17 cases as TraceRCA, with the same `KeyError` on operations
+that appear only after the injection. It ranks `ts-auth-service` first in 51 of the 73
+scored cases and `ts-station-service` in 21. Its AC@1 at n = 73 (0.151) is about ten times
+the chance floor (0.0147), unlike on RE2-OB, where it never ranks the culprit first.
+
+## RE2-SS (Sock Shop), n = 90
+
+No traces in RE2-SS, so only metric (and log-based multi-source) methods apply. Neither
+GALA+ nor the RCAEval paper reports RE2-SS.
+
+| Method | AC@1 | AC@3 | Avg@5 | Cross-check |
+|---|---|---|---|---|
+| BARO | 0.0667 | 0.9556 | 0.7644 | OK |
+| mmBARO | 0.0667 | 0.9556 | 0.7622 | OK |
+| CIRCA | 0.7889 | 0.9444 | 0.9222 | OK |
+| mmCIRCA | 0.6111 | 0.8778 | 0.8311 | OK |
+| RCD (unseeded, single run) | 0.5000 | 0.6889 | 0.6689 | OK |
+| B0 chance (mean N = 11.02) | 0.0907 | 0.2722 | 0.2722 | n/a (exact) |
+
+## B0 chance (RCE-007)
+
+B0 is the expected score of a uniformly random service ranking, computed exactly (no
+sampling) by `agent_v2/baselines/chance.py` into `<dataset>/b0_chance.json`. It uses the
+rule of RCAEval 1.12.3 `Evaluator.chance_accuracy` (the floor behind `main.py
+--report-chance`): a case with N candidate services and the answer among them has expected
+hit@k = min(k, N) / N, a case whose answer is not a candidate counts 0, and AC@k / Avg@5 are
+the means over cases, as for every other method. The candidate set of a case is every
+service in its `simple_metrics.csv` header, folded like the scorer (`to_service`: text
+before the first `_`, `-db` removed; `time` and the `_latency-50` columns RCAEval drops are
+ignored). This is what the metric methods rank, so B0 is the floor for the B1 rows above.
+The injected service is a candidate in all 270 cases. Since N barely varies, B0 is the same
+for every fault (per-fault values in the JSON).
+
+- N includes a few non-service columns that some headers carry and RCAEval also counts
+  (`istio-init`, `PassthroughCluster`, `InboundPassthroughClusterIpv4`, `frontend-check` in
+  RE2-OB; `istio-init` in some RE2-SS and RE2-TT cases), and on RE2-TT the `-mongo` / `-mysql` datastores, which
+  the `-db` rule does not fold. That is why N is 12 (OB), 11 (SS) and 68 (TT) rather than
+  the number of application services.
+- Secondary figures, stored under `secondary` in each JSON:
+  - `rcaeval_window`: N as RCAEval's own `--report-chance` counts it, after its 20-minute
+    window and dropping columns constant in it. Avg@5 = 0.2505 (OB), 0.2727 (SS), 0.0441
+    (TT), within 0.001 of the header-based figure.
+  - `trace_services`: candidates restricted to the services in `traces.csv`
+    (`serviceName`), i.e. what TraceRCA and MicroRank can rank. RE2-OB: N = 7 in every
+    case, AC@1 0.1429 / AC@3 0.4286 / Avg@5 0.4286. RE2-TT: N = 20-27 (mean 26.08),
+    AC@1 0.0387 / AC@3 0.1162 / Avg@5 0.1162. The injected service appears in the traces
+    of every case. RE2-SS has no traces.
+- The JSON keeps the shape of the B1 results (`overall`, `overall_errors_as_miss` equal to
+  it, `by_fault`, empty `errors`, `per_case` with `case_id`, `fault`, `n_candidates` and
+  the expected `hits`), so it pairs with any arm by case id.
 
 ## Notes on the comparison
 
@@ -55,8 +120,44 @@ Reference: RCAEval paper, Table 6 (RE2-TT); BARO reports AC@1 0.67, AC@3 0.82, A
 - **TraceRCA: 90 vs 91 cases.** GALA+'s 13.19% = 12/91, which suggests it counted one case
   twice; the RCAEval archive ships a stray `multi-source-data/` copy of one case. Our loader
   keeps only numeric repetition folders, so it scores 90 distinct cases.
-- **The RCAEval paper and GALA+ disagree on TraceRCA for RE2-TT** (about 66% vs 1.1% AC@1).
-  Our TT run is meant to settle which setup we reproduce; see the table above once it lands.
+- **RCD has the best AC@1 on RE2-OB so far (0.678)**, ahead of CIRCA (0.600) and far ahead
+  of BARO (0.144), though BARO still leads at AC@3. It is perfect on cpu and weakest on loss
+  (AC@1 0.267). It is also the slowest method: 6.5 h of wall time for 90 cases, alongside
+  another run. **RCD is not deterministic:** `RCAEval/e2e/rcd.py` shuffles the columns with
+  `np.random.permutation` and `main.py` passes no seed (`seed=None`). This is a single run
+  with RCAEval's defaults, so its run-to-run variance is not yet measured.
+- **MicroRank scores AC@1 = 0 on RE2-OB, and this is the method, not the adapter.** It puts
+  `frontendservice` first in 89 of 90 cases (frontend is never the injected service) and
+  never ranks `checkoutservice` or `emailservice`, although their spans are in `traces.csv`
+  (e.g. 9,238 and 1,245 spans in `checkoutservice_cpu/1`). The cause is upstream
+  `RCAEval/e2e/microrank.py`: it returns only the top `top_max + 6` = 11 *operations*, and
+  the many frontend operations take those slots, so after folding to services only 3-4
+  services remain (frontend, currency, productcatalog, recommendation). The 36 cases
+  injected into checkout or email can therefore never be hit; currency (18/18) and
+  productcatalog (16/18) are hit at 3, recommendation never. The same file also resets
+  `operation_operation[op]` on every span (`if op not in operation_trace`, a dict keyed by
+  trace id), which drops most call edges before PageRank. Both are kept as shipped: B1 is
+  RCAEval 1.12.3 as released, and the RCAEval paper's own MicroRank on RE2-TT is also weak
+  (AC@1 0.16, Avg@5 0.31, Table 6). Whether GALA+ reports MicroRank on RE2-OB is still
+  to be checked.
+- **TraceRCA on RE2-TT agrees with both papers.** An earlier note here claimed GALA+
+  reported 1.1% AC@1; that was a misreading of the adjacent PC-PR row. GALA+ reports
+  64.44% / 75.56% and RCAEval Table 6 0.66 / 0.79 / 0.77 (AC@1 / AC@3 / Avg@5). Our run
+  gives 0.685 / 0.781 / 0.778 on the 73 cases TraceRCA completes, which is how RCAEval
+  scores (its `main.py` skips result files holding `"error"`).
+- **RCD on RE2-OB is 3.3 points above GALA+ at AC@1** (0.678 vs 0.644; 0.789 vs 0.722 at
+  AC@3). RCD is unseeded (see the RCD note), so part of the gap may be run-to-run
+  variation; with a single run that is not measured. GALA+ does not report MicroRank.
+- **TraceRCA fails on 17 of the 90 RE2-TT cases** with a `KeyError` inside upstream
+  `RCAEval/e2e/tracerca.py`: an operation that only appears after the injection (15 times a
+  MongoDB client span, `getMore`/`killCursors ts.orders`; once `GET /error`, once a bare
+  `POST`) has no pre-injection mean. The failures cluster on ts-order, ts-route and
+  ts-train under mem and socket faults. Every result JSON now carries both `overall`
+  (RCAEval convention, failed cases dropped) and `overall_errors_as_miss` (all cases, a
+  failure scored as a miss), plus `error_messages`. **The paired comparison with the v2 arms
+  uses `overall_errors_as_miss`**, since the arms answer every case; for TraceRCA on RE2-TT
+  that is AC@1 0.556 / Avg@5 0.631. Results produced before this field existed (all RE2-OB
+  runs, BARO on RE2-TT) had no failed cases, so both views coincide for them.
 
 ## Trace methods: why an adapter
 
@@ -67,6 +168,26 @@ span frame from `traces.csv` and the injection time converted to microseconds (t
 `startTime`/`duration`; the conversion inside these functions is commented out upstream).
 It writes RCAEval-style result files to a private temp folder, which are then scored by the
 same scorer as the metric methods. There is no RCAEval printout to cross-check against.
+
+## Resuming an interrupted run
+
+Every run is resumable: re-run the same command and it continues where it stopped.
+
+- **Metric methods** go through `agent_v2/baselines/rcaeval_main_resume.py`, which runs the
+  unmodified RCAEval `main.py` but drops from its case list the cases that already have a
+  result file in `output/results`. `main.py`'s final evaluation still reads every result
+  file, so the cross-check covers all 90 cases.
+- **Trace methods** write to `output/trace_runs/<dataset>_<method>/` (removed once scored),
+  and the adapter skips cases already there; each file is written atomically.
+- A marker (`output/.r3l1nd4_run.json`, or `<dataset>_<method>.run` for trace runs) records
+  which method, dataset, window and virtualenv the partial results belong to. Another method
+  refuses to start over them unless `--fresh` is passed, which discards them.
+- A run killed hard (power loss, `taskkill /F`) leaves its lock; `--break-lock` removes it.
+  Check first that no run is alive.
+- `provenance.segments` counts the segments (1 = uninterrupted); `wall_seconds` adds up
+  the segments, except one killed hard, whose time is lost.
+- Verified on BARO / RE2-OB: killed after 37 of 90 cases, resumed, and the result was
+  identical to the uninterrupted run case by case (cross-check OK).
 
 ## Environment notes
 
