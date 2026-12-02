@@ -8,6 +8,7 @@ v1 lives in `agent/` and is frozen at tag `v1.0-online-boutique`; nothing here i
 | `data/rcaeval.py` | Discovers RCAEval cases on disk (`<dataset>-<system>/<service>_<fault>/<rep>/`) |
 | `data/registry.py` | Anonymized case registry -> `experiments/v2/cases.csv` (opaque ids, dev/test split) |
 | `perturbation/leak_test.py` | Blocking leak test: no case label (and, for perturbed runs, no original name) in model inputs |
+| `kg/` | Multi-source KG per system (S1 manifests, S2 code via tree-sitter, S3 protos, S4 dev-split traces, S5 curated) with provenance, Memgraph loader and validator (P/R/F1, constraints, inter-annotator kappa); see `kg/README.md` |
 
 Rules: downloaded data is untrusted (scripts run with `python -I`, nothing from `data/` is imported
 or executed); the case registry is read by scoring code only, never by prompt-building code.
