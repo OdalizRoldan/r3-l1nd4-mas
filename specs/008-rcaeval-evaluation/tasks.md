@@ -118,6 +118,12 @@
 
 - [ ] **RCE-030** Train Ticket profile/KG/validation (007), main and factorial
   arms, healthy controls.
+  - 2026-12-02 static KG done (branch v2/rce-030-kg-tt): Train Ticket
+    v0.1.0 (56b95d7) pinned from RE2-TT metadata; S1/S2/S3, S5 empty, no S4;
+    305 nodes / 455 edges; vs A1: pair F1 1.000, method 1.000, datastore
+    0.687. Pending: blind A2 + kappa, author's tt_human.yaml, decisions on
+    S4 for a test-only system, OWNS_DB rule, unused datastores (RULES.md);
+    Memgraph load (stack 7690/3003); arms and healthy controls.
 
 ## E4 — Sock Shop no-traces experiment → CE8
 

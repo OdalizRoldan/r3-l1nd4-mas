@@ -64,7 +64,7 @@ only, never call the API/KG. Pre-RAG experiments are archived in `legacy/`.
 
 ## Memgraph (Docker)
 
-**Three stacks, one per profiled system.** Use only these compose files; never run
+**Four stacks, one per profiled system.** Use only these compose files; never run
 ad-hoc `docker run` (a stray Memgraph collides on `:7687`).
 
 | Stack | Compose | Bolt | Lab UI |
@@ -72,19 +72,20 @@ ad-hoc `docker run` (a stray Memgraph collides on `:7687`).
 | Online Boutique — **frozen** | `infrastructure/memgraph/` | 7687 | http://localhost:3000 |
 | OpenTelemetry Demo | `infrastructure/memgraph-otel/` | **7688** | http://localhost:3001 |
 | RCAEval RE2-OB (v2 KG, `agent_v2/kg/`) | `infrastructure/memgraph-rcaeval-ob/` | **7689** | http://localhost:3002 |
+| RCAEval RE2-TT (v2 KG, `agent_v2/kg/`) | `infrastructure/memgraph-rcaeval-tt/` | **7690** | http://localhost:3003 |
 
 - **Engine:** `memgraph/memgraph-mage` (Memgraph 3.10.1 + MAGE algorithms).
 - **Topology:** one DB container + one Lab UI container each, separate volumes.
 
 ```bash
-cd infrastructure/memgraph        # or memgraph-otel, memgraph-rcaeval-ob
+cd infrastructure/memgraph        # or memgraph-otel, memgraph-rcaeval-ob, memgraph-rcaeval-tt
 docker compose up -d     # DB + Lab UI
 docker compose down      # stop; graph snapshot persists in the named volume
 docker compose down -v   # stop AND wipe THAT stack's volume only
 ```
 
 The Lab UIs look identical — the port in the address bar is the only way to
-tell them apart. 73 nodes means v1; 67 means the OTel demo; 27 means the v2 RE2-OB KG.
+tell them apart. 73 nodes means v1; 67 means the OTel demo; 27 means the v2 RE2-OB KG; 305 the v2 RE2-TT KG.
 
 Snapshots are enabled (`--storage-snapshot-on-exit`, `--data-recovery-on-startup`),
 so the graph **survives `docker compose down` and Docker restarts** — recovered
