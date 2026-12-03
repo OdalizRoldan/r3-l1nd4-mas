@@ -1,0 +1,82 @@
+# Reference annotation A2 of the runtime topology of Online Boutique v0.9.0.
+#
+# Method note (A2, blind):
+# - Only source: upstream checkout of GoogleCloudPlatform/microservices-demo at
+#   tag v0.9.0 (commit d138db5), read-only. Evidence paths are relative to the
+#   repo root of that checkout. No KG, no other annotation, no extractor code,
+#   no fork and no profile of this project were consulted before this file was
+#   committed.
+# - Deployment considered: kubernetes-manifests/ (same content as
+#   release/kubernetes-manifests.yaml and the helm-chart defaults), i.e. the
+#   11 application services + loadgenerator + redis-cart, tracing/profiler off.
+# - Go (frontend, checkoutservice, productcatalogservice, shippingservice):
+#   grep for generated client constructors `pb.New<X>ServiceClient(` and read
+#   each wrapper; the method is the RPC invoked on that client. Then checked
+#   that every wrapper is reachable from a handler (grep `fe.<wrapper>(`,
+#   `cs.<wrapper>(`). Connection targets from `mustMapEnv(..._SERVICE_ADDR)`
+#   cross-checked with the env vars of the manifests.
+# - Python (recommendationservice, emailservice, loadgenerator): grep for
+#   `*Stub(` / `grpc.insecure_channel` and for stub method calls; locust
+#   `client.get/post` for HTTP.
+# - Node.js (currencyservice, paymentservice): grep for client construction
+#   (`new ...Service(` / `grpc.credentials`) and `*_ADDR` env vars; servers only.
+# - Java (adservice): grep for `ManagedChannel` / `newBlockingStub`; the only
+#   client is the AdServiceClient test tool (see excluded).
+# - C# (cartservice): Startup.cs store selection + RedisCartStore.cs; no gRPC
+#   client to other services (only MapGrpcService servers).
+# - Datastores: env vars (REDIS_ADDR) in manifests and helm chart, and the code
+#   that reads/writes the store. OWNS_DB = the only workload configured to use it.
+# - Line numbers point at the line of the RPC method invocation.
+
+system: RE2-OB
+annotator: "A2 (independent AI agent, blind to A1 and to the KG)"
+annotated_on: "2026-12-01"
+source_commit: d138db567079e2ef982d46b2993f8349cb18e2b2
+
+calls:
+  # Frontend (Go) -> wrappers in src/frontend/rpc.go, PlaceOrder in handlers.go
+  - {src: Frontend, dst: CurrencyService, method: GetSupportedCurrencies, evidence: "src/frontend/rpc.go:32"}
+  - {src: Frontend, dst: CurrencyService, method: Convert, evidence: "src/frontend/rpc.go:82"}
+  - {src: Frontend, dst: ProductCatalogService, method: ListProducts, evidence: "src/frontend/rpc.go:47"}
+  - {src: Frontend, dst: ProductCatalogService, method: GetProduct, evidence: "src/frontend/rpc.go:53"}
+  - {src: Frontend, dst: CartService, method: GetCart, evidence: "src/frontend/rpc.go:58"}
+  - {src: Frontend, dst: CartService, method: EmptyCart, evidence: "src/frontend/rpc.go:63"}
+  - {src: Frontend, dst: CartService, method: AddItem, evidence: "src/frontend/rpc.go:68"}
+  - {src: Frontend, dst: ShippingService, method: GetQuote, evidence: "src/frontend/rpc.go:88"}
+  - {src: Frontend, dst: RecommendationService, method: ListRecommendations, evidence: "src/frontend/rpc.go:100"}
+  - {src: Frontend, dst: AdService, method: GetAds, evidence: "src/frontend/rpc.go:123"}
+  - {src: Frontend, dst: CheckoutService, method: PlaceOrder, evidence: "src/frontend/handlers.go:354"}
+  # CheckoutService (Go) -> src/checkoutservice/main.go
+  - {src: CheckoutService, dst: ShippingService, method: GetQuote, evidence: "src/checkoutservice/main.go:312"}
+  - {src: CheckoutService, dst: ShippingService, method: ShipOrder, evidence: "src/checkoutservice/main.go:384"}
+  - {src: CheckoutService, dst: CartService, method: GetCart, evidence: "src/checkoutservice/main.go:322"}
+  - {src: CheckoutService, dst: CartService, method: EmptyCart, evidence: "src/checkoutservice/main.go:330"}
+  - {src: CheckoutService, dst: ProductCatalogService, method: GetProduct, evidence: "src/checkoutservice/main.go:341"}
+  - {src: CheckoutService, dst: CurrencyService, method: Convert, evidence: "src/checkoutservice/main.go:357"}
+  - {src: CheckoutService, dst: PaymentService, method: Charge, evidence: "src/checkoutservice/main.go:367"}
+  - {src: CheckoutService, dst: EmailService, method: SendOrderConfirmation, evidence: "src/checkoutservice/main.go:377"}
+  # RecommendationService (Python)
+  - {src: RecommendationService, dst: ProductCatalogService, method: ListProducts, evidence: "src/recommendationservice/recommendation_server.py:70"}
+
+dependencies:
+  - {src: LoadGenerator, dst: Frontend, kind: HTTP, evidence: "src/loadgenerator/locustfile.py:32 (GET /, POST /setCurrency, GET /product/*, GET|POST /cart, POST /cart/checkout at :36-54); host from FRONTEND_ADDR=frontend:80 in kubernetes-manifests/loadgenerator.yaml:72-73, used by src/loadgenerator/Dockerfile:35"}
+
+datastores:
+  - {service: CartService, datastore: RedisCart, relation: USES_DB, evidence: "kubernetes-manifests/cartservice.yaml:48-49 (REDIS_ADDR=redis-cart:6379); src/cartservice/src/Startup.cs:29-40 (RedisCartStore over StackExchangeRedis cache); reads/writes src/cartservice/src/cartstore/RedisCartStore.cs:40,60,75,90"}
+  - {service: CartService, datastore: RedisCart, relation: OWNS_DB, evidence: "only workload whose configuration declares redis-cart: grep of kubernetes-manifests/*.yaml finds redis-cart/REDIS_ADDR only in cartservice.yaml:48-49 and the store itself (redis.yaml); helm-chart/templates/cartservice.yaml:65"}
+
+excluded:
+  - {item: "CartService -> Spanner / AlloyDB (SpannerCartStore.cs, AlloyDBCartStore.cs)", reason: "alternative cart stores selected only when SPANNER_* / ALLOYDB_PRIMARY_IP are set (src/cartservice/src/Startup.cs:43-51); not set in the default kubernetes-manifests deployment (REDIS_ADDR is set)."}
+  - {item: "CartService in-memory store (AddDistributedMemoryCache)", reason: "fallback only when REDIS_ADDR is empty (Startup.cs:52-56); not active by default."}
+  - {item: "ProductCatalogService -> products.json", reason: "catalog read from a JSON file bundled in the container image (src/productcatalogservice/server.go:225, os.ReadFile); local file, not a separate workload/datastore node in the agreed node set. Noted here for completeness."}
+  - {item: "Memorystore (kustomize/components/memorystore) and AlloyDB kustomize components", reason: "optional kustomize components, not part of the default kubernetes-manifests deployment."}
+  - {item: "* -> OpenTelemetry collector (COLLECTOR_SERVICE_ADDR in frontend, checkoutservice, productcatalogservice, currencyservice, paymentservice, emailservice, recommendationservice)", reason: "only when ENABLE_TRACING=1 (e.g. src/frontend/main.go:105, src/checkoutservice/main.go:86); tracing is off and no collector is deployed in kubernetes-manifests; telemetry export is not an application dependency."}
+  - {item: "Google Cloud Profiler / Stackdriver (ENABLE_PROFILER)", reason: "disabled by default; external managed service, not a workload of the system."}
+  - {item: "Frontend -> GCE metadata server (src/frontend/deployment_details.go:38)", reason: "external platform endpoint used only to label the UI with cluster/zone info; not a system workload."}
+  - {item: "AdServiceClient (src/adservice/src/main/java/hipstershop/AdServiceClient.java:66, getAds)", reason: "standalone test client with its own start script (build.gradle:104-106); the deployed container runs AdService only (src/adservice/Dockerfile:42)."}
+  - {item: "currencyservice/client.js and emailservice/email_client.py", reason: "manual test clients; the deployed entrypoints are server.js (src/currencyservice/Dockerfile:42) and email_server.py (src/emailservice/Dockerfile:43)."}
+  - {item: "LoadGenerator init container (busybox wget to frontend, kubernetes-manifests/loadgenerator.yaml:43-44)", reason: "same LoadGenerator -> Frontend HTTP edge already recorded; readiness wait, not a separate dependency."}
+  - {item: "gRPC health checks (grpc.health.v1 Check) and kubelet HTTP probes", reason: "issued by kubelet, not by a service of the system; not service-to-service calls."}
+  - {item: "EmailService -> Google Cloud Mail API (EmailService class, src/emailservice/email_server.py:60-83)", reason: "the server instantiates DummyEmailService (email_server.py:121), which only logs; the real mail client class is dead code in this deployment and is an external API anyway."}
+  - {item: "Frontend fe.getProduct inside getRecommendations (src/frontend/rpc.go:107)", reason: "re-use of the Frontend -> ProductCatalogService GetProduct call already recorded; not a new edge."}
+  - {item: "PaymentService, CurrencyService, ShippingService, ProductCatalogService, EmailService, AdService outbound gRPC", reason: "leaf services: no gRPC client construction or *_SERVICE_ADDR to another service in their code (only COLLECTOR_SERVICE_ADDR, excluded above)."}

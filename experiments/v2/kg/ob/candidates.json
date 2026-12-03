@@ -1,0 +1,1005 @@
+{
+  "system": "RE2-OB",
+  "profile": "config/v2/profiles/ob_upstream.yaml",
+  "profile_sha256": "df7ce81268e3b8a7cd7acb03fe7f969fd55e4ba5ec796eaea82bf22ec6269ffb",
+  "source": {
+    "repo": "https://github.com/GoogleCloudPlatform/microservices-demo",
+    "tag": "v0.9.0",
+    "commit": "d138db567079e2ef982d46b2993f8349cb18e2b2"
+  },
+  "tooling": {
+    "tree-sitter": "0.27.0",
+    "tree-sitter-language-pack": "1.28.0"
+  },
+  "input_sha256": {
+    "helm-chart/values.yaml": "d0231fa09d2d2cbddccb1d701cb3709b7d4660b35ad94758e1489f45dd282591",
+    "kubernetes-manifests/adservice.yaml": "f6b8c44f94af1addd4f4aa222011a948840876934b0e624b574d66b71e6f7820",
+    "kubernetes-manifests/cartservice.yaml": "8198d8f4ccab29076f027f6ee21cc1dc438c07c22a32e7df6260008825582147",
+    "kubernetes-manifests/checkoutservice.yaml": "0986f2ab93612ff5e5ae7a3a8a1454c9c1796acb094d9ab6ac70937af501cd3f",
+    "kubernetes-manifests/currencyservice.yaml": "4c68212acc1d22b6c67f14570b07e2e669ee4a4eaaef72eb7ca1ca7a540ca4fe",
+    "kubernetes-manifests/emailservice.yaml": "b3e8869a9fbb027aa7e090cf8a1ccfddf91db32850f39e8f43fd63d593b91596",
+    "kubernetes-manifests/frontend.yaml": "0604873bb6f8eac9f678fec315e8bf562ff09151a3d3f304f8411fa509632ff5",
+    "kubernetes-manifests/loadgenerator.yaml": "1aef175d1cee25cbd4d947d6d5a9f4362e9efede59040731272065ab89521e82",
+    "kubernetes-manifests/paymentservice.yaml": "63822c66bed8974fccc7c5f26cf1a2ead8c8664597d9b85458d437824a5159c6",
+    "kubernetes-manifests/productcatalogservice.yaml": "a992d1f3606e252a422834040eaba329552d3dc1f25f532cd83181617fdcf5bc",
+    "kubernetes-manifests/recommendationservice.yaml": "eb07628abb581a21fa498d2a6c959b79b0e77a474ea1d1eaab0fea7a453d15ec",
+    "kubernetes-manifests/redis.yaml": "d4d5c22c12a7d8d6bb8362e23d0b82873528eea47c1fcc3960d868c46a8e1349",
+    "kubernetes-manifests/shippingservice.yaml": "567359463eb8af70470c92fc80699924cb7136da7f94a4e57fe3f5ee2c477275",
+    "protos/demo.proto": "850feb8b21f5e40adc72d86f85f0c978f460e7d6e0735994ea3dff08228ea57a"
+  },
+  "s4_input": {
+    "path": "experiments/v2/kg/ob/s4_observed_dev.json",
+    "sha256": "16b16279e3cc28dbee5224620ab93edf9f959feaea8279fb46a675cc3c7c9eb5",
+    "split": "dev",
+    "n_cases": 30,
+    "unmapped_services": [],
+    "datastore_ops_total": 0
+  },
+  "s1": {
+    "workloads": [
+      "adservice",
+      "cartservice",
+      "checkoutservice",
+      "currencyservice",
+      "emailservice",
+      "frontend",
+      "loadgenerator",
+      "paymentservice",
+      "productcatalogservice",
+      "recommendationservice",
+      "redis-cart",
+      "shippingservice"
+    ],
+    "unresolved_env": []
+  },
+  "s2": {
+    "files_scanned": {
+      "Frontend": 7,
+      "CartService": 8,
+      "ProductCatalogService": 2,
+      "CurrencyService": 2,
+      "PaymentService": 4,
+      "ShippingService": 3,
+      "EmailService": 3,
+      "CheckoutService": 2,
+      "RecommendationService": 3,
+      "AdService": 2,
+      "LoadGenerator": 1
+    },
+    "dropped": [
+      {
+        "type": "USES_DB",
+        "src": "CartService",
+        "engine": "alloydb",
+        "ref": "src/cartservice/src/cartstore/AlloyDBCartStore.cs:67",
+        "reason": "driver for an engine the deployment does not run"
+      },
+      {
+        "type": "USES_DB",
+        "src": "CartService",
+        "engine": "alloydb",
+        "ref": "src/cartservice/src/cartstore/AlloyDBCartStore.cs:104",
+        "reason": "driver for an engine the deployment does not run"
+      },
+      {
+        "type": "USES_DB",
+        "src": "CartService",
+        "engine": "alloydb",
+        "ref": "src/cartservice/src/cartstore/AlloyDBCartStore.cs:140",
+        "reason": "driver for an engine the deployment does not run"
+      },
+      {
+        "type": "USES_DB",
+        "src": "CartService",
+        "engine": "spanner",
+        "ref": "src/cartservice/src/cartstore/SpannerCartStore.cs:59",
+        "reason": "driver for an engine the deployment does not run"
+      },
+      {
+        "type": "USES_DB",
+        "src": "CartService",
+        "engine": "spanner",
+        "ref": "src/cartservice/src/cartstore/SpannerCartStore.cs:111",
+        "reason": "driver for an engine the deployment does not run"
+      },
+      {
+        "type": "USES_DB",
+        "src": "CartService",
+        "engine": "spanner",
+        "ref": "src/cartservice/src/cartstore/SpannerCartStore.cs:151",
+        "reason": "driver for an engine the deployment does not run"
+      },
+      {
+        "type": "CALLS",
+        "src": "EmailService",
+        "dst": "EmailService",
+        "method": "SendOrderConfirmation",
+        "ref": "src/emailservice/email_client.py:29",
+        "reason": "self call (demo/test client in the service tree)"
+      },
+      {
+        "type": "CALLS",
+        "src": "RecommendationService",
+        "dst": "RecommendationService",
+        "method": "ListRecommendations",
+        "ref": "src/recommendationservice/client.py:38",
+        "reason": "self call (demo/test client in the service tree)"
+      }
+    ],
+    "unresolved": []
+  },
+  "s3": {
+    "contract": {
+      "CartService": [
+        "AddItem",
+        "GetCart",
+        "EmptyCart"
+      ],
+      "RecommendationService": [
+        "ListRecommendations"
+      ],
+      "ProductCatalogService": [
+        "ListProducts",
+        "GetProduct",
+        "SearchProducts"
+      ],
+      "ShippingService": [
+        "GetQuote",
+        "ShipOrder"
+      ],
+      "CurrencyService": [
+        "GetSupportedCurrencies",
+        "Convert"
+      ],
+      "PaymentService": [
+        "Charge"
+      ],
+      "EmailService": [
+        "SendOrderConfirmation"
+      ],
+      "CheckoutService": [
+        "PlaceOrder"
+      ],
+      "AdService": [
+        "GetAds"
+      ]
+    },
+    "unmapped_proto_services": []
+  },
+  "s5": {
+    "path": "config/v2/profiles/ob_upstream.curated.yaml",
+    "n": 0
+  },
+  "candidates": [
+    {
+      "type": "DEPENDS_ON",
+      "src": "CheckoutService",
+      "dst": "CartService",
+      "method": null,
+      "source": "S1",
+      "kind": "env_var",
+      "ref": "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/CART_SERVICE_ADDR",
+      "detail": "CART_SERVICE_ADDR=cartservice:7070"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "src": "CheckoutService",
+      "dst": "CurrencyService",
+      "method": null,
+      "source": "S1",
+      "kind": "env_var",
+      "ref": "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/CURRENCY_SERVICE_ADDR",
+      "detail": "CURRENCY_SERVICE_ADDR=currencyservice:7000"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "src": "CheckoutService",
+      "dst": "EmailService",
+      "method": null,
+      "source": "S1",
+      "kind": "env_var",
+      "ref": "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/EMAIL_SERVICE_ADDR",
+      "detail": "EMAIL_SERVICE_ADDR=emailservice:5000"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "src": "CheckoutService",
+      "dst": "PaymentService",
+      "method": null,
+      "source": "S1",
+      "kind": "env_var",
+      "ref": "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/PAYMENT_SERVICE_ADDR",
+      "detail": "PAYMENT_SERVICE_ADDR=paymentservice:50051"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "src": "CheckoutService",
+      "dst": "ProductCatalogService",
+      "method": null,
+      "source": "S1",
+      "kind": "env_var",
+      "ref": "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/PRODUCT_CATALOG_SERVICE_ADDR",
+      "detail": "PRODUCT_CATALOG_SERVICE_ADDR=productcatalogservice:3550"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "src": "CheckoutService",
+      "dst": "ShippingService",
+      "method": null,
+      "source": "S1",
+      "kind": "env_var",
+      "ref": "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/SHIPPING_SERVICE_ADDR",
+      "detail": "SHIPPING_SERVICE_ADDR=shippingservice:50051"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "src": "Frontend",
+      "dst": "AdService",
+      "method": null,
+      "source": "S1",
+      "kind": "env_var",
+      "ref": "kubernetes-manifests/frontend.yaml#frontend/server/env/AD_SERVICE_ADDR",
+      "detail": "AD_SERVICE_ADDR=adservice:9555"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "src": "Frontend",
+      "dst": "CartService",
+      "method": null,
+      "source": "S1",
+      "kind": "env_var",
+      "ref": "kubernetes-manifests/frontend.yaml#frontend/server/env/CART_SERVICE_ADDR",
+      "detail": "CART_SERVICE_ADDR=cartservice:7070"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "src": "Frontend",
+      "dst": "CheckoutService",
+      "method": null,
+      "source": "S1",
+      "kind": "env_var",
+      "ref": "kubernetes-manifests/frontend.yaml#frontend/server/env/CHECKOUT_SERVICE_ADDR",
+      "detail": "CHECKOUT_SERVICE_ADDR=checkoutservice:5050"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "src": "Frontend",
+      "dst": "CurrencyService",
+      "method": null,
+      "source": "S1",
+      "kind": "env_var",
+      "ref": "kubernetes-manifests/frontend.yaml#frontend/server/env/CURRENCY_SERVICE_ADDR",
+      "detail": "CURRENCY_SERVICE_ADDR=currencyservice:7000"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "src": "Frontend",
+      "dst": "ProductCatalogService",
+      "method": null,
+      "source": "S1",
+      "kind": "env_var",
+      "ref": "kubernetes-manifests/frontend.yaml#frontend/server/env/PRODUCT_CATALOG_SERVICE_ADDR",
+      "detail": "PRODUCT_CATALOG_SERVICE_ADDR=productcatalogservice:3550"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "src": "Frontend",
+      "dst": "RecommendationService",
+      "method": null,
+      "source": "S1",
+      "kind": "env_var",
+      "ref": "kubernetes-manifests/frontend.yaml#frontend/server/env/RECOMMENDATION_SERVICE_ADDR",
+      "detail": "RECOMMENDATION_SERVICE_ADDR=recommendationservice:8080"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "src": "Frontend",
+      "dst": "ShippingService",
+      "method": null,
+      "source": "S1",
+      "kind": "env_var",
+      "ref": "kubernetes-manifests/frontend.yaml#frontend/server/env/SHIPPING_SERVICE_ADDR",
+      "detail": "SHIPPING_SERVICE_ADDR=shippingservice:50051"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "src": "LoadGenerator",
+      "dst": "Frontend",
+      "method": null,
+      "source": "S1",
+      "kind": "env_var",
+      "ref": "kubernetes-manifests/loadgenerator.yaml#loadgenerator/frontend-check/env/FRONTEND_ADDR",
+      "detail": "FRONTEND_ADDR=frontend:80"
+    },
+    {
+      "type": "DEPENDS_ON",
+      "src": "RecommendationService",
+      "dst": "ProductCatalogService",
+      "method": null,
+      "source": "S1",
+      "kind": "env_var",
+      "ref": "kubernetes-manifests/recommendationservice.yaml#recommendationservice/server/env/PRODUCT_CATALOG_SERVICE_ADDR",
+      "detail": "PRODUCT_CATALOG_SERVICE_ADDR=productcatalogservice:3550"
+    },
+    {
+      "type": "OWNS_DB",
+      "src": "CartService",
+      "dst": "RedisCart",
+      "method": null,
+      "source": "S1",
+      "kind": "chart_owner",
+      "ref": "helm-chart/values.yaml#cartDatabase.inClusterRedis.name",
+      "detail": "cartDatabase declares in-cluster redis-cart (create=true)"
+    },
+    {
+      "type": "USES_DB",
+      "src": "CartService",
+      "dst": "RedisCart",
+      "method": null,
+      "source": "S1",
+      "kind": "env_var",
+      "ref": "kubernetes-manifests/cartservice.yaml#cartservice/server/env/REDIS_ADDR",
+      "detail": "REDIS_ADDR=redis-cart:6379"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "CartService",
+      "method": "EmptyCart",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/checkoutservice/main.go:330",
+      "detail": "CartService.EmptyCart via generated client stub"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "CartService",
+      "method": "GetCart",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/checkoutservice/main.go:322",
+      "detail": "CartService.GetCart via generated client stub"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "CurrencyService",
+      "method": "Convert",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/checkoutservice/main.go:357",
+      "detail": "CurrencyService.Convert via generated client stub"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "EmailService",
+      "method": "SendOrderConfirmation",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/checkoutservice/main.go:377",
+      "detail": "EmailService.SendOrderConfirmation via generated client stub"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "PaymentService",
+      "method": "Charge",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/checkoutservice/main.go:367",
+      "detail": "PaymentService.Charge via generated client stub"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "ProductCatalogService",
+      "method": "GetProduct",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/checkoutservice/main.go:341",
+      "detail": "ProductCatalogService.GetProduct via generated client stub"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "ShippingService",
+      "method": "GetQuote",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/checkoutservice/main.go:311",
+      "detail": "ShippingService.GetQuote via generated client stub"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "ShippingService",
+      "method": "ShipOrder",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/checkoutservice/main.go:384",
+      "detail": "ShippingService.ShipOrder via generated client stub"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "AdService",
+      "method": "GetAds",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/frontend/rpc.go:123",
+      "detail": "AdService.GetAds via generated client stub"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CartService",
+      "method": "AddItem",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/frontend/rpc.go:68",
+      "detail": "CartService.AddItem via generated client stub"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CartService",
+      "method": "EmptyCart",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/frontend/rpc.go:63",
+      "detail": "CartService.EmptyCart via generated client stub"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CartService",
+      "method": "GetCart",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/frontend/rpc.go:58",
+      "detail": "CartService.GetCart via generated client stub"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CheckoutService",
+      "method": "PlaceOrder",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/frontend/handlers.go:353",
+      "detail": "CheckoutService.PlaceOrder via generated client stub"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CurrencyService",
+      "method": "Convert",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/frontend/rpc.go:81",
+      "detail": "CurrencyService.Convert via generated client stub"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CurrencyService",
+      "method": "GetSupportedCurrencies",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/frontend/rpc.go:31",
+      "detail": "CurrencyService.GetSupportedCurrencies via generated client stub"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "ProductCatalogService",
+      "method": "GetProduct",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/frontend/rpc.go:52",
+      "detail": "ProductCatalogService.GetProduct via generated client stub"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "ProductCatalogService",
+      "method": "ListProducts",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/frontend/rpc.go:46",
+      "detail": "ProductCatalogService.ListProducts via generated client stub"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "RecommendationService",
+      "method": "ListRecommendations",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/frontend/rpc.go:100",
+      "detail": "RecommendationService.ListRecommendations via generated client stub"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "ShippingService",
+      "method": "GetQuote",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/frontend/rpc.go:88",
+      "detail": "ShippingService.GetQuote via generated client stub"
+    },
+    {
+      "type": "CALLS",
+      "src": "RecommendationService",
+      "dst": "ProductCatalogService",
+      "method": "ListProducts",
+      "source": "S2",
+      "kind": "stub_call",
+      "ref": "src/recommendationservice/recommendation_server.py:70",
+      "detail": "ProductCatalogService.ListProducts via generated client stub"
+    },
+    {
+      "type": "USES_DB",
+      "src": "CartService",
+      "dst": "RedisCart",
+      "method": null,
+      "source": "S2",
+      "kind": "driver",
+      "ref": "src/cartservice/src/Startup.cs:36",
+      "detail": "invocation AddStackExchangeRedisCache (redis)"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "AdService",
+      "dst": "AdService.GetAds",
+      "method": "GetAds",
+      "source": "S3",
+      "kind": "proto_rpc",
+      "ref": "protos/demo.proto:242",
+      "detail": "service AdService { rpc GetAds }"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "CartService",
+      "dst": "CartService.AddItem",
+      "method": "AddItem",
+      "source": "S3",
+      "kind": "proto_rpc",
+      "ref": "protos/demo.proto:22",
+      "detail": "service CartService { rpc AddItem }"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "CartService",
+      "dst": "CartService.EmptyCart",
+      "method": "EmptyCart",
+      "source": "S3",
+      "kind": "proto_rpc",
+      "ref": "protos/demo.proto:24",
+      "detail": "service CartService { rpc EmptyCart }"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "CartService",
+      "dst": "CartService.GetCart",
+      "method": "GetCart",
+      "source": "S3",
+      "kind": "proto_rpc",
+      "ref": "protos/demo.proto:23",
+      "detail": "service CartService { rpc GetCart }"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "CheckoutService",
+      "dst": "CheckoutService.PlaceOrder",
+      "method": "PlaceOrder",
+      "source": "S3",
+      "kind": "proto_rpc",
+      "ref": "protos/demo.proto:223",
+      "detail": "service CheckoutService { rpc PlaceOrder }"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "CurrencyService",
+      "dst": "CurrencyService.Convert",
+      "method": "Convert",
+      "source": "S3",
+      "kind": "proto_rpc",
+      "ref": "protos/demo.proto:140",
+      "detail": "service CurrencyService { rpc Convert }"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "CurrencyService",
+      "dst": "CurrencyService.GetSupportedCurrencies",
+      "method": "GetSupportedCurrencies",
+      "source": "S3",
+      "kind": "proto_rpc",
+      "ref": "protos/demo.proto:139",
+      "detail": "service CurrencyService { rpc GetSupportedCurrencies }"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "EmailService",
+      "dst": "EmailService.SendOrderConfirmation",
+      "method": "SendOrderConfirmation",
+      "source": "S3",
+      "kind": "proto_rpc",
+      "ref": "protos/demo.proto:198",
+      "detail": "service EmailService { rpc SendOrderConfirmation }"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "PaymentService",
+      "dst": "PaymentService.Charge",
+      "method": "Charge",
+      "source": "S3",
+      "kind": "proto_rpc",
+      "ref": "protos/demo.proto:176",
+      "detail": "service PaymentService { rpc Charge }"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "ProductCatalogService",
+      "dst": "ProductCatalogService.GetProduct",
+      "method": "GetProduct",
+      "source": "S3",
+      "kind": "proto_rpc",
+      "ref": "protos/demo.proto:71",
+      "detail": "service ProductCatalogService { rpc GetProduct }"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "ProductCatalogService",
+      "dst": "ProductCatalogService.ListProducts",
+      "method": "ListProducts",
+      "source": "S3",
+      "kind": "proto_rpc",
+      "ref": "protos/demo.proto:70",
+      "detail": "service ProductCatalogService { rpc ListProducts }"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "ProductCatalogService",
+      "dst": "ProductCatalogService.SearchProducts",
+      "method": "SearchProducts",
+      "source": "S3",
+      "kind": "proto_rpc",
+      "ref": "protos/demo.proto:72",
+      "detail": "service ProductCatalogService { rpc SearchProducts }"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "RecommendationService",
+      "dst": "RecommendationService.ListRecommendations",
+      "method": "ListRecommendations",
+      "source": "S3",
+      "kind": "proto_rpc",
+      "ref": "protos/demo.proto:55",
+      "detail": "service RecommendationService { rpc ListRecommendations }"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "ShippingService",
+      "dst": "ShippingService.GetQuote",
+      "method": "GetQuote",
+      "source": "S3",
+      "kind": "proto_rpc",
+      "ref": "protos/demo.proto:106",
+      "detail": "service ShippingService { rpc GetQuote }"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "ShippingService",
+      "dst": "ShippingService.ShipOrder",
+      "method": "ShipOrder",
+      "source": "S3",
+      "kind": "proto_rpc",
+      "ref": "protos/demo.proto:107",
+      "detail": "service ShippingService { rpc ShipOrder }"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "CartService",
+      "method": "EmptyCart",
+      "source": "S4",
+      "kind": "client_span",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 9964 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "CartService",
+      "method": "GetCart",
+      "source": "S4",
+      "kind": "client_span",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 9959 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "CurrencyService",
+      "method": "Convert",
+      "source": "S4",
+      "kind": "client_span",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 34455 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "CurrencyService",
+      "method": "Convert",
+      "source": "S4",
+      "kind": "parent_child",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 34448 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "EmailService",
+      "method": "SendOrderConfirmation",
+      "source": "S4",
+      "kind": "client_span",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 9964 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "EmailService",
+      "method": "SendOrderConfirmation",
+      "source": "S4",
+      "kind": "parent_child",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 9964 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "PaymentService",
+      "method": "Charge",
+      "source": "S4",
+      "kind": "client_span",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 9964 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "PaymentService",
+      "method": "Charge",
+      "source": "S4",
+      "kind": "parent_child",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 9964 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "ProductCatalogService",
+      "method": "GetProduct",
+      "source": "S4",
+      "kind": "client_span",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 24492 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "ProductCatalogService",
+      "method": "GetProduct",
+      "source": "S4",
+      "kind": "parent_child",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 24492 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "ShippingService",
+      "method": "GetQuote",
+      "source": "S4",
+      "kind": "client_span",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 9963 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "ShippingService",
+      "method": "ShipOrder",
+      "source": "S4",
+      "kind": "client_span",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 9964 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "AdService",
+      "method": "GetAds",
+      "source": "S4",
+      "kind": "client_span",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 158923 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CartService",
+      "method": "AddItem",
+      "source": "S4",
+      "kind": "client_span",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 29620 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CartService",
+      "method": "GetCart",
+      "source": "S4",
+      "kind": "client_span",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 218078 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CheckoutService",
+      "method": "PlaceOrder",
+      "source": "S4",
+      "kind": "client_span",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 9959 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CheckoutService",
+      "method": "PlaceOrder",
+      "source": "S4",
+      "kind": "parent_child",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 9959 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CurrencyService",
+      "method": "Convert",
+      "source": "S4",
+      "kind": "client_span",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 575913 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CurrencyService",
+      "method": "Convert",
+      "source": "S4",
+      "kind": "parent_child",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 575833 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CurrencyService",
+      "method": "GetSupportedCurrencies",
+      "source": "S4",
+      "kind": "client_span",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 228045 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CurrencyService",
+      "method": "GetSupportedCurrencies",
+      "source": "S4",
+      "kind": "parent_child",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 228020 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "ProductCatalogService",
+      "method": "GetProduct",
+      "source": "S4",
+      "kind": "client_span",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 1260186 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "ProductCatalogService",
+      "method": "GetProduct",
+      "source": "S4",
+      "kind": "parent_child",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 1260184 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "ProductCatalogService",
+      "method": "ListProducts",
+      "source": "S4",
+      "kind": "client_span",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 29745 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "ProductCatalogService",
+      "method": "ListProducts",
+      "source": "S4",
+      "kind": "parent_child",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 29745 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "RecommendationService",
+      "method": "ListRecommendations",
+      "source": "S4",
+      "kind": "client_span",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 198292 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "RecommendationService",
+      "method": "ListRecommendations",
+      "source": "S4",
+      "kind": "parent_child",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 198292 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "ShippingService",
+      "method": "GetQuote",
+      "source": "S4",
+      "kind": "client_span",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 59149 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "RecommendationService",
+      "dst": "ProductCatalogService",
+      "method": "ListProducts",
+      "source": "S4",
+      "kind": "client_span",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 198292 spans"
+    },
+    {
+      "type": "CALLS",
+      "src": "RecommendationService",
+      "dst": "ProductCatalogService",
+      "method": "ListProducts",
+      "source": "S4",
+      "kind": "parent_child",
+      "ref": "traces.csv normal window, split=dev, n=30 cases",
+      "detail": "seen in 30/30 normal windows, 198292 spans"
+    }
+  ]
+}

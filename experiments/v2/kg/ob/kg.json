@@ -1,0 +1,1442 @@
+{
+  "system": "RE2-OB",
+  "kg_version": "v2",
+  "profile_sha256": "df7ce81268e3b8a7cd7acb03fe7f969fd55e4ba5ec796eaea82bf22ec6269ffb",
+  "source": {
+    "repo": "https://github.com/GoogleCloudPlatform/microservices-demo",
+    "tag": "v0.9.0",
+    "commit": "d138db567079e2ef982d46b2993f8349cb18e2b2"
+  },
+  "excluded_sources": [],
+  "owner_ambiguous": [],
+  "n_nodes": 27,
+  "n_edges": 38,
+  "edge_counts": {
+    "CALLS": 20,
+    "DEPENDS_ON": 1,
+    "EXPOSES": 15,
+    "OWNS_DB": 1,
+    "USES_DB": 1
+  },
+  "nodes": [
+    {
+      "label": "Frontend",
+      "name": "Frontend",
+      "kind": "service",
+      "k8s_name": "frontend",
+      "language": "go",
+      "trace_names": [
+        "frontendservice"
+      ],
+      "proto_service": null
+    },
+    {
+      "label": "CartService",
+      "name": "CartService",
+      "kind": "service",
+      "k8s_name": "cartservice",
+      "language": "csharp",
+      "trace_names": [
+        "cartservice"
+      ],
+      "proto_service": "CartService"
+    },
+    {
+      "label": "ProductCatalogService",
+      "name": "ProductCatalogService",
+      "kind": "service",
+      "k8s_name": "productcatalogservice",
+      "language": "go",
+      "trace_names": [
+        "productcatalogservice"
+      ],
+      "proto_service": "ProductCatalogService"
+    },
+    {
+      "label": "CurrencyService",
+      "name": "CurrencyService",
+      "kind": "service",
+      "k8s_name": "currencyservice",
+      "language": "javascript",
+      "trace_names": [
+        "currencyservice"
+      ],
+      "proto_service": "CurrencyService"
+    },
+    {
+      "label": "PaymentService",
+      "name": "PaymentService",
+      "kind": "service",
+      "k8s_name": "paymentservice",
+      "language": "javascript",
+      "trace_names": [
+        "paymentservice"
+      ],
+      "proto_service": "PaymentService"
+    },
+    {
+      "label": "ShippingService",
+      "name": "ShippingService",
+      "kind": "service",
+      "k8s_name": "shippingservice",
+      "language": "go",
+      "trace_names": [
+        "shippingservice"
+      ],
+      "proto_service": "ShippingService"
+    },
+    {
+      "label": "EmailService",
+      "name": "EmailService",
+      "kind": "service",
+      "k8s_name": "emailservice",
+      "language": "python",
+      "trace_names": [
+        "emailservice"
+      ],
+      "proto_service": "EmailService"
+    },
+    {
+      "label": "CheckoutService",
+      "name": "CheckoutService",
+      "kind": "service",
+      "k8s_name": "checkoutservice",
+      "language": "go",
+      "trace_names": [
+        "checkoutservice"
+      ],
+      "proto_service": "CheckoutService"
+    },
+    {
+      "label": "RecommendationService",
+      "name": "RecommendationService",
+      "kind": "service",
+      "k8s_name": "recommendationservice",
+      "language": "python",
+      "trace_names": [
+        "recommendationservice"
+      ],
+      "proto_service": "RecommendationService"
+    },
+    {
+      "label": "AdService",
+      "name": "AdService",
+      "kind": "service",
+      "k8s_name": "adservice",
+      "language": "java",
+      "trace_names": [
+        "adservice"
+      ],
+      "proto_service": "AdService"
+    },
+    {
+      "label": "LoadGenerator",
+      "name": "LoadGenerator",
+      "kind": "load_generator",
+      "k8s_name": "loadgenerator",
+      "language": "python",
+      "trace_names": [],
+      "proto_service": null
+    },
+    {
+      "label": "Database",
+      "name": "RedisCart",
+      "kind": "datastore",
+      "k8s_name": "redis-cart",
+      "engine": "redis",
+      "metric_entity": "redis"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "AdService.GetAds",
+      "kind": "rpc_method",
+      "service": "AdService",
+      "method": "GetAds"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "CartService.AddItem",
+      "kind": "rpc_method",
+      "service": "CartService",
+      "method": "AddItem"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "CartService.EmptyCart",
+      "kind": "rpc_method",
+      "service": "CartService",
+      "method": "EmptyCart"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "CartService.GetCart",
+      "kind": "rpc_method",
+      "service": "CartService",
+      "method": "GetCart"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "CheckoutService.PlaceOrder",
+      "kind": "rpc_method",
+      "service": "CheckoutService",
+      "method": "PlaceOrder"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "CurrencyService.Convert",
+      "kind": "rpc_method",
+      "service": "CurrencyService",
+      "method": "Convert"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "CurrencyService.GetSupportedCurrencies",
+      "kind": "rpc_method",
+      "service": "CurrencyService",
+      "method": "GetSupportedCurrencies"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "EmailService.SendOrderConfirmation",
+      "kind": "rpc_method",
+      "service": "EmailService",
+      "method": "SendOrderConfirmation"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "PaymentService.Charge",
+      "kind": "rpc_method",
+      "service": "PaymentService",
+      "method": "Charge"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "ProductCatalogService.GetProduct",
+      "kind": "rpc_method",
+      "service": "ProductCatalogService",
+      "method": "GetProduct"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "ProductCatalogService.ListProducts",
+      "kind": "rpc_method",
+      "service": "ProductCatalogService",
+      "method": "ListProducts"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "ProductCatalogService.SearchProducts",
+      "kind": "rpc_method",
+      "service": "ProductCatalogService",
+      "method": "SearchProducts"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "RecommendationService.ListRecommendations",
+      "kind": "rpc_method",
+      "service": "RecommendationService",
+      "method": "ListRecommendations"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "ShippingService.GetQuote",
+      "kind": "rpc_method",
+      "service": "ShippingService",
+      "method": "GetQuote"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "ShippingService.ShipOrder",
+      "kind": "rpc_method",
+      "service": "ShippingService",
+      "method": "ShipOrder"
+    }
+  ],
+  "edges": [
+    {
+      "type": "EXPOSES",
+      "src": "AdService",
+      "dst": "AdService.GetAds",
+      "method": "GetAds",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "proto_rpc",
+          "ref": "protos/demo.proto:242",
+          "detail": "service AdService { rpc GetAds }"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "CartService",
+      "dst": "CartService.AddItem",
+      "method": "AddItem",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "proto_rpc",
+          "ref": "protos/demo.proto:22",
+          "detail": "service CartService { rpc AddItem }"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "CartService",
+      "dst": "CartService.EmptyCart",
+      "method": "EmptyCart",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "proto_rpc",
+          "ref": "protos/demo.proto:24",
+          "detail": "service CartService { rpc EmptyCart }"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "CartService",
+      "dst": "CartService.GetCart",
+      "method": "GetCart",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "proto_rpc",
+          "ref": "protos/demo.proto:23",
+          "detail": "service CartService { rpc GetCart }"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "CheckoutService",
+      "dst": "CheckoutService.PlaceOrder",
+      "method": "PlaceOrder",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "proto_rpc",
+          "ref": "protos/demo.proto:223",
+          "detail": "service CheckoutService { rpc PlaceOrder }"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "CurrencyService",
+      "dst": "CurrencyService.Convert",
+      "method": "Convert",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "proto_rpc",
+          "ref": "protos/demo.proto:140",
+          "detail": "service CurrencyService { rpc Convert }"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "CurrencyService",
+      "dst": "CurrencyService.GetSupportedCurrencies",
+      "method": "GetSupportedCurrencies",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "proto_rpc",
+          "ref": "protos/demo.proto:139",
+          "detail": "service CurrencyService { rpc GetSupportedCurrencies }"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "EmailService",
+      "dst": "EmailService.SendOrderConfirmation",
+      "method": "SendOrderConfirmation",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "proto_rpc",
+          "ref": "protos/demo.proto:198",
+          "detail": "service EmailService { rpc SendOrderConfirmation }"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "PaymentService",
+      "dst": "PaymentService.Charge",
+      "method": "Charge",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "proto_rpc",
+          "ref": "protos/demo.proto:176",
+          "detail": "service PaymentService { rpc Charge }"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "ProductCatalogService",
+      "dst": "ProductCatalogService.GetProduct",
+      "method": "GetProduct",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "proto_rpc",
+          "ref": "protos/demo.proto:71",
+          "detail": "service ProductCatalogService { rpc GetProduct }"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "ProductCatalogService",
+      "dst": "ProductCatalogService.ListProducts",
+      "method": "ListProducts",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "proto_rpc",
+          "ref": "protos/demo.proto:70",
+          "detail": "service ProductCatalogService { rpc ListProducts }"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "ProductCatalogService",
+      "dst": "ProductCatalogService.SearchProducts",
+      "method": "SearchProducts",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "proto_rpc",
+          "ref": "protos/demo.proto:72",
+          "detail": "service ProductCatalogService { rpc SearchProducts }"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "RecommendationService",
+      "dst": "RecommendationService.ListRecommendations",
+      "method": "ListRecommendations",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "proto_rpc",
+          "ref": "protos/demo.proto:55",
+          "detail": "service RecommendationService { rpc ListRecommendations }"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "ShippingService",
+      "dst": "ShippingService.GetQuote",
+      "method": "GetQuote",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "proto_rpc",
+          "ref": "protos/demo.proto:106",
+          "detail": "service ShippingService { rpc GetQuote }"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "ShippingService",
+      "dst": "ShippingService.ShipOrder",
+      "method": "ShipOrder",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "proto_rpc",
+          "ref": "protos/demo.proto:107",
+          "detail": "service ShippingService { rpc ShipOrder }"
+        }
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "CartService",
+      "method": "EmptyCart",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/CART_SERVICE_ADDR",
+          "detail": "CART_SERVICE_ADDR=cartservice:7070"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/checkoutservice/main.go:330",
+          "detail": "CartService.EmptyCart via generated client stub"
+        },
+        {
+          "source": "S4",
+          "kind": "client_span",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 9964 spans"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "CartService",
+      "method": "GetCart",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/CART_SERVICE_ADDR",
+          "detail": "CART_SERVICE_ADDR=cartservice:7070"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/checkoutservice/main.go:322",
+          "detail": "CartService.GetCart via generated client stub"
+        },
+        {
+          "source": "S4",
+          "kind": "client_span",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 9959 spans"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "CurrencyService",
+      "method": "Convert",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/CURRENCY_SERVICE_ADDR",
+          "detail": "CURRENCY_SERVICE_ADDR=currencyservice:7000"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/checkoutservice/main.go:357",
+          "detail": "CurrencyService.Convert via generated client stub"
+        },
+        {
+          "source": "S4",
+          "kind": "client_span",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 34455 spans"
+        },
+        {
+          "source": "S4",
+          "kind": "parent_child",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 34448 spans"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "EmailService",
+      "method": "SendOrderConfirmation",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/EMAIL_SERVICE_ADDR",
+          "detail": "EMAIL_SERVICE_ADDR=emailservice:5000"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/checkoutservice/main.go:377",
+          "detail": "EmailService.SendOrderConfirmation via generated client stub"
+        },
+        {
+          "source": "S4",
+          "kind": "client_span",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 9964 spans"
+        },
+        {
+          "source": "S4",
+          "kind": "parent_child",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 9964 spans"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "PaymentService",
+      "method": "Charge",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/PAYMENT_SERVICE_ADDR",
+          "detail": "PAYMENT_SERVICE_ADDR=paymentservice:50051"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/checkoutservice/main.go:367",
+          "detail": "PaymentService.Charge via generated client stub"
+        },
+        {
+          "source": "S4",
+          "kind": "client_span",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 9964 spans"
+        },
+        {
+          "source": "S4",
+          "kind": "parent_child",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 9964 spans"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "ProductCatalogService",
+      "method": "GetProduct",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/PRODUCT_CATALOG_SERVICE_ADDR",
+          "detail": "PRODUCT_CATALOG_SERVICE_ADDR=productcatalogservice:3550"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/checkoutservice/main.go:341",
+          "detail": "ProductCatalogService.GetProduct via generated client stub"
+        },
+        {
+          "source": "S4",
+          "kind": "client_span",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 24492 spans"
+        },
+        {
+          "source": "S4",
+          "kind": "parent_child",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 24492 spans"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "ShippingService",
+      "method": "GetQuote",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/SHIPPING_SERVICE_ADDR",
+          "detail": "SHIPPING_SERVICE_ADDR=shippingservice:50051"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/checkoutservice/main.go:311",
+          "detail": "ShippingService.GetQuote via generated client stub"
+        },
+        {
+          "source": "S4",
+          "kind": "client_span",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 9963 spans"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "CheckoutService",
+      "dst": "ShippingService",
+      "method": "ShipOrder",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/SHIPPING_SERVICE_ADDR",
+          "detail": "SHIPPING_SERVICE_ADDR=shippingservice:50051"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/checkoutservice/main.go:384",
+          "detail": "ShippingService.ShipOrder via generated client stub"
+        },
+        {
+          "source": "S4",
+          "kind": "client_span",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 9964 spans"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "AdService",
+      "method": "GetAds",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/frontend.yaml#frontend/server/env/AD_SERVICE_ADDR",
+          "detail": "AD_SERVICE_ADDR=adservice:9555"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/frontend/rpc.go:123",
+          "detail": "AdService.GetAds via generated client stub"
+        },
+        {
+          "source": "S4",
+          "kind": "client_span",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 158923 spans"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CartService",
+      "method": "AddItem",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/frontend.yaml#frontend/server/env/CART_SERVICE_ADDR",
+          "detail": "CART_SERVICE_ADDR=cartservice:7070"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/frontend/rpc.go:68",
+          "detail": "CartService.AddItem via generated client stub"
+        },
+        {
+          "source": "S4",
+          "kind": "client_span",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 29620 spans"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CartService",
+      "method": "EmptyCart",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/frontend.yaml#frontend/server/env/CART_SERVICE_ADDR",
+          "detail": "CART_SERVICE_ADDR=cartservice:7070"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/frontend/rpc.go:63",
+          "detail": "CartService.EmptyCart via generated client stub"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CartService",
+      "method": "GetCart",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/frontend.yaml#frontend/server/env/CART_SERVICE_ADDR",
+          "detail": "CART_SERVICE_ADDR=cartservice:7070"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/frontend/rpc.go:58",
+          "detail": "CartService.GetCart via generated client stub"
+        },
+        {
+          "source": "S4",
+          "kind": "client_span",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 218078 spans"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CheckoutService",
+      "method": "PlaceOrder",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/frontend.yaml#frontend/server/env/CHECKOUT_SERVICE_ADDR",
+          "detail": "CHECKOUT_SERVICE_ADDR=checkoutservice:5050"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/frontend/handlers.go:353",
+          "detail": "CheckoutService.PlaceOrder via generated client stub"
+        },
+        {
+          "source": "S4",
+          "kind": "client_span",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 9959 spans"
+        },
+        {
+          "source": "S4",
+          "kind": "parent_child",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 9959 spans"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CurrencyService",
+      "method": "Convert",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/frontend.yaml#frontend/server/env/CURRENCY_SERVICE_ADDR",
+          "detail": "CURRENCY_SERVICE_ADDR=currencyservice:7000"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/frontend/rpc.go:81",
+          "detail": "CurrencyService.Convert via generated client stub"
+        },
+        {
+          "source": "S4",
+          "kind": "client_span",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 575913 spans"
+        },
+        {
+          "source": "S4",
+          "kind": "parent_child",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 575833 spans"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "CurrencyService",
+      "method": "GetSupportedCurrencies",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/frontend.yaml#frontend/server/env/CURRENCY_SERVICE_ADDR",
+          "detail": "CURRENCY_SERVICE_ADDR=currencyservice:7000"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/frontend/rpc.go:31",
+          "detail": "CurrencyService.GetSupportedCurrencies via generated client stub"
+        },
+        {
+          "source": "S4",
+          "kind": "client_span",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 228045 spans"
+        },
+        {
+          "source": "S4",
+          "kind": "parent_child",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 228020 spans"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "ProductCatalogService",
+      "method": "GetProduct",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/frontend.yaml#frontend/server/env/PRODUCT_CATALOG_SERVICE_ADDR",
+          "detail": "PRODUCT_CATALOG_SERVICE_ADDR=productcatalogservice:3550"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/frontend/rpc.go:52",
+          "detail": "ProductCatalogService.GetProduct via generated client stub"
+        },
+        {
+          "source": "S4",
+          "kind": "client_span",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 1260186 spans"
+        },
+        {
+          "source": "S4",
+          "kind": "parent_child",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 1260184 spans"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "ProductCatalogService",
+      "method": "ListProducts",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/frontend.yaml#frontend/server/env/PRODUCT_CATALOG_SERVICE_ADDR",
+          "detail": "PRODUCT_CATALOG_SERVICE_ADDR=productcatalogservice:3550"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/frontend/rpc.go:46",
+          "detail": "ProductCatalogService.ListProducts via generated client stub"
+        },
+        {
+          "source": "S4",
+          "kind": "client_span",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 29745 spans"
+        },
+        {
+          "source": "S4",
+          "kind": "parent_child",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 29745 spans"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "RecommendationService",
+      "method": "ListRecommendations",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/frontend.yaml#frontend/server/env/RECOMMENDATION_SERVICE_ADDR",
+          "detail": "RECOMMENDATION_SERVICE_ADDR=recommendationservice:8080"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/frontend/rpc.go:100",
+          "detail": "RecommendationService.ListRecommendations via generated client stub"
+        },
+        {
+          "source": "S4",
+          "kind": "client_span",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 198292 spans"
+        },
+        {
+          "source": "S4",
+          "kind": "parent_child",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 198292 spans"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "Frontend",
+      "dst": "ShippingService",
+      "method": "GetQuote",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/frontend.yaml#frontend/server/env/SHIPPING_SERVICE_ADDR",
+          "detail": "SHIPPING_SERVICE_ADDR=shippingservice:50051"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/frontend/rpc.go:88",
+          "detail": "ShippingService.GetQuote via generated client stub"
+        },
+        {
+          "source": "S4",
+          "kind": "client_span",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 59149 spans"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "RecommendationService",
+      "dst": "ProductCatalogService",
+      "method": "ListProducts",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2",
+        "S4"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/recommendationservice.yaml#recommendationservice/server/env/PRODUCT_CATALOG_SERVICE_ADDR",
+          "detail": "PRODUCT_CATALOG_SERVICE_ADDR=productcatalogservice:3550"
+        },
+        {
+          "source": "S2",
+          "kind": "stub_call",
+          "ref": "src/recommendationservice/recommendation_server.py:70",
+          "detail": "ProductCatalogService.ListProducts via generated client stub"
+        },
+        {
+          "source": "S4",
+          "kind": "client_span",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 198292 spans"
+        },
+        {
+          "source": "S4",
+          "kind": "parent_child",
+          "ref": "traces.csv normal window, split=dev, n=30 cases",
+          "detail": "seen in 30/30 normal windows, 198292 spans"
+        }
+      ],
+      "pair_sources": [
+        "S1",
+        "S2",
+        "S4"
+      ]
+    },
+    {
+      "type": "DEPENDS_ON",
+      "src": "LoadGenerator",
+      "dst": "Frontend",
+      "method": null,
+      "rule": "R-DEP",
+      "sources": [
+        "S1"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/loadgenerator.yaml#loadgenerator/frontend-check/env/FRONTEND_ADDR",
+          "detail": "FRONTEND_ADDR=frontend:80"
+        }
+      ]
+    },
+    {
+      "type": "OWNS_DB",
+      "src": "CartService",
+      "dst": "RedisCart",
+      "method": null,
+      "rule": "R-OWNS",
+      "sources": [
+        "S1"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "chart_owner",
+          "ref": "helm-chart/values.yaml#cartDatabase.inClusterRedis.name",
+          "detail": "cartDatabase declares in-cluster redis-cart (create=true)"
+        }
+      ]
+    },
+    {
+      "type": "USES_DB",
+      "src": "CartService",
+      "dst": "RedisCart",
+      "method": null,
+      "rule": "R-USES",
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "kubernetes-manifests/cartservice.yaml#cartservice/server/env/REDIS_ADDR",
+          "detail": "REDIS_ADDR=redis-cart:6379"
+        },
+        {
+          "source": "S2",
+          "kind": "driver",
+          "ref": "src/cartservice/src/Startup.cs:36",
+          "detail": "invocation AddStackExchangeRedisCache (redis)"
+        }
+      ]
+    }
+  ]
+}

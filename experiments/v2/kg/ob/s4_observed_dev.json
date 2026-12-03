@@ -1,0 +1,226 @@
+{
+  "system": "RE2-OB",
+  "split": "dev",
+  "window": "normal (start < inject_time)",
+  "profile_sha256": "df7ce81268e3b8a7cd7acb03fe7f969fd55e4ba5ec796eaea82bf22ec6269ffb",
+  "n_cases": 30,
+  "client": [
+    {
+      "src": "CheckoutService",
+      "dst": "CartService",
+      "method": "EmptyCart",
+      "cases_observed": 30,
+      "spans": 9964
+    },
+    {
+      "src": "CheckoutService",
+      "dst": "CartService",
+      "method": "GetCart",
+      "cases_observed": 30,
+      "spans": 9959
+    },
+    {
+      "src": "CheckoutService",
+      "dst": "CurrencyService",
+      "method": "Convert",
+      "cases_observed": 30,
+      "spans": 34455
+    },
+    {
+      "src": "CheckoutService",
+      "dst": "EmailService",
+      "method": "SendOrderConfirmation",
+      "cases_observed": 30,
+      "spans": 9964
+    },
+    {
+      "src": "CheckoutService",
+      "dst": "PaymentService",
+      "method": "Charge",
+      "cases_observed": 30,
+      "spans": 9964
+    },
+    {
+      "src": "CheckoutService",
+      "dst": "ProductCatalogService",
+      "method": "GetProduct",
+      "cases_observed": 30,
+      "spans": 24492
+    },
+    {
+      "src": "CheckoutService",
+      "dst": "ShippingService",
+      "method": "GetQuote",
+      "cases_observed": 30,
+      "spans": 9963
+    },
+    {
+      "src": "CheckoutService",
+      "dst": "ShippingService",
+      "method": "ShipOrder",
+      "cases_observed": 30,
+      "spans": 9964
+    },
+    {
+      "src": "Frontend",
+      "dst": "AdService",
+      "method": "GetAds",
+      "cases_observed": 30,
+      "spans": 158923
+    },
+    {
+      "src": "Frontend",
+      "dst": "CartService",
+      "method": "AddItem",
+      "cases_observed": 30,
+      "spans": 29620
+    },
+    {
+      "src": "Frontend",
+      "dst": "CartService",
+      "method": "GetCart",
+      "cases_observed": 30,
+      "spans": 218078
+    },
+    {
+      "src": "Frontend",
+      "dst": "CheckoutService",
+      "method": "PlaceOrder",
+      "cases_observed": 30,
+      "spans": 9959
+    },
+    {
+      "src": "Frontend",
+      "dst": "CurrencyService",
+      "method": "Convert",
+      "cases_observed": 30,
+      "spans": 575913
+    },
+    {
+      "src": "Frontend",
+      "dst": "CurrencyService",
+      "method": "GetSupportedCurrencies",
+      "cases_observed": 30,
+      "spans": 228045
+    },
+    {
+      "src": "Frontend",
+      "dst": "ProductCatalogService",
+      "method": "GetProduct",
+      "cases_observed": 30,
+      "spans": 1260186
+    },
+    {
+      "src": "Frontend",
+      "dst": "ProductCatalogService",
+      "method": "ListProducts",
+      "cases_observed": 30,
+      "spans": 29745
+    },
+    {
+      "src": "Frontend",
+      "dst": "RecommendationService",
+      "method": "ListRecommendations",
+      "cases_observed": 30,
+      "spans": 198292
+    },
+    {
+      "src": "Frontend",
+      "dst": "ShippingService",
+      "method": "GetQuote",
+      "cases_observed": 30,
+      "spans": 59149
+    },
+    {
+      "src": "RecommendationService",
+      "dst": "ProductCatalogService",
+      "method": "ListProducts",
+      "cases_observed": 30,
+      "spans": 198292
+    }
+  ],
+  "client_distinct_edge_sets": 1,
+  "parent_child": [
+    {
+      "src": "CheckoutService",
+      "dst": "CurrencyService",
+      "method": "Convert",
+      "cases_observed": 30,
+      "spans": 34448
+    },
+    {
+      "src": "CheckoutService",
+      "dst": "EmailService",
+      "method": "SendOrderConfirmation",
+      "cases_observed": 30,
+      "spans": 9964
+    },
+    {
+      "src": "CheckoutService",
+      "dst": "PaymentService",
+      "method": "Charge",
+      "cases_observed": 30,
+      "spans": 9964
+    },
+    {
+      "src": "CheckoutService",
+      "dst": "ProductCatalogService",
+      "method": "GetProduct",
+      "cases_observed": 30,
+      "spans": 24492
+    },
+    {
+      "src": "Frontend",
+      "dst": "CheckoutService",
+      "method": "PlaceOrder",
+      "cases_observed": 30,
+      "spans": 9959
+    },
+    {
+      "src": "Frontend",
+      "dst": "CurrencyService",
+      "method": "Convert",
+      "cases_observed": 30,
+      "spans": 575833
+    },
+    {
+      "src": "Frontend",
+      "dst": "CurrencyService",
+      "method": "GetSupportedCurrencies",
+      "cases_observed": 30,
+      "spans": 228020
+    },
+    {
+      "src": "Frontend",
+      "dst": "ProductCatalogService",
+      "method": "GetProduct",
+      "cases_observed": 30,
+      "spans": 1260184
+    },
+    {
+      "src": "Frontend",
+      "dst": "ProductCatalogService",
+      "method": "ListProducts",
+      "cases_observed": 30,
+      "spans": 29745
+    },
+    {
+      "src": "Frontend",
+      "dst": "RecommendationService",
+      "method": "ListRecommendations",
+      "cases_observed": 30,
+      "spans": 198292
+    },
+    {
+      "src": "RecommendationService",
+      "dst": "ProductCatalogService",
+      "method": "ListProducts",
+      "cases_observed": 30,
+      "spans": 198292
+    }
+  ],
+  "parent_child_distinct_edge_sets": 1,
+  "unmapped_services": [],
+  "datastore_ops_total": 0,
+  "spans_normal_total": 5946130
+}

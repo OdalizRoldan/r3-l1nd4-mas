@@ -1,0 +1,105 @@
+# Reference topology for RE2-OB, manual part (spec 007 FR9.1, plan section 4, RDS-035).
+# ---------------------------------------------------------------------------
+# Reference = this manual annotation UNION the RCAEval normal-window trace
+# topology over all 90 RE2-OB cases (experiments/v2/kg/ob/s4_observed_all.json),
+# with every disagreement between the two adjudicated below.
+#
+# How this file was produced (honest account, see ob.md "Reference"):
+# - Annotator A1 = the AI coding agent that also wrote the extractors
+#   (session 2026-12-01). The annotation was written from a text search
+#   (grep) of upstream Online Boutique v0.9.0 (commit d138db5...) call sites,
+#   manifests, chart values and README, BEFORE the fused KG was built, and
+#   without reading the extractor output. It is NOT independent of the
+#   extractor author: the same agent designed both. A second, human
+#   annotator is still needed for Cohen's kappa (FR9.1); until then the
+#   kappa reported is between the two reference SOURCES (manual vs traces),
+#   not between annotators.
+# - A1 had seen the v1 KG and experiments/v2/rcaeval_data_notes.md before.
+#
+# Scope of "the system": workloads RCAEval deployed in the application
+# namespace (pod-node-*.csv): 10 services, loadgenerator, redis-cart.
+# Names are KG node names (config/v2/profiles/ob_upstream.yaml).
+# Evidence paths are relative to the upstream checkout.
+# ---------------------------------------------------------------------------
+system: RE2-OB
+annotator: A1 (AI coding agent; pending review by the author)
+annotated_on: 2026-12-01
+source_commit: d138db567079e2ef982d46b2993f8349cb18e2b2
+
+# Method-level gRPC calls (caller -> callee . method). Each one is a call
+# site in the deployed binary of the caller.
+calls:
+  - {src: Frontend, dst: CurrencyService, method: GetSupportedCurrencies, evidence: "src/frontend/rpc.go:31-32"}
+  - {src: Frontend, dst: CurrencyService, method: Convert, evidence: "src/frontend/rpc.go:81-82"}
+  - {src: Frontend, dst: ProductCatalogService, method: ListProducts, evidence: "src/frontend/rpc.go:46-47"}
+  - {src: Frontend, dst: ProductCatalogService, method: GetProduct, evidence: "src/frontend/rpc.go:52-53"}
+  - {src: Frontend, dst: CartService, method: GetCart, evidence: "src/frontend/rpc.go:58"}
+  - {src: Frontend, dst: CartService, method: EmptyCart, evidence: "src/frontend/rpc.go:63 (handler emptyCartHandler, POST /cart/empty)"}
+  - {src: Frontend, dst: CartService, method: AddItem, evidence: "src/frontend/rpc.go:68"}
+  - {src: Frontend, dst: ShippingService, method: GetQuote, evidence: "src/frontend/rpc.go:88"}
+  - {src: Frontend, dst: RecommendationService, method: ListRecommendations, evidence: "src/frontend/rpc.go:100"}
+  - {src: Frontend, dst: AdService, method: GetAds, evidence: "src/frontend/rpc.go:123"}
+  - {src: Frontend, dst: CheckoutService, method: PlaceOrder, evidence: "src/frontend/handlers.go:353-354"}
+  - {src: CheckoutService, dst: ShippingService, method: GetQuote, evidence: "src/checkoutservice/main.go:311-312"}
+  - {src: CheckoutService, dst: CartService, method: GetCart, evidence: "src/checkoutservice/main.go:322"}
+  - {src: CheckoutService, dst: CartService, method: EmptyCart, evidence: "src/checkoutservice/main.go:330"}
+  - {src: CheckoutService, dst: ProductCatalogService, method: GetProduct, evidence: "src/checkoutservice/main.go:338,341 (stub bound to cl)"}
+  - {src: CheckoutService, dst: CurrencyService, method: Convert, evidence: "src/checkoutservice/main.go:357"}
+  - {src: CheckoutService, dst: PaymentService, method: Charge, evidence: "src/checkoutservice/main.go:367"}
+  - {src: CheckoutService, dst: EmailService, method: SendOrderConfirmation, evidence: "src/checkoutservice/main.go:377"}
+  - {src: CheckoutService, dst: ShippingService, method: ShipOrder, evidence: "src/checkoutservice/main.go:384"}
+  - {src: RecommendationService, dst: ProductCatalogService, method: ListProducts, evidence: "src/recommendationservice/recommendation_server.py:70"}
+
+# Service-level dependencies with no gRPC method (HTTP or unspecified).
+dependencies:
+  - {src: LoadGenerator, dst: Frontend, evidence: "kubernetes-manifests/loadgenerator.yaml FRONTEND_ADDR=frontend:80; src/loadgenerator/locustfile.py HTTP tasks"}
+
+# Datastore edges.
+datastores:
+  - {type: USES_DB, src: CartService, dst: RedisCart, evidence: "kubernetes-manifests/cartservice.yaml REDIS_ADDR=redis-cart:6379; src/cartservice/src/Startup.cs AddStackExchangeRedisCache"}
+  - {type: OWNS_DB, src: CartService, dst: RedisCart, evidence: "helm-chart/values.yaml cartDatabase.inClusterRedis (create: true, name: redis-cart); README: cartservice 'Stores the items ... in Redis'; sole user"}
+
+# Considered and deliberately NOT part of the reference.
+excluded:
+  - {edge: "Frontend -> packaging service (HTTP)", reason: "optional Google Cloud demo, PACKAGING_SERVICE_URL commented out in the manifest; not deployed"}
+  - {edge: "CartService -> Spanner / AlloyDB", reason: "alternative cart stores selected by env vars that the deployment does not set; not deployed"}
+  - {edge: "ProductCatalogService -> products.json, AdService -> in-memory ads", reason: "embedded data, no separate workload; not a datastore in v2"}
+  - {edge: "frontend-external (ingress) -> Frontend", reason: "k8s Service of type LoadBalancer for the same workload, not a workload"}
+  - {edge: "* -> OpenTelemetry collector, Istio sidecars", reason: "telemetry/mesh plane, not application topology; not in the application pod list"}
+
+# Adjudication of every disagreement between this manual annotation and the
+# trace part of the reference (all 90 normal windows). The validator fails a
+# check if a disagreement has no entry here. decision: include | exclude.
+adjudication:
+  - level: method
+    edge: [Frontend, CartService, EmptyCart]
+    manual: present
+    traces: absent
+    evidence: "call site src/frontend/rpc.go:63 reached from emptyCartHandler; src/loadgenerator/locustfile.py has no empty-cart task, so the RCAEval workload never exercises it"
+    decision: include
+    rationale: "exists in the deployed code; absence in traces is a workload property, not a topology property"
+    who: A1
+  - level: service_pair
+    edge: [LoadGenerator, Frontend]
+    manual: present
+    traces: absent
+    evidence: "loadgenerator emits no spans; its requests appear as frontend root spans (operationName 'frontend')"
+    decision: include
+    rationale: "configured target (S1) and the source of all traffic; invisible in traces by instrumentation"
+    who: A1
+  - level: datastore
+    edge: [USES_DB, CartService, RedisCart]
+    manual: present
+    traces: absent
+    evidence: "no span mentions Redis in any case (datastore_ops_total = 0); redis container present in metrics and logs"
+    decision: include
+    rationale: "invisible in traces by instrumentation (cartservice emits no spans)"
+    who: A1
+  - level: datastore
+    edge: [OWNS_DB, CartService, RedisCart]
+    manual: present
+    traces: absent
+    evidence: "ownership is not observable in traces by definition"
+    decision: include
+    rationale: "chart declares redis-cart as cartDatabase; cartservice is its only user"
+    who: A1
