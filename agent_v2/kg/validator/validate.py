@@ -245,6 +245,35 @@ def inter_annotator(profile: Profile, contract: dict[str, list[str]], var: dict[
     }
 
 
+def apply_annotator_adjudication(ref: dict[str, Any], path: Path | None) -> list[dict[str, Any]]:
+    """Inter-annotator adjudication corrects the reference: an item adjudicated `exclude`
+    leaves `final`, one adjudicated `include` enters it. The annotation files are never
+    edited; the corrections are listed in the report."""
+    if path is None or not path.exists():
+        return []
+    doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    applied = []
+    for a in doc.get("adjudication") or []:
+        lvl, e = a["level"], tuple(a["edge"])
+        if lvl not in LEVELS:
+            continue
+        present = e in ref["final"][lvl]
+        if a["decision"] == "exclude" and present:
+            ref["final"][lvl].discard(e)
+        elif a["decision"] == "include" and not present:
+            ref["final"][lvl].add(e)
+        else:
+            continue
+        applied.append({"level": lvl, "edge": list(e), "decision": a["decision"],
+                        "corrects": a.get("corrects"), "rationale": a.get("rationale")})
+    return applied
+
+
+def datastore_by_relation(pred: set, ref: set) -> dict[str, Any]:
+    rels = sorted({e[0] for e in pred | ref})
+    return {r: prf({e for e in pred if e[0] == r}, {e for e in ref if e[0] == r}) for r in rels}
+
+
 def variants(profile: Profile, cand_doc: dict[str, Any]) -> dict[str, dict[str, set[tuple]]]:
     cands = candidates_from_json(cand_doc)
     out = {}
@@ -331,6 +360,8 @@ def validate(profile: Profile, kg_dir: Path, ref_path: Path, observed_all_path: 
         if s4_in and Path(s4_in["path"]).exists() else None
     ref_raw = yaml.safe_load(ref_path.read_text(encoding="utf-8"))
     ref = build_reference(ref_raw, observed_all)
+    ann_adj_path = annotator_adjudication or default_annotator_adjudication(ref_path)
+    adj_applied = apply_annotator_adjudication(ref, ann_adj_path)
     kg = kg_document(profile, cand_doc)
     kg_no_s4 = kg_document(profile, cand_doc, exclude=["S4"])
 
@@ -375,12 +406,15 @@ def validate(profile: Profile, kg_dir: Path, ref_path: Path, observed_all_path: 
             "disagreements": ref["disagreements"],
             "missing_adjudication": ref["missing_adjudication"],
             "stale_adjudication": ref["stale_adjudication"],
+            "annotator_adjudication_applied": adj_applied,
             "kappa_manual_vs_traces": kappa,
             "kappa_note": "agreement between the two reference SOURCES over all candidate items; "
                           "not inter-annotator agreement (single annotator)",
         },
         "prf": results,
         "prf_secondary": secondary,
+        "prf_datastore_by_relation": {v: datastore_by_relation(var[v]["datastore"], ref["final"]["datastore"])
+                                      for v in ("fused", "fused_without_S4")},
         "constraints": run_python_checks(kg),
         "drift": drift(profile, cand_doc, observed_dev or observed_all) if (observed_dev or observed_all) else None,
         "source_pin": pin,
@@ -398,7 +432,7 @@ def validate(profile: Profile, kg_dir: Path, ref_path: Path, observed_all_path: 
         out["memgraph"] = json.loads(cypher_assertions.read_text(encoding="utf-8"))
     out["inter_annotator"] = inter_annotator(
         profile, cand_doc["s3"]["contract"], var, discover_annotations(ref_path, annotators),
-        annotator_adjudication or default_annotator_adjudication(ref_path))
+        ann_adj_path)
     return out
 
 

@@ -60,8 +60,8 @@
         "datastore": 0
       },
       "final": {
-        "service_pair": 132,
-        "method": 153,
+        "service_pair": 129,
+        "method": 150,
         "datastore": 44
       }
     },
@@ -137,10 +137,6 @@
         ],
         [
           "TsCancelService",
-          "TsNotificationService"
-        ],
-        [
-          "TsCancelService",
           "TsOrderOtherService"
         ],
         [
@@ -213,10 +209,6 @@
         ],
         [
           "TsPreserveOtherService",
-          "TsNotificationService"
-        ],
-        [
-          "TsPreserveOtherService",
           "TsOrderOtherService"
         ],
         [
@@ -258,10 +250,6 @@
         [
           "TsPreserveService",
           "TsFoodService"
-        ],
-        [
-          "TsPreserveService",
-          "TsNotificationService"
         ],
         [
           "TsPreserveService",
@@ -844,11 +832,6 @@
         ],
         [
           "TsCancelService",
-          "TsNotificationService",
-          "POST /api/v1/notifyservice/notification/order_cancel_success"
-        ],
-        [
-          "TsCancelService",
           "TsOrderOtherService",
           "GET /api/v1/orderOtherService/orderOther/{orderId}"
         ],
@@ -974,11 +957,6 @@
         ],
         [
           "TsPreserveOtherService",
-          "TsNotificationService",
-          "POST /api/v1/notifyservice/notification/preserve_success"
-        ],
-        [
-          "TsPreserveOtherService",
           "TsOrderOtherService",
           "POST /api/v1/orderOtherService/orderOther"
         ],
@@ -1031,11 +1009,6 @@
           "TsPreserveService",
           "TsFoodService",
           "POST /api/v1/foodservice/orders"
-        ],
-        [
-          "TsPreserveService",
-          "TsNotificationService",
-          "POST /api/v1/notifyservice/notification/preserve_success"
         ],
         [
           "TsPreserveService",
@@ -1593,6 +1566,71 @@
     },
     "missing_adjudication": [],
     "stale_adjudication": [],
+    "annotator_adjudication_applied": [
+      {
+        "level": "service_pair",
+        "edge": [
+          "TsCancelService",
+          "TsNotificationService"
+        ],
+        "decision": "exclude",
+        "corrects": "A1",
+        "rationale": "sendEmail (CancelServiceImpl.java:134) is only invoked on a commented-out line (:75) and no controller calls it: unreachable"
+      },
+      {
+        "level": "method",
+        "edge": [
+          "TsCancelService",
+          "TsNotificationService",
+          "POST /api/v1/notifyservice/notification/order_cancel_success"
+        ],
+        "decision": "exclude",
+        "corrects": "A1",
+        "rationale": "sendEmail (CancelServiceImpl.java:134) is only invoked on a commented-out line (:75) and no controller calls it: unreachable"
+      },
+      {
+        "level": "service_pair",
+        "edge": [
+          "TsPreserveService",
+          "TsNotificationService"
+        ],
+        "decision": "exclude",
+        "corrects": "A1",
+        "rationale": "sendEmail (PreserveServiceImpl.java:263) is only invoked on a commented-out line (:236): unreachable"
+      },
+      {
+        "level": "method",
+        "edge": [
+          "TsPreserveService",
+          "TsNotificationService",
+          "POST /api/v1/notifyservice/notification/preserve_success"
+        ],
+        "decision": "exclude",
+        "corrects": "A1",
+        "rationale": "sendEmail (PreserveServiceImpl.java:263) is only invoked on a commented-out line (:236): unreachable"
+      },
+      {
+        "level": "service_pair",
+        "edge": [
+          "TsPreserveOtherService",
+          "TsNotificationService"
+        ],
+        "decision": "exclude",
+        "corrects": "A1",
+        "rationale": "sendEmail (PreserveOtherServiceImpl.java:268) is only invoked on a commented-out line (:240): unreachable"
+      },
+      {
+        "level": "method",
+        "edge": [
+          "TsPreserveOtherService",
+          "TsNotificationService",
+          "POST /api/v1/notifyservice/notification/preserve_success"
+        ],
+        "decision": "exclude",
+        "corrects": "A1",
+        "rationale": "sendEmail (PreserveOtherServiceImpl.java:268) is only invoked on a commented-out line (:240): unreachable"
+      }
+    ],
     "kappa_manual_vs_traces": null,
     "kappa_note": "agreement between the two reference SOURCES over all candidate items; not inter-annotator agreement (single annotator)"
   },
@@ -1600,13 +1638,13 @@
     "S1": {
       "service_pair": {
         "n_kg": 38,
-        "n_ref": 132,
+        "n_ref": 129,
         "tp": 38,
         "fp": 0,
-        "fn": 94,
+        "fn": 91,
         "precision": 1.0,
-        "recall": 0.2878787878787879,
-        "f1": 0.4470588235294118,
+        "recall": 0.29457364341085274,
+        "f1": 0.45508982035928147,
         "fp_items": [],
         "fn_items": [
           [
@@ -1676,10 +1714,6 @@
           [
             "TsCancelService",
             "TsInsidePaymentService"
-          ],
-          [
-            "TsCancelService",
-            "TsNotificationService"
           ],
           [
             "TsCancelService",
@@ -1755,10 +1789,6 @@
           ],
           [
             "TsPreserveOtherService",
-            "TsNotificationService"
-          ],
-          [
-            "TsPreserveOtherService",
             "TsOrderOtherService"
           ],
           [
@@ -1800,10 +1830,6 @@
           [
             "TsPreserveService",
             "TsFoodService"
-          ],
-          [
-            "TsPreserveService",
-            "TsNotificationService"
           ],
           [
             "TsPreserveService",
@@ -1989,10 +2015,10 @@
       },
       "method": {
         "n_kg": 0,
-        "n_ref": 153,
+        "n_ref": 150,
         "tp": 0,
         "fp": 0,
-        "fn": 153,
+        "fn": 150,
         "precision": null,
         "recall": 0.0,
         "f1": null,
@@ -2245,11 +2271,6 @@
           ],
           [
             "TsCancelService",
-            "TsNotificationService",
-            "POST /api/v1/notifyservice/notification/order_cancel_success"
-          ],
-          [
-            "TsCancelService",
             "TsOrderOtherService",
             "GET /api/v1/orderOtherService/orderOther/{orderId}"
           ],
@@ -2375,11 +2396,6 @@
           ],
           [
             "TsPreserveOtherService",
-            "TsNotificationService",
-            "POST /api/v1/notifyservice/notification/preserve_success"
-          ],
-          [
-            "TsPreserveOtherService",
             "TsOrderOtherService",
             "POST /api/v1/orderOtherService/orderOther"
           ],
@@ -2432,11 +2448,6 @@
             "TsPreserveService",
             "TsFoodService",
             "POST /api/v1/foodservice/orders"
-          ],
-          [
-            "TsPreserveService",
-            "TsNotificationService",
-            "POST /api/v1/notifyservice/notification/preserve_success"
           ],
           [
             "TsPreserveService",
@@ -2902,14 +2913,27 @@
     "S2": {
       "service_pair": {
         "n_kg": 94,
-        "n_ref": 132,
-        "tp": 94,
-        "fp": 0,
+        "n_ref": 129,
+        "tp": 91,
+        "fp": 3,
         "fn": 38,
-        "precision": 1.0,
-        "recall": 0.7121212121212122,
-        "f1": 0.8318584070796461,
-        "fp_items": [],
+        "precision": 0.9680851063829787,
+        "recall": 0.7054263565891473,
+        "f1": 0.8161434977578476,
+        "fp_items": [
+          [
+            "TsCancelService",
+            "TsNotificationService"
+          ],
+          [
+            "TsPreserveOtherService",
+            "TsNotificationService"
+          ],
+          [
+            "TsPreserveService",
+            "TsNotificationService"
+          ]
+        ],
         "fn_items": [
           [
             "TsUiDashboard",
@@ -3067,14 +3091,30 @@
       },
       "method": {
         "n_kg": 153,
-        "n_ref": 153,
-        "tp": 153,
-        "fp": 0,
+        "n_ref": 150,
+        "tp": 150,
+        "fp": 3,
         "fn": 0,
-        "precision": 1.0,
+        "precision": 0.9803921568627451,
         "recall": 1.0,
-        "f1": 1.0,
-        "fp_items": [],
+        "f1": 0.99009900990099,
+        "fp_items": [
+          [
+            "TsCancelService",
+            "TsNotificationService",
+            "POST /api/v1/notifyservice/notification/order_cancel_success"
+          ],
+          [
+            "TsPreserveOtherService",
+            "TsNotificationService",
+            "POST /api/v1/notifyservice/notification/preserve_success"
+          ],
+          [
+            "TsPreserveService",
+            "TsNotificationService",
+            "POST /api/v1/notifyservice/notification/preserve_success"
+          ]
+        ],
         "fn_items": []
       },
       "datastore": {
@@ -3199,10 +3239,10 @@
     "S3": {
       "service_pair": {
         "n_kg": 0,
-        "n_ref": 132,
+        "n_ref": 129,
         "tp": 0,
         "fp": 0,
-        "fn": 132,
+        "fn": 129,
         "precision": null,
         "recall": 0.0,
         "f1": null,
@@ -3278,10 +3318,6 @@
           ],
           [
             "TsCancelService",
-            "TsNotificationService"
-          ],
-          [
-            "TsCancelService",
             "TsOrderOtherService"
           ],
           [
@@ -3354,10 +3390,6 @@
           ],
           [
             "TsPreserveOtherService",
-            "TsNotificationService"
-          ],
-          [
-            "TsPreserveOtherService",
             "TsOrderOtherService"
           ],
           [
@@ -3399,10 +3431,6 @@
           [
             "TsPreserveService",
             "TsFoodService"
-          ],
-          [
-            "TsPreserveService",
-            "TsNotificationService"
           ],
           [
             "TsPreserveService",
@@ -3740,10 +3768,10 @@
       },
       "method": {
         "n_kg": 0,
-        "n_ref": 153,
+        "n_ref": 150,
         "tp": 0,
         "fp": 0,
-        "fn": 153,
+        "fn": 150,
         "precision": null,
         "recall": 0.0,
         "f1": null,
@@ -3996,11 +4024,6 @@
           ],
           [
             "TsCancelService",
-            "TsNotificationService",
-            "POST /api/v1/notifyservice/notification/order_cancel_success"
-          ],
-          [
-            "TsCancelService",
             "TsOrderOtherService",
             "GET /api/v1/orderOtherService/orderOther/{orderId}"
           ],
@@ -4126,11 +4149,6 @@
           ],
           [
             "TsPreserveOtherService",
-            "TsNotificationService",
-            "POST /api/v1/notifyservice/notification/preserve_success"
-          ],
-          [
-            "TsPreserveOtherService",
             "TsOrderOtherService",
             "POST /api/v1/orderOtherService/orderOther"
           ],
@@ -4183,11 +4201,6 @@
             "TsPreserveService",
             "TsFoodService",
             "POST /api/v1/foodservice/orders"
-          ],
-          [
-            "TsPreserveService",
-            "TsNotificationService",
-            "POST /api/v1/notifyservice/notification/preserve_success"
           ],
           [
             "TsPreserveService",
@@ -4753,10 +4766,10 @@
     "S4": {
       "service_pair": {
         "n_kg": 0,
-        "n_ref": 132,
+        "n_ref": 129,
         "tp": 0,
         "fp": 0,
-        "fn": 132,
+        "fn": 129,
         "precision": null,
         "recall": 0.0,
         "f1": null,
@@ -4832,10 +4845,6 @@
           ],
           [
             "TsCancelService",
-            "TsNotificationService"
-          ],
-          [
-            "TsCancelService",
             "TsOrderOtherService"
           ],
           [
@@ -4908,10 +4917,6 @@
           ],
           [
             "TsPreserveOtherService",
-            "TsNotificationService"
-          ],
-          [
-            "TsPreserveOtherService",
             "TsOrderOtherService"
           ],
           [
@@ -4953,10 +4958,6 @@
           [
             "TsPreserveService",
             "TsFoodService"
-          ],
-          [
-            "TsPreserveService",
-            "TsNotificationService"
           ],
           [
             "TsPreserveService",
@@ -5294,10 +5295,10 @@
       },
       "method": {
         "n_kg": 0,
-        "n_ref": 153,
+        "n_ref": 150,
         "tp": 0,
         "fp": 0,
-        "fn": 153,
+        "fn": 150,
         "precision": null,
         "recall": 0.0,
         "f1": null,
@@ -5550,11 +5551,6 @@
           ],
           [
             "TsCancelService",
-            "TsNotificationService",
-            "POST /api/v1/notifyservice/notification/order_cancel_success"
-          ],
-          [
-            "TsCancelService",
             "TsOrderOtherService",
             "GET /api/v1/orderOtherService/orderOther/{orderId}"
           ],
@@ -5680,11 +5676,6 @@
           ],
           [
             "TsPreserveOtherService",
-            "TsNotificationService",
-            "POST /api/v1/notifyservice/notification/preserve_success"
-          ],
-          [
-            "TsPreserveOtherService",
             "TsOrderOtherService",
             "POST /api/v1/orderOtherService/orderOther"
           ],
@@ -5737,11 +5728,6 @@
             "TsPreserveService",
             "TsFoodService",
             "POST /api/v1/foodservice/orders"
-          ],
-          [
-            "TsPreserveService",
-            "TsNotificationService",
-            "POST /api/v1/notifyservice/notification/preserve_success"
           ],
           [
             "TsPreserveService",
@@ -6307,10 +6293,10 @@
     "S5": {
       "service_pair": {
         "n_kg": 0,
-        "n_ref": 132,
+        "n_ref": 129,
         "tp": 0,
         "fp": 0,
-        "fn": 132,
+        "fn": 129,
         "precision": null,
         "recall": 0.0,
         "f1": null,
@@ -6386,10 +6372,6 @@
           ],
           [
             "TsCancelService",
-            "TsNotificationService"
-          ],
-          [
-            "TsCancelService",
             "TsOrderOtherService"
           ],
           [
@@ -6462,10 +6444,6 @@
           ],
           [
             "TsPreserveOtherService",
-            "TsNotificationService"
-          ],
-          [
-            "TsPreserveOtherService",
             "TsOrderOtherService"
           ],
           [
@@ -6507,10 +6485,6 @@
           [
             "TsPreserveService",
             "TsFoodService"
-          ],
-          [
-            "TsPreserveService",
-            "TsNotificationService"
           ],
           [
             "TsPreserveService",
@@ -6848,10 +6822,10 @@
       },
       "method": {
         "n_kg": 0,
-        "n_ref": 153,
+        "n_ref": 150,
         "tp": 0,
         "fp": 0,
-        "fn": 153,
+        "fn": 150,
         "precision": null,
         "recall": 0.0,
         "f1": null,
@@ -7104,11 +7078,6 @@
           ],
           [
             "TsCancelService",
-            "TsNotificationService",
-            "POST /api/v1/notifyservice/notification/order_cancel_success"
-          ],
-          [
-            "TsCancelService",
             "TsOrderOtherService",
             "GET /api/v1/orderOtherService/orderOther/{orderId}"
           ],
@@ -7234,11 +7203,6 @@
           ],
           [
             "TsPreserveOtherService",
-            "TsNotificationService",
-            "POST /api/v1/notifyservice/notification/preserve_success"
-          ],
-          [
-            "TsPreserveOtherService",
             "TsOrderOtherService",
             "POST /api/v1/orderOtherService/orderOther"
           ],
@@ -7291,11 +7255,6 @@
             "TsPreserveService",
             "TsFoodService",
             "POST /api/v1/foodservice/orders"
-          ],
-          [
-            "TsPreserveService",
-            "TsNotificationService",
-            "POST /api/v1/notifyservice/notification/preserve_success"
           ],
           [
             "TsPreserveService",
@@ -7861,26 +7820,55 @@
     "fused": {
       "service_pair": {
         "n_kg": 132,
-        "n_ref": 132,
-        "tp": 132,
-        "fp": 0,
+        "n_ref": 129,
+        "tp": 129,
+        "fp": 3,
         "fn": 0,
-        "precision": 1.0,
+        "precision": 0.9772727272727273,
         "recall": 1.0,
-        "f1": 1.0,
-        "fp_items": [],
+        "f1": 0.9885057471264368,
+        "fp_items": [
+          [
+            "TsCancelService",
+            "TsNotificationService"
+          ],
+          [
+            "TsPreserveOtherService",
+            "TsNotificationService"
+          ],
+          [
+            "TsPreserveService",
+            "TsNotificationService"
+          ]
+        ],
         "fn_items": []
       },
       "method": {
         "n_kg": 153,
-        "n_ref": 153,
-        "tp": 153,
-        "fp": 0,
+        "n_ref": 150,
+        "tp": 150,
+        "fp": 3,
         "fn": 0,
-        "precision": 1.0,
+        "precision": 0.9803921568627451,
         "recall": 1.0,
-        "f1": 1.0,
-        "fp_items": [],
+        "f1": 0.99009900990099,
+        "fp_items": [
+          [
+            "TsCancelService",
+            "TsNotificationService",
+            "POST /api/v1/notifyservice/notification/order_cancel_success"
+          ],
+          [
+            "TsPreserveOtherService",
+            "TsNotificationService",
+            "POST /api/v1/notifyservice/notification/preserve_success"
+          ],
+          [
+            "TsPreserveService",
+            "TsNotificationService",
+            "POST /api/v1/notifyservice/notification/preserve_success"
+          ]
+        ],
         "fn_items": []
       },
       "datastore": {
@@ -8005,26 +7993,55 @@
     "fused_without_S4": {
       "service_pair": {
         "n_kg": 132,
-        "n_ref": 132,
-        "tp": 132,
-        "fp": 0,
+        "n_ref": 129,
+        "tp": 129,
+        "fp": 3,
         "fn": 0,
-        "precision": 1.0,
+        "precision": 0.9772727272727273,
         "recall": 1.0,
-        "f1": 1.0,
-        "fp_items": [],
+        "f1": 0.9885057471264368,
+        "fp_items": [
+          [
+            "TsCancelService",
+            "TsNotificationService"
+          ],
+          [
+            "TsPreserveOtherService",
+            "TsNotificationService"
+          ],
+          [
+            "TsPreserveService",
+            "TsNotificationService"
+          ]
+        ],
         "fn_items": []
       },
       "method": {
         "n_kg": 153,
-        "n_ref": 153,
-        "tp": 153,
-        "fp": 0,
+        "n_ref": 150,
+        "tp": 150,
+        "fp": 3,
         "fn": 0,
-        "precision": 1.0,
+        "precision": 0.9803921568627451,
         "recall": 1.0,
-        "f1": 1.0,
-        "fp_items": [],
+        "f1": 0.99009900990099,
+        "fp_items": [
+          [
+            "TsCancelService",
+            "TsNotificationService",
+            "POST /api/v1/notifyservice/notification/order_cancel_success"
+          ],
+          [
+            "TsPreserveOtherService",
+            "TsNotificationService",
+            "POST /api/v1/notifyservice/notification/preserve_success"
+          ],
+          [
+            "TsPreserveService",
+            "TsNotificationService",
+            "POST /api/v1/notifyservice/notification/preserve_success"
+          ]
+        ],
         "fn_items": []
       },
       "datastore": {
@@ -8437,6 +8454,272 @@
       }
     }
   },
+  "prf_datastore_by_relation": {
+    "fused": {
+      "OWNS_DB": {
+        "n_kg": 1,
+        "n_ref": 22,
+        "tp": 1,
+        "fp": 0,
+        "fn": 21,
+        "precision": 1.0,
+        "recall": 0.045454545454545456,
+        "f1": 0.08695652173913045,
+        "fp_items": [],
+        "fn_items": [
+          [
+            "OWNS_DB",
+            "TsAssuranceService",
+            "TsAssuranceMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsAuthService",
+            "TsAuthMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsConfigService",
+            "TsConfigMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsConsignPriceService",
+            "TsConsignPriceMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsConsignService",
+            "TsConsignMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsContactsService",
+            "TsContactsMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsFoodMapService",
+            "TsFoodMapMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsFoodService",
+            "TsFoodMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsInsidePaymentService",
+            "TsInsidePaymentMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsOrderOtherService",
+            "TsOrderOtherMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsOrderService",
+            "TsOrderMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsPaymentService",
+            "TsPaymentMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsPriceService",
+            "TsPriceMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsRouteService",
+            "TsRouteMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsSecurityService",
+            "TsSecurityMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsStationService",
+            "TsStationMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsTicketOfficeService",
+            "TsTicketOfficeMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsTrainService",
+            "TsTrainMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsTravel2Service",
+            "TsTravel2Mongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsTravelService",
+            "TsTravelMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsUserService",
+            "TsUserMongo"
+          ]
+        ]
+      },
+      "USES_DB": {
+        "n_kg": 22,
+        "n_ref": 22,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp_items": [],
+        "fn_items": []
+      }
+    },
+    "fused_without_S4": {
+      "OWNS_DB": {
+        "n_kg": 1,
+        "n_ref": 22,
+        "tp": 1,
+        "fp": 0,
+        "fn": 21,
+        "precision": 1.0,
+        "recall": 0.045454545454545456,
+        "f1": 0.08695652173913045,
+        "fp_items": [],
+        "fn_items": [
+          [
+            "OWNS_DB",
+            "TsAssuranceService",
+            "TsAssuranceMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsAuthService",
+            "TsAuthMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsConfigService",
+            "TsConfigMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsConsignPriceService",
+            "TsConsignPriceMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsConsignService",
+            "TsConsignMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsContactsService",
+            "TsContactsMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsFoodMapService",
+            "TsFoodMapMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsFoodService",
+            "TsFoodMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsInsidePaymentService",
+            "TsInsidePaymentMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsOrderOtherService",
+            "TsOrderOtherMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsOrderService",
+            "TsOrderMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsPaymentService",
+            "TsPaymentMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsPriceService",
+            "TsPriceMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsRouteService",
+            "TsRouteMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsSecurityService",
+            "TsSecurityMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsStationService",
+            "TsStationMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsTicketOfficeService",
+            "TsTicketOfficeMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsTrainService",
+            "TsTrainMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsTravel2Service",
+            "TsTravel2Mongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsTravelService",
+            "TsTravelMongo"
+          ],
+          [
+            "OWNS_DB",
+            "TsUserService",
+            "TsUserMongo"
+          ]
+        ]
+      },
+      "USES_DB": {
+        "n_kg": 22,
+        "n_ref": 22,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp_items": [],
+        "fn_items": []
+      }
+    }
+  },
   "constraints": [
     {
       "id": "K1",
@@ -8773,8 +9056,8 @@
                 ],
                 "present_in": "A1",
                 "absent_in": "A2",
-                "decision": null,
-                "rationale": null
+                "decision": "exclude",
+                "rationale": "sendEmail (CancelServiceImpl.java:134) is only invoked on a commented-out line (:75) and no controller calls it: unreachable"
               },
               {
                 "edge": [
@@ -8783,8 +9066,8 @@
                 ],
                 "present_in": "A1",
                 "absent_in": "A2",
-                "decision": null,
-                "rationale": null
+                "decision": "exclude",
+                "rationale": "sendEmail (PreserveOtherServiceImpl.java:268) is only invoked on a commented-out line (:240): unreachable"
               },
               {
                 "edge": [
@@ -8793,8 +9076,8 @@
                 ],
                 "present_in": "A1",
                 "absent_in": "A2",
-                "decision": null,
-                "rationale": null
+                "decision": "exclude",
+                "rationale": "sendEmail (PreserveServiceImpl.java:263) is only invoked on a commented-out line (:236): unreachable"
               }
             ]
           },
@@ -8815,8 +9098,8 @@
                 ],
                 "present_in": "A1",
                 "absent_in": "A2",
-                "decision": null,
-                "rationale": null
+                "decision": "exclude",
+                "rationale": "sendEmail (CancelServiceImpl.java:134) is only invoked on a commented-out line (:75) and no controller calls it: unreachable"
               },
               {
                 "edge": [
@@ -8826,8 +9109,8 @@
                 ],
                 "present_in": "A1",
                 "absent_in": "A2",
-                "decision": null,
-                "rationale": null
+                "decision": "exclude",
+                "rationale": "sendEmail (PreserveOtherServiceImpl.java:268) is only invoked on a commented-out line (:240): unreachable"
               },
               {
                 "edge": [
@@ -8837,8 +9120,8 @@
                 ],
                 "present_in": "A1",
                 "absent_in": "A2",
-                "decision": null,
-                "rationale": null
+                "decision": "exclude",
+                "rationale": "sendEmail (PreserveServiceImpl.java:263) is only invoked on a commented-out line (:236): unreachable"
               }
             ]
           },
@@ -9496,24 +9779,43 @@
       }
     },
     "adjudication_path": "agent_v2/kg/validator/reference/tt_annotator_adjudication.yaml",
-    "adjudication": [],
-    "notes": [],
-    "missing_adjudication": [
+    "adjudication": [
+      {
+        "level": "service_pair",
+        "edge": [
+          "TsCancelService",
+          "TsNotificationService"
+        ],
+        "decision": "exclude",
+        "corrects": "A1",
+        "evidence": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:75",
+        "rationale": "sendEmail (CancelServiceImpl.java:134) is only invoked on a commented-out line (:75) and no controller calls it: unreachable",
+        "who": "author (H), 2026-12-03, on the evidence re-checked by Claude Code"
+      },
       {
         "level": "method",
         "edge": [
           "TsCancelService",
           "TsNotificationService",
           "POST /api/v1/notifyservice/notification/order_cancel_success"
-        ]
+        ],
+        "decision": "exclude",
+        "corrects": "A1",
+        "evidence": "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:75",
+        "rationale": "sendEmail (CancelServiceImpl.java:134) is only invoked on a commented-out line (:75) and no controller calls it: unreachable",
+        "who": "author (H), 2026-12-03, on the evidence re-checked by Claude Code"
       },
       {
-        "level": "method",
+        "level": "service_pair",
         "edge": [
-          "TsPreserveOtherService",
-          "TsNotificationService",
-          "POST /api/v1/notifyservice/notification/preserve_success"
-        ]
+          "TsPreserveService",
+          "TsNotificationService"
+        ],
+        "decision": "exclude",
+        "corrects": "A1",
+        "evidence": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:236",
+        "rationale": "sendEmail (PreserveServiceImpl.java:263) is only invoked on a commented-out line (:236): unreachable",
+        "who": "author (H), 2026-12-03, on the evidence re-checked by Claude Code"
       },
       {
         "level": "method",
@@ -9521,30 +9823,41 @@
           "TsPreserveService",
           "TsNotificationService",
           "POST /api/v1/notifyservice/notification/preserve_success"
-        ]
-      },
-      {
-        "level": "service_pair",
-        "edge": [
-          "TsCancelService",
-          "TsNotificationService"
-        ]
+        ],
+        "decision": "exclude",
+        "corrects": "A1",
+        "evidence": "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:236",
+        "rationale": "sendEmail (PreserveServiceImpl.java:263) is only invoked on a commented-out line (:236): unreachable",
+        "who": "author (H), 2026-12-03, on the evidence re-checked by Claude Code"
       },
       {
         "level": "service_pair",
         "edge": [
           "TsPreserveOtherService",
           "TsNotificationService"
-        ]
+        ],
+        "decision": "exclude",
+        "corrects": "A1",
+        "evidence": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:240",
+        "rationale": "sendEmail (PreserveOtherServiceImpl.java:268) is only invoked on a commented-out line (:240): unreachable",
+        "who": "author (H), 2026-12-03, on the evidence re-checked by Claude Code"
       },
       {
-        "level": "service_pair",
+        "level": "method",
         "edge": [
-          "TsPreserveService",
-          "TsNotificationService"
-        ]
+          "TsPreserveOtherService",
+          "TsNotificationService",
+          "POST /api/v1/notifyservice/notification/preserve_success"
+        ],
+        "decision": "exclude",
+        "corrects": "A1",
+        "evidence": "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:240",
+        "rationale": "sendEmail (PreserveOtherServiceImpl.java:268) is only invoked on a commented-out line (:240): unreachable",
+        "who": "author (H), 2026-12-03, on the evidence re-checked by Claude Code"
       }
     ],
+    "notes": [],
+    "missing_adjudication": [],
     "stale_adjudication": []
   }
 }

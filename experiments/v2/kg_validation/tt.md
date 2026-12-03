@@ -19,7 +19,16 @@ Reference = manual annotation (`agent_v2/kg/validator/reference/tt.yaml`, annota
 | part | service pairs | methods | datastore edges |
 |---|---|---|---|
 | manual | 132 | 153 | 44 |
-| final | 132 | 153 | 44 |
+| final | 129 | 150 | 44 |
+
+Inter-annotator adjudication applied to the reference (6 item(s); the annotation files are unchanged, see section 9):
+
+- service_pair TsCancelService -> TsNotificationService: exclude (corrects A1). sendEmail (CancelServiceImpl.java:134) is only invoked on a commented-out line (:75) and no controller calls it: unreachable
+- method TsCancelService -> TsNotificationService.POST /api/v1/notifyservice/notification/order_cancel_success: exclude (corrects A1). sendEmail (CancelServiceImpl.java:134) is only invoked on a commented-out line (:75) and no controller calls it: unreachable
+- service_pair TsPreserveService -> TsNotificationService: exclude (corrects A1). sendEmail (PreserveServiceImpl.java:263) is only invoked on a commented-out line (:236): unreachable
+- method TsPreserveService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success: exclude (corrects A1). sendEmail (PreserveServiceImpl.java:263) is only invoked on a commented-out line (:236): unreachable
+- service_pair TsPreserveOtherService -> TsNotificationService: exclude (corrects A1). sendEmail (PreserveOtherServiceImpl.java:268) is only invoked on a commented-out line (:240): unreachable
+- method TsPreserveOtherService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success: exclude (corrects A1). sendEmail (PreserveOtherServiceImpl.java:268) is only invoked on a commented-out line (:240): unreachable
 
 ## 3. Precision / recall / F1 against the reference
 
@@ -27,32 +36,45 @@ Each source alone goes through the same fusion rules. `fused_without_S4` is the 
 
 | variant | level | n KG | n REF | TP | FP | FN | P | R | F1 |
 |---|---|---|---|---|---|---|---|---|---|
-| S1 | service_pair | 38 | 132 | 38 | 0 | 94 | 1.000 | 0.288 | 0.447 |
-| S1 | method | 0 | 153 | 0 | 0 | 153 | n/a | 0.000 | n/a |
+| S1 | service_pair | 38 | 129 | 38 | 0 | 91 | 1.000 | 0.295 | 0.455 |
+| S1 | method | 0 | 150 | 0 | 0 | 150 | n/a | 0.000 | n/a |
 | S1 | datastore | 20 | 44 | 20 | 0 | 24 | 1.000 | 0.455 | 0.625 |
-| S2 | service_pair | 94 | 132 | 94 | 0 | 38 | 1.000 | 0.712 | 0.832 |
-| S2 | method | 153 | 153 | 153 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| S2 | service_pair | 94 | 129 | 91 | 3 | 38 | 0.968 | 0.705 | 0.816 |
+| S2 | method | 153 | 150 | 150 | 3 | 0 | 0.980 | 1.000 | 0.990 |
 | S2 | datastore | 23 | 44 | 23 | 0 | 21 | 1.000 | 0.523 | 0.687 |
-| S3 | service_pair | 0 | 132 | 0 | 0 | 132 | n/a | 0.000 | n/a |
-| S3 | method | 0 | 153 | 0 | 0 | 153 | n/a | 0.000 | n/a |
+| S3 | service_pair | 0 | 129 | 0 | 0 | 129 | n/a | 0.000 | n/a |
+| S3 | method | 0 | 150 | 0 | 0 | 150 | n/a | 0.000 | n/a |
 | S3 | datastore | 0 | 44 | 0 | 0 | 44 | n/a | 0.000 | n/a |
-| S4 | service_pair | 0 | 132 | 0 | 0 | 132 | n/a | 0.000 | n/a |
-| S4 | method | 0 | 153 | 0 | 0 | 153 | n/a | 0.000 | n/a |
+| S4 | service_pair | 0 | 129 | 0 | 0 | 129 | n/a | 0.000 | n/a |
+| S4 | method | 0 | 150 | 0 | 0 | 150 | n/a | 0.000 | n/a |
 | S4 | datastore | 0 | 44 | 0 | 0 | 44 | n/a | 0.000 | n/a |
-| S5 | service_pair | 0 | 132 | 0 | 0 | 132 | n/a | 0.000 | n/a |
-| S5 | method | 0 | 153 | 0 | 0 | 153 | n/a | 0.000 | n/a |
+| S5 | service_pair | 0 | 129 | 0 | 0 | 129 | n/a | 0.000 | n/a |
+| S5 | method | 0 | 150 | 0 | 0 | 150 | n/a | 0.000 | n/a |
 | S5 | datastore | 0 | 44 | 0 | 0 | 44 | n/a | 0.000 | n/a |
-| fused | service_pair | 132 | 132 | 132 | 0 | 0 | 1.000 | 1.000 | 1.000 |
-| fused | method | 153 | 153 | 153 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| fused | service_pair | 132 | 129 | 129 | 3 | 0 | 0.977 | 1.000 | 0.989 |
+| fused | method | 153 | 150 | 150 | 3 | 0 | 0.980 | 1.000 | 0.990 |
 | fused | datastore | 23 | 44 | 23 | 0 | 21 | 1.000 | 0.523 | 0.687 |
-| fused_without_S4 | service_pair | 132 | 132 | 132 | 0 | 0 | 1.000 | 1.000 | 1.000 |
-| fused_without_S4 | method | 153 | 153 | 153 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| fused_without_S4 | service_pair | 132 | 129 | 129 | 3 | 0 | 0.977 | 1.000 | 0.989 |
+| fused_without_S4 | method | 153 | 150 | 150 | 3 | 0 | 0.980 | 1.000 | 0.990 |
 | fused_without_S4 | datastore | 23 | 44 | 23 | 0 | 21 | 1.000 | 0.523 | 0.687 |
 
 Errors of the fused KG and of the fused KG without S4:
 
+- fused / service_pair: FP ['TsCancelService -> TsNotificationService', 'TsPreserveOtherService -> TsNotificationService', 'TsPreserveService -> TsNotificationService'], FN []
+- fused / method: FP ['TsCancelService -> TsNotificationService.POST /api/v1/notifyservice/notification/order_cancel_success', 'TsPreserveOtherService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success', 'TsPreserveService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success'], FN []
 - fused / datastore: FP [], FN ['TsAssuranceService -[OWNS_DB]-> TsAssuranceMongo', 'TsAuthService -[OWNS_DB]-> TsAuthMongo', 'TsConfigService -[OWNS_DB]-> TsConfigMongo', 'TsConsignPriceService -[OWNS_DB]-> TsConsignPriceMongo', 'TsConsignService -[OWNS_DB]-> TsConsignMongo', 'TsContactsService -[OWNS_DB]-> TsContactsMongo', 'TsFoodMapService -[OWNS_DB]-> TsFoodMapMongo', 'TsFoodService -[OWNS_DB]-> TsFoodMongo', 'TsInsidePaymentService -[OWNS_DB]-> TsInsidePaymentMongo', 'TsOrderOtherService -[OWNS_DB]-> TsOrderOtherMongo', 'TsOrderService -[OWNS_DB]-> TsOrderMongo', 'TsPaymentService -[OWNS_DB]-> TsPaymentMongo', 'TsPriceService -[OWNS_DB]-> TsPriceMongo', 'TsRouteService -[OWNS_DB]-> TsRouteMongo', 'TsSecurityService -[OWNS_DB]-> TsSecurityMongo', 'TsStationService -[OWNS_DB]-> TsStationMongo', 'TsTicketOfficeService -[OWNS_DB]-> TsTicketOfficeMongo', 'TsTrainService -[OWNS_DB]-> TsTrainMongo', 'TsTravel2Service -[OWNS_DB]-> TsTravel2Mongo', 'TsTravelService -[OWNS_DB]-> TsTravelMongo', 'TsUserService -[OWNS_DB]-> TsUserMongo']
+- fused_without_S4 / service_pair: FP ['TsCancelService -> TsNotificationService', 'TsPreserveOtherService -> TsNotificationService', 'TsPreserveService -> TsNotificationService'], FN []
+- fused_without_S4 / method: FP ['TsCancelService -> TsNotificationService.POST /api/v1/notifyservice/notification/order_cancel_success', 'TsPreserveOtherService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success', 'TsPreserveService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success'], FN []
 - fused_without_S4 / datastore: FP [], FN ['TsAssuranceService -[OWNS_DB]-> TsAssuranceMongo', 'TsAuthService -[OWNS_DB]-> TsAuthMongo', 'TsConfigService -[OWNS_DB]-> TsConfigMongo', 'TsConsignPriceService -[OWNS_DB]-> TsConsignPriceMongo', 'TsConsignService -[OWNS_DB]-> TsConsignMongo', 'TsContactsService -[OWNS_DB]-> TsContactsMongo', 'TsFoodMapService -[OWNS_DB]-> TsFoodMapMongo', 'TsFoodService -[OWNS_DB]-> TsFoodMongo', 'TsInsidePaymentService -[OWNS_DB]-> TsInsidePaymentMongo', 'TsOrderOtherService -[OWNS_DB]-> TsOrderOtherMongo', 'TsOrderService -[OWNS_DB]-> TsOrderMongo', 'TsPaymentService -[OWNS_DB]-> TsPaymentMongo', 'TsPriceService -[OWNS_DB]-> TsPriceMongo', 'TsRouteService -[OWNS_DB]-> TsRouteMongo', 'TsSecurityService -[OWNS_DB]-> TsSecurityMongo', 'TsStationService -[OWNS_DB]-> TsStationMongo', 'TsTicketOfficeService -[OWNS_DB]-> TsTicketOfficeMongo', 'TsTrainService -[OWNS_DB]-> TsTrainMongo', 'TsTravel2Service -[OWNS_DB]-> TsTravel2Mongo', 'TsTravelService -[OWNS_DB]-> TsTravelMongo', 'TsUserService -[OWNS_DB]-> TsUserMongo']
+
+Datastore level split by relation:
+
+| variant | relation | n KG | n REF | TP | FP | FN | P | R | F1 |
+|---|---|---|---|---|---|---|---|---|---|
+| fused | OWNS_DB | 1 | 22 | 1 | 0 | 21 | 1.000 | 0.045 | 0.087 |
+| fused | USES_DB | 22 | 22 | 22 | 0 | 0 | 1.000 | 1.000 | 1.000 |
+| fused_without_S4 | OWNS_DB | 1 | 22 | 1 | 0 | 21 | 1.000 | 0.045 | 0.087 |
+| fused_without_S4 | USES_DB | 22 | 22 | 22 | 0 | 0 | 1.000 | 1.000 | 1.000 |
 
 Secondary: fused variants against each reference part alone (F1 pair / method / datastore):
 
@@ -89,7 +111,7 @@ Not applicable: this system has no S4 (observed) source.
 
 ## 7. Reading these numbers
 
-- Reference sizes: 132 service pairs, 153 methods, 44 datastore edges, all from the manual annotation.
+- Reference sizes: 129 service pairs, 150 methods, 44 datastore edges, from the manual annotation after the inter-annotator adjudication (section 2).
 - The reference annotation was written by A1 (AI coding agent; pending review by the author), the same agent that extended the extractors, from the same pinned code, before the KG was built. It is independent of the extractor OUTPUT, not of its author; see section 9 for the other annotators.
 - `fused` equals `fused_without_S4`: there is no S4 for this system. Every CALLS edge rests on S2 alone (confidence `medium`), since the service addresses are hardcoded in code, not configured.
 - Per-source rows show where each source is blind: S1 has no method level, S3 only declares endpoints, S2 cannot see deployment choices (gated by S1).
@@ -126,14 +148,23 @@ Disagreements, item by item:
 
 | annotators | level | edge | present in | absent in | adjudication | rationale |
 |---|---|---|---|---|---|---|
-| A1 vs A2 | service_pair | TsCancelService -> TsNotificationService | A1 | A2 | MISSING |  |
-| A1 vs A2 | service_pair | TsPreserveOtherService -> TsNotificationService | A1 | A2 | MISSING |  |
-| A1 vs A2 | service_pair | TsPreserveService -> TsNotificationService | A1 | A2 | MISSING |  |
-| A1 vs A2 | method | TsCancelService -> TsNotificationService.POST /api/v1/notifyservice/notification/order_cancel_success | A1 | A2 | MISSING |  |
-| A1 vs A2 | method | TsPreserveOtherService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success | A1 | A2 | MISSING |  |
-| A1 vs A2 | method | TsPreserveService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success | A1 | A2 | MISSING |  |
+| A1 vs A2 | service_pair | TsCancelService -> TsNotificationService | A1 | A2 | exclude | sendEmail (CancelServiceImpl.java:134) is only invoked on a commented-out line (:75) and no controller calls it: unreachable |
+| A1 vs A2 | service_pair | TsPreserveOtherService -> TsNotificationService | A1 | A2 | exclude | sendEmail (PreserveOtherServiceImpl.java:268) is only invoked on a commented-out line (:240): unreachable |
+| A1 vs A2 | service_pair | TsPreserveService -> TsNotificationService | A1 | A2 | exclude | sendEmail (PreserveServiceImpl.java:263) is only invoked on a commented-out line (:236): unreachable |
+| A1 vs A2 | method | TsCancelService -> TsNotificationService.POST /api/v1/notifyservice/notification/order_cancel_success | A1 | A2 | exclude | sendEmail (CancelServiceImpl.java:134) is only invoked on a commented-out line (:75) and no controller calls it: unreachable |
+| A1 vs A2 | method | TsPreserveOtherService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success | A1 | A2 | exclude | sendEmail (PreserveOtherServiceImpl.java:268) is only invoked on a commented-out line (:240): unreachable |
+| A1 vs A2 | method | TsPreserveService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success | A1 | A2 | exclude | sendEmail (PreserveServiceImpl.java:263) is only invoked on a commented-out line (:236): unreachable |
 
-Adjudication file: `agent_v2/kg/validator/reference/tt_annotator_adjudication.yaml`. Unadjudicated disagreements: ['TsCancelService -> TsNotificationService.POST /api/v1/notifyservice/notification/order_cancel_success', 'TsPreserveOtherService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success', 'TsPreserveService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success', 'TsCancelService -> TsNotificationService', 'TsPreserveOtherService -> TsNotificationService', 'TsPreserveService -> TsNotificationService']; stale adjudication entries: none.
+Adjudication file: `agent_v2/kg/validator/reference/tt_annotator_adjudication.yaml`. Unadjudicated disagreements: none; stale adjudication entries: none.
+
+| level | edge | decision | corrects | evidence | rationale |
+|---|---|---|---|---|---|
+| service_pair | TsCancelService -> TsNotificationService | exclude | A1 | ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:75 | sendEmail (CancelServiceImpl.java:134) is only invoked on a commented-out line (:75) and no controller calls it: unreachable |
+| method | TsCancelService -> TsNotificationService.POST /api/v1/notifyservice/notification/order_cancel_success | exclude | A1 | ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:75 | sendEmail (CancelServiceImpl.java:134) is only invoked on a commented-out line (:75) and no controller calls it: unreachable |
+| service_pair | TsPreserveService -> TsNotificationService | exclude | A1 | ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:236 | sendEmail (PreserveServiceImpl.java:263) is only invoked on a commented-out line (:236): unreachable |
+| method | TsPreserveService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success | exclude | A1 | ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:236 | sendEmail (PreserveServiceImpl.java:263) is only invoked on a commented-out line (:236): unreachable |
+| service_pair | TsPreserveOtherService -> TsNotificationService | exclude | A1 | ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:240 | sendEmail (PreserveOtherServiceImpl.java:268) is only invoked on a commented-out line (:240): unreachable |
+| method | TsPreserveOtherService -> TsNotificationService.POST /api/v1/notifyservice/notification/preserve_success | exclude | A1 | ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:240 | sendEmail (PreserveOtherServiceImpl.java:268) is only invoked on a commented-out line (:240): unreachable |
 
 P/R/F1 of the KG against each annotator's reference alone (no trace part, no adjudication); a non-author annotator alone is the independent check:
 

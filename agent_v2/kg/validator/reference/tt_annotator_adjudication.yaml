@@ -11,10 +11,18 @@
 #   rationale  one line
 #   who        who adjudicated
 #
-# 2026-12-02: only A1 (tt.yaml) exists. A blind second annotation (tt_a2.yaml,
-# by an agent that has not seen tt.yaml, the KG or the extractors) and the
-# author's tt_human.yaml are pending; adjudicate here once they are committed.
+# A1 vs A2 (2026-12-03): the only disagreements are the three calls to
+# TsNotificationService whose sole call sites are commented out. Adjudicated
+# exclude (unreachable code, guide section 6 step 4 and section 12.1); A1 and
+# the KG include them, so they count as KG false positives. The author's
+# tt_human.yaml is still pending; adjudicate its disagreements here.
 
-adjudication: []
+adjudication:
+  - {level: service_pair, edge: [TsCancelService, TsNotificationService], decision: exclude, corrects: A1, evidence: "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:75", rationale: "sendEmail (CancelServiceImpl.java:134) is only invoked on a commented-out line (:75) and no controller calls it: unreachable", who: "author (H), 2026-12-03, on the evidence re-checked by Claude Code"}
+  - {level: method, edge: [TsCancelService, TsNotificationService, "POST /api/v1/notifyservice/notification/order_cancel_success"], decision: exclude, corrects: A1, evidence: "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:75", rationale: "sendEmail (CancelServiceImpl.java:134) is only invoked on a commented-out line (:75) and no controller calls it: unreachable", who: "author (H), 2026-12-03, on the evidence re-checked by Claude Code"}
+  - {level: service_pair, edge: [TsPreserveService, TsNotificationService], decision: exclude, corrects: A1, evidence: "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:236", rationale: "sendEmail (PreserveServiceImpl.java:263) is only invoked on a commented-out line (:236): unreachable", who: "author (H), 2026-12-03, on the evidence re-checked by Claude Code"}
+  - {level: method, edge: [TsPreserveService, TsNotificationService, "POST /api/v1/notifyservice/notification/preserve_success"], decision: exclude, corrects: A1, evidence: "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:236", rationale: "sendEmail (PreserveServiceImpl.java:263) is only invoked on a commented-out line (:236): unreachable", who: "author (H), 2026-12-03, on the evidence re-checked by Claude Code"}
+  - {level: service_pair, edge: [TsPreserveOtherService, TsNotificationService], decision: exclude, corrects: A1, evidence: "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:240", rationale: "sendEmail (PreserveOtherServiceImpl.java:268) is only invoked on a commented-out line (:240): unreachable", who: "author (H), 2026-12-03, on the evidence re-checked by Claude Code"}
+  - {level: method, edge: [TsPreserveOtherService, TsNotificationService, "POST /api/v1/notifyservice/notification/preserve_success"], decision: exclude, corrects: A1, evidence: "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:240", rationale: "sendEmail (PreserveOtherServiceImpl.java:268) is only invoked on a commented-out line (:240): unreachable", who: "author (H), 2026-12-03, on the evidence re-checked by Claude Code"}
 
 notes: []

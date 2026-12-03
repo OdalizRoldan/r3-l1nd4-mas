@@ -321,3 +321,28 @@ class FrozenTtArtifactTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AnnotatorAdjudicationTest(unittest.TestCase):
+    """Inter-annotator adjudication corrects the reference `final` set."""
+
+    def test_exclude_and_include(self):
+        import tempfile
+        from agent_v2.kg.validator.validate import apply_annotator_adjudication
+        ref = {"final": {"service_pair": {("A", "B"), ("A", "C")}, "method": set(), "datastore": set()}}
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "adj.yaml"
+            p.write_text("adjudication:\n"
+                         "  - {level: service_pair, edge: [A, B], decision: exclude, corrects: A1}\n"
+                         "  - {level: service_pair, edge: [A, D], decision: include, corrects: A2}\n"
+                         "  - {level: service_pair, edge: [X, Y], decision: exclude, corrects: A1}\n",
+                         encoding="utf-8")
+            applied = apply_annotator_adjudication(ref, p)
+        self.assertEqual(ref["final"]["service_pair"], {("A", "C"), ("A", "D")})
+        self.assertEqual([x["edge"] for x in applied], [["A", "B"], ["A", "D"]])
+
+    def test_missing_file_is_a_no_op(self):
+        from agent_v2.kg.validator.validate import apply_annotator_adjudication
+        ref = {"final": {"service_pair": {("A", "B")}, "method": set(), "datastore": set()}}
+        self.assertEqual(apply_annotator_adjudication(ref, Path("does/not/exist.yaml")), [])
+        self.assertEqual(ref["final"]["service_pair"], {("A", "B")})

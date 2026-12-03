@@ -49,8 +49,10 @@ def render_markdown(r: dict[str, Any]) -> str:
     t = ref["traces_input"]
     if t is None:
         _reference_without_traces(ref, a)
+        _adjudication_applied(ref, a)
     else:
         _reference_with_traces(ref, t, a)
+        _adjudication_applied(ref, a)
     _sections_3_4(r, a)
     _section_5(r, a)
     _section_6(r, t, a)
@@ -65,6 +67,18 @@ def render_markdown(r: dict[str, Any]) -> str:
     if "inter_annotator" in r:
         _inter_annotator(r["inter_annotator"], a)
     return "\n".join(L)
+
+
+def _adjudication_applied(ref: dict[str, Any], a) -> None:
+    applied = ref.get("annotator_adjudication_applied") or []
+    if not applied:
+        return
+    a(f"Inter-annotator adjudication applied to the reference ({len(applied)} item(s); the annotation "
+      "files are unchanged, see section 9):")
+    a("")
+    for x in applied:
+        a(f"- {x['level']} {_edge(x['edge'])}: {x['decision']} (corrects {x['corrects']}). {x['rationale'] or ''}")
+    a("")
 
 
 def _reference_without_traces(ref: dict[str, Any], a) -> None:
@@ -138,6 +152,17 @@ def _sections_3_4(r: dict[str, Any], a) -> None:
                for v in ("fused", "fused_without_S4") for l in LEVELS):
         a("- none")
     a("")
+    by_rel = r.get("prf_datastore_by_relation")
+    if by_rel:
+        a("Datastore level split by relation:")
+        a("")
+        a("| variant | relation | n KG | n REF | TP | FP | FN | P | R | F1 |")
+        a("|---|---|---|---|---|---|---|---|---|---|")
+        for v, rels in by_rel.items():
+            for rel, m in rels.items():
+                a(f"| {v} | {rel} | {m['n_kg']} | {m['n_ref']} | {m['tp']} | {m['fp']} | {m['fn']} | "
+                  f"{_f(m['precision'])} | {_f(m['recall'])} | {_f(m['f1'])} |")
+        a("")
     a("Secondary: fused variants against each reference part alone (F1 pair / method / datastore):")
     a("")
     a("| comparison | pair | method | datastore |")
@@ -217,7 +242,9 @@ def _section_7(r: dict[str, Any], ref: dict[str, Any], t: dict[str, Any] | None,
     s = ref["sizes"]["final"]
     if t is None:
         a(f"- Reference sizes: {s['service_pair']} service pairs, {s['method']} methods, {s['datastore']} "
-          "datastore edges, all from the manual annotation.")
+          "datastore edges, from the manual annotation"
+          + (" after the inter-annotator adjudication (section 2)." if ref.get("annotator_adjudication_applied")
+             else "."))
         a(f"- The reference annotation was written by {ref['annotator']}, the same agent that extended the "
           "extractors, from the same pinned code, before the KG was built. It is independent of the "
           "extractor OUTPUT, not of its author; see section 9 for the other annotators.")

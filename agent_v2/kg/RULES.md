@@ -113,42 +113,33 @@ byte).
     vacuous, drift and the observed-calls pin check are not applicable. Every
     TT `CALLS` edge therefore rests on S2 alone (`medium`).
 
-## Open points for the author (RE2-TT)
+## Decisions on RE2-TT (author, 2026-12-03)
 
-1. **S4 for RE2-TT.** Spec 008 puts all of RE2-TT in the test split, so the
-   OB recipe (normal window of dev-split cases) does not exist for TT. Options:
-   (a) no S4 for TT (current state): the TT KG is static, every CALLS edge is
-   `medium`, and TT cannot test whether traces add edges; cleanest leakage
-   story. (b) S4 from the normal window (before `inject_time`) of the test
-   cases, aggregated without case names as for OB: the window precedes the
-   injection, so it carries no label, but it is still test-split data feeding
-   a KG used on those same cases, which the spec's split discipline forbids as
-   written; needs an explicit amendment and a leakage argument. (c) Move a few
-   RE2-TT cases (e.g. one rep) to a TT dev split: gives a clean S4 and a TT
-   tuning set, but shrinks the TT test set (90 -> 60) and changes spec 008's
-   preregistered split. (d) S4 from a separate, self-collected normal run of TT
-   v0.1.0 (no faults): no leakage at all, but a deployment that is not
-   RCAEval's (instrumentation, load, manifests differ) and costs a cluster run.
-2. **OWNS_DB for one-store-per-service datastores.** The rules give `OWNS_DB`
-   only on DDL or a scoped chart block; TT has neither for MongoDB, so only
-   `TsVoucherService -> TsVoucherMysql` (DDL in `server.py`) is owned and the
-   21 Mongo edges carry `owner_unknown`. The annotation guide defines the owner
-   as "the only workload configured to use it", so the reference has 22
-   `OWNS_DB` and the datastore F1 is 0.687. Options: (a) keep the rule and the
-   gap (honest, documented); (b) add an S1 owner signal "dedicated datastore
-   workload named by exactly one service's configuration" (closes the gap, but
-   it is derived from the same configuration as `USES_DB`, which K7 forbids in
-   spirit); (c) change the guide so annotators mark `OWNS_DB` only with owner
-   evidence (schema/DDL), aligning reference and rule.
-3. **Four deployed but unused datastores** (`ts-food-mysql`,
-   `ts-notification-mongo`, `ts-preserve-mongo`, `ts-preserve-other-mongo`):
-   RCAEval ran them, no v0.1.0 code or config names them. They are not KG nodes
-   (no edge could connect them; K4). Their metrics exist in RE2-TT; decide
-   whether the agent must know they exist (e.g. as isolated `Database` nodes
-   with a flag, which needs a K4 exception).
-4. **Blind second annotation.** `tt.yaml` (A1) was written by the agent that
-   extended the extractors, with a grep method different from the extractor's
-   AST but the same endpoint-matching semantics; method-level agreement
-   between A1 and the KG is therefore not independent evidence. A blind A2
-   (`tt_a2.yaml`, from the code only, guide `ANNOTATION_GUIDE_TT.md`) and the
-   author's `tt_human.yaml` are pending.
+The four open points raised when the TT KG was built were decided by the author
+on 2026-12-03. The options considered are kept in the git history of this file
+(commit 0d67890).
+
+1. **No S4 for RE2-TT** (option a). All of RE2-TT is in the test split; the
+   normal window of test cases (b) would feed test data into a KG used on those
+   cases, and (c)/(d) change the preregistered split or need a cluster run.
+   Without S4 the static KG already reaches F1 = 1.000 on service pairs and
+   methods against the annotators. Consequence: every TT CALLS edge rests on S2
+   (confidence `medium`) and TT cannot test whether traces add edges.
+2. **OWNS_DB rule unchanged** (option a). `OWNS_DB` still needs owner evidence
+   (DDL or a scoped chart block; K7); the annotators' "only configured
+   workload" criterion is not changed after seeing the results. The gap is
+   reported, not closed: the validator splits the datastore level by relation
+   (USES_DB 22/22; OWNS_DB 1 of 22, the voucher MySQL with DDL), and the thesis
+   explains it as a difference of definition, not an extraction error.
+3. **Unused datastores stay out of the KG.** `ts-food-mysql`,
+   `ts-notification-mongo`, `ts-preserve-mongo` and `ts-preserve-other-mongo`
+   are deployed but named by no code or configuration; they would be dangling
+   nodes (K4). They are reported as deployment-vs-code drift. No RE2-TT fault
+   targets them.
+4. **Unreachable calls are excluded from the reference.** The blind A2 found
+   three calls to `TsNotificationService` whose only call sites are commented
+   out; adjudicated `exclude` (corrects A1) in
+   `validator/reference/tt_annotator_adjudication.yaml`. S2 is not changed: it
+   extracts call sites, not reachability, so these three edges stay in the KG
+   and are reported as false positives, a known limit of static extraction.
+   The author's `tt_human.yaml` is still pending.
