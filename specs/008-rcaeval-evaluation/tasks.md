@@ -62,6 +62,13 @@
   per case (~54 h for 90, as GALA+ also reports); it was stopped and is to be run on a
   machine that stays on. Next, in order: BARO (+ metric methods) on RE2-SS, MicroRank on
   RE2-TT, then mmBARO/mmCIRCA/RCD on RE2-TT; CIRCA on RE2-TT last.
+  **Progress (2026-12-03):** done on RE2-SS: BARO, mmBARO, CIRCA, mmCIRCA, RCD; on
+  RE2-TT: MicroRank (same 17 upstream failures as TraceRCA) and mmBARO (one failed case,
+  recorded instead of aborting the run). Runs are resumable and serialized by a queue
+  (`run_queue.py`) with a lock; `rcaeval_main_resume.py` records per-case failures and,
+  since dd44f64, enforces a 60-minute per-case limit (timeouts recorded as errors).
+  Running: mmCIRCA on RE2-TT (58/90 on 2026-12-03, 3 timeouts, all `ts-train-service`);
+  queued: RCD and CIRCA on RE2-TT. Then: README rows, TFG Cap. 9 macros, RE3/RE1.
 - [ ] **RCE-007** B0 chance, A8 L0-only on all cases.
   **Progress (2026-11-30):** B0 done on RE2-OB, RE2-SS and RE2-TT (90 cases each) by
   `agent_v2/baselines/chance.py` -> `experiments/v2/baselines/<dataset>/b0_chance.json`.
