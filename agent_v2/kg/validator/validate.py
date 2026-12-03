@@ -113,6 +113,22 @@ def prf(pred: set, ref: set) -> dict[str, Any]:
             "fp_items": [list(x) for x in sorted(pred - ref)], "fn_items": [list(x) for x in sorted(ref - pred)]}
 
 
+def fleiss_kappa(sets: list[set], universe: set) -> dict[str, Any]:
+    """Fleiss' kappa of m >= 2 binary annotations (item in / not in each set) over `universe`."""
+    m, items = len(sets), universe | set().union(*sets)
+    n = len(items)
+    if m < 2 or n == 0:
+        return {"kappa": None, "m": m, "n": n}
+    counts = [sum(e in s for s in sets) for e in items]  # raters saying "in"
+    p_in = sum(counts) / (n * m)
+    p_bar = sum((c * c + (m - c) ** 2 - m) / (m * (m - 1)) for c in counts) / n
+    p_e = p_in ** 2 + (1 - p_in) ** 2
+    kappa = None if p_e == 1 else (p_bar - p_e) / (1 - p_e)
+    return {"kappa": kappa, "m": m, "n": n, "unanimous_in": sum(c == m for c in counts),
+            "unanimous_out": sum(c == 0 for c in counts), "split": sum(0 < c < m for c in counts),
+            "observed_agreement": p_bar}
+
+
 def cohen_kappa(a: set, b: set, universe: set) -> dict[str, Any]:
     n = len(universe)
     if n == 0:
@@ -236,6 +252,8 @@ def inter_annotator(profile: Profile, contract: dict[str, list[str]], var: dict[
                          "outside it",
         "out_of_universe": {lvl: [list(e) for e in v] for lvl, v in out_of_universe.items()},
         "pairs": pairs_out,
+        "fleiss": {lvl: fleiss_kappa([a["sets"][lvl] for a in anns], full[lvl]) for lvl in LEVELS}
+        if len(anns) >= 3 else None,
         "prf_vs_annotator": prf_by,
         "adjudication_path": adjudication_path.as_posix() if adjudication_path else None,
         "adjudication": adj_doc.get("adjudication") or [],

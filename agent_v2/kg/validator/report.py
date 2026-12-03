@@ -300,6 +300,16 @@ def _inter_annotator(ia: dict[str, Any], a) -> None:
                 a(f"| {p['a']} vs {p['b']} | {lvl} | {k['n']} | {k['both']} | {k['only_a']} | {k['only_b']} | "
                   f"{k['neither']} | {_f(k['observed_agreement'])} | {_f(k['kappa'])} |")
         a("")
+        if ia.get("fleiss"):
+            a(f"Agreement of all {len(ia['annotators'])} annotators at once (Fleiss' kappa, same universe):")
+            a("")
+            a("| level | n | unanimous in | unanimous out | split | observed agreement | Fleiss kappa |")
+            a("|---|---|---|---|---|---|---|")
+            for lvl in LEVELS:
+                k = ia["fleiss"][lvl]
+                a(f"| {lvl} | {k['n']} | {k['unanimous_in']} | {k['unanimous_out']} | {k['split']} | "
+                  f"{_f(k['observed_agreement'])} | {_f(k['kappa'])} |")
+            a("")
         a("Disagreements, item by item:")
         a("")
         rows = [(p, lvl, d) for p in ia["pairs"] for lvl in LEVELS for d in p["levels"][lvl]["disagreements"]]
