@@ -253,3 +253,41 @@ mismo texto, separadas por `;`.
 Escala: Train Ticket tiene muchas mas llamadas que Online Boutique; conviene
 anotar servicio por servicio (por carpeta) y anotar al final los almacenes y
 el proxy.
+
+## 12. Casos dudosos (aclaraciones del 2026-12-03)
+
+Estas reglas cierran los puntos donde la primera version de la guia no era
+explicita. No agregan criterios nuevos: precisan como se aplican los de las
+secciones 5 a 10.
+
+1. **Invocacion comentada.** Si un metodo contiene una llamada REST pero todas
+   las lineas que lo invocan estan comentadas, el metodo es inalcanzable
+   (seccion 6, paso 4): la llamada va a `excluded` con el motivo "inalcanzable"
+   y la evidencia de la linea comentada. Lo mismo si el metodo no se invoca
+   desde ningun lugar.
+2. **Verbo o ruta sin endpoint.** Si la peticion llega al host del destino pero
+   ningun endpoint coincide en verbo y ruta, no es `calls` ni `dependencies`:
+   va a `excluded` como "endpoint inexistente", aunque en ejecucion el destino
+   responda (por ejemplo con 405).
+3. **Ruta que encaja en varios endpoints.** Se comparan segmento a segmento:
+   un segmento literal de la URL debe coincidir con un segmento literal del
+   controlador, y un segmento que la URL arma con una variable se empareja con
+   una `{variable}` del controlador, nunca con un literal. Si aun asi quedan
+   dos candidatos, se elige el que tiene mas segmentos literales en comun y se
+   anota la duda en `excluded` con el endpoint descartado.
+4. **URL asignada en ramas o en una constante.** La evidencia obligatoria es
+   la linea del cliente (`restTemplate.exchange(`, `urlopen(`). Se puede
+   agregar despues, separada por `;`, la linea donde se arma la URL; no cambia
+   la comparacion.
+5. **Mismo endpoint desde varios metodos del llamador.** Una sola entrada, con
+   las evidencias separadas por `;` (seccion 2).
+6. **Rutas del proxy que no existen en el destino.** La seccion 7 cuenta
+   destinos, no rutas: cada destino distinto de un `proxy_pass` es una entrada
+   `dependencies`, exista o no la ruta en sus controladores.
+7. **Alcance de la busqueda para `OWNS_DB`.** Se busca el nombre del almacen en
+   `ts-*/` (codigo y `src/main/resources/`) y en
+   `deployment/kubernetes-manifests/quickstart-k8s/`. Otros manifiestos
+   (`docker-compose.yml`, helm, etc.) no definen el despliegue anotado y no se
+   consideran.
+8. **Almacen desplegado que ningun servicio nombra.** No es arista: va a
+   `excluded` con el motivo "desplegado sin uso" (seccion 9).
