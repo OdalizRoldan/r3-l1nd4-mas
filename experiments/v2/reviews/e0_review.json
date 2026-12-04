@@ -1,0 +1,73 @@
+{
+  "model_requested": "claude-fable-5-2",
+  "model_served": "claude-fable-5-2 (from the .md header)",
+  "effort": "high",
+  "date_utc": "2026-12-04T16:17:17Z",
+  "question_file": "agent_v2/review/questions/e0.md",
+  "bundle": "agent_v2/review/bundles/e0.txt",
+  "documents": [
+    {
+      "source": "origin/dev-v2:CLAUDE.md",
+      "sha256": "eeee7c3961614b01a69967ec2d243d0d7b94fb7176d587cc6a03fbf6cef766c5"
+    },
+    {
+      "source": "origin/dev-v2:specs/constitution.md",
+      "sha256": "b362bb88de9194f9c41e35e5db2c3a6b072e1a75c0fde74e34e2ea93fb37b811"
+    },
+    {
+      "source": "origin/dev-v2:specs/007-redesign-v2/spec.md",
+      "sha256": "685a46511fab957d93af69fcb95de9857ddeae1be1a0583cacf227b16cdd0d6f"
+    },
+    {
+      "source": "origin/dev-v2:specs/007-redesign-v2/plan.md",
+      "sha256": "9527f3f8d95a5f6602f878b8180e8998853ec0c17d199c8d3a07fa2d5b3f3fa3"
+    },
+    {
+      "source": "origin/dev-v2:specs/008-rcaeval-evaluation/spec.md",
+      "sha256": "1d8471b4d6857b827460b503755d21df6efcf99bece2ea0dc800922f41a4f2ac"
+    },
+    {
+      "source": "origin/dev-v2:specs/008-rcaeval-evaluation/plan.md",
+      "sha256": "b557ef83f23f0e4ba15686a77e66c163e56c225de21e1d6036f75320c0112857"
+    },
+    {
+      "source": "origin/v2/e0-classical-baselines:specs/008-rcaeval-evaluation/tasks.md",
+      "sha256": "774f41630af41d1e07c2efa1a404609735f6fb85691ca79c928d3358e6cad43c"
+    },
+    {
+      "source": "origin/v2/rce-013-preregistration:experiments/v2/preregistration.md",
+      "sha256": "d958d0d18c178f63157e2194b76d7453e8441402aac39ee9aac69a22e8882ef6"
+    },
+    {
+      "source": "origin/dev-v2:experiments/v2/data_schema.md",
+      "sha256": "51fddc768fdbd6d5cc76b6c2e1e12c8e61aac027c99b7290841a173adcc1b95f"
+    },
+    {
+      "source": "origin/dev-v2:experiments/v2/rcaeval_data_notes.md",
+      "sha256": "bbc44f26986748b3e6466b428bda057146e646b6f2def2cc6fbb4175554a0481"
+    },
+    {
+      "source": "origin/v2/e0-classical-baselines:experiments/v2/baselines/README.md",
+      "sha256": "d5fbf6876ce997531d877818b17b7b976a2931ff48f1157150fb768e7d59e4b7"
+    },
+    {
+      "source": "origin/dev-v2:experiments/v2/kg_validation/ob.md",
+      "sha256": "8b555a460a6d7b005622b9a22d5598003bc5aedaf0877244658b72a30045a01c"
+    },
+    {
+      "source": "origin/v2/rce-030-kg-tt:experiments/v2/kg_validation/tt.md",
+      "sha256": "18627f3d22b999796a1af20dcef9cad2f1464347a7a2ad700a27b18903d8e5bd"
+    },
+    {
+      "source": "origin/v2/rce-030-kg-tt:agent_v2/kg/RULES.md",
+      "sha256": "f534ac39c695691bed8b98b7857d01ba012f2b23c427ee8f9879942dc1194648"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/annotate/llm_annotator.py",
+      "sha256": "1724531e7e79d5b3479040afa2604d0158abd9fb760c96184e2914df9f976cb7"
+    }
+  ],
+  "usage": null,
+  "cost_usd_estimate": null,
+  "note": "Reconstructed after the run: the script crashed on message._request_id after writing the .md, so usage and request id were not recorded. Input was 98404 tokens (dry run). Document hashes are recomputed from the same refs and can differ if a branch moved."
+}
