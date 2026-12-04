@@ -38,10 +38,80 @@
       "downloaded": "2026-11-27",
       "local_path": "data/rcaeval/raw/RE2-SS.zip",
       "extracted_to": "data/rcaeval/full/RE2-SS/"
+    },
+    {
+      "name": "RE1-OB.zip",
+      "url": "https://zenodo.org/api/records/14590730/files/RE1-OB.zip/content",
+      "bytes": 30966778,
+      "md5": "47cce26ed24140e8974e68f9db2a5e9c",
+      "md5_matches_zenodo": true,
+      "sha256": "4a709297e0a829f0f2ee8a7792a6d74da32d663c600565b7fffc860963b840c4",
+      "downloaded": "2026-12-04",
+      "local_path": "data/rcaeval/raw/RE1-OB.zip",
+      "extracted_to": "data/rcaeval/full/RE1-OB/",
+      "cases": 125
+    },
+    {
+      "name": "RE1-SS.zip",
+      "url": "https://zenodo.org/api/records/14590730/files/RE1-SS.zip/content",
+      "bytes": 79089075,
+      "md5": "d2b15cbd3bb3cf6ec5f3cc65f7fac225",
+      "md5_matches_zenodo": true,
+      "sha256": "b4424b0b3863b7397712caa0f305ef59964b03784dfcb23e23e0a95a2e746f99",
+      "downloaded": "2026-12-04",
+      "local_path": "data/rcaeval/raw/RE1-SS.zip",
+      "extracted_to": "data/rcaeval/full/RE1-SS/",
+      "cases": 125
+    },
+    {
+      "name": "RE1-TT.zip",
+      "url": "https://zenodo.org/api/records/14590730/files/RE1-TT.zip/content",
+      "bytes": 279663965,
+      "md5": "48a26925ce47fd4bcfbedbae4f31475b",
+      "md5_matches_zenodo": true,
+      "sha256": "2b33b7ab07198e0d69f229e697bfcef794a656e8db73a1d732142effde17c595",
+      "downloaded": "2026-12-04",
+      "local_path": "data/rcaeval/raw/RE1-TT.zip",
+      "extracted_to": "data/rcaeval/full/RE1-TT/",
+      "cases": 125
+    },
+    {
+      "name": "RE3-OB.zip",
+      "url": "https://zenodo.org/api/records/14590730/files/RE3-OB.zip/content",
+      "bytes": 190838064,
+      "md5": "96947589084348f9d12cba370313458e",
+      "md5_matches_zenodo": true,
+      "sha256": "4885c87665ee4f1c80734b0e8f0411f91f6dae5751b7506ee90a29f12d952ee7",
+      "downloaded": "2026-12-04",
+      "local_path": "data/rcaeval/raw/RE3-OB.zip",
+      "extracted_to": "data/rcaeval/full/RE3-OB/",
+      "cases": 30
+    },
+    {
+      "name": "RE3-SS.zip",
+      "url": "https://zenodo.org/api/records/14590730/files/RE3-SS.zip/content",
+      "bytes": 101485651,
+      "md5": "467964eddb2a4fef4d6486c4679e749b",
+      "md5_matches_zenodo": true,
+      "sha256": "6c760fe241e7c4ec11c280a55388b2361ddb31e074c1b97893b11c8c334def08",
+      "downloaded": "2026-12-04",
+      "local_path": "data/rcaeval/raw/RE3-SS.zip",
+      "extracted_to": "data/rcaeval/full/RE3-SS/",
+      "cases": 30
+    },
+    {
+      "name": "RE3-TT.zip",
+      "url": "https://zenodo.org/api/records/14590730/files/RE3-TT.zip/content",
+      "bytes": 241715689,
+      "md5": "ae1eb5906fb4d13a16a6a5e58faaf30b",
+      "md5_matches_zenodo": true,
+      "sha256": "10b4f14de766af5b7dafedb851439605bbc6c62f7ca1d8a7bcd53f6d974263fe",
+      "downloaded": "2026-12-04",
+      "local_path": "data/rcaeval/raw/RE3-TT.zip",
+      "extracted_to": "data/rcaeval/full/RE3-TT/",
+      "cases": 30,
+      "note": "ts-route-service has two fault-3 folders, ts-route-service_f3 and ts-route-service_f3_1, with different data (different inject_time); both are counted in the 30 cases"
     }
   ],
-  "pending": [
-    "RE3",
-    "RE1"
-  ]
+  "pending": []
 }
