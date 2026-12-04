@@ -67,8 +67,15 @@ not state a limit, so its figures may include cases that ran longer.
 RE2-TT deviations from RCAEval Table 6, still to be explained before the figures are used in
 the thesis. mmCIRCA scores about three times the published values (Avg@5 0.33 vs 0.13). In
 39 of its 83 scored cases the top-5 is the first five services in alphabetical order
-(`ts-admin-*`), i.e. a ranking of tied scores, and none of those cases is a hit; the hits
-come from the other 44 cases. RCD matches at AC@1 (0.13 vs 0.10) but is far below at AC@3
+(`ts-admin-*`). That is not a ranking but a silent failure: `mmcirca` in
+`RCAEval/e2e/circa.py` wraps `pc_default` in `try/except Exception` and, when it raises,
+returns the input columns in their original order as `ranks`. Re-running the
+preprocessing of one such case (`ts-auth-service` cpu rep 1) reproduced the failure:
+causal-learn's Fisher-z test raises `ValueError: Data correlation matrix is singular`
+after about 9 minutes. None of the 39 fallback cases has a hit in the top 5; on the 44
+cases where PC succeeded mmCIRCA reaches AC@1 0.3182, AC@3 0.6818, Avg@5 0.6273. The table
+keeps the fallback cases as scored (they are what RCAEval's own evaluation counts); why the
+paper's figures are lower is still open (probe script kept outside the repo). RCD matches at AC@1 (0.13 vs 0.10) but is far below at AC@3
 (0.21 vs 0.64); RCD is unseeded (see the RCD note below), so a single run can differ.
 
 mmBARO fails on one case, `ts-train-service` socket rep 1: `RobustScaler` gets an empty
