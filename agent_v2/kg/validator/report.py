@@ -1,6 +1,7 @@
 """Markdown rendering of a validation result (generated; numbers are never hand-typed)."""
 from __future__ import annotations
 
+from pathlib import PurePosixPath
 from typing import Any
 
 LEVELS = ("service_pair", "method", "datastore")
@@ -46,6 +47,54 @@ def render_markdown(r: dict[str, Any]) -> str:
     a("## 2. Reference")
     a("")
     t = ref["traces_input"]
+    if t is None:
+        _reference_without_traces(ref, a)
+        _adjudication_applied(ref, a)
+    else:
+        _reference_with_traces(ref, t, a)
+        _adjudication_applied(ref, a)
+    _sections_3_4(r, a)
+    _section_5(r, a)
+    _section_6(r, t, a)
+    _section_7(r, ref, t, a)
+    a(f"## 8. RCAEval deployment vs the v1 fork")
+    a("")
+    a(f"| topic | RCAEval {r['system']} | v1 fork | evidence |")
+    a("|---|---|---|---|")
+    for n in r["deployment_notes"]:
+        a(f"| {n['topic']} | {n['rcaeval']} | {n['fork_v1']} | {n['evidence']} |")
+    a("")
+    if "inter_annotator" in r:
+        _inter_annotator(r["inter_annotator"], a)
+    return "\n".join(L)
+
+
+def _adjudication_applied(ref: dict[str, Any], a) -> None:
+    applied = ref.get("annotator_adjudication_applied") or []
+    if not applied:
+        return
+    a(f"Inter-annotator adjudication applied to the reference ({len(applied)} item(s); the annotation "
+      "files are unchanged, see section 9):")
+    a("")
+    for x in applied:
+        a(f"- {x['level']} {_edge(x['edge'])}: {x['decision']} (corrects {x['corrects']}). {x['rationale'] or ''}")
+    a("")
+
+
+def _reference_without_traces(ref: dict[str, Any], a) -> None:
+    a(f"Reference = manual annotation (`{ref['path']}`, annotator: {ref['annotator']}) only. "
+      "This system has no trace part (no S4 source; see the profile), so there is no manual-vs-trace "
+      "adjudication and no agreement between reference sources to report.")
+    a("")
+    a("| part | service pairs | methods | datastore edges |")
+    a("|---|---|---|---|")
+    for part in ("manual", "final"):
+        s = ref["sizes"][part]
+        a(f"| {part} | {s['service_pair']} | {s['method']} | {s['datastore']} |")
+    a("")
+
+
+def _reference_with_traces(ref: dict[str, Any], t: dict[str, Any], a) -> None:
     a(f"Reference = manual annotation (`{ref['path']}`, annotator: {ref['annotator']}) UNION "
       f"the normal-window trace topology of all {t['n_cases']} cases, minus adjudicated exclusions.")
     a(f"Trace part: {t['client_distinct_edge_sets']} distinct client-span edge set(s) and "
@@ -76,6 +125,9 @@ def render_markdown(r: dict[str, Any]) -> str:
     for lvl, k in ref["kappa_manual_vs_traces"].items():
         a(f"| {lvl} | {k['n']} | {k['both']} | {k['only_manual']} | {k['only_traces']} | {_f(k['kappa'])} |")
     a("")
+
+
+def _sections_3_4(r: dict[str, Any], a) -> None:
     a("## 3. Precision / recall / F1 against the reference")
     a("")
     a("Each source alone goes through the same fusion rules. `fused_without_S4` is the strictly "
@@ -100,6 +152,17 @@ def render_markdown(r: dict[str, Any]) -> str:
                for v in ("fused", "fused_without_S4") for l in LEVELS):
         a("- none")
     a("")
+    by_rel = r.get("prf_datastore_by_relation")
+    if by_rel:
+        a("Datastore level split by relation:")
+        a("")
+        a("| variant | relation | n KG | n REF | TP | FP | FN | P | R | F1 |")
+        a("|---|---|---|---|---|---|---|---|---|---|")
+        for v, rels in by_rel.items():
+            for rel, m in rels.items():
+                a(f"| {v} | {rel} | {m['n_kg']} | {m['n_ref']} | {m['tp']} | {m['fp']} | {m['fn']} | "
+                  f"{_f(m['precision'])} | {_f(m['recall'])} | {_f(m['f1'])} |")
+        a("")
     a("Secondary: fused variants against each reference part alone (F1 pair / method / datastore):")
     a("")
     a("| comparison | pair | method | datastore |")
@@ -120,9 +183,16 @@ def render_markdown(r: dict[str, Any]) -> str:
         a(f"Cypher assertions on the loaded graph ({mg['bolt_uri']}, {mg['nodes']} nodes / {mg['edges']} edges): "
           + ", ".join(f"{x['id']} {'pass' if x['passed'] else 'FAIL'}" for x in mg["assertions"]) + ".")
     a("")
+
+
+def _section_5(r: dict[str, Any], a) -> None:
     a("## 5. Drift: declared (S1-S3) vs observed (S4)")
     a("")
     d = r["drift"]
+    if d is None:
+        a("Not applicable: this system has no S4 (observed) source.")
+        a("")
+        return
     a(f"Observed = S4 input of the KG (split {d['observed_split']}, {d['observed_cases']} cases). "
       f"Services emitting spans: {', '.join(d['span_emitting_services'])}. "
       f"Half-traced pairs (seen only through the caller's client span): "
@@ -141,12 +211,19 @@ def render_markdown(r: dict[str, Any]) -> str:
         for item in d[lvl]["observed_not_declared"]:
             a(f"- observed, not declared ({lvl}): {_edge(item['edge'])}")
     a("")
+
+
+def _section_6(r: dict[str, Any], t: dict[str, Any] | None, a) -> None:
     a("## 6. Source pin and deployment conformance")
     a("")
     p = r["source_pin"]
-    a(f"- Every (caller, callee, method) observed in the {t['n_cases']} normal windows is a call site found by S2 "
-      f"in the pinned code: {'yes' if p['all_observed_calls_are_code_call_sites'] else 'NO'} "
-      f"({p['observed_methods_all_cases']} observed; not in code: {p['observed_methods_not_in_code'] or 'none'}).")
+    if p is None:
+        a("- Observed calls vs code call sites: not applicable (no S4); the source pin rests on the "
+          "evidence recorded in the profile.")
+    else:
+        a(f"- Every (caller, callee, method) observed in the {t['n_cases']} normal windows is a call site found by S2 "
+          f"in the pinned code: {'yes' if p['all_observed_calls_are_code_call_sites'] else 'NO'} "
+          f"({p['observed_methods_all_cases']} observed; not in code: {p['observed_methods_not_in_code'] or 'none'}).")
     if "deployment_conformance" in r:
         c = r["deployment_conformance"]
         a(f"- Deployed workloads (pod-node-*.csv, {c['n_cases']} cases, {c['distinct_pod_sets']} distinct set(s)) "
@@ -154,11 +231,29 @@ def render_markdown(r: dict[str, Any]) -> str:
           f"{c['only_rcaeval'] or 'none'}; only in manifests: {c['only_manifests'] or 'none'}.")
     a(f"- S2 candidates dropped by deployment gating: {len(r['s2_dropped'])} "
       f"({', '.join(sorted({x.get('engine') or x.get('reason') for x in r['s2_dropped']}))}); "
-      f"unresolved stub calls: {len(r['s2_unresolved'])}.")
+      f"unresolved {'client' if any('url' in x for x in r['s2_unresolved']) else 'stub'} calls: "
+      f"{len(r['s2_unresolved'])}.")
     a("")
+
+
+def _section_7(r: dict[str, Any], ref: dict[str, Any], t: dict[str, Any] | None, a) -> None:
     a("## 7. Reading these numbers")
     a("")
     s = ref["sizes"]["final"]
+    if t is None:
+        a(f"- Reference sizes: {s['service_pair']} service pairs, {s['method']} methods, {s['datastore']} "
+          "datastore edges, from the manual annotation"
+          + (" after the inter-annotator adjudication (section 2)." if ref.get("annotator_adjudication_applied")
+             else "."))
+        a(f"- The reference annotation was written by {ref['annotator']}, the same agent that extended the "
+          "extractors, from the same pinned code, before the KG was built. It is independent of the "
+          "extractor OUTPUT, not of its author; see section 9 for the other annotators.")
+        a("- `fused` equals `fused_without_S4`: there is no S4 for this system. Every CALLS edge rests on S2 "
+          "alone (confidence `medium`), since the service addresses are hardcoded in code, not configured.")
+        a("- Per-source rows show where each source is blind: S1 has no method level, S3 only declares "
+          "endpoints, S2 cannot see deployment choices (gated by S1).")
+        a("")
+        return
     a(f"- n is small: {s['service_pair']} service pairs, {s['method']} methods, {s['datastore']} datastore edges. "
       "A single error would move P or R by 0.05 to 0.5; the scores are counts, not estimates.")
     a(f"- The manual part of the reference was written by a single annotator ({ref['annotator']}), "
@@ -170,25 +265,16 @@ def render_markdown(r: dict[str, Any]) -> str:
     a("- Per-source rows show where each source is blind: S1 has no method level, S4 cannot see "
       "uninstrumented callers or datastores, S2 cannot see deployment choices (gated by S1).")
     a("")
-    a("## 8. RCAEval deployment vs the v1 fork")
-    a("")
-    a("| topic | RCAEval RE2-OB | v1 fork | evidence |")
-    a("|---|---|---|---|")
-    for n in r["deployment_notes"]:
-        a(f"| {n['topic']} | {n['rcaeval']} | {n['fork_v1']} | {n['evidence']} |")
-    a("")
-    if "inter_annotator" in r:
-        _inter_annotator(r["inter_annotator"], a)
-    return "\n".join(L)
 
 
 def _inter_annotator(ia: dict[str, Any], a) -> None:
     a("## 9. Inter-annotator agreement")
     a("")
+    human = (PurePosixPath(ia["annotators"][0]["path"]).stem + "_human.yaml") if ia["annotators"] else "human.yaml"
     a("Each annotation file is compared item by item (spec 007 FR9.1). Cohen's kappa is computed per "
       "pair of annotators and level over the candidate universe "
       f"({', '.join(f'{l} {n}' for l, n in ia['universe_sizes'].items())} items; {ia['universe_note']}). "
-      "Annotation files are discovered next to the reference, so a new one (e.g. `ob_human.yaml`) "
+      f"Annotation files are discovered next to the reference, so a new one (e.g. `{human}`) "
       "enters this section with no code change.")
     a("")
     a("| label | annotator | file | annotated on | service pairs | methods | datastore edges |")
@@ -199,7 +285,7 @@ def _inter_annotator(ia: dict[str, Any], a) -> None:
           f"{s['method']} | {s['datastore']} |")
     a("")
     if not any(x["label"].startswith("H") for x in ia["annotators"]):
-        a("No human annotation yet (`ob_human.yaml` absent): every annotator above is an AI agent, so "
+        a(f"No human annotation yet (`{human}` absent): every annotator above is an AI agent, so "
           "this agreement does not yet replace the human kappa required by FR9.1.")
         a("")
     if not ia["pairs"]:

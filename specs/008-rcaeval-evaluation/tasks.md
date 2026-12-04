@@ -118,6 +118,19 @@
 
 - [ ] **RCE-030** Train Ticket profile/KG/validation (007), main and factorial
   arms, healthy controls.
+  - 2026-12-02 static KG done (branch v2/rce-030-kg-tt): Train Ticket
+    v0.1.0 (56b95d7) pinned from RE2-TT metadata; S1/S2/S3, S5 empty, no S4;
+    305 nodes / 455 edges; vs A1: pair F1 1.000, method 1.000, datastore
+    0.687. Pending: blind A2 + kappa, author's tt_human.yaml, decisions on
+    S4 for a test-only system, OWNS_DB rule, unused datastores (RULES.md);
+    Memgraph load (stack 7690/3003); arms and healthy controls.
+  - 2026-12-03 blind A2 done (tt_a2.yaml, commit 5974237): kappa A1 vs A2
+    service_pair 0.988, method 0.990, datastore 1.000. The only 3
+    disagreements are calls to TsNotificationService whose sole call sites are
+    commented out (A2 excludes them as unreachable); left for the author to
+    adjudicate. ANNOTATION_GUIDE_TT.md section 12 clarifies the 8 ambiguous
+    cases A2 reported. Still pending: the author's tt_human.yaml and the
+    decisions listed above.
 
 ## E4 — Sock Shop no-traces experiment → CE8
 

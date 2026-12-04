@@ -1,0 +1,46 @@
+# Plantilla de anotacion humana (H) de la topologia de runtime de Train Ticket.
+# Instrucciones completas: ANNOTATION_GUIDE_TT.md (misma carpeta).
+# Copiar este archivo como tt_human.yaml y completar las listas.
+#
+# Campos de cabecera:
+#   system         identificador del sistema (no cambiar).
+#   annotator      quien anota (no cambiar si es la autora).
+#   annotated_on   fecha en que se termina la anotacion, formato "AAAA-MM-DD".
+#   source_commit  commit del codigo anotado (no cambiar).
+#
+# calls: una entrada por cada llamada REST (origen -> destino . endpoint).
+#   src       servicio que llama (nombre de la tabla de la guia).
+#   dst       servicio llamado.
+#   method    endpoint del destino: "VERBO /ruta/del/controlador" (guia, seccion 5).
+#   evidence  archivo:linea donde se invoca el cliente HTTP.
+#   Ejemplo inventado (no es del sistema):
+#   - {src: TsServiceA, dst: TsServiceB, method: "GET /api/v1/bservice/things/{thingId}", evidence: ts-service-a/src/main/java/a/service/AServiceImpl.java:42}
+#
+# dependencies: dependencias servicio-a-servicio sin metodo (rutas de proxy...).
+#   kind      tipo de dependencia, por ejemplo HTTP-proxy.
+#   Ejemplo inventado:
+#   - {src: TsServiceA, dst: TsServiceC, kind: HTTP-proxy, evidence: ts-service-a/nginx.conf:17}
+#
+# datastores: aristas servicio -> almacen de datos.
+#   relation  USES_DB si el servicio lee/escribe el almacen;
+#             OWNS_DB si ademas es la unica carga de trabajo configurada para usarlo.
+#             Un dueno lleva dos entradas: una USES_DB y una OWNS_DB.
+#   Ejemplo inventado:
+#   - {service: TsServiceA, datastore: TsServiceAMongo, relation: USES_DB, evidence: ts-service-a/src/main/resources/application.yml:9}
+#
+# excluded: cosas consideradas y descartadas, con el motivo.
+#   Ejemplo inventado:
+#   - {item: "TsServiceA -> ts-x-mongo", reason: "el host esta comentado en application.yml"}
+
+system: RE2-TT
+annotator: "H (author)"
+annotated_on: ""
+source_commit: 56b95d722806f608a212ab5dfc5005f2130d814d
+
+calls: []
+
+dependencies: []
+
+datastores: []
+
+excluded: []
