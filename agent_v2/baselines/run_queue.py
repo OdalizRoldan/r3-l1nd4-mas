@@ -36,7 +36,8 @@ QUEUE = [
     ("rcd", "re2-ss", RCD_VENV),
     ("mmcirca", "re2-tt", ".venv"),
     ("rcd", "re2-tt", RCD_VENV),
-    ("circa", "re2-tt", ".venv"),
+    # ("circa", "re2-tt", ".venv"),  # deferred 2026-12-04: ~55 min/case on this machine,
+    # stopped twice by memory pressure; reported with the published figures (see README).
 ]
 
 

@@ -42,7 +42,7 @@ Table 1 (Train Ticket, AC@1 / AC@3).
 | Method | AC@1 | AC@3 | Avg@5 | RCAEval Table 6 | GALA+ Table 1 | Cross-check |
 |---|---|---|---|---|---|---|
 | BARO | 0.6667 | 0.8222 | 0.8000 | 0.67 / 0.82 / 0.80 | 0.6667 / 0.8222 | OK |
-| CIRCA | pending | | | 0.32 / 0.47 / 0.46 | 0.5333 / 0.7111 | |
+| CIRCA | not reproduced (see note) | | | 0.32 / 0.47 / 0.46 | 0.5333 / 0.7111 | - |
 | mmCIRCA (n = 83, timed-out cases dropped) | 0.1687 | 0.3614 | 0.3325 | 0.06 / 0.11 / 0.13 | - | OK |
 | mmCIRCA (n = 90, timed out = miss) | 0.1556 | 0.3333 | 0.3067 | - | - | |
 | RCD (unseeded, single run) | 0.1333 | 0.2111 | 0.2022 | 0.10 / 0.64 / 0.54 | - | OK |
@@ -77,6 +77,13 @@ cases where PC succeeded mmCIRCA reaches AC@1 0.3182, AC@3 0.6818, Avg@5 0.6273.
 keeps the fallback cases as scored (they are what RCAEval's own evaluation counts); why the
 paper's figures are lower is still open (probe script kept outside the repo). RCD matches at AC@1 (0.13 vs 0.10) but is far below at AC@3
 (0.21 vs 0.64); RCD is unseeded (see the RCD note below), so a single run can differ.
+
+CIRCA on RE2-TT was not reproduced; the thesis uses the published figures. It was started
+twice and took about 55 minutes per case on this machine (7 of 90 cases in 6.5 h, 2 of them
+over the 60-minute limit), i.e. more than three days for the dataset, and both runs were
+stopped by memory pressure. CIRCA builds its graph with the same PC / Fisher-z step that
+fails silently on 39 of the 83 mmCIRCA cases. It can be run later on a larger machine with
+the cases split across processes (about 10 h on 16 vCPU).
 
 mmBARO fails on one case, `ts-train-service` socket rep 1: `RobustScaler` gets an empty
 array (`ValueError: Found array with 0 sample(s)`) from that case's log window. RCAEval

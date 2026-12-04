@@ -69,6 +69,12 @@
   since dd44f64, enforces a 60-minute per-case limit (timeouts recorded as errors).
   Running: mmCIRCA on RE2-TT (58/90 on 2026-12-03, 3 timeouts, all `ts-train-service`);
   queued: RCD and CIRCA on RE2-TT. Then: README rows, TFG Cap. 9 macros, RE3/RE1.
+  **Progress (2026-12-04):** done on RE2-TT: mmCIRCA (n=83, 7 timeouts; 39 of the 83
+  rankings are the silent fallback of a failed PC run, documented in the README) and RCD
+  (n=90, single unseeded run, AC@3 0.21 vs 0.64 published). CIRCA on RE2-TT deferred by
+  the author: ~55 min/case here, stopped twice by memory pressure; the published figures
+  are reported instead and the run stays optional (cloud, ~10 h on 16 vCPU). Next: TFG
+  Cap. 9 macros, RCD re-runs for variance, RE3/RE1.
 - [ ] **RCE-007** B0 chance, A8 L0-only on all cases.
   **Progress (2026-11-30):** B0 done on RE2-OB, RE2-SS and RE2-TT (90 cases each) by
   `agent_v2/baselines/chance.py` -> `experiments/v2/baselines/<dataset>/b0_chance.json`.
