@@ -43,8 +43,9 @@ Table 1 (Train Ticket, AC@1 / AC@3).
 |---|---|---|---|---|---|---|
 | BARO | 0.6667 | 0.8222 | 0.8000 | 0.67 / 0.82 / 0.80 | 0.6667 / 0.8222 | OK |
 | CIRCA | pending | | | 0.32 / 0.47 / 0.46 | 0.5333 / 0.7111 | |
-| mmCIRCA | running | | | 0.06 / 0.11 / 0.13 | - | |
-| RCD | pending | | | 0.10 / 0.64 / 0.54 | - | |
+| mmCIRCA (n = 83, timed-out cases dropped) | 0.1687 | 0.3614 | 0.3325 | 0.06 / 0.11 / 0.13 | - | OK |
+| mmCIRCA (n = 90, timed out = miss) | 0.1556 | 0.3333 | 0.3067 | - | - | |
+| RCD (unseeded, single run) | 0.1333 | 0.2111 | 0.2022 | 0.10 / 0.64 / 0.54 | - | OK |
 | TraceRCA (n = 73, failed cases dropped) | 0.6849 | 0.7808 | 0.7781 | 0.66 / 0.79 / 0.77 | 0.6444 / 0.7556 | n/a (adapter) |
 | TraceRCA (n = 90, failed = miss) | 0.5556 | 0.6333 | 0.6311 | - | - | n/a (adapter) |
 | MicroRank (n = 73, failed cases dropped) | 0.1507 | 0.3699 | 0.3014 | 0.16 / 0.37 / 0.31 | - | n/a (adapter) |
@@ -59,9 +60,16 @@ exceeds it is stopped and recorded as `{"error": "Timeout: ...", "timeout_minute
 the run continues (`rcaeval_main_resume.py`). Such cases are reported like any other failed
 case: dropped in `overall` and counted as misses in `overall_errors_as_miss`, and the number
 of timeouts is given per method below the table. The limit is wall-clock time, so the machine
-must not sleep during a run. As of 2026-12-03 mmCIRCA has timed out on three
-`ts-train-service` cases (cpu 1, cpu 2, delay 1); the RCAEval paper does not state a limit,
-so its figures may include cases that ran longer.
+must not sleep during a run. mmCIRCA timed out on 7 of the 90 cases, all of them
+`ts-train-service` or `ts-travel-service` cases; RCD had no timeouts. The RCAEval paper does
+not state a limit, so its figures may include cases that ran longer.
+
+RE2-TT deviations from RCAEval Table 6, still to be explained before the figures are used in
+the thesis. mmCIRCA scores about three times the published values (Avg@5 0.33 vs 0.13). In
+39 of its 83 scored cases the top-5 is the first five services in alphabetical order
+(`ts-admin-*`), i.e. a ranking of tied scores, and none of those cases is a hit; the hits
+come from the other 44 cases. RCD matches at AC@1 (0.13 vs 0.10) but is far below at AC@3
+(0.21 vs 0.64); RCD is unseeded (see the RCD note below), so a single run can differ.
 
 mmBARO fails on one case, `ts-train-service` socket rep 1: `RobustScaler` gets an empty
 array (`ValueError: Found array with 0 sample(s)`) from that case's log window. RCAEval
