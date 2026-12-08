@@ -43,7 +43,8 @@
   analysed separately (sensitivity); `agent_v2/scoring/sensitivity.py` reports
   all vs ok-only metrics for any result JSON. Tests in
   `tests/v2/test_quality_sensitivity.py`. H2/H3 tags still `pending`.
-- [ ] **RCE-004** L0 cache for all RE2+RE3 cases (007 M2).
+- [ ] **RCE-004** L0 cache for all RE2+RE3 cases (007 M2). Contract fixed first in
+  `specs/007-redesign-v2/contracts/l0_and_interface.md`; RE2 now, RE3 after its cases are registered.
 - [~] **RCE-005** KG per system + validation report (007 M3), OB first.
   - 2026-12-01, OB done (branch of this commit): profile
     `config/v2/profiles/ob_upstream.yaml` (upstream OB v0.9.0 `d138db5`,
