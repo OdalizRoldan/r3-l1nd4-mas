@@ -8,12 +8,13 @@
 #            v1 (frozen)    OTel           RCAEval OB          RCAEval TT (this stack)
 #   DB       memgraph       memgraph-otel  memgraph-rcaeval-ob memgraph-rcaeval-tt
 #   Lab      memgraph-lab   memgraph-lab-otel  ...-rcaeval-ob  memgraph-lab-rcaeval-tt
-#   Bolt     7687           7688           7689                7690
-#   Monitor  7444           7445           7446                7447
-#   Lab UI   3000           3001           3002                3003
+#   Bolt     7687           7688           7689                7691
+#   Monitor  7444           7445           7446                7448
+#   Lab UI   3000           3001           3002                3004
 #   Volume   memgraph_data  memgraph_otel_data  ..._ob_data    memgraph_rcaeval_tt_data
 #
-# config/v2/profiles/tt_v010.yaml declares bolt://localhost:7690. The v2
+# Bolt 7690 / Lab 3003 are reserved for RE2-SS (spec 007 plan section 1).
+# config/v2/profiles/tt_v010.yaml declares bolt://localhost:7691. The v2
 # loader (agent_v2/kg/cli.py load) refuses 7687/7688 and refuses to clear a
 # graph holding any node that is not kg_version=v2 / system=RE2-TT.
 #
@@ -29,8 +30,8 @@ services:
     image: memgraph/memgraph-mage:latest
     container_name: memgraph-rcaeval-tt
     ports:
-      - "7690:7687"   # Bolt -- host 7690, container 7687
-      - "7447:7444"   # monitoring / log stream
+      - "7691:7687"   # Bolt -- host 7691, container 7687
+      - "7448:7444"   # monitoring / log stream
     command:
       - "--storage-snapshot-on-exit=true"
       - "--storage-snapshot-interval-sec=300"
@@ -45,7 +46,7 @@ services:
     image: memgraph/lab:latest
     container_name: memgraph-lab-rcaeval-tt
     ports:
-      - "3003:3000"   # Memgraph Lab web UI
+      - "3004:3000"   # Memgraph Lab web UI
     depends_on:
       - memgraph
     environment:

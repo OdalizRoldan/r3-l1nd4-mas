@@ -65,7 +65,7 @@ uv run python -I agent_v2/kg/cli.py build --profile $P --source-root tt-src --no
 uv run python -I agent_v2/kg/cli.py validate --profile $P --kg-dir experiments/v2/kg/tt \
     --reference agent_v2/kg/validator/reference/tt.yaml --data-root <rcaeval>/data/RE2 \
     --out experiments/v2/kg_validation/tt          # no --observed-all: manual reference only
-# Load (not done yet): stack infrastructure/memgraph-rcaeval-tt (Bolt 7690, Lab 3003)
+# Load (not done yet): stack infrastructure/memgraph-rcaeval-tt (Bolt 7691, Lab 3004)
 ```
 
 `--data-root` is read only for `pod-node-*.csv` (deployment conformance).

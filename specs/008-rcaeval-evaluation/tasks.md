@@ -105,6 +105,21 @@
   set are stored as secondary figures. See `experiments/v2/baselines/README.md`. A8 is
   pending (needs the L0 cache, RCE-004).
 
+## E0b — L0 and the deterministic layers, no LLM (spec revision 2026-12-09)
+
+- [~] **RCE-004b** L0 first cut merged (PR #29); dev measurement 2026-12-09:
+  P(true in S) 1.0 but |S| = 10/10 on RE2-OB dev, A8 AC@1 0.33 / AC@3 0.83.
+  Tune thresholds on dev only, then build the full RE2 cache (variants main,
+  case360, control360). The quality flag on the normal window only is computed
+  from the cache.
+- [ ] **RCE-008** L3 (007 RDS-051) and A8b on dev: L3 verdict on the true
+  service, strict vs extended `G_obs`, entry services and entities without
+  spans. Decides how much margin the LLM arms have.
+- [ ] **RCE-009** KG validation protocol (CE12): freeze the TT annotation guide
+  (hash), trace cross-check and text sweep as recall bounds, human audit of the
+  unobserved KG pairs and >= 100 hard negatives, second person on 30-40 items;
+  OB fully human-annotated. Decide `OWNS_DB` (keep aligned with FR8, or drop).
+
 ## E1 — Development and freeze → CE4
 
 - [ ] **RCE-010** Admission gate results (007 RDS-011); choose second
@@ -112,18 +127,20 @@
 - [ ] **RCE-011** Tune prompts, budgets, windows, `tol` on dev (30 cases) only.
 - [ ] **RCE-012** Measure tokens/case; refine cost estimate (plan §6); user
   confirms scope.
-- [ ] **RCE-013** Write `preregistration.md` (H1-H7, metrics, Holm family, TOST
+- [ ] **RCE-013** Write `preregistration.md` (single primary endpoint per spec §3-4, power
+  simulation, fallback rule; H1-H7, metrics, Holm family, TOST
   margins, budgets, models, arms); user commits and tags
   `v2.0-redesign-prereg`.
 
 ## E2 — Online Boutique test → CE5, CE6, CE7
 
-- [ ] **RCE-020** Factorial A1-A4 x 2 models on OB test (90).
-- [ ] **RCE-021** Extra arms A5-A9 (+A10 if built) x 2 models on OB test.
+- [ ] **RCE-020** Factorial A1-A4 x 2 models on OB test (RE2 reps 2-3, 60).
+- [ ] **RCE-021** Extra arms A5, A6, A7, A9t x 2 models on OB test (A9 metrics/logs and
+  A10 optional).
 - [ ] **RCE-022** Main arms A2, A4, B2 on the other admitted models.
 - [ ] **RCE-023** B2 simple harness and B3 contemporary agent on OB test.
 - [ ] **RCE-024** Healthy controls for all arms run on OB.
-- [ ] **RCE-025** Perturbation (neutral, plausible) for A2/A4 x 2 models;
+- [ ] **RCE-025** Perturbation (neutral level only since 2026-12-09) for A2/A4 x 2 models;
   leak gate; TOST.
 - [ ] **RCE-026** Non-determinism subset (20 cases x 3).
 - [ ] **RCE-027** Gate: A2 above chance and compared with BARO; report.
@@ -137,7 +154,7 @@
     305 nodes / 455 edges; vs A1: pair F1 1.000, method 1.000, datastore
     0.687. Pending: blind A2 + kappa, author's tt_human.yaml, decisions on
     S4 for a test-only system, OWNS_DB rule, unused datastores (RULES.md);
-    Memgraph load (stack 7690/3003); arms and healthy controls.
+    Memgraph load (stack 7691/3004, spec 007 plan section 1); arms and healthy controls.
   - 2026-12-03 blind A2 done (tt_a2.yaml, commit 5974237): kappa A1 vs A2
     service_pair 0.988, method 0.990, datastore 1.000. The only 3
     disagreements are calls to TsNotificationService whose sole call sites are
@@ -146,7 +163,7 @@
     cases A2 reported. Still pending: the author's tt_human.yaml and the
     decisions listed above.
 
-## E4 — Sock Shop no-traces experiment → CE8
+## E4 — Secondary: RE3 and Sock Shop (optional since 2026-12-09; A9t on OB/TT answers the no-traces question)
 
 - [ ] **RCE-040** Sock Shop profile/KG/validation (007; reference from manual
   annotation only, since there are no traces). Main arms with the trace evidence
