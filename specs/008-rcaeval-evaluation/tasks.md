@@ -127,10 +127,17 @@
 - [ ] **RCE-011** Tune prompts, budgets, windows, `tol` on dev (30 cases) only.
 - [ ] **RCE-012** Measure tokens/case; refine cost estimate (plan §6); user
   confirms scope.
-- [ ] **RCE-013** Write `preregistration.md` (single primary endpoint per spec §3-4, power
+- [~] **RCE-013** Write `preregistration.md` (single primary endpoint per spec §3-4, power
   simulation, fallback rule; H1-H7, metrics, Holm family, TOST
   margins, budgets, models, arms); user commits and tags
   `v2.0-redesign-prereg`.
+  **Progress (2026-12-02):** draft written in `experiments/v2/preregistration.md`
+  (values taken from 007/008 only; section 12 lists 27 open points for the
+  author). Pending: author approval, resolution of the open points, frozen
+  config values from RCE-010..012, and the tag. Not frozen until tagged.
+  **Progress (2026-12-09):** aligned with the revised spec (H1 sole confirmatory
+  endpoint, A8b/A9t, healthy controls 360/360 s, errors-as-miss primary);
+  7 open points resolved, listed at the top of section 12.
 
 ## E2 — Online Boutique test → CE5, CE6, CE7
 
