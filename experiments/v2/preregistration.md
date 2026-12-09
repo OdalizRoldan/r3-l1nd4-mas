@@ -1,6 +1,7 @@
 # Preregistration — v2 evaluation on RCAEval (spec 008, RCE-013)
 
-Status: DRAFT, not frozen. Written 2026-12-02. It becomes binding only when
+Status: DRAFT, not frozen. Written 2026-12-02; aligned on 2026-12-09 with the
+revised spec 008 (second E0 review, author decisions of 2026-12-08/09). It becomes binding only when
 the author approves it, commits it and tags the commit `v2.0-redesign-prereg`
 (spec 008 §7, CE4). No E2 run (any LLM arm on a test case) may start before
 that tag exists.
@@ -38,9 +39,13 @@ data.
      BARO on 1 case (upstream errors).
    - On RE2-SS, CIRCA has the highest AC@1 among the methods run.
    - B0 is computed exactly; N candidate services per case is about 12 (OB),
-     11 (SS) and 68 (TT).
-   - RCD is not deterministic upstream (`seed=None`); its run-to-run variance
-     is unmeasured.
+     11 (SS) and 68 (TT) for the classical methods (RCAEval's candidate rule).
+     For the LLM arms chance is recomputed over the closed candidate set of
+     the L0 contract (OB 10, TT 42 services).
+   - RCD is not deterministic upstream (`seed=None`); repetitions 2 and 3 on
+     RE2-TT are being run (CE3: at least 3 runs, mean and range reported).
+   - CIRCA was not reproduced on RE2-TT (about one hour per case); the
+     published figures are used.
 2. **E1 development runs on the dev split** (RE2-OB rep 1, 30 cases) will have
    been made by the time this document is tagged (RCE-010 to RCE-012: admission
    gate, prompt/budget/window/`tol` tuning, token measurement). Their results
@@ -49,21 +54,28 @@ data.
    normal-period traces of the same cases, but no injected labels.
 4. **No LLM arm has been run on any test case** (OB reps 2-3, SS, TT, RE3).
    This must still be true at tag time; the author confirms it when tagging.
-5. Data inspection (`experiments/v2/rcaeval_data_notes.md`): SS has no traces
+5. **L0 and A8 on dev** (2026-12-09, RE2-OB rep 1 only, no LLM): with the
+   first thresholds every candidate is anomalous (|S| = 10 of 10) and the A8
+   pre-ranking gives AC@1 0.33 / AC@3 0.83. L0 thresholds, L3 and A8b are tuned
+   on dev only (stage E0b) before the tag.
+6. RE1 and RE3 are downloaded and checksummed (RCE-001); no method has been run
+   on RE3 yet.
+7. Data inspection (`experiments/v2/rcaeval_data_notes.md`): SS has no traces
    in RE2; OB cartservice, shippingservice and adservice emit no spans; Redis
    is invisible in OB traces; each case has about 12 min of data before and
    12 min after `inject_time`.
 
 ## 2. Hypotheses (from 007 spec, verbatim in substance)
 
-Stated before any test-split run.
+Stated before any test-split run. **H1 is the only confirmatory hypothesis**
+(section 5.1); H2-H7 are secondary (section 6.5).
 
 | ID | Hypothesis (007) | Direction | Comparison it implies (008 arms) |
 |---|---|---|---|
-| H1 | MAS-KG >= MAS-RAG on AC@1 (hierarchical, per model). Expected effect on OB: small, because traces already reveal most of the topology. | one-sided [OPEN-3] | A2 vs A4, per model |
+| H1 | MAS-KG >= MAS-RAG on AC@1 (hierarchical, per model). Expected effect on OB: small, because traces already reveal most of the topology. | one-sided [OPEN-3] | A2 vs A4, per factorial model, RE2 test OB+TT pooled (150 cases) |
 | H2 | The KG advantage is larger on cases whose root cause or propagation path involves a dependency without spans (e.g. `cartservice -> redis-cart`). | one-sided | (A2 - A4) on `h2_untraced_dep = yes` vs `no` cases |
 | H3 | The KG advantage is larger on faults that make expected calls disappear (absence only detectable against a declared topology). | one-sided | (A2 - A4) on `h3_missing_call = yes` vs `no` cases |
-| H4 | The KG advantage grows with system size (TT > OB), and is largest when traces are absent (SS no-traces experiment, 008 E4). | one-sided | (A2 - A4) across systems |
+| H4 | The KG advantage grows with system size (TT > OB), and is larger when traces are missing. Revised 2026-12-09: the no-traces part is tested by the trace ablation A9t on OB and TT, not on SS (which differs in size and traces at once, the confound of former OPEN-27). | one-sided | (A2 - A4) TT vs OB; (A2 - A4) without traces (A9t) vs with traces |
 | H5 | The KG advantage is larger for smaller models (Qwen3.8-27B, Mistral-Small-4) than for Sonnet 4.6. | one-sided | arm x model interaction, logistic model of section 6.4 |
 | H6 | L3 lowers wrong top-1 answers at a measured false-rejection rate. | one-sided | A2 vs A7 (wrong top-1), plus L3 false-rejection rate |
 | H7 | Hierarchical vs single agent: no direction pre-specified. | two-sided | A1 vs A2 and A3 vs A4 |
@@ -90,8 +102,8 @@ lives only in this file and never reaches a model (CE2).
 | OB dev | RE2-OB rep 1 | 30 | E1 development only; excluded from every confirmatory test |
 | OB test | RE2-OB reps 2-3 | 60 | E2 |
 | TT test | RE2-TT reps 1-3 | 90 | E3 |
-| SS test | RE2-SS reps 1-3 | 90 | E4 (no-traces experiment) |
-| RE3 | RE3-OB, RE3-TT, RE3-SS | 30 each per spec 008 §6 | see [OPEN-1] |
+| SS test | RE2-SS reps 1-3 | 90 | secondary: classical baselines; LLM arms only if time allows, exploratory |
+| RE3 | RE3-OB, RE3-TT | 30 each | secondary analysis (E4), main arms only; RE3-TT is also the E1 engineering pilot (budget and format, no prompt tuning), so its results are descriptive |
 | RE1 | all systems | 375 | classical baselines only (out of scope for LLM arms) |
 
 - Dev and test share (service, fault) combinations in OB; reported as a
@@ -109,35 +121,42 @@ lives only in this file and never reaches a model (CE2).
   margin is the rule's single parameter; rule and margin are frozen at tag
   time and not changed after any test run. Tool:
   `agent_v2/scoring/sensitivity.py` [OPEN-2 for scope].
-- Healthy controls: one normal-only window per test case, cut entirely before
-  `inject_time` (008 spec §6); window placement per 008 plan §5 [OPEN-17].
+- Healthy controls (decided 2026-12-09): pseudo-injection at
+  `inject_time - 360 s` with 360/360 s windows (L0 variant `control360`). Each
+  test case is also evaluated at 360/360 s (`case360`) so the false-positive
+  rate is compared with detection at the same window length; the primary
+  analysis stays at 600/600 s.
 
 ## 4. Arms, models and comparisons
 
 ### 4.1 Arms (008 spec §2, plan §7)
 
-All arms consume the same L0 evidence cache and the same window.
+All arms consume the same L0 evidence cache, the same window and the same
+closed candidate set of canonical service names; an answer outside it is a
+`format_failure` (L0 contract §2).
 
 | Arm | Definition | Systems |
 |---|---|---|
-| A1 | single, KG, L3 consistency | all |
-| A2 | hierarchical, KG, L3 consistency (proposed system) | all |
-| A3 | single, RAG, L3 consistency | all |
-| A4 | hierarchical, RAG, L3 consistency (main baseline) | all |
-| A5 | hierarchical, KG-as-text | OB only |
-| A6 | hierarchical, no knowledge source | OB only |
-| A7 | A2 without L3 | OB only |
-| A8 | L0-only pre-ranking, no LLM | all cases (RCE-007) |
-| A9 | A2 minus one modality agent (metrics / logs / traces) | OB only |
-| A10 | A2 with interventional L3 (optional, CIRCA-style) | OB only, if built |
-| B0 | chance (exact) | all |
-| B1 | RCAEval classical: BARO, multi-source BARO, RCD, CIRCA, PDiagnose, MicroRank, TraceRCA (as applicable to the modality) | all |
-| B2 | simple-harness LLM agent | main arm, all admitted models |
-| B3 | contemporary LLM RCA agent (OpenRCA or Flow-of-Action), if runnable | OB test (RCE-023) |
+| A1 | single, KG, L3 consistency | OB, TT |
+| A2 | hierarchical, KG, L3 consistency (proposed system) | OB, TT |
+| A3 | single, RAG, L3 consistency | OB, TT |
+| A4 | hierarchical, RAG, L3 consistency (main baseline) | OB, TT |
+| A5 | hierarchical, the whole KG serialised as text in the context (counted in the input budget) | OB |
+| A6 | hierarchical, no knowledge source | OB, TT |
+| A7 | A2 without L3 | OB |
+| A8 | L0-only pre-ranking, no LLM | all cases |
+| A8b | A8 filtered by L3, no LLM | all cases |
+| A9t | A2 and A4 without the trace evidence agent | OB, TT |
+| A9 | A2 minus the metrics or logs agent | optional |
+| A10 | A2 with interventional L3 (CIRCA-style) | optional, descriptive only |
+| B0 | chance (exact), over each arm's candidate set | all |
+| B1 | RCAEval classical: BARO, multi-source BARO, RCD, CIRCA, mmBARO, mmCIRCA, PDiagnose, MicroRank, TraceRCA (as applicable to the modality) | all |
+| B2 | simple-harness LLM agent | OB, TT |
+| B3 | contemporary LLM RCA agent (OpenRCA or Flow-of-Action), only if runnable; otherwise published figures (GALA+) as context | descriptive only |
 
-In SS the trace evidence agent is disabled for all arms and L3 falls back to
-the declared topology of each arm's knowledge source (stated limitation,
-008 spec §1).
+**Fallback rule.** If the hierarchical architecture is not ready when E2 must
+start, H1 is tested on the single-agent pair (A1 vs A3) and the factorial
+becomes secondary. The switch is decided and recorded before the tag.
 
 ### 4.2 Models (007 FR11, 008 spec §2)
 
@@ -146,8 +165,7 @@ the declared topology of each arm's knowledge source (stated limitation,
   Gemini optional, deferred. All at T=0.
 - Full factorial A1-A4 and extra arms: 2 models = Sonnet 4.6 + one open model
   chosen at the E1 gate (default gpt-oss-120b) [OPEN-9].
-- Main arms A2, A4, B2: all admitted models.
-- Extra arms A5-A10: OB only.
+- Main arms A2, A4, B2: one further open model if the budget allows.
 - Model is a factor, never a replicate.
 
 ### 4.3 Frozen configuration to attach at tag time
@@ -171,22 +189,28 @@ not scored.
 
 ### 5.1 Primary
 
+- **Primary endpoint (single, confirmatory):** AC@1 of A2 vs A4 on the RE2
+  test cases of OB and TT pooled (150 cases), tested once per factorial model
+  (H1). AC@3 and Avg@5 of the same comparison are secondary.
 - **AC@1, AC@3, Avg@5 at service level**, computed from the `ranking` field,
   identical to RCAEval's `Evaluator` (008 plan §4; scorer
   `agent_v2/scoring/rcaeval_metrics.py`, already cross-checked against
   RCAEval's printout on the classical methods). Avg@5 = mean of AC@1..AC@5.
 - Unit of analysis = **injection case**. Repetitions (T=0, pre-declared
   subset) are averaged per case before any test (008 spec §4) [OPEN-10].
-- The hypothesis tests (H1-H7) use AC@1 where the 007 text names it (H1) and
-  "KG advantage" / "wrong top-1" elsewhere [OPEN-5].
+- The secondary hypotheses (H2-H7) use AC@1 differences as "KG advantage" and
+  1 - AC@1 as "wrong top-1" unless section 12 says otherwise [OPEN-5].
+- Per-system and per-service breakdowns are always reported; only 5 services
+  are injected per system, so generalisation is to that set.
 
 ### 5.2 Secondary (008 spec §3)
 
 - RE3 fine-grained indicator where available.
-- Structural hallucination: `claimed_edges` not in the 007 reference topology.
+- Structural hallucination: `claimed_edges` not in the 007 reference topology
+  (never checked against the KG).
 - Citation validity: share of `evidence_ids` that resolve in the L0 cache.
-- Healthy-control false-positive rate: `status != no_incident` on
-  normal-only windows (CE6) [OPEN-18].
+- Healthy-control false-positive rate: `status != no_incident` on the
+  pseudo-injection windows (CE6) [OPEN-18].
 - L3 false-rejection rate: L3 rejected the GT service.
 - Abstention rate, `format_failure` rate.
 - Tokens, cost, latency per case; successes per 1k tokens (CE10).
@@ -212,13 +236,17 @@ Multiplicity handling for secondary metrics is not specified [OPEN-14].
 
 ### 6.3 Equivalence
 
+- **Power simulation before the tag:** with the dev and B1 hit rates, it gives
+  the minimum detectable AC@1 difference for the primary endpoint and is
+  reported with the result.
 - Any "no difference", "comparable" or "robust" claim requires TOST with a
-  pre-declared margin. Default margin: **+-5 percentage points on AC@1**
-  (008 spec §4). Without a passing TOST the wording is "not shown to be
-  equivalent" (C8, C11).
-- Perturbation (008 spec §5): original vs perturbed (neutral and plausible
-  rename maps), A2 and A4, the two factorial models, OB test cases; reported
-  with TOST [OPEN-15].
+  margin fixed before the tag. The former default (+-5 pp AC@1) is kept only if
+  the power simulation shows it is reachable with the available n; otherwise
+  the wording is "not shown to be equivalent" (C8, C11).
+- Perturbation (008 spec §5): original vs perturbed (neutral rename map only;
+  the "plausible" level was dropped on 2026-12-09), A2 and A4, the two
+  factorial models, OB test cases; the difference is reported, with TOST if the
+  margin is reachable [OPEN-15].
 
 ### 6.4 Across models
 
@@ -228,9 +256,11 @@ Multiplicity handling for secondary metrics is not specified [OPEN-14].
 
 ### 6.5 Multiplicity
 
-- **Holm** correction over the pre-registered family H1-H7 (008 spec §4).
-  Composition of the family (one test per hypothesis or one per hypothesis
-  x model / system) is not specified [OPEN-4].
+- **Confirmatory family:** H1 only, one test per factorial model; Holm across
+  those two tests (008 spec §4, revised 2026-12-09).
+- **Secondary family:** H2-H7, reported with CIs and Holm within the family;
+  never stated as confirmatory. Composition (which contrasts per hypothesis)
+  [OPEN-4].
 - Significance level alpha: not stated in the specs [OPEN-7].
 
 ### 6.6 Non-determinism
@@ -254,9 +284,10 @@ For classical methods both are already stored (`overall` and
   `validation: "unconfirmed"` and it is scored as is (007).
 - `format_failure` (schema violation, never repaired by an LLM, 007 FR5) is
   logged and reported as a rate.
-- Which view is primary for the paired tests, and how `format_failure`,
-  `abstain` and provider/endpoint errors (e.g. the ephemeral vLLM URL going
-  down) map onto the two views, is not fixed by the specs [OPEN-19].
+- **Primary view (decided 2026-12-09): errors-as-miss.** `format_failure`,
+  `abstain` (empty ranking) and errors count as misses in the primary
+  analysis; the view that excludes them is a sensitivity analysis. Retry policy
+  for provider/endpoint errors [OPEN-19].
 
 ### 6.8 Sensitivity analyses
 
@@ -286,6 +317,8 @@ From the specs:
   recorded here, not as a deviation.
 - **Leak gate:** a leak-test hit aborts that run (007 FR15).
 - **Budgets:** per-case hard caps end a case, not the experiment.
+- **Fallback rule** (section 4.1): single-agent substrate comparison if the
+  hierarchical architecture is late.
 - No interim efficacy analysis is planned: confirmatory tests are run once,
   after all runs of the relevant stage are complete. [OPEN-21] covers
   conditions not fixed by the specs (endpoint loss, provider deprecation,
@@ -333,8 +366,16 @@ Spec 008 §7: deviations are logged, never silent.
 
 ## 12. Open points for the author
 
-Nothing below has been decided by this draft. Each must be resolved (or
-explicitly declared out of scope) before tagging.
+Nothing below has been decided by this draft unless marked **Resolved**. Each
+must be resolved (or explicitly declared out of scope) before tagging.
+
+**Resolved on 2026-12-09** (spec 008 revision after the second E0 review):
+OPEN-1 (RE3 secondary; RE3-TT engineering pilot), OPEN-4 in part (confirmatory
+family = H1 only), OPEN-17 (pseudo-injection 360/360 s), OPEN-19 in part
+(errors-as-miss primary), OPEN-24 (RCD repeated at least 3 times), OPEN-26 (A10
+and B3 descriptive only), OPEN-27 (no-traces contrast moved to A9t on OB/TT).
+OPEN-23: the constitution amendment is in PR #14, still to be merged into the
+v2 line before the tag.
 
 1. **RE3 in the test sets.** 008 spec §6 puts RE3-OB in E2 (90 = 60 + 30),
    RE3-TT in E3 (120) and RE3-SS in E4 (120); 008 plan §6 counts 330 test
