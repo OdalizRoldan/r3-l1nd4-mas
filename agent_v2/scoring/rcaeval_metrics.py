@@ -14,6 +14,12 @@ This is a dependency-free reimplementation of ``RCAEval.benchmark.scoring.to_ser
 the same code. ``tests/v2/test_rcaeval_metrics.py`` pins its behaviour, and
 ``agent_v2/baselines/rcaeval_classical.py`` cross-checks it against the numbers RCAEval
 prints for every run.
+
+The ``-db`` fold is RCAEval's rule and is kept as is (it does not fold ``-mongo`` or
+``-mysql``) so that the B1 numbers stay comparable with RCAEval's Table 6. The LLM arms do
+not depend on it: their rankings are validated against a closed candidate set of
+canonical service names before scoring, and a datastore or unknown name is a
+``format_failure`` (``specs/007-redesign-v2/contracts/l0_and_interface.md`` §2).
 """
 from __future__ import annotations
 
