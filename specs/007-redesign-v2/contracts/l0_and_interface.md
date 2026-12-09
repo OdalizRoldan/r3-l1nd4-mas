@@ -25,7 +25,7 @@
   `ts-order-service`). The only alias is OB's trace `serviceName` `frontendservice` ->
   `frontend`, kept in one table in code with a test.
 - **Candidate set per system** = the application services of `data_schema.md` §3.1 (OB 10,
-  SS 8, TT 42 + `ts-ui-dashboard`). Datastores (`redis`, `*-db`, `*-mongo`, `*-mysql`,
+  SS 8, TT 42 including `ts-ui-dashboard`). Datastores (`redis`, `*-db`, `*-mongo`, `*-mysql`,
   `rabbitmq`) are entities with evidence of their own but never candidates. Infrastructure
   (`loadgenerator`, `istio-init`, `frontend-external`, `PassthroughCluster`,
   `InboundPassthroughClusterIpv4`, GKE nodes, TT's aggregated `ts` network series) is
