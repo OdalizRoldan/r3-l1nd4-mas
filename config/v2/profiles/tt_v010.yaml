@@ -10,7 +10,7 @@
 # All system-specific knowledge used by agent_v2/kg lives in this file.
 #
 # Memgraph: v2 stack for RE2-TT is infrastructure/memgraph-rcaeval-tt/
-# (Bolt 7690, Lab 3003). The loader refuses 7687 (v1, frozen) and 7688 (OTel).
+# (Bolt 7691, Lab 3004). The loader refuses 7687 (v1, frozen) and 7688 (OTel).
 # ---------------------------------------------------------------------------
 
 system: RE2-TT
@@ -18,8 +18,8 @@ display_name: Train Ticket (FudanSELab), RCAEval RE2
 kg_version: v2
 
 memgraph:
-  bolt_uri: bolt://localhost:7690
-  lab_url: http://localhost:3003
+  bolt_uri: bolt://localhost:7691
+  lab_url: http://localhost:3004
 
 # Source pin (RDS-030). RCAEval does not state the Train Ticket version (the
 # paper cites the bare repository URL). The pin is inferred from the RE2-TT

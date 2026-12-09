@@ -1,7 +1,7 @@
 {
   "system": "RE2-TT",
   "profile": "config/v2/profiles/tt_v010.yaml",
-  "profile_sha256": "607e705072d0213a678d135ac481962105b2ef3d1c30b02e6975f9f49a408656",
+  "profile_sha256": "64d47779c4e2ff1a4c55b376ccacb09f3d9e5747bb58984f95608ba10bb3ac5f",
   "source": {
     "repo": "https://github.com/FudanSELab/train-ticket",
     "tag": "v0.1.0",

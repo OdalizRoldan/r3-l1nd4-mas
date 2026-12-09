@@ -254,7 +254,7 @@ class ProfileTtTest(unittest.TestCase):
     def test_real_profile(self):
         p = load_profile(PROFILE)
         self.assertEqual(p.system, "RE2-TT")
-        self.assertEqual(p.bolt_uri, "bolt://localhost:7690")
+        self.assertEqual(p.bolt_uri, "bolt://localhost:7691")
         self.assertEqual(p.contract_kind, "spring_mvc")
         self.assertNotIn("trace", p.raw)
         self.assertEqual(len(p.services), 42)
