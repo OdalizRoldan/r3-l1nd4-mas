@@ -1,0 +1,58 @@
+# Memgraph Knowledge Graph stack for RCAEval RE2-TT (spec 007 RDS-004, spec 008 RCE-030).
+# ---------------------------------------------------------------------------
+# FOURTH, SEPARATE instance for the v2 KG of upstream Train Ticket v0.1.0 as
+# deployed by RCAEval. It coexists with the frozen v1 stack (../memgraph/,
+# Bolt 7687), the OTel demo stack (../memgraph-otel/, Bolt 7688) and the
+# RE2-OB stack (../memgraph-rcaeval-ob/, Bolt 7689) and MUST NOT disturb them.
+#
+#            v1 (frozen)    OTel           RCAEval OB          RCAEval TT (this stack)
+#   DB       memgraph       memgraph-otel  memgraph-rcaeval-ob memgraph-rcaeval-tt
+#   Lab      memgraph-lab   memgraph-lab-otel  ...-rcaeval-ob  memgraph-lab-rcaeval-tt
+#   Bolt     7687           7688           7689                7690
+#   Monitor  7444           7445           7446                7447
+#   Lab UI   3000           3001           3002                3003
+#   Volume   memgraph_data  memgraph_otel_data  ..._ob_data    memgraph_rcaeval_tt_data
+#
+# config/v2/profiles/tt_v010.yaml declares bolt://localhost:7690. The v2
+# loader (agent_v2/kg/cli.py load) refuses 7687/7688 and refuses to clear a
+# graph holding any node that is not kg_version=v2 / system=RE2-TT.
+#
+# Usage (from this folder):
+#   docker compose up -d        # start DB + Lab
+#   docker compose down         # stop (snapshot persists in the volume)
+#   docker compose down -v      # stop AND wipe THIS graph only
+# The graph is small (305 nodes / 455 edges); a 1 GB memory cap is plenty.
+# ---------------------------------------------------------------------------
+
+services:
+  memgraph:
+    image: memgraph/memgraph-mage:latest
+    container_name: memgraph-rcaeval-tt
+    ports:
+      - "7690:7687"   # Bolt -- host 7690, container 7687
+      - "7447:7444"   # monitoring / log stream
+    command:
+      - "--storage-snapshot-on-exit=true"
+      - "--storage-snapshot-interval-sec=300"
+      - "--data-recovery-on-startup=true"
+      - "--memory-limit=1024"
+    mem_limit: 1g
+    volumes:
+      - memgraph_rcaeval_tt_data:/var/lib/memgraph
+    restart: unless-stopped
+
+  lab:
+    image: memgraph/lab:latest
+    container_name: memgraph-lab-rcaeval-tt
+    ports:
+      - "3003:3000"   # Memgraph Lab web UI
+    depends_on:
+      - memgraph
+    environment:
+      - QUICK_CONNECT_MG_HOST=memgraph
+      - QUICK_CONNECT_MG_PORT=7687
+    mem_limit: 512m
+    restart: unless-stopped
+
+volumes:
+  memgraph_rcaeval_tt_data:

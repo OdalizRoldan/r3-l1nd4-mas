@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "chromadb>=1.5.9",
+    "drain3==0.9.11",
     "langchain-anthropic>=1.4.4",
     "langchain-aws>=1.8.1",
     "langchain-core>=1.4.0",
@@ -20,4 +21,5 @@ dependencies = [
     "requests>=2.34.2",
     "scipy>=1.18.0",
     "streamlit>=1.59.2",
+    "tree-sitter-language-pack==1.28.0",
 ]

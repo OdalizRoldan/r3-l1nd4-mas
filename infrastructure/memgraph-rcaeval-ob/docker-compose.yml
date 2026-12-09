@@ -1,0 +1,58 @@
+# Memgraph Knowledge Graph stack for RCAEval RE2-OB (spec 007 RDS-004, spec 008 RCE-005).
+# ---------------------------------------------------------------------------
+# THIRD, SEPARATE instance for the v2 KG of upstream Online Boutique as
+# deployed by RCAEval. It coexists with the frozen v1 stack (../memgraph/,
+# Bolt 7687, 73 nodes / 85 edges) and the OTel demo stack (../memgraph-otel/,
+# Bolt 7688, 67 nodes / 77 edges) and MUST NOT disturb them.
+#
+#            v1 (frozen)    OTel           RCAEval OB (this stack)
+#   DB       memgraph       memgraph-otel  memgraph-rcaeval-ob
+#   Lab      memgraph-lab   memgraph-lab-otel  memgraph-lab-rcaeval-ob
+#   Bolt     7687           7688           7689
+#   Monitor  7444           7445           7446
+#   Lab UI   3000           3001           3002
+#   Volume   memgraph_data  memgraph_otel_data  memgraph_rcaeval_ob_data
+#
+# config/v2/profiles/ob_upstream.yaml declares bolt://localhost:7689. The v2
+# loader (agent_v2/kg/cli.py load) refuses 7687/7688 and refuses to clear a
+# graph holding any node that is not kg_version=v2 / system=RE2-OB.
+#
+# Usage (from this folder):
+#   docker compose up -d        # start DB + Lab
+#   docker compose down         # stop (snapshot persists in the volume)
+#   docker compose down -v      # stop AND wipe THIS graph only
+# The graph is tiny (27 nodes / 38 edges); a 1 GB memory cap is plenty.
+# ---------------------------------------------------------------------------
+
+services:
+  memgraph:
+    image: memgraph/memgraph-mage:latest
+    container_name: memgraph-rcaeval-ob
+    ports:
+      - "7689:7687"   # Bolt -- host 7689, container 7687
+      - "7446:7444"   # monitoring / log stream
+    command:
+      - "--storage-snapshot-on-exit=true"
+      - "--storage-snapshot-interval-sec=300"
+      - "--data-recovery-on-startup=true"
+      - "--memory-limit=1024"
+    mem_limit: 1g
+    volumes:
+      - memgraph_rcaeval_ob_data:/var/lib/memgraph
+    restart: unless-stopped
+
+  lab:
+    image: memgraph/lab:latest
+    container_name: memgraph-lab-rcaeval-ob
+    ports:
+      - "3002:3000"   # Memgraph Lab web UI
+    depends_on:
+      - memgraph
+    environment:
+      - QUICK_CONNECT_MG_HOST=memgraph
+      - QUICK_CONNECT_MG_PORT=7687
+    mem_limit: 512m
+    restart: unless-stopped
+
+volumes:
+  memgraph_rcaeval_ob_data:

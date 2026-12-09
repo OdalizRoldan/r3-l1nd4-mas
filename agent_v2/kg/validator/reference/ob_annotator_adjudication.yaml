@@ -1,0 +1,31 @@
+# Adjudication of inter-annotator disagreements for RE2-OB (spec 007 FR9.1,
+# spec 008 RCE-005). Read by the validator (section 9 of the report); the
+# annotation files themselves are never edited to resolve a disagreement.
+#
+# adjudication: one entry per item on which two annotation files disagree.
+#   level      service_pair | method | datastore
+#   edge       the item as the validator writes it: [src, dst], [src, dst, method]
+#              or [USES_DB|OWNS_DB, service, datastore]
+#   decision   include | exclude (what the code says)
+#   corrects   label of the annotator whose file is wrong on this item
+#   evidence   path:line in the upstream checkout (d138db5)
+#   rationale  one line
+#   who        who adjudicated
+# notes: differences that are not items of any level (excluded lists, evidence
+# style, schema), kept for transparency.
+#
+# A1 vs A2 (2026-12-01, adjudicated by A2 after both files were frozen, A2 at
+# commit 6df4c30): zero item-level disagreements at every level, so the list is
+# empty. Each A1 item was nevertheless re-checked against the code.
+
+adjudication: []
+
+notes:
+  - topic: "excluded: packaging service"
+    text: "A1 excludes Frontend -> packaging service (HTTP); A2 does not list it. Checked: src/frontend/packaging_info.go:43 reads PACKAGING_SERVICE_URL, which is commented out in kubernetes-manifests/frontend.yaml:92-93, so the call is inactive by default. Neither file has the edge; omission in A2's excluded list only, no item correction."
+  - topic: "excluded: lists differ, edges do not"
+    text: "A2 additionally lists test clients (AdServiceClient, currencyservice/client.js, emailservice/email_client.py), kubelet probes, the GCE metadata server, the profiler, the unused Cloud Mail class of emailservice and the in-memory cart fallback; A1 additionally lists AdService in-memory ads, Istio sidecars and the frontend-external LoadBalancer Service. None of these is an edge in either file."
+  - topic: "evidence style"
+    text: "Same call sites in both files. A1 cites line ranges for chained Go calls (e.g. rpc.go:31-32), A2 the line of the method invocation (rpc.go:32). OWNS_DB: A1 cites helm-chart/values.yaml cartDatabase, A2 the grep of kubernetes-manifests (redis-cart only in cartservice.yaml); same conclusion."
+  - topic: "schema"
+    text: "A1 writes datastores as {type, src, dst} and LoadGenerator -> Frontend without kind; A2 uses {service, datastore, relation} and kind HTTP. The validator normalises both to (type, service, datastore)."

@@ -1,0 +1,9 @@
+# S5 curated edges for RE2-OB (rule R-CUR, spec 007 plan section 3).
+#
+# Every entry needs type, src, dst, justification, reference and author;
+# the loader (agent_v2/kg/sources/s5_curated.py) rejects incomplete ones.
+#
+# Empty on purpose: for upstream Online Boutique v0.9.0 every edge of the
+# reference is produced by S1-S4 (see experiments/v2/kg_validation/ob.md).
+# Nothing had to be curated, so no fused edge rests on S5 alone.
+edges: []

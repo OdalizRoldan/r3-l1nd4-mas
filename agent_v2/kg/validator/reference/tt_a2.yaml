@@ -1,0 +1,362 @@
+# Anotacion independiente (A2) de la topologia de runtime de Train Ticket v0.1.0.
+# Instrucciones: ANNOTATION_GUIDE_TT.md (misma carpeta). Formato: tt_human_TEMPLATE.yaml.
+# Fuente unica: codigo upstream en train-ticket-v0.1.0 (rutas de evidencia relativas a su raiz).
+# Anotador ciego a A1, a la adjudicacion, al KG, a los extractores y a los perfiles.
+
+system: RE2-TT
+annotator: "A2 (independent AI agent, blind to A1 and to the KG)"
+annotated_on: "2026-12-02"
+source_commit: 56b95d722806f608a212ab5dfc5005f2130d814d
+
+calls:
+  # --- ts-admin-basic-info-service ---
+  - {src: TsAdminBasicInfoService, dst: TsContactsService, method: "GET /api/v1/contactservice/contacts", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:37"}
+  - {src: TsAdminBasicInfoService, dst: TsContactsService, method: "DELETE /api/v1/contactservice/contacts/{contactsId}", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:52"}
+  - {src: TsAdminBasicInfoService, dst: TsContactsService, method: "PUT /api/v1/contactservice/contacts", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:67"}
+  - {src: TsAdminBasicInfoService, dst: TsContactsService, method: "POST /api/v1/contactservice/contacts/admin", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:83"}
+  - {src: TsAdminBasicInfoService, dst: TsStationService, method: "GET /api/v1/stationservice/stations", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:97; ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:27"}
+  - {src: TsAdminBasicInfoService, dst: TsStationService, method: "POST /api/v1/stationservice/stations", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:113"}
+  - {src: TsAdminBasicInfoService, dst: TsStationService, method: "DELETE /api/v1/stationservice/stations", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:127"}
+  - {src: TsAdminBasicInfoService, dst: TsStationService, method: "PUT /api/v1/stationservice/stations", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:142"}
+  - {src: TsAdminBasicInfoService, dst: TsTrainService, method: "GET /api/v1/trainservice/trains", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:157; ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:28"}
+  - {src: TsAdminBasicInfoService, dst: TsTrainService, method: "POST /api/v1/trainservice/trains", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:172"}
+  - {src: TsAdminBasicInfoService, dst: TsTrainService, method: "DELETE /api/v1/trainservice/trains/{id}", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:187"}
+  - {src: TsAdminBasicInfoService, dst: TsTrainService, method: "PUT /api/v1/trainservice/trains", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:201"}
+  - {src: TsAdminBasicInfoService, dst: TsConfigService, method: "GET /api/v1/configservice/configs", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:215; ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:29"}
+  - {src: TsAdminBasicInfoService, dst: TsConfigService, method: "POST /api/v1/configservice/configs", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:229"}
+  - {src: TsAdminBasicInfoService, dst: TsConfigService, method: "DELETE /api/v1/configservice/configs/{configName}", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:241"}
+  - {src: TsAdminBasicInfoService, dst: TsConfigService, method: "PUT /api/v1/configservice/configs", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:254"}
+  - {src: TsAdminBasicInfoService, dst: TsPriceService, method: "GET /api/v1/priceservice/prices", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:267; ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:30"}
+  - {src: TsAdminBasicInfoService, dst: TsPriceService, method: "POST /api/v1/priceservice/prices", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:281"}
+  - {src: TsAdminBasicInfoService, dst: TsPriceService, method: "DELETE /api/v1/priceservice/prices", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:295"}
+  - {src: TsAdminBasicInfoService, dst: TsPriceService, method: "PUT /api/v1/priceservice/prices", evidence: "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:308"}
+
+  # --- ts-admin-order-service ---
+  - {src: TsAdminOrderService, dst: TsOrderService, method: "GET /api/v1/orderservice/order", evidence: "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:35"}
+  - {src: TsAdminOrderService, dst: TsOrderOtherService, method: "GET /api/v1/orderOtherService/orderOther", evidence: "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:52"}
+  - {src: TsAdminOrderService, dst: TsOrderService, method: "DELETE /api/v1/orderservice/order/{orderId}", evidence: "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:78"}
+  - {src: TsAdminOrderService, dst: TsOrderOtherService, method: "DELETE /api/v1/orderOtherService/orderOther/{orderId}", evidence: "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:88"}
+  - {src: TsAdminOrderService, dst: TsOrderService, method: "PUT /api/v1/orderservice/order/admin", evidence: "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:109"}
+  - {src: TsAdminOrderService, dst: TsOrderOtherService, method: "PUT /api/v1/orderOtherService/orderOther/admin", evidence: "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:119"}
+  - {src: TsAdminOrderService, dst: TsOrderService, method: "POST /api/v1/orderservice/order/admin", evidence: "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:137"}
+  - {src: TsAdminOrderService, dst: TsOrderOtherService, method: "POST /api/v1/orderOtherService/orderOther/admin", evidence: "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:147"}
+
+  # --- ts-admin-route-service ---
+  - {src: TsAdminRouteService, dst: TsRouteService, method: "GET /api/v1/routeservice/routes", evidence: "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java:27"}
+  - {src: TsAdminRouteService, dst: TsRouteService, method: "POST /api/v1/routeservice/routes", evidence: "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java:40"}
+  - {src: TsAdminRouteService, dst: TsRouteService, method: "DELETE /api/v1/routeservice/routes/{routeId}", evidence: "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java:53"}
+
+  # --- ts-admin-travel-service ---
+  - {src: TsAdminTravelService, dst: TsTravelService, method: "GET /api/v1/travelservice/admin_trip", evidence: "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:36"}
+  - {src: TsAdminTravelService, dst: TsTravel2Service, method: "GET /api/v1/travel2service/admin_trip", evidence: "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:53"}
+  - {src: TsAdminTravelService, dst: TsTravelService, method: "POST /api/v1/travelservice/trips", evidence: "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:83; ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:78"}
+  - {src: TsAdminTravelService, dst: TsTravel2Service, method: "POST /api/v1/travel2service/trips", evidence: "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:83; ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:80"}
+  - {src: TsAdminTravelService, dst: TsTravelService, method: "PUT /api/v1/travelservice/trips", evidence: "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:109; ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:104"}
+  - {src: TsAdminTravelService, dst: TsTravel2Service, method: "PUT /api/v1/travel2service/trips", evidence: "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:109; ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:106"}
+  - {src: TsAdminTravelService, dst: TsTravelService, method: "DELETE /api/v1/travelservice/trips/{tripId}", evidence: "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:130; ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:125"}
+  - {src: TsAdminTravelService, dst: TsTravel2Service, method: "DELETE /api/v1/travel2service/trips/{tripId}", evidence: "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:130; ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:127"}
+
+  # --- ts-admin-user-service (URL base en la constante USER_SERVICE_IP_URI, linea 29) ---
+  - {src: TsAdminUserService, dst: TsUserService, method: "GET /api/v1/userservice/users", evidence: "ts-admin-user-service/src/main/java/adminuser/service/AdminUserServiceImpl.java:36; ts-admin-user-service/src/main/java/adminuser/service/AdminUserServiceImpl.java:29"}
+  - {src: TsAdminUserService, dst: TsUserService, method: "DELETE /api/v1/userservice/users/{userId}", evidence: "ts-admin-user-service/src/main/java/adminuser/service/AdminUserServiceImpl.java:50"}
+  - {src: TsAdminUserService, dst: TsUserService, method: "PUT /api/v1/userservice/users", evidence: "ts-admin-user-service/src/main/java/adminuser/service/AdminUserServiceImpl.java:62"}
+  - {src: TsAdminUserService, dst: TsUserService, method: "POST /api/v1/userservice/users/register", evidence: "ts-admin-user-service/src/main/java/adminuser/service/AdminUserServiceImpl.java:74"}
+
+  # --- ts-auth-service ---
+  - {src: TsAuthService, dst: TsVerificationCodeService, method: "GET /api/v1/verifycode/verify/{verifyCode}", evidence: "ts-auth-service/src/main/java/auth/service/impl/TokenServiceImpl.java:56"}
+
+  # --- ts-basic-service ---
+  - {src: TsBasicService, dst: TsStationService, method: "GET /api/v1/stationservice/stations/id/{stationNameForId}", evidence: "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:108; ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:119"}
+  - {src: TsBasicService, dst: TsTrainService, method: "GET /api/v1/trainservice/trains/{id}", evidence: "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:132"}
+  - {src: TsBasicService, dst: TsRouteService, method: "GET /api/v1/routeservice/routes/{routeId}", evidence: "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:145"}
+  - {src: TsBasicService, dst: TsPriceService, method: "GET /api/v1/priceservice/prices/{routeId}/{trainType}", evidence: "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:163"}
+
+  # --- ts-cancel-service ---
+  - {src: TsCancelService, dst: TsOrderService, method: "PUT /api/v1/orderservice/order", evidence: "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:228"}
+  - {src: TsCancelService, dst: TsOrderOtherService, method: "PUT /api/v1/orderOtherService/orderOther", evidence: "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:240"}
+  - {src: TsCancelService, dst: TsInsidePaymentService, method: "GET /api/v1/inside_pay_service/inside_payment/drawback/{userId}/{money}", evidence: "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:253"}
+  - {src: TsCancelService, dst: TsUserService, method: "GET /api/v1/userservice/users/id/{userId}", evidence: "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:266"}
+  - {src: TsCancelService, dst: TsOrderService, method: "GET /api/v1/orderservice/order/{orderId}", evidence: "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:278"}
+  - {src: TsCancelService, dst: TsOrderOtherService, method: "GET /api/v1/orderOtherService/orderOther/{orderId}", evidence: "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:290"}
+
+  # --- ts-consign-service ---
+  - {src: TsConsignService, dst: TsConsignPriceService, method: "GET /api/v1/consignpriceservice/consignprice/{weight}/{isWithinRegion}", evidence: "ts-consign-service/src/main/java/consign/service/ConsignServiceImpl.java:56; ts-consign-service/src/main/java/consign/service/ConsignServiceImpl.java:88"}
+
+  # --- ts-execute-service ---
+  - {src: TsExecuteService, dst: TsOrderService, method: "GET /api/v1/orderservice/order/status/{orderId}/{status}", evidence: "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:116"}
+  - {src: TsExecuteService, dst: TsOrderOtherService, method: "GET /api/v1/orderOtherService/orderOther/status/{orderId}/{status}", evidence: "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:128"}
+  - {src: TsExecuteService, dst: TsOrderService, method: "GET /api/v1/orderservice/order/{orderId}", evidence: "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:139"}
+  - {src: TsExecuteService, dst: TsOrderOtherService, method: "GET /api/v1/orderOtherService/orderOther/{orderId}", evidence: "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:151"}
+
+  # --- ts-food-service ---
+  - {src: TsFoodService, dst: TsFoodMapService, method: "GET /api/v1/foodmapservice/trainfoods/{tripId}", evidence: "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:133"}
+  - {src: TsFoodService, dst: TsTravelService, method: "GET /api/v1/travelservice/routes/{tripId}", evidence: "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:152"}
+  - {src: TsFoodService, dst: TsStationService, method: "GET /api/v1/stationservice/stations/id/{stationNameForId}", evidence: "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:167; ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:186"}
+  - {src: TsFoodService, dst: TsFoodMapService, method: "POST /api/v1/foodmapservice/foodstores", evidence: "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:204"}
+
+  # --- ts-inside-payment-service ---
+  - {src: TsInsidePaymentService, dst: TsOrderService, method: "GET /api/v1/orderservice/order/{orderId}", evidence: "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:50; ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:45"}
+  - {src: TsInsidePaymentService, dst: TsOrderOtherService, method: "GET /api/v1/orderOtherService/orderOther/{orderId}", evidence: "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:50; ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:47"}
+  - {src: TsInsidePaymentService, dst: TsPaymentService, method: "POST /api/v1/paymentservice/payment", evidence: "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:100; ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:279"}
+  - {src: TsInsidePaymentService, dst: TsOrderService, method: "GET /api/v1/orderservice/order/status/{orderId}/{status}", evidence: "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:318"}
+  - {src: TsInsidePaymentService, dst: TsOrderOtherService, method: "GET /api/v1/orderOtherService/orderOther/status/{orderId}/{status}", evidence: "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:327"}
+
+  # --- ts-order-service / ts-order-other-service ---
+  - {src: TsOrderService, dst: TsStationService, method: "POST /api/v1/stationservice/stations/namelist", evidence: "ts-order-service/src/main/java/order/service/OrderServiceImpl.java:185"}
+  - {src: TsOrderOtherService, dst: TsStationService, method: "POST /api/v1/stationservice/stations/namelist", evidence: "ts-order-other-service/src/main/java/other/service/OrderOtherServiceImpl.java:199"}
+
+  # --- ts-preserve-service ---
+  - {src: TsPreserveService, dst: TsTicketinfoService, method: "POST /api/v1/ticketinfoservice/ticketinfo", evidence: "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:110"}
+  - {src: TsPreserveService, dst: TsSeatService, method: "POST /api/v1/seatservice/seats", evidence: "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:250"}
+  - {src: TsPreserveService, dst: TsUserService, method: "GET /api/v1/userservice/users/id/{userId}", evidence: "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:276"}
+  - {src: TsPreserveService, dst: TsAssuranceService, method: "GET /api/v1/assuranceservice/assurances/{typeIndex}/{orderId}", evidence: "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:289"}
+  - {src: TsPreserveService, dst: TsStationService, method: "GET /api/v1/stationservice/stations/id/{stationNameForId}", evidence: "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:303"}
+  - {src: TsPreserveService, dst: TsSecurityService, method: "GET /api/v1/securityservice/securityConfigs/{accountId}", evidence: "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:317"}
+  - {src: TsPreserveService, dst: TsTravelService, method: "POST /api/v1/travelservice/trip_detail", evidence: "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:331"}
+  - {src: TsPreserveService, dst: TsContactsService, method: "GET /api/v1/contactservice/contacts/{id}", evidence: "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:346"}
+  - {src: TsPreserveService, dst: TsOrderService, method: "POST /api/v1/orderservice/order", evidence: "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:360"}
+  - {src: TsPreserveService, dst: TsFoodService, method: "POST /api/v1/foodservice/orders", evidence: "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:374"}
+  - {src: TsPreserveService, dst: TsConsignService, method: "POST /api/v1/consignservice/consigns", evidence: "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:387"}
+
+  # --- ts-preserve-other-service ---
+  - {src: TsPreserveOtherService, dst: TsTicketinfoService, method: "POST /api/v1/ticketinfoservice/ticketinfo", evidence: "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:118"}
+  - {src: TsPreserveOtherService, dst: TsSeatService, method: "POST /api/v1/seatservice/seats", evidence: "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:254"}
+  - {src: TsPreserveOtherService, dst: TsUserService, method: "GET /api/v1/userservice/users/id/{userId}", evidence: "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:281"}
+  - {src: TsPreserveOtherService, dst: TsAssuranceService, method: "GET /api/v1/assuranceservice/assurances/{typeIndex}/{orderId}", evidence: "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:296"}
+  - {src: TsPreserveOtherService, dst: TsStationService, method: "GET /api/v1/stationservice/stations/id/{stationNameForId}", evidence: "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:312"}
+  - {src: TsPreserveOtherService, dst: TsSecurityService, method: "GET /api/v1/securityservice/securityConfigs/{accountId}", evidence: "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:325"}
+  - {src: TsPreserveOtherService, dst: TsTravel2Service, method: "POST /api/v1/travel2service/trip_detail", evidence: "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:339"}
+  - {src: TsPreserveOtherService, dst: TsContactsService, method: "GET /api/v1/contactservice/contacts/{id}", evidence: "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:353"}
+  - {src: TsPreserveOtherService, dst: TsOrderOtherService, method: "POST /api/v1/orderOtherService/orderOther", evidence: "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:367"}
+  - {src: TsPreserveOtherService, dst: TsFoodService, method: "POST /api/v1/foodservice/orders", evidence: "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:382"}
+  - {src: TsPreserveOtherService, dst: TsConsignService, method: "POST /api/v1/consignservice/consigns", evidence: "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:395"}
+
+  # --- ts-rebook-service ---
+  - {src: TsRebookService, dst: TsSeatService, method: "POST /api/v1/seatservice/seats", evidence: "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:208"}
+  - {src: TsRebookService, dst: TsTravelService, method: "POST /api/v1/travelservice/trip_detail", evidence: "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:263; ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:256"}
+  - {src: TsRebookService, dst: TsTravel2Service, method: "POST /api/v1/travel2service/trip_detail", evidence: "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:263; ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:259"}
+  - {src: TsRebookService, dst: TsOrderService, method: "POST /api/v1/orderservice/order", evidence: "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:283; ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:277"}
+  - {src: TsRebookService, dst: TsOrderOtherService, method: "POST /api/v1/orderOtherService/orderOther", evidence: "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:283; ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:280"}
+  - {src: TsRebookService, dst: TsOrderService, method: "PUT /api/v1/orderservice/order", evidence: "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:299; ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:294"}
+  - {src: TsRebookService, dst: TsOrderOtherService, method: "PUT /api/v1/orderOtherService/orderOther", evidence: "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:299; ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:296"}
+  - {src: TsRebookService, dst: TsOrderService, method: "GET /api/v1/orderservice/order/{orderId}", evidence: "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:335; ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:330"}
+  - {src: TsRebookService, dst: TsOrderOtherService, method: "GET /api/v1/orderOtherService/orderOther/{orderId}", evidence: "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:335; ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:332"}
+  - {src: TsRebookService, dst: TsStationService, method: "GET /api/v1/stationservice/stations/name/{stationIdForName}", evidence: "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:347"}
+  - {src: TsRebookService, dst: TsInsidePaymentService, method: "POST /api/v1/inside_pay_service/inside_payment/difference", evidence: "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:364"}
+  - {src: TsRebookService, dst: TsInsidePaymentService, method: "GET /api/v1/inside_pay_service/inside_payment/drawback/{userId}/{money}", evidence: "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:376"}
+
+  # --- ts-route-plan-service ---
+  - {src: TsRoutePlanService, dst: TsRouteService, method: "GET /api/v1/routeservice/routes/{startId}/{terminalId}", evidence: "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:157"}
+  - {src: TsRoutePlanService, dst: TsTravelService, method: "POST /api/v1/travelservice/trips/routes", evidence: "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:192"}
+  - {src: TsRoutePlanService, dst: TsTravel2Service, method: "POST /api/v1/travel2service/trips/routes", evidence: "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:202"}
+  - {src: TsRoutePlanService, dst: TsTravelService, method: "POST /api/v1/travelservice/trip_detail", evidence: "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:240; ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:236"}
+  - {src: TsRoutePlanService, dst: TsTravel2Service, method: "POST /api/v1/travel2service/trip_detail", evidence: "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:240; ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:238"}
+  - {src: TsRoutePlanService, dst: TsStationService, method: "GET /api/v1/stationservice/stations/id/{stationNameForId}", evidence: "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:277"}
+  - {src: TsRoutePlanService, dst: TsRouteService, method: "GET /api/v1/routeservice/routes/{routeId}", evidence: "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:289"}
+  - {src: TsRoutePlanService, dst: TsTravelService, method: "POST /api/v1/travelservice/trips/left", evidence: "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:309"}
+  - {src: TsRoutePlanService, dst: TsTravel2Service, method: "POST /api/v1/travel2service/trips/left", evidence: "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:324"}
+  - {src: TsRoutePlanService, dst: TsTravelService, method: "GET /api/v1/travelservice/routes/{tripId}", evidence: "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:344; ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:339"}
+  - {src: TsRoutePlanService, dst: TsTravel2Service, method: "GET /api/v1/travel2service/routes/{tripId}", evidence: "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:344; ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:341"}
+
+  # --- ts-seat-service (cada endpoint aparece en distributeSeat y en getLeftTicketOfInterval) ---
+  - {src: TsSeatService, dst: TsTravelService, method: "GET /api/v1/travelservice/routes/{tripId}", evidence: "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:48; ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:189"}
+  - {src: TsSeatService, dst: TsOrderService, method: "POST /api/v1/orderservice/order/tickets", evidence: "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:59; ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:200"}
+  - {src: TsSeatService, dst: TsTravelService, method: "GET /api/v1/travelservice/train_types/{tripId}", evidence: "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:70; ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:212"}
+  - {src: TsSeatService, dst: TsTravel2Service, method: "GET /api/v1/travel2service/routes/{tripId}", evidence: "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:84; ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:227"}
+  - {src: TsSeatService, dst: TsOrderOtherService, method: "POST /api/v1/orderOtherService/orderOther/tickets", evidence: "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:95; ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:238"}
+  - {src: TsSeatService, dst: TsTravel2Service, method: "GET /api/v1/travel2service/train_types/{tripId}", evidence: "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:106; ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:250"}
+  - {src: TsSeatService, dst: TsConfigService, method: "GET /api/v1/configservice/configs/{configName}", evidence: "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:308"}
+
+  # --- ts-security-service ---
+  - {src: TsSecurityService, dst: TsOrderService, method: "GET /api/v1/orderservice/order/security/{checkDate}/{accountId}", evidence: "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:113"}
+  - {src: TsSecurityService, dst: TsOrderOtherService, method: "GET /api/v1/orderOtherService/orderOther/security/{checkDate}/{accountId}", evidence: "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:128"}
+
+  # --- ts-ticketinfo-service ---
+  - {src: TsTicketinfoService, dst: TsBasicService, method: "POST /api/v1/basicservice/basic/travel", evidence: "ts-ticketinfo-service/src/main/java/ticketinfo/service/TicketInfoServiceImpl.java:25"}
+  - {src: TsTicketinfoService, dst: TsBasicService, method: "GET /api/v1/basicservice/basic/{stationName}", evidence: "ts-ticketinfo-service/src/main/java/ticketinfo/service/TicketInfoServiceImpl.java:36"}
+
+  # --- ts-travel-service ---
+  - {src: TsTravelService, dst: TsTicketinfoService, method: "POST /api/v1/ticketinfoservice/ticketinfo", evidence: "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:210"}
+  - {src: TsTravelService, dst: TsOrderService, method: "GET /api/v1/orderservice/order/{travelDate}/{trainNumber}", evidence: "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:220"}
+  - {src: TsTravelService, dst: TsTrainService, method: "GET /api/v1/trainservice/trains/{id}", evidence: "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:311"}
+  - {src: TsTravelService, dst: TsTicketinfoService, method: "GET /api/v1/ticketinfoservice/ticketinfo/{name}", evidence: "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:323"}
+  - {src: TsTravelService, dst: TsRouteService, method: "GET /api/v1/routeservice/routes/{routeId}", evidence: "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:337"}
+  - {src: TsTravelService, dst: TsSeatService, method: "POST /api/v1/seatservice/seats/left_tickets", evidence: "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:368"}
+
+  # --- ts-travel2-service ---
+  - {src: TsTravel2Service, dst: TsTicketinfoService, method: "POST /api/v1/ticketinfoservice/ticketinfo", evidence: "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:215"}
+  - {src: TsTravel2Service, dst: TsOrderOtherService, method: "GET /api/v1/orderOtherService/orderOther/{travelDate}/{trainNumber}", evidence: "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:228"}
+  - {src: TsTravel2Service, dst: TsTrainService, method: "GET /api/v1/trainservice/trains/{id}", evidence: "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:329"}
+  - {src: TsTravel2Service, dst: TsTicketinfoService, method: "GET /api/v1/ticketinfoservice/ticketinfo/{name}", evidence: "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:341"}
+  - {src: TsTravel2Service, dst: TsRouteService, method: "GET /api/v1/routeservice/routes/{routeId}", evidence: "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:355"}
+  - {src: TsTravel2Service, dst: TsSeatService, method: "POST /api/v1/seatservice/seats/left_tickets", evidence: "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:385"}
+
+  # --- ts-travel-plan-service ---
+  - {src: TsTravelPlanService, dst: TsSeatService, method: "POST /api/v1/seatservice/seats/left_tickets", evidence: "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:213"}
+  - {src: TsTravelPlanService, dst: TsRoutePlanService, method: "POST /api/v1/routeplanservice/routePlan/cheapestRoute", evidence: "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:225"}
+  - {src: TsTravelPlanService, dst: TsRoutePlanService, method: "POST /api/v1/routeplanservice/routePlan/quickestRoute", evidence: "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:236"}
+  - {src: TsTravelPlanService, dst: TsRoutePlanService, method: "POST /api/v1/routeplanservice/routePlan/minStopStations", evidence: "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:248"}
+  - {src: TsTravelPlanService, dst: TsTravelService, method: "POST /api/v1/travelservice/trips/left", evidence: "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:259"}
+  - {src: TsTravelPlanService, dst: TsTravel2Service, method: "POST /api/v1/travel2service/trips/left", evidence: "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:271"}
+  - {src: TsTravelPlanService, dst: TsTicketinfoService, method: "GET /api/v1/ticketinfoservice/ticketinfo/{name}", evidence: "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:284"}
+  - {src: TsTravelPlanService, dst: TsStationService, method: "POST /api/v1/stationservice/stations/namelist", evidence: "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:296"}
+
+  # --- ts-user-service ---
+  - {src: TsUserService, dst: TsAuthService, method: "POST /api/v1/auth", evidence: "ts-user-service/src/main/java/user/service/impl/UserServiceImpl.java:73"}
+  - {src: TsUserService, dst: TsAuthService, method: "DELETE /api/v1/users/{userId}", evidence: "ts-user-service/src/main/java/user/service/impl/UserServiceImpl.java:148; ts-user-service/src/main/java/user/service/impl/UserServiceImpl.java:32"}
+
+  # --- ts-voucher-service (Python, urllib.request.Request sin data -> GET) ---
+  - {src: TsVoucherService, dst: TsOrderOtherService, method: "GET /api/v1/orderOtherService/orderOther/{orderId}", evidence: "ts-voucher-service/server.py:57; ts-voucher-service/server.py:53"}
+  - {src: TsVoucherService, dst: TsOrderService, method: "GET /api/v1/orderservice/order/{orderId}", evidence: "ts-voucher-service/server.py:57; ts-voucher-service/server.py:55"}
+
+dependencies:
+  - {src: TsUiDashboard, dst: TsTravelService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:42"}
+  - {src: TsUiDashboard, dst: TsTravel2Service, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:46"}
+  - {src: TsUiDashboard, dst: TsUserService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:51"}
+  - {src: TsUiDashboard, dst: TsAuthService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:54; ts-ui-dashboard/nginx.conf:58"}
+  - {src: TsUiDashboard, dst: TsVerificationCodeService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:62"}
+  - {src: TsUiDashboard, dst: TsStationService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:68; ts-ui-dashboard/nginx.conf:201"}
+  - {src: TsUiDashboard, dst: TsTrainService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:73"}
+  - {src: TsUiDashboard, dst: TsConfigService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:78"}
+  - {src: TsUiDashboard, dst: TsSecurityService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:84"}
+  - {src: TsUiDashboard, dst: TsExecuteService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:90; ts-ui-dashboard/nginx.conf:93"}
+  - {src: TsUiDashboard, dst: TsContactsService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:100; ts-ui-dashboard/nginx.conf:104"}
+  - {src: TsUiDashboard, dst: TsOrderService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:110"}
+  - {src: TsUiDashboard, dst: TsOrderOtherService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:116"}
+  - {src: TsUiDashboard, dst: TsPreserveService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:122"}
+  - {src: TsUiDashboard, dst: TsPreserveOtherService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:128"}
+  - {src: TsUiDashboard, dst: TsPriceService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:134"}
+  - {src: TsUiDashboard, dst: TsBasicService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:151"}
+  - {src: TsUiDashboard, dst: TsTicketinfoService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:156"}
+  - {src: TsUiDashboard, dst: TsNotificationService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:161"}
+  - {src: TsUiDashboard, dst: TsInsidePaymentService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:172"}
+  - {src: TsUiDashboard, dst: TsPaymentService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:178"}
+  - {src: TsUiDashboard, dst: TsRebookService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:189; ts-ui-dashboard/nginx.conf:206"}
+  - {src: TsUiDashboard, dst: TsCancelService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:194"}
+  - {src: TsUiDashboard, dst: TsRouteService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:214"}
+  - {src: TsUiDashboard, dst: TsAssuranceService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:231"}
+  - {src: TsUiDashboard, dst: TsTicketOfficeService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:257"}
+  - {src: TsUiDashboard, dst: TsTravelPlanService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:277"}
+  - {src: TsUiDashboard, dst: TsConsignService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:291"}
+  - {src: TsUiDashboard, dst: TsVoucherService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:297"}
+  - {src: TsUiDashboard, dst: TsRoutePlanService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:302"}
+  - {src: TsUiDashboard, dst: TsFoodService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:313"}
+  - {src: TsUiDashboard, dst: TsNewsService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:333"}
+  - {src: TsUiDashboard, dst: TsAdminBasicInfoService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:338"}
+  - {src: TsUiDashboard, dst: TsAdminOrderService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:363"}
+  - {src: TsUiDashboard, dst: TsAdminRouteService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:369"}
+  - {src: TsUiDashboard, dst: TsAdminTravelService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:375"}
+  - {src: TsUiDashboard, dst: TsAdminUserService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:381"}
+  - {src: TsUiDashboard, dst: TsAvatarService, kind: HTTP-proxy, evidence: "ts-ui-dashboard/nginx.conf:386"}
+
+datastores:
+  # Cada almacen tiene exactamente un servicio configurado para usarlo (busqueda del nombre
+  # del host en toda la configuracion y el codigo, excluyendo tests y lo comentado), asi que
+  # cada uno lleva USES_DB + OWNS_DB.
+  - {service: TsAssuranceService, datastore: TsAssuranceMongo, relation: USES_DB, evidence: "ts-assurance-service/src/main/resources/application.yml:9; ts-assurance-service/src/main/java/assurance/repository/AssuranceRepository.java:14"}
+  - {service: TsAssuranceService, datastore: TsAssuranceMongo, relation: OWNS_DB, evidence: "ts-assurance-service/src/main/resources/application.yml:9"}
+  - {service: TsAuthService, datastore: TsAuthMongo, relation: USES_DB, evidence: "ts-auth-service/src/main/resources/application.yaml:8; ts-auth-service/src/main/java/auth/repository/UserRepository.java:12"}
+  - {service: TsAuthService, datastore: TsAuthMongo, relation: OWNS_DB, evidence: "ts-auth-service/src/main/resources/application.yaml:8"}
+  - {service: TsConfigService, datastore: TsConfigMongo, relation: USES_DB, evidence: "ts-config-service/src/main/resources/application.yml:6; ts-config-service/src/main/java/config/repository/ConfigRepository.java:11"}
+  - {service: TsConfigService, datastore: TsConfigMongo, relation: OWNS_DB, evidence: "ts-config-service/src/main/resources/application.yml:6"}
+  - {service: TsConsignService, datastore: TsConsignMongo, relation: USES_DB, evidence: "ts-consign-service/src/main/resources/application.yml:6; ts-consign-service/src/main/java/consign/repository/ConsignRepository.java:14"}
+  - {service: TsConsignService, datastore: TsConsignMongo, relation: OWNS_DB, evidence: "ts-consign-service/src/main/resources/application.yml:6"}
+  - {service: TsConsignPriceService, datastore: TsConsignPriceMongo, relation: USES_DB, evidence: "ts-consign-price-service/src/main/resources/application.yml:6; ts-consign-price-service/src/main/java/consignprice/repository/ConsignPriceConfigRepository.java:12"}
+  - {service: TsConsignPriceService, datastore: TsConsignPriceMongo, relation: OWNS_DB, evidence: "ts-consign-price-service/src/main/resources/application.yml:6"}
+  - {service: TsContactsService, datastore: TsContactsMongo, relation: USES_DB, evidence: "ts-contacts-service/src/main/resources/application.yml:9; ts-contacts-service/src/main/java/contacts/repository/ContactsRepository.java:14"}
+  - {service: TsContactsService, datastore: TsContactsMongo, relation: OWNS_DB, evidence: "ts-contacts-service/src/main/resources/application.yml:9"}
+  - {service: TsFoodMapService, datastore: TsFoodMapMongo, relation: USES_DB, evidence: "ts-food-map-service/src/main/resources/application.yml:9; ts-food-map-service/src/main/java/food/repository/FoodStoreRepository.java:12; ts-food-map-service/src/main/java/food/repository/TrainFoodRepository.java:13"}
+  - {service: TsFoodMapService, datastore: TsFoodMapMongo, relation: OWNS_DB, evidence: "ts-food-map-service/src/main/resources/application.yml:9"}
+  - {service: TsFoodService, datastore: TsFoodMongo, relation: USES_DB, evidence: "ts-food-service/src/main/resources/application.yml:9; ts-food-service/src/main/java/foodsearch/repository/FoodOrderRepository.java:12"}
+  - {service: TsFoodService, datastore: TsFoodMongo, relation: OWNS_DB, evidence: "ts-food-service/src/main/resources/application.yml:9"}
+  - {service: TsInsidePaymentService, datastore: TsInsidePaymentMongo, relation: USES_DB, evidence: "ts-inside-payment-service/src/main/resources/application.yml:10; ts-inside-payment-service/src/main/java/inside_payment/repository/PaymentRepository.java:11"}
+  - {service: TsInsidePaymentService, datastore: TsInsidePaymentMongo, relation: OWNS_DB, evidence: "ts-inside-payment-service/src/main/resources/application.yml:10"}
+  - {service: TsOrderService, datastore: TsOrderMongo, relation: USES_DB, evidence: "ts-order-service/src/main/resources/application.yml:10; ts-order-service/src/main/java/order/repository/OrderRepository.java:15"}
+  - {service: TsOrderService, datastore: TsOrderMongo, relation: OWNS_DB, evidence: "ts-order-service/src/main/resources/application.yml:10"}
+  - {service: TsOrderOtherService, datastore: TsOrderOtherMongo, relation: USES_DB, evidence: "ts-order-other-service/src/main/resources/application.yml:10; ts-order-other-service/src/main/java/other/repository/OrderOtherRepository.java:15"}
+  - {service: TsOrderOtherService, datastore: TsOrderOtherMongo, relation: OWNS_DB, evidence: "ts-order-other-service/src/main/resources/application.yml:10"}
+  - {service: TsPaymentService, datastore: TsPaymentMongo, relation: USES_DB, evidence: "ts-payment-service/src/main/resources/application.yml:10; ts-payment-service/src/main/java/com/trainticket/repository/PaymentRepository.java:11"}
+  - {service: TsPaymentService, datastore: TsPaymentMongo, relation: OWNS_DB, evidence: "ts-payment-service/src/main/resources/application.yml:10"}
+  - {service: TsPriceService, datastore: TsPriceMongo, relation: USES_DB, evidence: "ts-price-service/src/main/resources/application.yml:6; ts-price-service/src/main/java/price/repository/PriceConfigRepository.java:14"}
+  - {service: TsPriceService, datastore: TsPriceMongo, relation: OWNS_DB, evidence: "ts-price-service/src/main/resources/application.yml:6"}
+  - {service: TsRouteService, datastore: TsRouteMongo, relation: USES_DB, evidence: "ts-route-service/src/main/resources/application.yml:6; ts-route-service/src/main/java/route/repository/RouteRepository.java:13"}
+  - {service: TsRouteService, datastore: TsRouteMongo, relation: OWNS_DB, evidence: "ts-route-service/src/main/resources/application.yml:6"}
+  - {service: TsSecurityService, datastore: TsSecurityMongo, relation: USES_DB, evidence: "ts-security-service/src/main/resources/application.yml:6; ts-security-service/src/main/java/security/repository/SecurityRepository.java:14"}
+  - {service: TsSecurityService, datastore: TsSecurityMongo, relation: OWNS_DB, evidence: "ts-security-service/src/main/resources/application.yml:6"}
+  - {service: TsStationService, datastore: TsStationMongo, relation: USES_DB, evidence: "ts-station-service/src/main/resources/application.yml:6; ts-station-service/src/main/java/fdse/microservice/repository/StationRepository.java:9"}
+  - {service: TsStationService, datastore: TsStationMongo, relation: OWNS_DB, evidence: "ts-station-service/src/main/resources/application.yml:6"}
+  - {service: TsTicketOfficeService, datastore: TsTicketOfficeMongo, relation: USES_DB, evidence: "ts-ticket-office-service/bin/db.js:8; ts-ticket-office-service/bin/db.js:131"}
+  - {service: TsTicketOfficeService, datastore: TsTicketOfficeMongo, relation: OWNS_DB, evidence: "ts-ticket-office-service/bin/db.js:8"}
+  - {service: TsTrainService, datastore: TsTrainMongo, relation: USES_DB, evidence: "ts-train-service/src/main/resources/application.yml:6; ts-train-service/src/main/java/train/repository/TrainTypeRepository.java:9"}
+  - {service: TsTrainService, datastore: TsTrainMongo, relation: OWNS_DB, evidence: "ts-train-service/src/main/resources/application.yml:6"}
+  - {service: TsTravel2Service, datastore: TsTravel2Mongo, relation: USES_DB, evidence: "ts-travel2-service/src/main/resources/application.yml:10; ts-travel2-service/src/main/java/travel2/repository/TripRepository.java:11"}
+  - {service: TsTravel2Service, datastore: TsTravel2Mongo, relation: OWNS_DB, evidence: "ts-travel2-service/src/main/resources/application.yml:10"}
+  - {service: TsTravelService, datastore: TsTravelMongo, relation: USES_DB, evidence: "ts-travel-service/src/main/resources/application.yml:10; ts-travel-service/src/main/java/travel/repository/TripRepository.java:12"}
+  - {service: TsTravelService, datastore: TsTravelMongo, relation: OWNS_DB, evidence: "ts-travel-service/src/main/resources/application.yml:10"}
+  - {service: TsUserService, datastore: TsUserMongo, relation: USES_DB, evidence: "ts-user-service/src/main/resources/application.yaml:9; ts-user-service/src/main/java/user/repository/UserRepository.java:13"}
+  - {service: TsUserService, datastore: TsUserMongo, relation: OWNS_DB, evidence: "ts-user-service/src/main/resources/application.yaml:9"}
+  - {service: TsVoucherService, datastore: TsVoucherMysql, relation: USES_DB, evidence: "ts-voucher-service/server.py:29; ts-voucher-service/server.py:35"}
+  - {service: TsVoucherService, datastore: TsVoucherMysql, relation: OWNS_DB, evidence: "ts-voucher-service/server.py:29; ts-voucher-service/server.py:64; ts-voucher-service/server.py:105"}
+
+excluded:
+  - {item: "TsCancelService -> TsNotificationService POST /api/v1/notifyservice/notification/order_cancel_success", reason: "inalcanzable: sendEmail (ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:134) solo se invoca en una linea comentada (CancelServiceImpl.java:75) y ningun controlador lo llama"}
+  - {item: "TsPreserveService -> TsNotificationService POST /api/v1/notifyservice/notification/preserve_success", reason: "inalcanzable: sendEmail (ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:263) solo se invoca en una linea comentada (PreserveServiceImpl.java:236) y ningun controlador lo llama"}
+  - {item: "TsPreserveOtherService -> TsNotificationService POST /api/v1/notifyservice/notification/preserve_success", reason: "inalcanzable: sendEmail (ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:268) solo se invoca en una linea comentada (PreserveOtherServiceImpl.java:240) y ningun controlador lo llama"}
+  - {item: "TsRebookService -> TsOrderService POST /api/v1/orderservice/order/{orderId}", reason: "endpoint inexistente: deleteOrder usa HttpMethod.POST sobre .../order/ + orderId (ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:316, URL en :311); ts-order-service solo declara GET y DELETE /order/{orderId}"}
+  - {item: "TsRebookService -> TsOrderOtherService POST /api/v1/orderOtherService/orderOther/{orderId}", reason: "endpoint inexistente: deleteOrder usa HttpMethod.POST sobre .../orderOther/ + orderId (ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:316, URL en :313); ts-order-other-service solo declara GET y DELETE /orderOther/{orderId}"}
+  - {item: "TsInsidePaymentService -> rest-service-external:16100 GET /greet", reason: "host no desplegado en quickstart-k8s y codigo inalcanzable (sendAsyncCallToPaymentService no se invoca en ningun lugar): ts-inside-payment-service/src/main/java/inside_payment/async/AsyncTask.java:27"}
+  - {item: "TsNotificationService -> smtp.163.com", reason: "servidor de correo externo, no es un servicio desplegado: ts-notification-service/src/main/resources/application.yml:18"}
+  - {item: "TsNotificationService -> ts-notification-mongo", reason: "configuracion comentada (ts-notification-service/src/main/resources/application.yml:7-8); ademas el almacen no esta en la tabla de la guia ni desplegado"}
+  - {item: "TsPreserveService -> ts-preserve-mongo", reason: "configuracion comentada (ts-preserve-service/src/main/resources/application.yml:3-4); almacen no esta en la tabla ni desplegado"}
+  - {item: "TsPreserveOtherService -> ts-preserve-other-mongo", reason: "configuracion comentada (ts-preserve-other-service/src/main/resources/application.yml:3-4); almacen no esta en la tabla ni desplegado"}
+  - {item: "TsNewsService -> ts-news-mongo", reason: "codigo comentado (ts-news-service/src/main/main.go:11); almacen no esta en la tabla ni desplegado"}
+  - {item: "TsOrderOtherService -> rabbitmq", reason: "configuracion comentada (ts-order-other-service/src/main/resources/application.yml:16-17); cola no desplegada en quickstart-k8s"}
+  - {item: "TsRebookService -> rabbitmq", reason: "configuracion comentada (ts-rebook-service/src/main/resources/application.yml:10-11); cola no desplegada en quickstart-k8s"}
+  - {item: "ts-ui-dashboard/static/**", reason: "JavaScript que corre en el navegador del usuario (guia, seccion 6); no se derivan calls"}
+  - {item: "ts-common/", reason: "biblioteca compartida, no es un servicio desplegado"}
+  - {item: "src/test/**, old-docs/, node_modules/", reason: "tests, documentacion antigua y dependencias de terceros (guia, seccion 6)"}
+
+# ---------------------------------------------------------------------------
+# Ambiguities (casos donde la guia no es explicita; se siguio su texto literal)
+# ---------------------------------------------------------------------------
+# 1. Rebook deleteOrder (RebookServiceImpl.java:316) envia POST a /order/{orderId} y a
+#    /orderOther/{orderId}. Ningun endpoint coincide en verbo, asi que por la seccion 5 va a
+#    excluded, aunque en runtime la peticion si llega al servicio destino (respondiendo 405).
+#    Si se considerara "dependencia sin metodo", serian aristas TsRebookService -> TsOrderService
+#    / TsOrderOtherService ya cubiertas por otras calls.
+# 2. Llamadas comentadas: sendEmail de cancel/preserve/preserve-other esta definido y contiene
+#    restTemplate.exchange, pero su unica invocacion esta comentada. Se trato como "codigo
+#    inalcanzable" (seccion 9) y no como "configuracion comentada". Consecuencia: TsNotificationService
+#    no recibe ninguna arista calls (solo la dependencia del proxy).
+# 3. Coincidencia de rutas con varios candidatos: TsTravelService -> GET .../order/ + departureTime
+#    + "/" + tripId coincide segmento a segmento con /order/{travelDate}/{trainNumber} y, en teoria,
+#    con /order/price/{orderId} y /order/orderPay/{orderId} si la fecha valiera "price"/"orderPay".
+#    Se eligio la ruta toda-variable. Igual para travel2 -> orderOther. Analogamente,
+#    preserve -> GET /assurances/{typeIndex}/{orderId} frente a /assurances/assuranceid/{assuranceId}.
+# 4. Evidencia cuando la URL se asigna en ramas (if/else): se dio la linea del cliente
+#    (restTemplate.exchange) primero y la linea de la asignacion de la URL de esa rama despues,
+#    separadas por ";". La seccion 10 pide solo la linea del cliente; la segunda es informativa.
+#    Lo mismo para URLs en constantes (AdminUserServiceImpl.java:29, UserServiceImpl.java:32,
+#    AdminBasicInfoServiceImpl.java:27-30).
+# 5. Voucher (Python): urllib.request.Request(url=...) + urlopen sin data -> GET (tabla de la
+#    seccion 6). Evidencia en la linea del Request (server.py:57); urlopen esta en :58. La
+#    seleccion orderOther/order depende del parametro "type" (dos ramas, dos entradas).
+# 6. OWNS_DB: los 22 almacenes de la tabla tienen exactamente un servicio configurado, por lo que
+#    los 22 llevan OWNS_DB. La busqueda del nombre se hizo en ts-*/ (codigo y resources) y en los
+#    manifiestos quickstart-k8s; no se consideraron docker-compose.yml ni otros manifiestos, porque
+#    la seccion 2 fija el despliegue en quickstart-k8s.
+# 7. Para los servicios Spring la evidencia de USES_DB es la propiedad spring.data.mongodb.host
+#    mas la interfaz MongoRepository (no hay cadena de conexion explicita en el codigo). Para
+#    ts-inside-payment-service y ts-payment-service hay dos repositorios; se cito uno.
+# 8. Proxy nginx: varias location apuntan a rutas legadas que no existen en los controladores
+#    actuales (por ejemplo /price/query, /route/*, /assurance/*, /food/*, /rebook, /payment/*,
+#    /notification/*). La seccion 7 dice que cada destino distinto de un proxy_pass es una
+#    dependencia, sin verificar la ruta, asi que se incluyeron igual (p. ej. TsPaymentService,
+#    TsNotificationService). Total: 38 destinos distintos.
+# 9. Cancel getAccount (CancelServiceImpl.java:266) concatena una variable llamada orderId pero le
+#    pasa el accountId; el endpoint es GET /users/id/{userId} por la regla de la seccion 5.
+# 10. Llamadas al mismo endpoint desde varios metodos (seat: distributeSeat y
+#    getLeftTicketOfInterval; basic: queryForStationId y checkStationExists; consign: insert y
+#    update) se anotaron una sola vez con varias evidencias.
+# 11. ts-user-service usa new RestTemplate() (UserServiceImpl.java:31) en vez del bean comun; no
+#    cambia la anotacion pero se deja constancia.

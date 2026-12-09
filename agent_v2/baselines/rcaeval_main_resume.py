@@ -70,6 +70,14 @@ def last_ok(datasets, paths):
     return done_ok[-1] if done_ok else None
 
 
+def restore_backup(state):
+    """Put back the result file a re-run overwrote (see ``remaining``)."""
+    backup = state.pop("backup", None)
+    if backup is not None:
+        with open(backup[0], "wb") as fh:
+            fh.write(backup[1])
+
+
 def child():
     import RCAEval.benchmark.datasets as datasets
     import tqdm as tqdm_module
@@ -81,6 +89,12 @@ def child():
         paths = original(dataset_dir)
         if state["rerun"] is not None:
             todo = [state["rerun"]]
+            # The re-run only makes main.py print its evaluation; keep the finished result
+            # as it was (an unseeded method would otherwise overwrite it with another run).
+            rf = result_file(datasets, state["rerun"])
+            if os.path.exists(rf) and state.get("backup") is None:
+                with open(rf, "rb") as fh:
+                    state["backup"] = (rf, fh.read())
         else:
             todo = [p for p in paths if not os.path.exists(result_file(datasets, p))]
         sys.stderr.write("[resume] {} of {} cases already done, {} to run\n".format(
@@ -108,8 +122,10 @@ def child():
         sys.argv = list(argv)
         try:
             runpy.run_path("main.py", run_name="__main__")
+            restore_backup(state)
             return 0
         except Exception as exc:  # one case failed inside main.py's loop
+            restore_backup(state)
             pending = [p for p in sorted(state["todo"]) if not os.path.exists(result_file(datasets, p))]
             if not pending:  # failure outside the per-case loop: not ours to absorb
                 raise

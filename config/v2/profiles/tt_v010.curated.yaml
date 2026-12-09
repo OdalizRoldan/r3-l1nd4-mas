@@ -1,0 +1,17 @@
+# S5 curated edges for RE2-TT (rule R-CUR, spec 007 plan section 3).
+#
+# Every entry needs type, src, dst, justification, reference and author;
+# the loader (agent_v2/kg/sources/s5_curated.py) rejects incomplete ones.
+#
+# Empty on purpose: every edge S1-S3 could not produce for Train Ticket v0.1.0
+# was checked against the code and none is a real runtime dependency that the
+# automatic sources miss (see the RE2-TT section of agent_v2/kg/RULES.md):
+# - TsRebookService deleteOrder posts to .../order/{orderId}, which has no POST
+#   mapping in ts-order-service / ts-order-other-service; the pairs already have
+#   CALLS edges, and S2 records the call as a service-level DEPENDS_ON
+#   candidate (rest_call_unmatched), so nothing is curated;
+# - TsInsidePaymentService -> rest-service-external is not a deployed workload;
+# - the four datastores RCAEval deployed but no code names
+#   (ts-food-mysql, ts-notification-mongo, ts-preserve-mongo,
+#   ts-preserve-other-mongo) have no user to connect them to.
+edges: []

@@ -43,8 +43,28 @@
   analysed separately (sensitivity); `agent_v2/scoring/sensitivity.py` reports
   all vs ok-only metrics for any result JSON. Tests in
   `tests/v2/test_quality_sensitivity.py`. H2/H3 tags still `pending`.
-- [ ] **RCE-004** L0 cache for all RE2+RE3 cases (007 M2).
-- [ ] **RCE-005** KG per system + validation report (007 M3), OB first.
+- [ ] **RCE-004** L0 cache for all RE2+RE3 cases (007 M2). Contract fixed first in
+  `specs/007-redesign-v2/contracts/l0_and_interface.md`; RE2 now, RE3 after its cases are registered.
+- [~] **RCE-005** KG per system + validation report (007 M3), OB first.
+  - 2026-12-01, OB done (branch of this commit): profile
+    `config/v2/profiles/ob_upstream.yaml` (upstream OB v0.9.0 `d138db5`,
+    pin inferred from data, RCAEval does not state it); builder and validator
+    in `agent_v2/kg/` (S1 manifests/chart values, S2 tree-sitter, S3 proto,
+    S4 normal-window traces of the dev split, S5 curated, empty for OB);
+    rules table `agent_v2/kg/RULES.md` (6 refinements pending author review);
+    stack `infrastructure/memgraph-rcaeval-ob/` (Bolt 7689, Lab 3002).
+    KG 27 nodes / 38 edges (CALLS 20, DEPENDS_ON 1, USES_DB 1, OWNS_DB 1,
+    EXPOSES 15), loaded on 7689, Cypher assertions pass.
+    Report `experiments/v2/kg_validation/ob.{json,md}`: fused and fused
+    without S4, P = R = F1 = 1.000 at service pair (n = 15), method (n = 20)
+    and datastore (n = 2); K1-K11 pass; drift: 4 declared-not-observed
+    (LoadGenerator -> Frontend, Frontend -> CartService.EmptyCart, both
+    Redis edges), 0 observed-not-declared; 90 cases share one trace edge set.
+  - Open: second (human) annotator for the reference and Cohen's kappa
+    (FR9.1); author decision on the RULES.md refinements (esp. S1 owner
+    evidence via `cartDatabase`); TT (RCE-030) and SS (RCE-040) profiles;
+    `tree-sitter-language-pack` is used via `uv run --with`, not added to
+    `pyproject.toml`; CLAUDE.md stack table not updated (outside area).
 - [ ] **RCE-006** Classical baselines B1 on RE2+RE3 (+RE1); compare with
   published numbers.
   **Progress (2026-11-30):** the RCAEval paper reports only RE2-TT (Table 6), so
@@ -62,6 +82,19 @@
   per case (~54 h for 90, as GALA+ also reports); it was stopped and is to be run on a
   machine that stays on. Next, in order: BARO (+ metric methods) on RE2-SS, MicroRank on
   RE2-TT, then mmBARO/mmCIRCA/RCD on RE2-TT; CIRCA on RE2-TT last.
+  **Progress (2026-12-03):** done on RE2-SS: BARO, mmBARO, CIRCA, mmCIRCA, RCD; on
+  RE2-TT: MicroRank (same 17 upstream failures as TraceRCA) and mmBARO (one failed case,
+  recorded instead of aborting the run). Runs are resumable and serialized by a queue
+  (`run_queue.py`) with a lock; `rcaeval_main_resume.py` records per-case failures and,
+  since dd44f64, enforces a 60-minute per-case limit (timeouts recorded as errors).
+  Running: mmCIRCA on RE2-TT (58/90 on 2026-12-03, 3 timeouts, all `ts-train-service`);
+  queued: RCD and CIRCA on RE2-TT. Then: README rows, TFG Cap. 9 macros, RE3/RE1.
+  **Progress (2026-12-04):** done on RE2-TT: mmCIRCA (n=83, 7 timeouts; 39 of the 83
+  rankings are the silent fallback of a failed PC run, documented in the README) and RCD
+  (n=90, single unseeded run, AC@3 0.21 vs 0.64 published). CIRCA on RE2-TT deferred by
+  the author: ~55 min/case here, stopped twice by memory pressure; the published figures
+  are reported instead and the run stays optional (cloud, ~10 h on 16 vCPU). Next: TFG
+  Cap. 9 macros, RCD re-runs for variance, RE3/RE1.
 - [ ] **RCE-007** B0 chance, A8 L0-only on all cases.
   **Progress (2026-11-30):** B0 done on RE2-OB, RE2-SS and RE2-TT (90 cases each) by
   `agent_v2/baselines/chance.py` -> `experiments/v2/baselines/<dataset>/b0_chance.json`.
@@ -103,6 +136,19 @@
 
 - [ ] **RCE-030** Train Ticket profile/KG/validation (007), main and factorial
   arms, healthy controls.
+  - 2026-12-02 static KG done (branch v2/rce-030-kg-tt): Train Ticket
+    v0.1.0 (56b95d7) pinned from RE2-TT metadata; S1/S2/S3, S5 empty, no S4;
+    305 nodes / 455 edges; vs A1: pair F1 1.000, method 1.000, datastore
+    0.687. Pending: blind A2 + kappa, author's tt_human.yaml, decisions on
+    S4 for a test-only system, OWNS_DB rule, unused datastores (RULES.md);
+    Memgraph load (stack 7690/3003); arms and healthy controls.
+  - 2026-12-03 blind A2 done (tt_a2.yaml, commit 5974237): kappa A1 vs A2
+    service_pair 0.988, method 0.990, datastore 1.000. The only 3
+    disagreements are calls to TsNotificationService whose sole call sites are
+    commented out (A2 excludes them as unreachable); left for the author to
+    adjudicate. ANNOTATION_GUIDE_TT.md section 12 clarifies the 8 ambiguous
+    cases A2 reported. Still pending: the author's tt_human.yaml and the
+    decisions listed above.
 
 ## E4 — Sock Shop no-traces experiment → CE8
 

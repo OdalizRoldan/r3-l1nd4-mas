@@ -1,0 +1,172 @@
+# System profile v2 -- Online Boutique as deployed by RCAEval RE2-OB.
+# ---------------------------------------------------------------------------
+# Spec 007 (FR7-FR9, plan section 3) and spec 008 (RCE-005).
+#
+# This profile describes the system RCAEval actually ran (upstream Online
+# Boutique), NOT the v1 thesis fork (which adds PostgreSQL to checkoutservice).
+# The v1 profile config/system_profile.yaml is frozen and is not read here.
+#
+# All system-specific knowledge used by agent_v2/kg lives in this file:
+# source pin, service registry, name mappings per telemetry channel, trace
+# operation grammar, code-level client/driver signatures. The extractors are
+# generic over it.
+#
+# Memgraph: v2 stack for RE2-OB is infrastructure/memgraph-rcaeval-ob/
+# (Bolt 7689, Lab 3002). The loader refuses 7687 (v1, frozen) and 7688 (OTel).
+# ---------------------------------------------------------------------------
+
+system: RE2-OB
+display_name: Online Boutique (upstream), RCAEval RE2
+kg_version: v2
+
+memgraph:
+  bolt_uri: bolt://localhost:7689
+  lab_url: http://localhost:3002
+
+# Source pin (RDS-030). RCAEval does not state the Online Boutique version it
+# deployed. RE2-OB injections run from 2024-01-15 to 2024-02-21; the latest
+# upstream release before that window is v0.9.0 (2023-12-18). The pin is an
+# inference, checked against the data in three ways (see
+# experiments/v2/kg_validation/ob.md, section "Source pin"):
+#   - the set of services that emit spans matches the services with OTel
+#     tracing code in v0.9.0 (adservice and shippingservice carry
+#     "TODO Implement OpenTelemetry tracing"; cartservice has no OTel);
+#   - the deployed pods (pod-node-*.csv) match the v0.9.0 manifests;
+#   - every observed (caller, callee, method) is a call site in v0.9.0 code.
+# v0.8.1 (a51df6b0d8b2b53d6d7a9566dba4b17442e5b908) has the same call graph;
+# the only topology-relevant v0.8.1 -> v0.9.0 change is an optional,
+# disabled-by-default frontend -> packaging service HTTP call.
+source:
+  repo: https://github.com/GoogleCloudPlatform/microservices-demo
+  tag: v0.9.0
+  commit: d138db567079e2ef982d46b2993f8349cb18e2b2
+  # Paths relative to a checkout of `commit`.
+  manifests_dir: kubernetes-manifests
+  helm_values: helm-chart/values.yaml
+  proto_files: [protos/demo.proto]
+  src_dir: src
+  # Files or directories under src_dir never scanned by S2 (generated code,
+  # tests, demo clients that are not part of the deployed binary).
+  s2_exclude:
+    - "**/genproto/**"
+    - "**/*_pb2.py"
+    - "**/*_pb2_grpc.py"
+    - "**/*_test.go"
+    - "**/tests/**"
+    - "**/node_modules/**"
+    - "**/build/**"
+
+rcaeval:
+  dataset_dir: RE2-OB
+  # spec 008 plan section 2: dev split = RE2-OB rep 1. The KG's S4 source is
+  # built from the NORMAL window (before inject_time) of dev cases only.
+  dev_reps: [1]
+
+# Service registry. `name` is the KG node name and label (PascalCase,
+# constitution section 4). `k8s` is the deployment / Service name and the
+# metrics/logs entity; `trace_names` are serviceName values in traces.csv;
+# `proto_service` is the gRPC service the workload implements (S3).
+services:
+  - {name: Frontend,              k8s: frontend,              language: go,         src: frontend,              trace_names: [frontendservice], proto_service: null}
+  - {name: CartService,           k8s: cartservice,           language: csharp,     src: cartservice,           trace_names: [cartservice],           proto_service: CartService}
+  - {name: ProductCatalogService, k8s: productcatalogservice, language: go,         src: productcatalogservice, trace_names: [productcatalogservice], proto_service: ProductCatalogService}
+  - {name: CurrencyService,       k8s: currencyservice,       language: javascript, src: currencyservice,       trace_names: [currencyservice],       proto_service: CurrencyService}
+  - {name: PaymentService,        k8s: paymentservice,        language: javascript, src: paymentservice,        trace_names: [paymentservice],        proto_service: PaymentService}
+  - {name: ShippingService,       k8s: shippingservice,       language: go,         src: shippingservice,       trace_names: [shippingservice],       proto_service: ShippingService}
+  - {name: EmailService,          k8s: emailservice,          language: python,     src: emailservice,          trace_names: [emailservice],          proto_service: EmailService}
+  - {name: CheckoutService,       k8s: checkoutservice,       language: go,         src: checkoutservice,       trace_names: [checkoutservice],       proto_service: CheckoutService}
+  - {name: RecommendationService, k8s: recommendationservice, language: python,     src: recommendationservice, trace_names: [recommendationservice], proto_service: RecommendationService}
+  - {name: AdService,             k8s: adservice,             language: java,       src: adservice,             trace_names: [adservice],             proto_service: AdService}
+  # The load generator is part of the deployment (pod, network metrics) but
+  # is not an application service: never a root cause, emits no spans/logs.
+  - {name: LoadGenerator,         k8s: loadgenerator,         language: python,     src: loadgenerator,         trace_names: [],                      proto_service: null, kind: load_generator}
+
+# Separately deployed stateful components. Embedded files (the product
+# catalog's products.json, the ad service's in-memory map) are NOT datastores
+# in v2: they share the fate of their process and have no workload of their own.
+datastores:
+  - {name: RedisCart, k8s: redis-cart, engine: redis, metric_entity: redis}
+
+# Datastores that the code base can talk to but that the deployment does not
+# run. S2 finds drivers for them; fusion drops those candidates (logged).
+undeployed_engines: [spanner, alloydb]
+
+# S1 owner evidence (R-OWNS): a chart values block scoped to one service that
+# declares an in-cluster datastore. Key -> (service k8s name, path to the
+# datastore name inside the block, path to the "create" switch).
+helm_owner_blocks:
+  - key: cartDatabase
+    service: cartservice
+    name_path: [inClusterRedis, name]
+    create_path: [inClusterRedis, create]
+
+# How the system RCAEval ran differs from the v1 thesis fork
+# (infrastructure/k8s-cluster @ research/thesis, KG v1 73 nodes / 85 edges).
+# Rendered into experiments/v2/kg_validation/ob.md by the validator.
+deployment_notes:
+  - topic: Persistence
+    rcaeval: "Only redis-cart (Redis, used by cartservice). No PostgreSQL: no pod, no metric, no log, no span."
+    fork_v1: "Adds a PostgreSQL deployment for checkoutservice (Database CheckoutService_db, OWNS_DB + USES_DB, SchemaTable/SchemaColumn nodes)."
+    evidence: "pod-node-*.csv of all 90 cases; metrics entities; data_schema.md section 6.1"
+  - topic: Embedded data
+    rcaeval: "productcatalogservice reads products.json from its image; not a separate datastore node in v2."
+    fork_v1: "Database ProductCatalogService_db (engine JSON) with OWNS_DB and nested SchemaField nodes."
+    evidence: "v2 rule: datastore = separately deployed stateful workload (RULES.md)"
+  - topic: Load generator
+    rcaeval: "loadgenerator pod deployed; KG node LoadGenerator with DEPENDS_ON -> Frontend (S1)."
+    fork_v1: "No load generator node."
+    evidence: "kubernetes-manifests/loadgenerator.yaml; pod-node-*.csv"
+  - topic: Workload coverage
+    rcaeval: "Locust tasks: index, setCurrency, browseProduct, addToCart, viewCart, checkout. Frontend -> CartService.EmptyCart is never exercised (0 spans in 90 cases)."
+    fork_v1: "Same code path; v1 never compared against traces."
+    evidence: "src/loadgenerator/locustfile.py; s4_observed_all.json"
+  - topic: Tracing
+    rcaeval: "OpenTelemetry tracing enabled; 7 services emit spans (frontend as 'frontendservice'); cartservice, shippingservice, adservice emit none; Redis invisible. Tracing is off in the upstream base manifests (ENABLE_TRACING only in optional kustomize/helm components) and the string 'frontendservice' appears nowhere in upstream v0.9.0, so RCAEval used its own, unpublished tracing configuration."
+    fork_v1: "Traces are not a source of the v1 KG."
+    evidence: "traces.csv serviceName values; upstream v0.9.0 tree (TODO tracing in adservice/shippingservice, no OTel in cartservice)"
+  - topic: Service mesh
+    rcaeval: "Istio sidecars (istio-request-total / istio-latency-* metrics per destination workload; no source/destination pairs)."
+    fork_v1: "Mesh metrics are not a source of the v1 KG."
+    evidence: "metrics.csv columns; data_schema.md section 3.1"
+  - topic: Version
+    rcaeval: "Upstream v0.9.0 inferred (not stated by RCAEval); v0.8.1 has the same call graph."
+    fork_v1: "Fork of upstream (base version not compared here) plus the PostgreSQL change."
+    evidence: "profile source pin; source_pin check in ob.json"
+  - topic: Optional code paths
+    rcaeval: "Spanner and AlloyDB cart stores and the frontend packaging-service call exist in v0.9.0 code but are not configured; excluded from the KG and the reference."
+    fork_v1: "n/a"
+    evidence: "candidates.json s2.dropped; reference ob.yaml excluded"
+
+# S4 trace grammar (OpenTelemetry gRPC instrumentation).
+trace:
+  proto_package: hipstershop
+  # The operation-name prefix depends on the instrumentation library, not on
+  # the span kind: Go emits "hipstershop.<S>/<M>" for client AND server spans,
+  # Python "/hipstershop.<S>/<M>" for both, Node.js "grpc.hipstershop.<S>/<M>"
+  # for server spans. Hence one grammar for both, and the client/server
+  # decision is made by the extractor: a span naming a gRPC service that its
+  # emitter does not implement is a client call (caller = emitter).
+  client_op_regex: '^/?(?:grpc\.)?hipstershop\.(?P<service>\w+)/(?P<method>\w+)$'
+  server_op_regex: '^/?(?:grpc\.)?hipstershop\.(?P<service>\w+)/(?P<method>\w+)$'
+  noise_op_regex: '(?i)(?:grpc\.health\.v1|health/check|TraceService/Export)'
+  datastore_op_regex: '(?i)(?:redis|mongo|mysql|postgres|jdbc|\bsql\b)'
+
+# S2 code signatures per language. Matching is done on AST nodes produced by
+# tree-sitter; the patterns below are applied to identifier text only.
+code:
+  go:
+    # pb.New<Service>Client(conn)  -> stub of <Service>
+    stub_constructor: '^New(?P<service>\w+)Client$'
+  python:
+    # demo_pb2_grpc.<Service>Stub(channel)
+    stub_constructor: '^(?P<service>\w+)Stub$'
+  # Driver entry points -> datastore engine (R-USES evidence).
+  # kind `invocation`: the callee text of an invocation ends with `name`
+  # (`services.AddStackExchangeRedisCache(...)`, `NpgsqlDataSource.Create(...)`).
+  # kind `type`: a declared or constructed type named `name`.
+  drivers:
+    csharp:
+      - {kind: invocation, name: AddStackExchangeRedisCache, engine: redis}
+      - {kind: invocation, name: ConnectionMultiplexer.Connect, engine: redis}
+      - {kind: type,       name: SpannerConnection, engine: spanner}
+      - {kind: invocation, name: NpgsqlDataSource.Create, engine: alloydb}

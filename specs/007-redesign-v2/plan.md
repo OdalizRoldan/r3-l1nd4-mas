@@ -47,6 +47,9 @@ front `v2/<front>`; release tags `v2.0-redesign-dev-freeze`,
 
 ## 2. L0 evidence (deterministic)
 
+> Refined by `contracts/l0_and_interface.md` (2026-12-08): names, candidate set, windows,
+> z floor, drain3 ids, `G_obs` variants, cache. Where they differ, the contract wins.
+
 Input per case: `metrics.json`/metrics CSV, `logs.csv`, `traces.csv`,
 `inject_time.txt` (formats confirmed in 008 E0).
 
@@ -121,6 +124,8 @@ contributing sources; confidence `high` if >= 2 independent sources (S1-S4),
 Output: `experiments/v2/kg_validation/<system>.json` + markdown.
 
 ## 5. Knowledge interface and backends
+
+> Constraints on names, RAG chunk metadata and `kg_text`: `contracts/l0_and_interface.md` §2, §11.
 
 Tools (same names, args and return shape in every backend):
 `get_dependencies(service)`, `get_dependents(service)`,
