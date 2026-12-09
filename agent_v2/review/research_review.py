@@ -4,9 +4,10 @@ A single request, not an agent: the script bundles a fixed list of project docum
 preregistration draft, result reports), sends them to the model with a reviewer brief, and
 writes the review as Markdown plus a JSON record of what was sent and what it cost.
 
-The documents are read from git refs (``ref:path``) or from files on disk (any other line),
-so a review can cover work that is still in open pull requests. The bundle list is a text
-file, one source per line; ``#`` starts a comment.
+The documents are read from git refs (``ref:path``, or ``docs:ref:path`` for the private docs
+repo next to this one) or from files on disk (any other line), so a review can cover work that
+is still in open pull requests. The bundle list is a text file, one source per line; ``#``
+starts a comment; a ``glob`` line (``glob ref:dir/*.py``) adds every matching file of a ref.
 
 The API key is read from ``ANTHROPIC_API_KEY_TUTOR`` (environment first, then the repo's
 ``.env``). It is never printed or written to the outputs.
@@ -20,12 +21,14 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import fnmatch
 import hashlib
 import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import anthropic
@@ -73,18 +76,48 @@ def api_key() -> str:
     raise SystemExit(f"{KEY_VAR} not found in the environment or in .env")
 
 
+def docs_repo() -> Path:
+    """The private docs repo, cloned next to this one (also found from a worktree)."""
+    for p in REPO.parents:
+        if (p / "docs-r3l1nd4" / ".git").exists():
+            return p / "docs-r3l1nd4"
+    raise SystemExit("docs-r3l1nd4 not found next to the repository")
+
+
+def pdf_text(data: bytes, label: str) -> str:
+    # Some pdftotext builds (xpdf) do not read stdin, so go through temporary files.
+    with tempfile.TemporaryDirectory() as tmp:
+        src, dst = Path(tmp) / "in.pdf", Path(tmp) / "out.txt"
+        src.write_bytes(data)
+        out = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", str(src), str(dst)],
+                             capture_output=True)
+        if out.returncode != 0 or not dst.exists():
+            raise SystemExit(f"pdftotext failed on {label}: {out.stderr.decode(errors='replace')}")
+        return dst.read_text(encoding="utf-8", errors="replace")
+
+
 def read_source(spec: str) -> tuple[str, str]:
-    """Return (label, text) for a bundle line: ``ref:path`` from git, or a file path."""
-    path = Path(spec)
+    """Return (label, text) for a bundle line.
+
+    ``ref:path`` is read from git, ``docs:ref:path`` from git in the docs repo, anything else
+    as a file (relative paths from this repo). PDFs are converted with pdftotext.
+    """
+    repo, rest = (docs_repo(), spec[5:]) if spec.startswith("docs:") else (REPO, spec)
+    data = None
+    path = Path(rest)
     if not path.is_absolute():
-        path = REPO / spec
+        path = repo / rest
     if path.exists():
-        return spec, path.read_text(encoding="utf-8")
-    if ":" in spec:
-        out = subprocess.run(["git", "-C", str(REPO), "show", spec], capture_output=True)
+        data = path.read_bytes()
+    elif ":" in rest:
+        out = subprocess.run(["git", "-C", str(repo), "show", rest], capture_output=True)
         if out.returncode == 0:
-            return spec, out.stdout.decode("utf-8")
-    raise SystemExit(f"cannot read bundle source {spec!r} (not a file, not a git ref:path)")
+            data = out.stdout
+    if data is None:
+        raise SystemExit(f"cannot read bundle source {spec!r} (not a file, not a git ref:path)")
+    if rest.lower().endswith(".pdf"):
+        return spec, pdf_text(data, spec)
+    return spec, data.decode("utf-8")
 
 
 def html_to_text(text: str) -> str:
@@ -94,12 +127,34 @@ def html_to_text(text: str) -> str:
     return re.sub(r"[ \t]+", " ", re.sub(r"\n\s*\n+", "\n\n", text)).strip()
 
 
+def expand_glob(pattern: str) -> list[str]:
+    """``[docs:]ref:dir/*.py`` -> every tracked file of that ref matching the pattern."""
+    prefix, rest = ("docs:", pattern[5:]) if pattern.startswith("docs:") else ("", pattern)
+    repo = docs_repo() if prefix else REPO
+    ref, pat = rest.split(":", 1)
+    out = subprocess.run(["git", "-C", str(repo), "ls-tree", "-r", "--name-only", ref],
+                         capture_output=True, text=True, check=True)
+    return [f"{prefix}{ref}:{p}" for p in out.stdout.splitlines() if fnmatch.fnmatch(p, pat)]
+
+
 def load_bundle(bundle: Path) -> list[dict]:
-    docs = []
+    lines = []
     for raw in bundle.read_text(encoding="utf-8").splitlines():
         line = raw.split("#", 1)[0].strip()
-        if not line:
-            continue
+        if line.startswith("glob "):
+            lines += expand_glob(line[5:].strip())
+        elif line:
+            lines.append(line)
+    # The same file from two refs (a glob over dev-v2, then a branch with a newer copy): the
+    # later line wins and keeps the earlier position.
+    def key(line: str) -> str:
+        prefix, rest = ("docs:", line[5:]) if line.startswith("docs:") else ("", line)
+        return prefix + (rest.split(":", 1)[1] if ":" in rest and not Path(rest).exists() else rest)
+    chosen: dict[str, str] = {}
+    for line in lines:
+        chosen[key(line)] = line
+    docs = []
+    for line in chosen.values():
         label, text = read_source(line)
         if label.endswith((".html", ".htm")):
             text = html_to_text(text)

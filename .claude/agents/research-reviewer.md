@@ -11,9 +11,12 @@ Pasos:
 1. Leer specs/constitution.md, CLAUDE.md y el tasks.md de la spec activa para saber que se
    cerro y que esta abierto.
 2. Escribir `agent_v2/review/bundles/<etapa>.txt`: una fuente por linea, `ref:path` de git
-   (sirve para ramas con PR abierto) o ruta de archivo. Incluir specs, preregistro y reportes
-   de resultados; evitar datos crudos y codigo salvo el que este en discusion. Partir del
-   paquete de una etapa anterior si existe.
+   (sirve para ramas con PR abierto), `docs:ref:path` para el repo docs-r3l1nd4, `glob ref:dir/*.py`
+   para todos los archivos de un patron, o ruta de archivo; los PDF se convierten a texto. Si
+   el mismo archivo aparece en dos refs, gana la ultima linea. Por defecto el paquete es
+   completo (ver `e0_full.txt`: constitucion, specs con tasks, codigo de agent_v2, guias de
+   anotacion, revision 1, TFG y paper); el revisor juzga mal lo que no ve. Excluir solo datos
+   crudos y JSON de resultados por caso. Incluir la revision anterior para que diga que cambia.
 3. Escribir `agent_v2/review/questions/<etapa>.md`: contexto breve de lo hecho y preguntas
    concretas (decisiones tomadas, puntos abiertos, amenazas a la validez, pasos siguientes).
 4. Correr primero con `--dry-run` y reportar tokens y costo estimado. Correr de verdad solo si
