@@ -4,8 +4,9 @@
 > between knowledge sources (KG, RAG, KG-as-text, none). Refines `plan.md` §2, §5 and §7;
 > where they differ, this file wins and the plan gets a pointer. Origin: second E0 review
 > (`experiments/v2/reviews/e0_full_review.md` §3-4), triaged with the author on 2026-12-08.
-> Items marked **DECISION** need the author's sign-off; the rest is the default unless
-> dev measurements (§10) say otherwise, and any change after the freeze is a logged deviation.
+> The two author decisions (§4 healthy controls, §11 `kg_text`) were approved on 2026-12-09.
+> The rest is the default unless dev measurements (§10) say otherwise; any change after the
+> freeze is a logged deviation.
 
 ## 1. Inputs and isolation
 
@@ -49,8 +50,8 @@ alike; structure beyond it is what the knowledge sources are compared on.
 
 - `W_n = W_a = 600 s`, the same as the B1 baselines (RCAEval `--length 20`). The data have
   720 s on each side.
-- **DECISION (healthy controls, OPEN-17).** With 720 s before injection, a 600 s control
-  window does not fit. Proposal: pseudo-injection at `t_inj - 360 s` with 360/360 windows,
+- **Healthy controls (OPEN-17; approved by the author 2026-12-09).** With 720 s before
+  injection, a 600 s control window does not fit. Pseudo-injection at `t_inj - 360 s` with 360/360 windows,
   and the test cases are also cached at 360/360 so that the false-positive rate is compared
   with detection at the same window length (reported as a sensitivity analysis, the primary
   analysis stays at 600/600).
@@ -134,7 +135,7 @@ tuning.
 - **RAG chunks keep their owner service (canonical name) and repo-relative path as
   metadata.** Paths in source code do not encode the label; under perturbation both are
   renamed with the rest.
-- **DECISION (A5 `kg_text`).** The whole KG is serialised as text in the context and counted
+- **A5 `kg_text` (approved by the author 2026-12-09).** The whole KG is serialised as text in the context and counted
   against the input budget (TT: 455 edges). This is a different experiment from "the same
   tools returning text", which would be almost A2.
 - Prompts may not name the backend nor contain service names or examples from any system; a
