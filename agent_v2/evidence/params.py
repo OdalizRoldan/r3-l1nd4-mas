@@ -18,14 +18,14 @@ VARIANTS: dict[str, dict] = {
 }
 
 PARAMS: dict = {
-    "version": 1,
+    "version": 2,
     "metrics": {
         "mad_scale": 1.4826,
         "rel_floor": 0.01,          # s >= rel_floor * |median_n|
         "abs_floor": 1e-6,
         "z_cap": 100.0,
-        "z_threshold": 3.0,         # dev
-        "persistence_s": 10,        # dev: consecutive seconds above threshold
+        "z_threshold": 5.0,         # dev, tuned 2026-12-09 (experiments/v2/l0_dev/tuning.md)
+        "persistence_s": 60,        # dev: consecutive seconds above threshold
         "max_series_per_entity": 5,
     },
     "logs": {
