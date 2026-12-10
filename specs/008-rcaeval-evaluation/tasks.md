@@ -115,11 +115,16 @@
 - [ ] **RCE-008** L3 (007 RDS-051) and A8b on dev: L3 verdict on the true
   service, strict vs extended `G_obs`, entry services and entities without
   spans. Decides how much margin the LLM arms have.
-- [ ] **RCE-009** KG validation protocol (CE12): freeze the TT annotation guide
+- [~] **RCE-009** KG validation protocol (CE12): freeze the TT annotation guide
   (hash), trace cross-check and text sweep as recall bounds, human audit of the
   unobserved KG pairs and >= 100 hard negatives, second person on 30-40 items;
   OB fully human-annotated. `OWNS_DB`: dropped (author, 2026-12-10;
   `agent_v2/kg/RULES.md`).
+  **Progress (2026-12-10):** guide frozen (`reference/FROZEN.json`); recall
+  bounds done (traces: 55/55 observed pairs in the KG; text sweep: 154/154);
+  blind sheet of 79 unobserved positives + 120 hard negatives and a 36-item
+  second-person subsample ready (`experiments/v2/kg_validation/tt_audit_prep.md`).
+  Pending: the human answers, OB human annotation.
 
 ## E1 — Development and freeze → CE4
 
