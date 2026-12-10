@@ -67,7 +67,12 @@
 
 ## M4 — Knowledge interface → CA1, CA11
 
-- [ ] **RDS-040** Interface + `kg`, `kg_text`, `none` backends.
+- [x] **RDS-040** Interface + `kg`, `kg_text`, `none` backends.
+  `agent_v2/knowledge/` (2026-12-10): five tools with one spec, canonical names (services
+  = k8s name, datastores = L0 metric entity, bijection tested), no fuzzy matching; `kg`
+  cites its Cypher and is checked against the KG export on Memgraph 7689; `kg_text` =
+  whole KG as text (OB ~1.8k chars, TT ~31k chars); `none` = no tools, no context.
+  `tests/v2/test_knowledge_interface.py`.
 - [ ] **RDS-041** RAG corpus over raw artifacts + `rag` backend.
 - [ ] **RDS-042** Labelled retrieval set; nomic vs Qwen3-Embedding-8B
   recall@5/10; freeze winner.
