@@ -76,7 +76,8 @@
 ## M5 — Agents, L3, output → CA5, CA7, CA8, CA9, CA15
 
 - [ ] **RDS-050** JSON Schema + validator; `format_failure` logging.
-- [ ] **RDS-051** L3 consistency per plan §7 with unit tests (S7-like case).
+- [x] **RDS-051** L3 consistency per plan §7 with unit tests (S7-like case):
+  `agent_v2/validation/consistency.py`, `tests/v2/test_l3_consistency.py`.
 - [ ] **RDS-052** Hierarchical graph (orchestrator + 3 evidence agents).
 - [ ] **RDS-053** Single-agent graph.
 - [ ] **RDS-054** Finalize-only-on-confirmed node + budgets in graph state.
