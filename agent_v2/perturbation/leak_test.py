@@ -82,6 +82,51 @@ def scan(obj: Any, tokens: Iterable[str]) -> list[LeakHit]:
     return hits
 
 
+_REST_PREFIX = re.compile(r"^[A-Z]+\s+/api/v\d+/([^/{]+)")
+
+# Package / namespace prefixes that carry service identity in telemetry and code. OB's
+# client spans are named ``hipstershop.<Service>/<Method>`` (agent_v2/evidence/traces.py).
+PACKAGE_PREFIXES: dict[str, tuple[str, ...]] = {"OB": ("hipstershop",), "TT": (), "SS": ()}
+
+
+def rename_tokens(kg: dict, system: str) -> list[str]:
+    """Original names that must not survive a rename (spec 008 §5, FR15).
+
+    From the KG export (``experiments/v2/kg/<sys>/kg.json``): every service and datastore
+    name (PascalCase, k8s name, trace names, proto service), every exposed method (gRPC
+    method name; for REST, the service path segment after ``/api/vN/``, e.g.
+    ``adminbasicservice``) and the system's package prefixes. Engine names (``redis``,
+    ``mongodb``) are technologies, not identities, and are not included. Free log text
+    is covered because the gate scans the whole L0 cache, templates included; residual
+    semantic leakage (a log line that describes what a service does) is a stated
+    limitation, not something this list can catch.
+    """
+    toks: set[str] = set(PACKAGE_PREFIXES.get(system, ()))
+    for n in kg["nodes"]:
+        if n.get("kind") in ("service", "datastore", "load_generator"):
+            toks.update(t for t in (n.get("name"), n.get("k8s_name"), n.get("proto_service"))
+                        if t)
+            toks.update(n.get("trace_names") or ())
+    for e in kg["edges"]:
+        if e.get("type") not in ("EXPOSES", "CALLS") or not e.get("method"):
+            continue
+        m = e["method"]
+        rest = _REST_PREFIX.match(m)
+        if rest:
+            toks.add(rest.group(1))
+        elif " " not in m:
+            toks.add(m)
+    return sorted(toks)
+
+
+def assert_no_rename_leak(obj: Any, tokens: Iterable[str]) -> None:
+    """Hard gate for perturbed runs: no original name in anything a model sees."""
+    hits = scan(obj, tokens)
+    if hits:
+        shown = "; ".join(f"{h.token!r} at {h.where}" for h in hits[:5])
+        raise AssertionError(f"rename leak test failed ({len(hits)} hits): {shown}")
+
+
 def assert_no_leak(obj: Any, case: Case, extra_tokens: Iterable[str] = ()) -> None:
     hits = scan(obj, [*label_tokens(case), *extra_tokens])
     if hits:

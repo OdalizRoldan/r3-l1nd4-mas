@@ -75,13 +75,18 @@
 
 ## M5 — Agents, L3, output → CA5, CA7, CA8, CA9, CA15
 
-- [ ] **RDS-050** JSON Schema + validator; `format_failure` logging.
+- [~] **RDS-050** JSON Schema + validator; `format_failure` logging.
+  **Progress (2026-12-10):** validator and closed-set scorer in
+  `agent_v2/scoring/closed_set.py` (no folding, no repair, back-map for perturbed
+  runs, primary and answered views, chance over the closed set); logging of
+  `format_failure` waits for the runner.
 - [x] **RDS-051** L3 consistency per plan §7 with unit tests (S7-like case):
   `agent_v2/validation/consistency.py`, `tests/v2/test_l3_consistency.py`.
 - [ ] **RDS-052** Hierarchical graph (orchestrator + 3 evidence agents).
 - [ ] **RDS-053** Single-agent graph.
 - [ ] **RDS-054** Finalize-only-on-confirmed node + budgets in graph state.
-- [ ] **RDS-055** Test asserting scoring modules import no LLM client.
+- [x] **RDS-055** Test asserting scoring modules import no LLM client.
+  `tests/v2/test_closed_set_scoring.py::TestNoLLMInScoring`.
 - [ ] **RDS-056** (optional) Interventional CIRCA-style variant.
 
 ## M6 — Baselines and perturbation → CA12, CA13
@@ -91,7 +96,10 @@
 - [ ] **RDS-062** Check OpenRCA / Flow-of-Action code; adapt one or record why not.
 - [ ] **RDS-063** Rename maps (neutral, plausible), apply to all channels,
   back-mapping.
-- [ ] **RDS-064** Leak test as hard gate in the runner.
+- [~] **RDS-064** Leak test as hard gate in the runner.
+  **Progress (2026-12-10):** rename-leak tokens derived from the KG export (services,
+  datastores, gRPC methods, REST service segments, `hipstershop`) and
+  `assert_no_rename_leak`; wiring as a gate waits for the runner.
 
 ## M7 — Reporting → CA14
 
