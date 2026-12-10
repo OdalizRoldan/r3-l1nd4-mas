@@ -8,14 +8,12 @@
     "commit": "56b95d722806f608a212ab5dfc5005f2130d814d"
   },
   "excluded_sources": [],
-  "owner_ambiguous": [],
   "n_nodes": 305,
-  "n_edges": 455,
+  "n_edges": 454,
   "edge_counts": {
     "CALLS": 153,
     "DEPENDS_ON": 38,
     "EXPOSES": 241,
-    "OWNS_DB": 1,
     "USES_DB": 22
   },
   "nodes": [
@@ -11542,26 +11540,6 @@
       ]
     },
     {
-      "type": "OWNS_DB",
-      "src": "TsVoucherService",
-      "dst": "TsVoucherMysql",
-      "method": null,
-      "rule": "R-OWNS",
-      "sources": [
-        "S2"
-      ],
-      "confidence": "medium",
-      "flags": [],
-      "evidence": [
-        {
-          "source": "S2",
-          "kind": "ddl",
-          "ref": "ts-voucher-service/server.py:130",
-          "detail": "CREATE TABLE literal next to a mysql driver"
-        }
-      ]
-    },
-    {
       "type": "USES_DB",
       "src": "TsAssuranceService",
       "dst": "TsAssuranceMongo",
@@ -11572,9 +11550,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",
@@ -11601,9 +11577,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",
@@ -11630,9 +11604,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",
@@ -11659,9 +11631,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",
@@ -11688,9 +11658,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",
@@ -11717,9 +11685,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",
@@ -11746,9 +11712,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",
@@ -11781,9 +11745,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",
@@ -11810,9 +11772,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",
@@ -11845,9 +11805,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",
@@ -11874,9 +11832,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",
@@ -11903,9 +11859,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",
@@ -11938,9 +11892,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",
@@ -11967,9 +11919,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",
@@ -11996,9 +11946,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",
@@ -12025,9 +11973,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",
@@ -12053,9 +11999,7 @@
         "S2"
       ],
       "confidence": "medium",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S2",
@@ -12106,9 +12050,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",
@@ -12135,9 +12077,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",
@@ -12164,9 +12104,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",
@@ -12193,9 +12131,7 @@
         "S2"
       ],
       "confidence": "high",
-      "flags": [
-        "owner_unknown"
-      ],
+      "flags": [],
       "evidence": [
         {
           "source": "S1",

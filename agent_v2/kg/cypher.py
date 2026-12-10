@@ -43,7 +43,7 @@ def node_statement(n: dict[str, Any], system: str) -> str:
 
 
 def edge_statement(e: dict[str, Any], system: str) -> str:
-    if e["type"] not in ("CALLS", "DEPENDS_ON", "USES_DB", "OWNS_DB", "EXPOSES"):
+    if e["type"] not in ("CALLS", "DEPENDS_ON", "USES_DB", "EXPOSES"):
         raise ValueError(f"bad edge type {e['type']!r}")
     props = {
         "method": e.get("method"), "rule": e["rule"], "sources": e["sources"],
