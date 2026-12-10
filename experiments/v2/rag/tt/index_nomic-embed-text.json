@@ -1,0 +1,32 @@
+{
+ "system": "TT",
+ "embedder": {
+  "id": "nomic-embed-text",
+  "provider": "ollama",
+  "model": "nomic-embed-text",
+  "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+ },
+ "dims": 768,
+ "embed_seconds": 313.4,
+ "chunks_sha256": "1654b5e729768a879b29dded62374b9c8f53ebd3ad6d400f9881b9d08dc7a0e2",
+ "vectors_sha256": "993bd1badf6c830ef5305c52fb3f6f021b83a31650ebaba5bb989c9fd590012d",
+ "corpus": {
+  "system": "TT",
+  "source": {
+   "repo": "https://github.com/FudanSELab/train-ticket",
+   "tag": "v0.1.0",
+   "commit": "56b95d722806f608a212ab5dfc5005f2130d814d"
+  },
+  "chunk_lines": 60,
+  "chunk_overlap": 15,
+  "n_files": 551,
+  "n_chunks": 909,
+  "by_source": {
+   "S1": 41,
+   "S2": 470,
+   "S3": 39,
+   "S5": 1
+  },
+  "files_sha256": "cdd5164be7a30bfc3434a5a200add5c8eb8d7952aff02fce954e48deb46d41be"
+ }
+}

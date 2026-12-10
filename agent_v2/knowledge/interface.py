@@ -5,7 +5,7 @@ in a run:
 
 - ``kg``: the five tools below, answered by parameterised Cypher over the system's Memgraph
   stack; each result cites the query it ran.
-- ``rag``: the same five tools answered by retrieval (RDS-041, not here).
+- ``rag``: the same five tools answered by retrieval over the raw artifacts (RDS-041).
 - ``kg_text``: no tools; the whole KG serialised as text is placed in the context and counted
   against the input budget (contract §11, A5).
 - ``none``: no tools and no context.
@@ -183,5 +183,6 @@ def make_backend(name: str, system: str, **kw) -> KnowledgeBackend:
         from agent_v2.knowledge.backends.kg import KGBackend
         return KGBackend(system, **kw)
     if name == "rag":
-        raise NotImplementedError("rag backend: RDS-041")
+        from agent_v2.knowledge.backends.rag import RAGBackend
+        return RAGBackend(system, **kw)
     raise ValueError(f"unknown backend {name!r}; expected one of {BACKENDS}")
