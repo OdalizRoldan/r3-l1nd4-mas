@@ -119,11 +119,16 @@
   strict `G_obs`, tol 15 s gives 0 false rejections, rejects 59 % of wrong
   candidates, A8b AC@1 0.50 vs A8 0.37. Strict and tol 15 s approved by the author on 2026-12-10 (frozen as
   defaults in `agent_v2/validation/consistency.py`).
-- [ ] **RCE-009** KG validation protocol (CE12): freeze the TT annotation guide
+- [~] **RCE-009** KG validation protocol (CE12): freeze the TT annotation guide
   (hash), trace cross-check and text sweep as recall bounds, human audit of the
   unobserved KG pairs and >= 100 hard negatives, second person on 30-40 items;
   OB fully human-annotated. `OWNS_DB`: dropped (author, 2026-12-10;
   `agent_v2/kg/RULES.md`).
+  **Progress (2026-12-10):** guide frozen (`reference/FROZEN.json`); recall
+  bounds done (traces: 55/55 observed pairs in the KG; text sweep: 154/154);
+  blind sheet of 79 unobserved positives + 120 hard negatives and a 36-item
+  second-person subsample ready (`experiments/v2/kg_validation/tt_audit_prep.md`).
+  Pending: the human answers, OB human annotation.
 
 ## E1 — Development and freeze → CE4
 
