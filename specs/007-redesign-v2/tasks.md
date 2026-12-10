@@ -80,7 +80,8 @@
   `agent_v2/scoring/closed_set.py` (no folding, no repair, back-map for perturbed
   runs, primary and answered views, chance over the closed set); logging of
   `format_failure` waits for the runner.
-- [ ] **RDS-051** L3 consistency per plan §7 with unit tests (S7-like case).
+- [x] **RDS-051** L3 consistency per plan §7 with unit tests (S7-like case):
+  `agent_v2/validation/consistency.py`, `tests/v2/test_l3_consistency.py`.
 - [ ] **RDS-052** Hierarchical graph (orchestrator + 3 evidence agents).
 - [ ] **RDS-053** Single-agent graph.
 - [ ] **RDS-054** Finalize-only-on-confirmed node + budgets in graph state.

@@ -2803,16 +2803,6 @@
       "detail": "restTemplate.exchange POST http://ts-order-service:12031/api/v1/orderservice/order/{}: no endpoint of the callee matches"
     },
     {
-      "type": "OWNS_DB",
-      "src": "TsVoucherService",
-      "dst": "TsVoucherMysql",
-      "method": null,
-      "source": "S2",
-      "kind": "ddl",
-      "ref": "ts-voucher-service/server.py:130",
-      "detail": "CREATE TABLE literal next to a mysql driver"
-    },
-    {
       "type": "USES_DB",
       "src": "TsAssuranceService",
       "dst": "TsAssuranceMongo",

@@ -9,12 +9,12 @@ Rules table: [`RULES.md`](RULES.md).
 |---|---|
 | `model.py` | Candidate / KgEdge / Evidence, profile loader with fail-fast validation, Bolt port guard (7687/7688 refused) |
 | `sources/s1_config.py` | S1: k8s manifests, chart values, service config files (Spring YAML, nginx) |
-| `sources/s2_code.py` | S2: tree-sitter AST (gRPC client stubs, REST client calls, drivers, DDL) |
+| `sources/s2_code.py` | S2: tree-sitter AST (gRPC client stubs, REST client calls, drivers) |
 | `sources/s3_contract.py` | S3: proto contracts or Spring MVC controller mappings (tree-sitter) |
 | `sources/rest.py` | REST helpers: endpoint ids `"VERB /path"`, URL evaluation on the AST, endpoint matching |
 | `sources/s4_traces.py` | S4: normal-window trace topology, aggregated without case names |
 | `sources/s5_curated.py` | S5: curated YAML with mandatory justification |
-| `fusion.py` | rules R-CALL-M, R-DEP, R-USES, R-OWNS, R-EXP, R-CUR; confidence |
+| `fusion.py` | rules R-CALL-M, R-DEP, R-USES, R-EXP, R-CUR (OWNS_DB dropped 2026-12-10); confidence |
 | `build.py`, `cypher.py` | KG document (`kg.json`) and Cypher (`kg.cypher`) |
 | `load.py` | guarded loader into the system's own Memgraph stack + Cypher assertions |
 | `validator/validate.py` | P/R/F1 per source, fused and fused without S4, at three levels; constraints; drift |
@@ -81,7 +81,7 @@ are skipped if tree-sitter-language-pack is not installed; it is a pinned projec
 ```
 <ServiceName> -[:CALLS {method, rule, sources, pair_sources, confidence, flags, evidence}]-> <ServiceName>
 <ServiceName> -[:DEPENDS_ON {...}]-> <ServiceName>
-<ServiceName> -[:USES_DB | :OWNS_DB {...}]-> :Database
+<ServiceName> -[:USES_DB {...}]-> :Database
 <ServiceName> -[:EXPOSES {...}]-> :RpcMethod {name: "<Service>.<Method>", service, method}
 ```
 

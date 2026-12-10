@@ -22,9 +22,8 @@
 #   - {src: TsServiceA, dst: TsServiceC, kind: HTTP-proxy, evidence: ts-service-a/nginx.conf:17}
 #
 # datastores: aristas servicio -> almacen de datos.
-#   relation  USES_DB si el servicio lee/escribe el almacen;
-#             OWNS_DB si ademas es la unica carga de trabajo configurada para usarlo.
-#             Un dueno lleva dos entradas: una USES_DB y una OWNS_DB.
+#   relation  USES_DB (el servicio lee/escribe el almacen). OWNS_DB ya no se anota
+#             (eliminado el 2026-12-10).
 #   Ejemplo inventado:
 #   - {service: TsServiceA, datastore: TsServiceAMongo, relation: USES_DB, evidence: ts-service-a/src/main/resources/application.yml:9}
 #

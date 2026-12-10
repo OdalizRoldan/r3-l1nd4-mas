@@ -13,33 +13,30 @@
   },
   "kg": {
     "n_nodes": 305,
-    "n_edges": 455,
+    "n_edges": 454,
     "edge_counts": {
       "CALLS": 153,
       "DEPENDS_ON": 38,
       "EXPOSES": 241,
-      "OWNS_DB": 1,
       "USES_DB": 22
     },
     "confidence": {
       "high": 20,
-      "medium": 435
+      "medium": 434
     },
     "rules": {
       "R-CALL-M": 153,
       "R-DEP": 38,
       "R-EXP": 241,
-      "R-OWNS": 1,
       "R-USES": 22
     },
     "without_S4": {
       "n_nodes": 305,
-      "n_edges": 455,
+      "n_edges": 454,
       "edge_counts": {
         "CALLS": 153,
         "DEPENDS_ON": 38,
         "EXPOSES": 241,
-        "OWNS_DB": 1,
         "USES_DB": 22
       }
     }
@@ -52,7 +49,7 @@
       "manual": {
         "service_pair": 132,
         "method": 153,
-        "datastore": 44
+        "datastore": 22
       },
       "traces": {
         "service_pair": 0,
@@ -62,7 +59,7 @@
       "final": {
         "service_pair": 129,
         "method": 150,
-        "datastore": 44
+        "datastore": 22
       }
     },
     "final": {
@@ -1337,116 +1334,6 @@
         ]
       ],
       "datastore": [
-        [
-          "OWNS_DB",
-          "TsAssuranceService",
-          "TsAssuranceMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsAuthService",
-          "TsAuthMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsConfigService",
-          "TsConfigMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsConsignPriceService",
-          "TsConsignPriceMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsConsignService",
-          "TsConsignMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsContactsService",
-          "TsContactsMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsFoodMapService",
-          "TsFoodMapMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsFoodService",
-          "TsFoodMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsInsidePaymentService",
-          "TsInsidePaymentMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsOrderOtherService",
-          "TsOrderOtherMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsOrderService",
-          "TsOrderMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsPaymentService",
-          "TsPaymentMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsPriceService",
-          "TsPriceMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsRouteService",
-          "TsRouteMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsSecurityService",
-          "TsSecurityMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsStationService",
-          "TsStationMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsTicketOfficeService",
-          "TsTicketOfficeMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsTrainService",
-          "TsTrainMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsTravel2Service",
-          "TsTravel2Mongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsTravelService",
-          "TsTravelMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsUserService",
-          "TsUserMongo"
-        ],
-        [
-          "OWNS_DB",
-          "TsVoucherService",
-          "TsVoucherMysql"
-        ],
         [
           "USES_DB",
           "TsAssuranceService",
@@ -2778,125 +2665,15 @@
       },
       "datastore": {
         "n_kg": 20,
-        "n_ref": 44,
+        "n_ref": 22,
         "tp": 20,
         "fp": 0,
-        "fn": 24,
+        "fn": 2,
         "precision": 1.0,
-        "recall": 0.45454545454545453,
-        "f1": 0.625,
+        "recall": 0.9090909090909091,
+        "f1": 0.9523809523809523,
         "fp_items": [],
         "fn_items": [
-          [
-            "OWNS_DB",
-            "TsAssuranceService",
-            "TsAssuranceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsAuthService",
-            "TsAuthMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConfigService",
-            "TsConfigMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignPriceService",
-            "TsConsignPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignService",
-            "TsConsignMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsContactsService",
-            "TsContactsMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodMapService",
-            "TsFoodMapMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodService",
-            "TsFoodMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsInsidePaymentService",
-            "TsInsidePaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderOtherService",
-            "TsOrderOtherMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderService",
-            "TsOrderMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPaymentService",
-            "TsPaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPriceService",
-            "TsPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsRouteService",
-            "TsRouteMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsSecurityService",
-            "TsSecurityMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsStationService",
-            "TsStationMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTicketOfficeService",
-            "TsTicketOfficeMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTrainService",
-            "TsTrainMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravel2Service",
-            "TsTravel2Mongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravelService",
-            "TsTravelMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsUserService",
-            "TsUserMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsVoucherService",
-            "TsVoucherMysql"
-          ],
           [
             "USES_DB",
             "TsTicketOfficeService",
@@ -3118,122 +2895,16 @@
         "fn_items": []
       },
       "datastore": {
-        "n_kg": 23,
-        "n_ref": 44,
-        "tp": 23,
+        "n_kg": 22,
+        "n_ref": 22,
+        "tp": 22,
         "fp": 0,
-        "fn": 21,
+        "fn": 0,
         "precision": 1.0,
-        "recall": 0.5227272727272727,
-        "f1": 0.6865671641791045,
+        "recall": 1.0,
+        "f1": 1.0,
         "fp_items": [],
-        "fn_items": [
-          [
-            "OWNS_DB",
-            "TsAssuranceService",
-            "TsAssuranceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsAuthService",
-            "TsAuthMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConfigService",
-            "TsConfigMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignPriceService",
-            "TsConsignPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignService",
-            "TsConsignMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsContactsService",
-            "TsContactsMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodMapService",
-            "TsFoodMapMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodService",
-            "TsFoodMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsInsidePaymentService",
-            "TsInsidePaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderOtherService",
-            "TsOrderOtherMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderService",
-            "TsOrderMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPaymentService",
-            "TsPaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPriceService",
-            "TsPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsRouteService",
-            "TsRouteMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsSecurityService",
-            "TsSecurityMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsStationService",
-            "TsStationMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTicketOfficeService",
-            "TsTicketOfficeMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTrainService",
-            "TsTrainMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravel2Service",
-            "TsTravel2Mongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravelService",
-            "TsTravelMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsUserService",
-            "TsUserMongo"
-          ]
-        ]
+        "fn_items": []
       }
     },
     "S3": {
@@ -4531,125 +4202,15 @@
       },
       "datastore": {
         "n_kg": 0,
-        "n_ref": 44,
+        "n_ref": 22,
         "tp": 0,
         "fp": 0,
-        "fn": 44,
+        "fn": 22,
         "precision": null,
         "recall": 0.0,
         "f1": null,
         "fp_items": [],
         "fn_items": [
-          [
-            "OWNS_DB",
-            "TsAssuranceService",
-            "TsAssuranceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsAuthService",
-            "TsAuthMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConfigService",
-            "TsConfigMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignPriceService",
-            "TsConsignPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignService",
-            "TsConsignMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsContactsService",
-            "TsContactsMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodMapService",
-            "TsFoodMapMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodService",
-            "TsFoodMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsInsidePaymentService",
-            "TsInsidePaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderOtherService",
-            "TsOrderOtherMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderService",
-            "TsOrderMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPaymentService",
-            "TsPaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPriceService",
-            "TsPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsRouteService",
-            "TsRouteMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsSecurityService",
-            "TsSecurityMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsStationService",
-            "TsStationMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTicketOfficeService",
-            "TsTicketOfficeMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTrainService",
-            "TsTrainMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravel2Service",
-            "TsTravel2Mongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravelService",
-            "TsTravelMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsUserService",
-            "TsUserMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsVoucherService",
-            "TsVoucherMysql"
-          ],
           [
             "USES_DB",
             "TsAssuranceService",
@@ -6058,125 +5619,15 @@
       },
       "datastore": {
         "n_kg": 0,
-        "n_ref": 44,
+        "n_ref": 22,
         "tp": 0,
         "fp": 0,
-        "fn": 44,
+        "fn": 22,
         "precision": null,
         "recall": 0.0,
         "f1": null,
         "fp_items": [],
         "fn_items": [
-          [
-            "OWNS_DB",
-            "TsAssuranceService",
-            "TsAssuranceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsAuthService",
-            "TsAuthMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConfigService",
-            "TsConfigMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignPriceService",
-            "TsConsignPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignService",
-            "TsConsignMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsContactsService",
-            "TsContactsMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodMapService",
-            "TsFoodMapMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodService",
-            "TsFoodMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsInsidePaymentService",
-            "TsInsidePaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderOtherService",
-            "TsOrderOtherMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderService",
-            "TsOrderMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPaymentService",
-            "TsPaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPriceService",
-            "TsPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsRouteService",
-            "TsRouteMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsSecurityService",
-            "TsSecurityMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsStationService",
-            "TsStationMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTicketOfficeService",
-            "TsTicketOfficeMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTrainService",
-            "TsTrainMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravel2Service",
-            "TsTravel2Mongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravelService",
-            "TsTravelMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsUserService",
-            "TsUserMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsVoucherService",
-            "TsVoucherMysql"
-          ],
           [
             "USES_DB",
             "TsAssuranceService",
@@ -7585,125 +7036,15 @@
       },
       "datastore": {
         "n_kg": 0,
-        "n_ref": 44,
+        "n_ref": 22,
         "tp": 0,
         "fp": 0,
-        "fn": 44,
+        "fn": 22,
         "precision": null,
         "recall": 0.0,
         "f1": null,
         "fp_items": [],
         "fn_items": [
-          [
-            "OWNS_DB",
-            "TsAssuranceService",
-            "TsAssuranceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsAuthService",
-            "TsAuthMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConfigService",
-            "TsConfigMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignPriceService",
-            "TsConsignPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignService",
-            "TsConsignMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsContactsService",
-            "TsContactsMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodMapService",
-            "TsFoodMapMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodService",
-            "TsFoodMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsInsidePaymentService",
-            "TsInsidePaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderOtherService",
-            "TsOrderOtherMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderService",
-            "TsOrderMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPaymentService",
-            "TsPaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPriceService",
-            "TsPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsRouteService",
-            "TsRouteMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsSecurityService",
-            "TsSecurityMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsStationService",
-            "TsStationMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTicketOfficeService",
-            "TsTicketOfficeMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTrainService",
-            "TsTrainMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravel2Service",
-            "TsTravel2Mongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravelService",
-            "TsTravelMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsUserService",
-            "TsUserMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsVoucherService",
-            "TsVoucherMysql"
-          ],
           [
             "USES_DB",
             "TsAssuranceService",
@@ -7872,122 +7213,16 @@
         "fn_items": []
       },
       "datastore": {
-        "n_kg": 23,
-        "n_ref": 44,
-        "tp": 23,
+        "n_kg": 22,
+        "n_ref": 22,
+        "tp": 22,
         "fp": 0,
-        "fn": 21,
+        "fn": 0,
         "precision": 1.0,
-        "recall": 0.5227272727272727,
-        "f1": 0.6865671641791045,
+        "recall": 1.0,
+        "f1": 1.0,
         "fp_items": [],
-        "fn_items": [
-          [
-            "OWNS_DB",
-            "TsAssuranceService",
-            "TsAssuranceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsAuthService",
-            "TsAuthMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConfigService",
-            "TsConfigMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignPriceService",
-            "TsConsignPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignService",
-            "TsConsignMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsContactsService",
-            "TsContactsMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodMapService",
-            "TsFoodMapMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodService",
-            "TsFoodMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsInsidePaymentService",
-            "TsInsidePaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderOtherService",
-            "TsOrderOtherMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderService",
-            "TsOrderMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPaymentService",
-            "TsPaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPriceService",
-            "TsPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsRouteService",
-            "TsRouteMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsSecurityService",
-            "TsSecurityMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsStationService",
-            "TsStationMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTicketOfficeService",
-            "TsTicketOfficeMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTrainService",
-            "TsTrainMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravel2Service",
-            "TsTravel2Mongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravelService",
-            "TsTravelMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsUserService",
-            "TsUserMongo"
-          ]
-        ]
+        "fn_items": []
       }
     },
     "fused_without_S4": {
@@ -8045,122 +7280,16 @@
         "fn_items": []
       },
       "datastore": {
-        "n_kg": 23,
-        "n_ref": 44,
-        "tp": 23,
+        "n_kg": 22,
+        "n_ref": 22,
+        "tp": 22,
         "fp": 0,
-        "fn": 21,
+        "fn": 0,
         "precision": 1.0,
-        "recall": 0.5227272727272727,
-        "f1": 0.6865671641791045,
+        "recall": 1.0,
+        "f1": 1.0,
         "fp_items": [],
-        "fn_items": [
-          [
-            "OWNS_DB",
-            "TsAssuranceService",
-            "TsAssuranceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsAuthService",
-            "TsAuthMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConfigService",
-            "TsConfigMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignPriceService",
-            "TsConsignPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignService",
-            "TsConsignMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsContactsService",
-            "TsContactsMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodMapService",
-            "TsFoodMapMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodService",
-            "TsFoodMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsInsidePaymentService",
-            "TsInsidePaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderOtherService",
-            "TsOrderOtherMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderService",
-            "TsOrderMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPaymentService",
-            "TsPaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPriceService",
-            "TsPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsRouteService",
-            "TsRouteMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsSecurityService",
-            "TsSecurityMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsStationService",
-            "TsStationMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTicketOfficeService",
-            "TsTicketOfficeMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTrainService",
-            "TsTrainMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravel2Service",
-            "TsTravel2Mongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravelService",
-            "TsTravelMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsUserService",
-            "TsUserMongo"
-          ]
-        ]
+        "fn_items": []
       }
     }
   },
@@ -8191,122 +7320,16 @@
         "fn_items": []
       },
       "datastore": {
-        "n_kg": 23,
-        "n_ref": 44,
-        "tp": 23,
+        "n_kg": 22,
+        "n_ref": 22,
+        "tp": 22,
         "fp": 0,
-        "fn": 21,
+        "fn": 0,
         "precision": 1.0,
-        "recall": 0.5227272727272727,
-        "f1": 0.6865671641791045,
+        "recall": 1.0,
+        "f1": 1.0,
         "fp_items": [],
-        "fn_items": [
-          [
-            "OWNS_DB",
-            "TsAssuranceService",
-            "TsAssuranceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsAuthService",
-            "TsAuthMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConfigService",
-            "TsConfigMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignPriceService",
-            "TsConsignPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignService",
-            "TsConsignMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsContactsService",
-            "TsContactsMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodMapService",
-            "TsFoodMapMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodService",
-            "TsFoodMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsInsidePaymentService",
-            "TsInsidePaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderOtherService",
-            "TsOrderOtherMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderService",
-            "TsOrderMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPaymentService",
-            "TsPaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPriceService",
-            "TsPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsRouteService",
-            "TsRouteMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsSecurityService",
-            "TsSecurityMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsStationService",
-            "TsStationMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTicketOfficeService",
-            "TsTicketOfficeMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTrainService",
-            "TsTrainMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravel2Service",
-            "TsTravel2Mongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravelService",
-            "TsTravelMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsUserService",
-            "TsUserMongo"
-          ]
-        ]
+        "fn_items": []
       }
     },
     "fused_without_S4_vs_manual": {
@@ -8335,245 +7358,21 @@
         "fn_items": []
       },
       "datastore": {
-        "n_kg": 23,
-        "n_ref": 44,
-        "tp": 23,
+        "n_kg": 22,
+        "n_ref": 22,
+        "tp": 22,
         "fp": 0,
-        "fn": 21,
+        "fn": 0,
         "precision": 1.0,
-        "recall": 0.5227272727272727,
-        "f1": 0.6865671641791045,
+        "recall": 1.0,
+        "f1": 1.0,
         "fp_items": [],
-        "fn_items": [
-          [
-            "OWNS_DB",
-            "TsAssuranceService",
-            "TsAssuranceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsAuthService",
-            "TsAuthMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConfigService",
-            "TsConfigMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignPriceService",
-            "TsConsignPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignService",
-            "TsConsignMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsContactsService",
-            "TsContactsMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodMapService",
-            "TsFoodMapMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodService",
-            "TsFoodMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsInsidePaymentService",
-            "TsInsidePaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderOtherService",
-            "TsOrderOtherMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderService",
-            "TsOrderMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPaymentService",
-            "TsPaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPriceService",
-            "TsPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsRouteService",
-            "TsRouteMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsSecurityService",
-            "TsSecurityMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsStationService",
-            "TsStationMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTicketOfficeService",
-            "TsTicketOfficeMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTrainService",
-            "TsTrainMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravel2Service",
-            "TsTravel2Mongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravelService",
-            "TsTravelMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsUserService",
-            "TsUserMongo"
-          ]
-        ]
+        "fn_items": []
       }
     }
   },
   "prf_datastore_by_relation": {
     "fused": {
-      "OWNS_DB": {
-        "n_kg": 1,
-        "n_ref": 22,
-        "tp": 1,
-        "fp": 0,
-        "fn": 21,
-        "precision": 1.0,
-        "recall": 0.045454545454545456,
-        "f1": 0.08695652173913045,
-        "fp_items": [],
-        "fn_items": [
-          [
-            "OWNS_DB",
-            "TsAssuranceService",
-            "TsAssuranceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsAuthService",
-            "TsAuthMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConfigService",
-            "TsConfigMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignPriceService",
-            "TsConsignPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignService",
-            "TsConsignMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsContactsService",
-            "TsContactsMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodMapService",
-            "TsFoodMapMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodService",
-            "TsFoodMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsInsidePaymentService",
-            "TsInsidePaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderOtherService",
-            "TsOrderOtherMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderService",
-            "TsOrderMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPaymentService",
-            "TsPaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPriceService",
-            "TsPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsRouteService",
-            "TsRouteMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsSecurityService",
-            "TsSecurityMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsStationService",
-            "TsStationMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTicketOfficeService",
-            "TsTicketOfficeMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTrainService",
-            "TsTrainMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravel2Service",
-            "TsTravel2Mongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravelService",
-            "TsTravelMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsUserService",
-            "TsUserMongo"
-          ]
-        ]
-      },
       "USES_DB": {
         "n_kg": 22,
         "n_ref": 22,
@@ -8588,124 +7387,6 @@
       }
     },
     "fused_without_S4": {
-      "OWNS_DB": {
-        "n_kg": 1,
-        "n_ref": 22,
-        "tp": 1,
-        "fp": 0,
-        "fn": 21,
-        "precision": 1.0,
-        "recall": 0.045454545454545456,
-        "f1": 0.08695652173913045,
-        "fp_items": [],
-        "fn_items": [
-          [
-            "OWNS_DB",
-            "TsAssuranceService",
-            "TsAssuranceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsAuthService",
-            "TsAuthMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConfigService",
-            "TsConfigMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignPriceService",
-            "TsConsignPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsConsignService",
-            "TsConsignMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsContactsService",
-            "TsContactsMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodMapService",
-            "TsFoodMapMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsFoodService",
-            "TsFoodMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsInsidePaymentService",
-            "TsInsidePaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderOtherService",
-            "TsOrderOtherMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsOrderService",
-            "TsOrderMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPaymentService",
-            "TsPaymentMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsPriceService",
-            "TsPriceMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsRouteService",
-            "TsRouteMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsSecurityService",
-            "TsSecurityMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsStationService",
-            "TsStationMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTicketOfficeService",
-            "TsTicketOfficeMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTrainService",
-            "TsTrainMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravel2Service",
-            "TsTravel2Mongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsTravelService",
-            "TsTravelMongo"
-          ],
-          [
-            "OWNS_DB",
-            "TsUserService",
-            "TsUserMongo"
-          ]
-        ]
-      },
       "USES_DB": {
         "n_kg": 22,
         "n_ref": 22,
@@ -8734,12 +7415,6 @@
       "violations": []
     },
     {
-      "id": "K3",
-      "description": "at most one OWNS_DB per datastore",
-      "passed": true,
-      "violations": []
-    },
-    {
       "id": "K4",
       "description": "no dangling nodes",
       "passed": true,
@@ -8754,12 +7429,6 @@
     {
       "id": "K6",
       "description": "every CALLS method is exposed by the callee (contract)",
-      "passed": true,
-      "violations": []
-    },
-    {
-      "id": "K7",
-      "description": "OWNS_DB rests only on owner evidence (never derived from USES_DB)",
       "passed": true,
       "violations": []
     },
@@ -9009,7 +7678,7 @@
         "sizes": {
           "service_pair": 132,
           "method": 153,
-          "datastore": 44
+          "datastore": 22
         }
       },
       {
@@ -9020,16 +7689,16 @@
         "sizes": {
           "service_pair": 129,
           "method": 150,
-          "datastore": 44
+          "datastore": 22
         }
       }
     ],
     "universe_sizes": {
       "service_pair": 1722,
       "method": 9881,
-      "datastore": 1848
+      "datastore": 924
     },
-    "universe_note": "service_pair and method: the candidate universe of the source kappa; datastore: every (USES_DB|OWNS_DB, service, datastore) of the profile; plus any annotated item outside it",
+    "universe_note": "service_pair and method: the candidate universe of the source kappa; datastore: every (USES_DB, service, datastore) of the profile; plus any annotated item outside it",
     "out_of_universe": {
       "service_pair": [],
       "method": [],
@@ -9127,11 +7796,11 @@
           },
           "datastore": {
             "kappa": 1.0,
-            "n": 1848,
-            "both": 44,
+            "n": 924,
+            "both": 22,
             "only_a": 0,
             "only_b": 0,
-            "neither": 1804,
+            "neither": 902,
             "observed_agreement": 1.0,
             "disagreements": []
           }
@@ -9166,122 +7835,16 @@
             "fn_items": []
           },
           "datastore": {
-            "n_kg": 23,
-            "n_ref": 44,
-            "tp": 23,
+            "n_kg": 22,
+            "n_ref": 22,
+            "tp": 22,
             "fp": 0,
-            "fn": 21,
+            "fn": 0,
             "precision": 1.0,
-            "recall": 0.5227272727272727,
-            "f1": 0.6865671641791045,
+            "recall": 1.0,
+            "f1": 1.0,
             "fp_items": [],
-            "fn_items": [
-              [
-                "OWNS_DB",
-                "TsAssuranceService",
-                "TsAssuranceMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsAuthService",
-                "TsAuthMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsConfigService",
-                "TsConfigMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsConsignPriceService",
-                "TsConsignPriceMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsConsignService",
-                "TsConsignMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsContactsService",
-                "TsContactsMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsFoodMapService",
-                "TsFoodMapMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsFoodService",
-                "TsFoodMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsInsidePaymentService",
-                "TsInsidePaymentMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsOrderOtherService",
-                "TsOrderOtherMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsOrderService",
-                "TsOrderMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsPaymentService",
-                "TsPaymentMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsPriceService",
-                "TsPriceMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsRouteService",
-                "TsRouteMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsSecurityService",
-                "TsSecurityMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsStationService",
-                "TsStationMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsTicketOfficeService",
-                "TsTicketOfficeMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsTrainService",
-                "TsTrainMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsTravel2Service",
-                "TsTravel2Mongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsTravelService",
-                "TsTravelMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsUserService",
-                "TsUserMongo"
-              ]
-            ]
+            "fn_items": []
           }
         },
         "fused_without_S4": {
@@ -9310,122 +7873,16 @@
             "fn_items": []
           },
           "datastore": {
-            "n_kg": 23,
-            "n_ref": 44,
-            "tp": 23,
+            "n_kg": 22,
+            "n_ref": 22,
+            "tp": 22,
             "fp": 0,
-            "fn": 21,
+            "fn": 0,
             "precision": 1.0,
-            "recall": 0.5227272727272727,
-            "f1": 0.6865671641791045,
+            "recall": 1.0,
+            "f1": 1.0,
             "fp_items": [],
-            "fn_items": [
-              [
-                "OWNS_DB",
-                "TsAssuranceService",
-                "TsAssuranceMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsAuthService",
-                "TsAuthMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsConfigService",
-                "TsConfigMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsConsignPriceService",
-                "TsConsignPriceMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsConsignService",
-                "TsConsignMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsContactsService",
-                "TsContactsMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsFoodMapService",
-                "TsFoodMapMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsFoodService",
-                "TsFoodMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsInsidePaymentService",
-                "TsInsidePaymentMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsOrderOtherService",
-                "TsOrderOtherMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsOrderService",
-                "TsOrderMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsPaymentService",
-                "TsPaymentMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsPriceService",
-                "TsPriceMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsRouteService",
-                "TsRouteMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsSecurityService",
-                "TsSecurityMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsStationService",
-                "TsStationMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsTicketOfficeService",
-                "TsTicketOfficeMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsTrainService",
-                "TsTrainMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsTravel2Service",
-                "TsTravel2Mongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsTravelService",
-                "TsTravelMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsUserService",
-                "TsUserMongo"
-              ]
-            ]
+            "fn_items": []
           }
         }
       },
@@ -9485,122 +7942,16 @@
             "fn_items": []
           },
           "datastore": {
-            "n_kg": 23,
-            "n_ref": 44,
-            "tp": 23,
+            "n_kg": 22,
+            "n_ref": 22,
+            "tp": 22,
             "fp": 0,
-            "fn": 21,
+            "fn": 0,
             "precision": 1.0,
-            "recall": 0.5227272727272727,
-            "f1": 0.6865671641791045,
+            "recall": 1.0,
+            "f1": 1.0,
             "fp_items": [],
-            "fn_items": [
-              [
-                "OWNS_DB",
-                "TsAssuranceService",
-                "TsAssuranceMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsAuthService",
-                "TsAuthMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsConfigService",
-                "TsConfigMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsConsignPriceService",
-                "TsConsignPriceMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsConsignService",
-                "TsConsignMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsContactsService",
-                "TsContactsMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsFoodMapService",
-                "TsFoodMapMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsFoodService",
-                "TsFoodMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsInsidePaymentService",
-                "TsInsidePaymentMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsOrderOtherService",
-                "TsOrderOtherMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsOrderService",
-                "TsOrderMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsPaymentService",
-                "TsPaymentMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsPriceService",
-                "TsPriceMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsRouteService",
-                "TsRouteMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsSecurityService",
-                "TsSecurityMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsStationService",
-                "TsStationMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsTicketOfficeService",
-                "TsTicketOfficeMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsTrainService",
-                "TsTrainMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsTravel2Service",
-                "TsTravel2Mongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsTravelService",
-                "TsTravelMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsUserService",
-                "TsUserMongo"
-              ]
-            ]
+            "fn_items": []
           }
         },
         "fused_without_S4": {
@@ -9658,122 +8009,16 @@
             "fn_items": []
           },
           "datastore": {
-            "n_kg": 23,
-            "n_ref": 44,
-            "tp": 23,
+            "n_kg": 22,
+            "n_ref": 22,
+            "tp": 22,
             "fp": 0,
-            "fn": 21,
+            "fn": 0,
             "precision": 1.0,
-            "recall": 0.5227272727272727,
-            "f1": 0.6865671641791045,
+            "recall": 1.0,
+            "f1": 1.0,
             "fp_items": [],
-            "fn_items": [
-              [
-                "OWNS_DB",
-                "TsAssuranceService",
-                "TsAssuranceMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsAuthService",
-                "TsAuthMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsConfigService",
-                "TsConfigMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsConsignPriceService",
-                "TsConsignPriceMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsConsignService",
-                "TsConsignMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsContactsService",
-                "TsContactsMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsFoodMapService",
-                "TsFoodMapMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsFoodService",
-                "TsFoodMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsInsidePaymentService",
-                "TsInsidePaymentMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsOrderOtherService",
-                "TsOrderOtherMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsOrderService",
-                "TsOrderMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsPaymentService",
-                "TsPaymentMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsPriceService",
-                "TsPriceMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsRouteService",
-                "TsRouteMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsSecurityService",
-                "TsSecurityMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsStationService",
-                "TsStationMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsTicketOfficeService",
-                "TsTicketOfficeMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsTrainService",
-                "TsTrainMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsTravel2Service",
-                "TsTravel2Mongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsTravelService",
-                "TsTravelMongo"
-              ],
-              [
-                "OWNS_DB",
-                "TsUserService",
-                "TsUserMongo"
-              ]
-            ]
+            "fn_items": []
           }
         }
       }

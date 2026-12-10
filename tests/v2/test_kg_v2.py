@@ -122,8 +122,7 @@ class S1Test(unittest.TestCase):
         keys = {c.key() for c in out["candidates"]}
         self.assertIn(("USES_DB", "CartService", "RedisCart", ""), keys)
         self.assertIn(("DEPENDS_ON", "Frontend", "CartService", ""), keys)
-        self.assertIn(("OWNS_DB", "CartService", "RedisCart", ""), keys)
-        self.assertEqual(len(keys), 3)  # bare "cartservice" is not an address
+        self.assertEqual(len(keys), 2)  # bare "cartservice" is not an address; no OWNS_DB (dropped)
         self.assertEqual([u["env"] for u in out["unresolved_env"]], ["EXT"])
         self.assertEqual(out["workloads"], ["cartservice", "frontend", "redis-cart"])
 
@@ -197,22 +196,20 @@ class FusionTest(unittest.TestCase):
         # DEPENDS_ON only where no method evidence exists
         self.assertNotIn(("DEPENDS_ON", "Frontend", "CartService", ""), by)
         self.assertEqual(by[("DEPENDS_ON", "LoadGenerator", "Frontend", "")].rule, "R-DEP")
-        # OWNS_DB is never derived from USES_DB
+        # OWNS_DB was dropped (2026-12-10): USES_DB carries no owner flags
         self.assertFalse(any(e.type == "OWNS_DB" for e in kg["edges"]))
-        self.assertIn("owner_unknown", by[("USES_DB", "CartService", "RedisCart", "")].flags)
+        self.assertEqual(by[("USES_DB", "CartService", "RedisCart", "")].flags, [])
         # excluding S4 lowers confidence
         kg2 = fusion.fuse(c, self.prof, exclude=["S4"])
         self.assertEqual({e.key(): e for e in kg2["edges"]}[("CALLS", "Frontend", "CartService", "GetCart")].confidence,
                          "medium")
 
-    def test_ambiguous_owner(self):
-        c = [Candidate("OWNS_DB", "CartService", "RedisCart", None, ev("S1", "chart_owner")),
-             Candidate("OWNS_DB", "Frontend", "RedisCart", None, ev("S2", "ddl")),
+    def test_owns_db_candidates_are_not_fused(self):
+        # A stray OWNS_DB candidate (e.g. a curated one) never becomes an edge.
+        c = [Candidate("OWNS_DB", "CartService", "RedisCart", None, ev("S5", "curated")),
              Candidate("USES_DB", "CartService", "RedisCart", None, ev("S1", "env_var"))]
         kg = fusion.fuse(c, self.prof)
-        self.assertFalse(any(e.type == "OWNS_DB" for e in kg["edges"]))
-        self.assertEqual(kg["owner_ambiguous"], ["RedisCart"])
-        self.assertIn("owner_ambiguous", [e for e in kg["edges"] if e.type == "USES_DB"][0].flags)
+        self.assertEqual([e.type for e in kg["edges"]], ["USES_DB"])
 
     def test_curated_only(self):
         with tempfile.TemporaryDirectory() as d:
@@ -240,7 +237,7 @@ class FrozenArtifactTest(unittest.TestCase):
         frozen = json.loads((KG_DIR / "kg.json").read_text(encoding="utf-8"))
         self.assertEqual(kg, frozen)
         self.assertEqual(to_cypher(kg), (KG_DIR / "kg.cypher").read_text(encoding="utf-8"))
-        self.assertEqual((kg["n_nodes"], kg["n_edges"]), (27, 38))
+        self.assertEqual((kg["n_nodes"], kg["n_edges"]), (27, 37))  # 38 before OWNS_DB was dropped
 
     def test_profile_hash_matches(self):
         self.assertEqual(self.cand["profile_sha256"], self.prof.sha256(),
@@ -283,15 +280,12 @@ class ConstraintTest(unittest.TestCase):
     def test_violations_detected(self):
         kg = copy.deepcopy(self.kg)
         kg["edges"][0]["sources"] = []
-        kg["edges"].append({**[e for e in kg["edges"] if e["type"] == "OWNS_DB"][0], "src": "Frontend"})
         kg["nodes"].append({"label": "Service", "name": "Orphan", "kind": "service"})
         call = next(e for e in kg["edges"] if e["type"] == "CALLS")
         kg["edges"].append({**call, "method": "Missing"})
         kg["edges"].append({**call, "dst": call["src"]})
         kg["edges"].append({**call, "dst": "RedisCart"})
-        owner = next(e for e in kg["edges"] if e["type"] == "OWNS_DB")
-        owner["evidence"] = [{"source": "S1", "kind": "env_var", "ref": "x", "detail": "d"}]
-        self.assertEqual(self.failed(kg), {"K1", "K3", "K4", "K5", "K6", "K7", "K8", "K9"})
+        self.assertEqual(self.failed(kg), {"K1", "K4", "K5", "K6", "K8", "K9"})
 
 
 class ValidatorTest(unittest.TestCase):
@@ -374,7 +368,7 @@ class InterAnnotatorTest(unittest.TestCase):
         lv = r["pairs"][0]["levels"]
         self.assertAlmostEqual(lv["service_pair"]["kappa"], 1.0)
         self.assertAlmostEqual(lv["datastore"]["kappa"], 1.0)
-        self.assertEqual(lv["datastore"]["n"], 2 * len(self.prof.services) * len(self.prof.datastores))
+        self.assertEqual(lv["datastore"]["n"], len(self.prof.services) * len(self.prof.datastores))
         m = lv["method"]
         self.assertEqual((m["both"], m["only_a"], m["only_b"]), (1, 0, 1))
         n = m["n"]
