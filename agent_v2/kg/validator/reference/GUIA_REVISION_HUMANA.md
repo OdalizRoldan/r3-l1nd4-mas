@@ -61,9 +61,8 @@ Para cada servicio (carpeta `src/<servicio>/` en OB, `ts-*/` en TT):
 | 7 | Anotar lo descartado con su motivo. | Entradas `excluded`. |
 | 8 | Marcar el servicio como terminado en la lista de control (seccion 3). | |
 
-Despues de todos los servicios: decidir `OWNS_DB` buscando el nombre de cada
-almacen en todo el codigo y los manifiestos (una sola carga de trabajo lo
-nombra => dueno), y en TT anotar el proxy de `ts-ui-dashboard`.
+Despues de todos los servicios, en TT, anotar el proxy de `ts-ui-dashboard`.
+(`OWNS_DB` ya no se anota: se elimino el 2026-12-10.)
 
 ## 3. Lista de control
 
@@ -132,8 +131,6 @@ como este (adaptarlo):
   cambio de metodo (OB v1 se hizo sobre un fork modificado).
 - Contar clientes de prueba o codigo de `src/test/` como llamadas.
 - Anotar dos veces el mismo metodo porque se llama desde dos lugares.
-- Poner `OWNS_DB` sin la entrada `USES_DB` correspondiente (un dueno lleva
-  las dos).
 - Olvidar `excluded`: lo descartado tambien se compara y documenta el
   criterio.
 - En TT: derivar `calls` del JavaScript del navegador o de las rutas del

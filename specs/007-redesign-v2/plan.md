@@ -81,7 +81,7 @@ versions in 008 E0):
 | Source | Method | Produces |
 |---|---|---|
 | S1 config | manifests, env vars, URLs (reuse 003/005 parsers: DSN, URL, specific-before-generic rules) | service-level `DEPENDS_ON`, `USES_DB` candidates |
-| S2 code | tree-sitter AST queries per language (Go, Python, Node.js, Java, C#): client stub invocations, HTTP client calls with resolvable targets, DB driver usage, migrations/DDL | method-level `CALLS`, `USES_DB`, `OWNS_DB` evidence |
+| S2 code | tree-sitter AST queries per language (Go, Python, Node.js, Java, C#): client stub invocations, HTTP client calls with resolvable targets, DB driver usage, migrations/DDL | method-level `CALLS`, `USES_DB` evidence |
 | S3 contract | `.proto`, OpenAPI/Swagger | `RpcMethod`/`Endpoint` nodes, `EXPOSES` |
 | S4 observed | normal-period traces of the RCAEval cases | `CALLS` (method if span names carry it) |
 | S5 curated | YAML with mandatory `justification` and reference | anything the rest cannot resolve |
@@ -93,7 +93,6 @@ Rules table (published in TFG and paper):
 | R-CALL-M | `CALLS{method}` | S2 invocation of that method, or S4 span of that method | none: without it, R-DEP |
 | R-DEP | `DEPENDS_ON` | S1 configured target, no method evidence | kept service-level |
 | R-USES | `USES_DB` | S1 connection config or S2 driver use | none |
-| R-OWNS | `OWNS_DB` | S2 DDL/migrations in the service, or datastore deployed in the service's chart | if absent: `USES_DB` only + flag `owner_unknown` |
 | R-EXP | `EXPOSES` | S3 contract | none |
 | R-CUR | any | S5 entry with justification | logged in the adjudication file |
 

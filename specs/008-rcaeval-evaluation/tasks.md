@@ -118,7 +118,8 @@
 - [ ] **RCE-009** KG validation protocol (CE12): freeze the TT annotation guide
   (hash), trace cross-check and text sweep as recall bounds, human audit of the
   unobserved KG pairs and >= 100 hard negatives, second person on 30-40 items;
-  OB fully human-annotated. Decide `OWNS_DB` (keep aligned with FR8, or drop).
+  OB fully human-annotated. `OWNS_DB`: dropped (author, 2026-12-10;
+  `agent_v2/kg/RULES.md`).
 
 ## E1 — Development and freeze → CE4
 

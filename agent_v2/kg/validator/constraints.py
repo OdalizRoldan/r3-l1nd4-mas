@@ -10,9 +10,8 @@ import re
 from collections import Counter
 from typing import Any, Callable
 
-RULES = {"R-CALL-M", "R-DEP", "R-USES", "R-OWNS", "R-EXP", "R-CUR"}
+RULES = {"R-CALL-M", "R-DEP", "R-USES", "R-EXP", "R-CUR"}
 CONFIDENCE = {"high", "medium", "curated"}
-OWNER_KINDS = {"chart_owner", "ddl", "curated"}
 _PASCAL = re.compile(r"^[A-Z][A-Za-z0-9]*$")
 SERVICE_KINDS = {"service", "load_generator"}
 
@@ -30,11 +29,6 @@ def c_method_single_owner(kg) -> list:
     exp = Counter(e["dst"] for e in kg["edges"] if e["type"] == "EXPOSES")
     methods = [n["name"] for n in kg["nodes"] if n["label"] == "RpcMethod"]
     return [m for m in methods if exp[m] != 1]
-
-
-def c_single_owner(kg) -> list:
-    own = Counter(e["dst"] for e in kg["edges"] if e["type"] == "OWNS_DB")
-    return [d for d, n in own.items() if n > 1]
 
 
 def c_no_dangling(kg) -> list:
@@ -60,18 +54,13 @@ def c_method_in_contract(kg) -> list:
             if e["type"] == "CALLS" and (e["dst"], e["method"]) not in exp]
 
 
-def c_owner_not_from_uses(kg) -> list:
-    return [f"{e['src']}->{e['dst']}" for e in kg["edges"] if e["type"] == "OWNS_DB"
-            and not all(x["kind"] in OWNER_KINDS for x in e["evidence"])]
-
-
 def c_endpoint_kinds(kg) -> list:
     nodes, bad = _nodes(kg), []
     for e in kg["edges"]:
         s, d = nodes.get(e["src"], {}), nodes.get(e["dst"], {})
         if e["type"] in ("CALLS", "DEPENDS_ON") and not (s.get("kind") in SERVICE_KINDS and d.get("kind") in SERVICE_KINDS):
             bad.append(f"{e['type']} {e['src']}->{e['dst']}")
-        if e["type"] in ("USES_DB", "OWNS_DB") and not (s.get("kind") in SERVICE_KINDS and d.get("label") == "Database"):
+        if e["type"] == "USES_DB" and not (s.get("kind") in SERVICE_KINDS and d.get("label") == "Database"):
             bad.append(f"{e['type']} {e['src']}->{e['dst']}")
         if e["type"] == "EXPOSES" and d.get("label") != "RpcMethod":
             bad.append(f"EXPOSES {e['src']}->{e['dst']}")
@@ -87,14 +76,14 @@ def c_curated_justified(kg) -> list:
             for x in e["evidence"] if x["source"] == "S5" and not x.get("detail", "").strip()]
 
 
+# K3 (one OWNS_DB per datastore) and K7 (OWNS_DB only on owner evidence) were retired with
+# OWNS_DB on 2026-12-10; the other ids keep their numbers.
 PY_CHECKS: list[tuple[str, str, Callable[[dict[str, Any]], list]]] = [
     ("K1", "every edge has >= 1 source, a known rule, a confidence and evidence", c_provenance),
     ("K2", "every RpcMethod is exposed by exactly one service", c_method_single_owner),
-    ("K3", "at most one OWNS_DB per datastore", c_single_owner),
     ("K4", "no dangling nodes", c_no_dangling),
     ("K5", "label/name invariants (constitution section 4): label = PascalCase name, no :Service, unique names", c_label_name),
     ("K6", "every CALLS method is exposed by the callee (contract)", c_method_in_contract),
-    ("K7", "OWNS_DB rests only on owner evidence (never derived from USES_DB)", c_owner_not_from_uses),
     ("K8", "edge endpoint kinds (service->service, service->Database, service->RpcMethod)", c_endpoint_kinds),
     ("K9", "no self loops", c_no_self_loop),
     ("K10", "every curated (S5) evidence item carries a justification", c_curated_justified),
@@ -116,7 +105,6 @@ CYPHER_ASSERTIONS: list[dict[str, str]] = [
                            "RETURN a.name AS src, type(r) AS t, b.name AS dst"},
     {"id": "K2", "cypher": "MATCH (m:RpcMethod) OPTIONAL MATCH (s)-[:EXPOSES]->(m) WITH m, count(s) AS c "
                            "WHERE c <> 1 RETURN m.name AS method, c"},
-    {"id": "K3", "cypher": "MATCH (s)-[:OWNS_DB]->(d) WITH d, count(s) AS c WHERE c > 1 RETURN d.name AS db, c"},
     {"id": "K4", "cypher": "MATCH (n) WHERE NOT (n)--() RETURN n.name AS dangling"},
     {"id": "K5", "cypher": "MATCH (n) WHERE n.kind IN ['service', 'load_generator'] AND NOT n.name IN labels(n) "
                            "RETURN n.name AS name, labels(n) AS labels"},

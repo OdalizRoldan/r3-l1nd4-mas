@@ -14,7 +14,7 @@ def _f(x) -> str:
 
 def _edge(e) -> str:
     e = list(e)
-    if len(e) == 3 and e[0] in ("USES_DB", "OWNS_DB"):
+    if len(e) == 3 and e[0] == "USES_DB":
         return f"{e[1]} -[{e[0]}]-> {e[2]}"
     if len(e) == 3:
         return f"{e[0]} -> {e[1]}.{e[2]}"

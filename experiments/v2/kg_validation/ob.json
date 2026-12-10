@@ -1,7 +1,7 @@
 {
   "system": "RE2-OB",
   "profile": "config/v2/profiles/ob_upstream.yaml",
-  "profile_sha256": "df7ce81268e3b8a7cd7acb03fe7f969fd55e4ba5ec796eaea82bf22ec6269ffb",
+  "profile_sha256": "a13b106c2412d0ad7853aac4f56e19702402fbf911c755b0dcfb106f49989c36",
   "source": {
     "repo": "https://github.com/GoogleCloudPlatform/microservices-demo",
     "tag": "v0.9.0",
@@ -13,33 +13,30 @@
   },
   "kg": {
     "n_nodes": 27,
-    "n_edges": 38,
+    "n_edges": 37,
     "edge_counts": {
       "CALLS": 20,
       "DEPENDS_ON": 1,
       "EXPOSES": 15,
-      "OWNS_DB": 1,
       "USES_DB": 1
     },
     "confidence": {
       "high": 20,
-      "medium": 18
+      "medium": 17
     },
     "rules": {
       "R-CALL-M": 20,
       "R-DEP": 1,
       "R-EXP": 15,
-      "R-OWNS": 1,
       "R-USES": 1
     },
     "without_S4": {
       "n_nodes": 27,
-      "n_edges": 38,
+      "n_edges": 37,
       "edge_counts": {
         "CALLS": 20,
         "DEPENDS_ON": 1,
         "EXPOSES": 15,
-        "OWNS_DB": 1,
         "USES_DB": 1
       }
     }
@@ -60,7 +57,7 @@
       "manual": {
         "service_pair": 15,
         "method": 20,
-        "datastore": 2
+        "datastore": 1
       },
       "traces": {
         "service_pair": 14,
@@ -70,7 +67,7 @@
       "final": {
         "service_pair": 15,
         "method": 20,
-        "datastore": 2
+        "datastore": 1
       }
     },
     "final": {
@@ -240,11 +237,6 @@
       ],
       "datastore": [
         [
-          "OWNS_DB",
-          "CartService",
-          "RedisCart"
-        ],
-        [
           "USES_DB",
           "CartService",
           "RedisCart"
@@ -280,17 +272,6 @@
       "datastore": [
         {
           "edge": [
-            "OWNS_DB",
-            "CartService",
-            "RedisCart"
-          ],
-          "manual": true,
-          "traces": false,
-          "decision": "include",
-          "rationale": "chart declares redis-cart as cartDatabase; cartservice is its only user"
-        },
-        {
-          "edge": [
             "USES_DB",
             "CartService",
             "RedisCart"
@@ -303,7 +284,17 @@
       ]
     },
     "missing_adjudication": [],
-    "stale_adjudication": [],
+    "stale_adjudication": [
+      {
+        "level": "datastore",
+        "edge": [
+          "OWNS_DB",
+          "CartService",
+          "RedisCart"
+        ]
+      }
+    ],
+    "annotator_adjudication_applied": [],
     "kappa_manual_vs_traces": {
       "service_pair": {
         "kappa": 0.9602888086642601,
@@ -454,9 +445,9 @@
         ]
       },
       "datastore": {
-        "n_kg": 2,
-        "n_ref": 2,
-        "tp": 2,
+        "n_kg": 1,
+        "n_ref": 1,
+        "tp": 1,
         "fp": 0,
         "fn": 0,
         "precision": 1.0,
@@ -498,21 +489,15 @@
       },
       "datastore": {
         "n_kg": 1,
-        "n_ref": 2,
+        "n_ref": 1,
         "tp": 1,
         "fp": 0,
-        "fn": 1,
+        "fn": 0,
         "precision": 1.0,
-        "recall": 0.5,
-        "f1": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 1.0,
         "fp_items": [],
-        "fn_items": [
-          [
-            "OWNS_DB",
-            "CartService",
-            "RedisCart"
-          ]
-        ]
+        "fn_items": []
       }
     },
     "S3": {
@@ -704,20 +689,15 @@
       },
       "datastore": {
         "n_kg": 0,
-        "n_ref": 2,
+        "n_ref": 1,
         "tp": 0,
         "fp": 0,
-        "fn": 2,
+        "fn": 1,
         "precision": null,
         "recall": 0.0,
         "f1": null,
         "fp_items": [],
         "fn_items": [
-          [
-            "OWNS_DB",
-            "CartService",
-            "RedisCart"
-          ],
           [
             "USES_DB",
             "CartService",
@@ -764,20 +744,15 @@
       },
       "datastore": {
         "n_kg": 0,
-        "n_ref": 2,
+        "n_ref": 1,
         "tp": 0,
         "fp": 0,
-        "fn": 2,
+        "fn": 1,
         "precision": null,
         "recall": 0.0,
         "f1": null,
         "fp_items": [],
         "fn_items": [
-          [
-            "OWNS_DB",
-            "CartService",
-            "RedisCart"
-          ],
           [
             "USES_DB",
             "CartService",
@@ -975,20 +950,15 @@
       },
       "datastore": {
         "n_kg": 0,
-        "n_ref": 2,
+        "n_ref": 1,
         "tp": 0,
         "fp": 0,
-        "fn": 2,
+        "fn": 1,
         "precision": null,
         "recall": 0.0,
         "f1": null,
         "fp_items": [],
         "fn_items": [
-          [
-            "OWNS_DB",
-            "CartService",
-            "RedisCart"
-          ],
           [
             "USES_DB",
             "CartService",
@@ -1023,9 +993,9 @@
         "fn_items": []
       },
       "datastore": {
-        "n_kg": 2,
-        "n_ref": 2,
-        "tp": 2,
+        "n_kg": 1,
+        "n_ref": 1,
+        "tp": 1,
         "fp": 0,
         "fn": 0,
         "precision": 1.0,
@@ -1061,9 +1031,9 @@
         "fn_items": []
       },
       "datastore": {
-        "n_kg": 2,
-        "n_ref": 2,
-        "tp": 2,
+        "n_kg": 1,
+        "n_ref": 1,
+        "tp": 1,
         "fp": 0,
         "fn": 0,
         "precision": 1.0,
@@ -1101,9 +1071,9 @@
         "fn_items": []
       },
       "datastore": {
-        "n_kg": 2,
-        "n_ref": 2,
-        "tp": 2,
+        "n_kg": 1,
+        "n_ref": 1,
+        "tp": 1,
         "fp": 0,
         "fn": 0,
         "precision": 1.0,
@@ -1150,20 +1120,15 @@
         "fn_items": []
       },
       "datastore": {
-        "n_kg": 2,
+        "n_kg": 1,
         "n_ref": 0,
         "tp": 0,
-        "fp": 2,
+        "fp": 1,
         "fn": 0,
         "precision": 0.0,
         "recall": null,
         "f1": null,
         "fp_items": [
-          [
-            "OWNS_DB",
-            "CartService",
-            "RedisCart"
-          ],
           [
             "USES_DB",
             "CartService",
@@ -1199,9 +1164,9 @@
         "fn_items": []
       },
       "datastore": {
-        "n_kg": 2,
-        "n_ref": 2,
-        "tp": 2,
+        "n_kg": 1,
+        "n_ref": 1,
+        "tp": 1,
         "fp": 0,
         "fn": 0,
         "precision": 1.0,
@@ -1248,26 +1213,51 @@
         "fn_items": []
       },
       "datastore": {
-        "n_kg": 2,
+        "n_kg": 1,
         "n_ref": 0,
         "tp": 0,
-        "fp": 2,
+        "fp": 1,
         "fn": 0,
         "precision": 0.0,
         "recall": null,
         "f1": null,
         "fp_items": [
           [
-            "OWNS_DB",
-            "CartService",
-            "RedisCart"
-          ],
-          [
             "USES_DB",
             "CartService",
             "RedisCart"
           ]
         ],
+        "fn_items": []
+      }
+    }
+  },
+  "prf_datastore_by_relation": {
+    "fused": {
+      "USES_DB": {
+        "n_kg": 1,
+        "n_ref": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp_items": [],
+        "fn_items": []
+      }
+    },
+    "fused_without_S4": {
+      "USES_DB": {
+        "n_kg": 1,
+        "n_ref": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fp_items": [],
         "fn_items": []
       }
     }
@@ -1286,12 +1276,6 @@
       "violations": []
     },
     {
-      "id": "K3",
-      "description": "at most one OWNS_DB per datastore",
-      "passed": true,
-      "violations": []
-    },
-    {
       "id": "K4",
       "description": "no dangling nodes",
       "passed": true,
@@ -1306,12 +1290,6 @@
     {
       "id": "K6",
       "description": "every CALLS method is exposed by the callee (contract)",
-      "passed": true,
-      "violations": []
-    },
-    {
-      "id": "K7",
-      "description": "OWNS_DB rests only on owner evidence (never derived from USES_DB)",
       "passed": true,
       "violations": []
     },
@@ -1404,17 +1382,9 @@
       "observed_not_declared": []
     },
     "datastore": {
-      "declared": 2,
+      "declared": 1,
       "observed": 0,
       "declared_not_observed": [
-        {
-          "edge": [
-            "OWNS_DB",
-            "CartService",
-            "RedisCart"
-          ],
-          "explanation": "datastore access emits no spans (invisible)"
-        },
         {
           "edge": [
             "USES_DB",
@@ -1581,7 +1551,7 @@
   "memgraph": {
     "bolt_uri": "bolt://localhost:7689",
     "nodes": 27,
-    "edges": 38,
+    "edges": 37,
     "assertions": [
       {
         "id": "K1",
@@ -1590,11 +1560,6 @@
       },
       {
         "id": "K2",
-        "passed": true,
-        "violations": []
-      },
-      {
-        "id": "K3",
         "passed": true,
         "violations": []
       },
@@ -1635,7 +1600,7 @@
         "sizes": {
           "service_pair": 15,
           "method": 20,
-          "datastore": 2
+          "datastore": 1
         }
       },
       {
@@ -1646,16 +1611,16 @@
         "sizes": {
           "service_pair": 15,
           "method": 20,
-          "datastore": 2
+          "datastore": 1
         }
       }
     ],
     "universe_sizes": {
       "service_pair": 110,
       "method": 150,
-      "datastore": 22
+      "datastore": 11
     },
-    "universe_note": "service_pair and method: the candidate universe of the source kappa; datastore: every (USES_DB|OWNS_DB, service, datastore) of the profile; plus any annotated item outside it",
+    "universe_note": "service_pair and method: the candidate universe of the source kappa; datastore: every (USES_DB, service, datastore) of the profile; plus any annotated item outside it",
     "out_of_universe": {
       "service_pair": [],
       "method": [],
@@ -1688,11 +1653,11 @@
           },
           "datastore": {
             "kappa": 1.0,
-            "n": 22,
-            "both": 2,
+            "n": 11,
+            "both": 1,
             "only_a": 0,
             "only_b": 0,
-            "neither": 20,
+            "neither": 10,
             "observed_agreement": 1.0,
             "disagreements": []
           }
@@ -1727,9 +1692,9 @@
             "fn_items": []
           },
           "datastore": {
-            "n_kg": 2,
-            "n_ref": 2,
-            "tp": 2,
+            "n_kg": 1,
+            "n_ref": 1,
+            "tp": 1,
             "fp": 0,
             "fn": 0,
             "precision": 1.0,
@@ -1765,9 +1730,9 @@
             "fn_items": []
           },
           "datastore": {
-            "n_kg": 2,
-            "n_ref": 2,
-            "tp": 2,
+            "n_kg": 1,
+            "n_ref": 1,
+            "tp": 1,
             "fp": 0,
             "fn": 0,
             "precision": 1.0,
@@ -1805,9 +1770,9 @@
             "fn_items": []
           },
           "datastore": {
-            "n_kg": 2,
-            "n_ref": 2,
-            "tp": 2,
+            "n_kg": 1,
+            "n_ref": 1,
+            "tp": 1,
             "fp": 0,
             "fn": 0,
             "precision": 1.0,
@@ -1843,9 +1808,9 @@
             "fn_items": []
           },
           "datastore": {
-            "n_kg": 2,
-            "n_ref": 2,
-            "tp": 2,
+            "n_kg": 1,
+            "n_ref": 1,
+            "tp": 1,
             "fp": 0,
             "fn": 0,
             "precision": 1.0,

@@ -113,7 +113,6 @@ def kg_document(profile: Profile, cand_doc: dict[str, Any], exclude=()) -> dict[
         "profile_sha256": cand_doc["profile_sha256"],
         "source": cand_doc["source"],
         "excluded_sources": fused["excluded_sources"],
-        "owner_ambiguous": fused["owner_ambiguous"],
         "n_nodes": len(fused["nodes"]),
         "n_edges": len(edges),
         "edge_counts": dict(sorted(counts.items())),

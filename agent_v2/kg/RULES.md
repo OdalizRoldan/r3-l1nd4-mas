@@ -8,8 +8,8 @@ rule-based `confidence`. Code: `agent_v2/kg/fusion.py`.
 
 | Id | Source | Method | Produces |
 |---|---|---|---|
-| S1 | config | k8s manifests: env var values that are `host:port` or URLs whose host is a k8s Service; chart values blocks scoped to one service; service configuration files declared in the profile (`config_files`: Spring `application.yml` host keys, nginx `proxy_pass`) | service-level `DEPENDS_ON`, `USES_DB`, `OWNS_DB` candidates; deployed workload list |
-| S2 | code | tree-sitter AST of every source file of the service (Go, Python, C#, Java, JavaScript grammars): generated client stub constructors and the methods called on them (chained or through a bound name); datastore driver invocations/types; `CREATE TABLE` literals next to a driver; REST client invocations (profile `rest_client`) whose URL argument, evaluated on the AST, names a workload host and a path of one of its S3 endpoints | method-level `CALLS`, `USES_DB`, `OWNS_DB` candidates; service-level `DEPENDS_ON` for a REST call whose path matches no endpoint |
+| S1 | config | k8s manifests: env var values that are `host:port` or URLs whose host is a k8s Service; service configuration files declared in the profile (`config_files`: Spring `application.yml` host keys, nginx `proxy_pass`) | service-level `DEPENDS_ON`, `USES_DB` candidates; deployed workload list |
+| S2 | code | tree-sitter AST of every source file of the service (Go, Python, C#, Java, JavaScript grammars): generated client stub constructors and the methods called on them (chained or through a bound name); datastore driver invocations/types; REST client invocations (profile `rest_client`) whose URL argument, evaluated on the AST, names a workload host and a path of one of its S3 endpoints | method-level `CALLS`, `USES_DB` candidates; service-level `DEPENDS_ON` for a REST call whose path matches no endpoint |
 | S3 | contract | tree-sitter AST of `.proto` files (gRPC), or of Spring MVC controllers (REST, profile `contract.kind: spring_mvc`): class `@RequestMapping` prefix + method `@Get/Post/Put/Delete/PatchMapping` | `RpcMethod` nodes, `EXPOSES` |
 | S4 | observed | RCAEval traces, normal window only (span start < inject_time), dev split only | `CALLS{method}`; `DEPENDS_ON` for cross-service links without a method |
 | S5 | curated | YAML with mandatory `justification`, `reference`, `author` | any edge |
@@ -21,11 +21,10 @@ rule-based `confidence`. Code: `agent_v2/kg/fusion.py`.
 | R-CALL-M | `CALLS{method}` | S2 invocation of that method on a stub of the callee's proto service, or S2 REST call whose (verb, path) matches exactly one endpoint of the callee (most specific match, as Spring routes), or S4 span naming that method | none: without it, R-DEP |
 | R-DEP | `DEPENDS_ON` | S1 configured target, or S2 REST call to a workload host with no matching endpoint, or S4 cross-service link without a method; only when the pair has no `CALLS` edge | kept service-level |
 | R-USES | `USES_DB` | S1 connection config pointing at a deployed datastore, or S2 driver use whose engine resolves to exactly one deployed datastore | engine not deployed or ambiguous: dropped and logged |
-| R-OWNS | `OWNS_DB` | S2 DDL/migrations next to a driver of the datastore's engine, or S1 chart values block scoped to the service that declares the in-cluster datastore and switches it on | absent: `USES_DB` only + flag `owner_unknown`; two owners: no `OWNS_DB`, flag `owner_ambiguous` |
 | R-EXP | `EXPOSES` | S3 contract rpc of a proto service mapped to a deployed workload, or S3 controller endpoint of a deployed workload | none |
 | R-CUR | any | S5 entry with justification | logged in the curated file |
 
-`OWNS_DB` is never derived from `USES_DB` (checked by K7).
+There is no `OWNS_DB` relation in v2 (dropped on 2026-12-10, see the last section).
 
 ## Confidence and provenance fields
 
@@ -38,7 +37,7 @@ rule-based `confidence`. Code: `agent_v2/kg/fusion.py`.
 - `evidence`: list of (source, kind, ref, detail); `ref` is a file:line in the
   pinned source checkout, a manifest path with env var, or the trace channel
   description with case counts.
-- `flags`: `owner_unknown`, `owner_ambiguous`, `method_not_in_contract`.
+- `flags`: `method_not_in_contract`.
 
 ## Refinements made while building RE2-OB (2026-12-01), pending author review
 
@@ -143,3 +142,22 @@ on 2026-12-03. The options considered are kept in the git history of this file
    extracts call sites, not reachability, so these three edges stay in the KG
    and are reported as false positives, a known limit of static extraction.
    The author's `tt_human.yaml` is still pending.
+
+## OWNS_DB dropped (author decision, 2026-12-10)
+
+The relation `OWNS_DB` is removed from the v2 KG, the extractors, the validator
+and the annotation guides. Reason (second E0 review, section 5): the annotation
+guides defined an owner as "the only workload configured to use the datastore",
+while the rule (FR8) required declared-owner evidence (DDL or a scoped chart
+block). The two definitions disagreed, so TT recall at that level was 1 of 22
+and measured conformity to a definition, not extraction quality; no tool or arm
+of the evaluation reads ownership, so it produced no result cell. Effects:
+
+- rule R-OWNS, the S1 chart-owner and S2 DDL candidates, the `owner_unknown` /
+  `owner_ambiguous` flags and checks K3 and K7 are gone (the other check ids
+  keep their numbers); refinement 3 and RE2-TT decision 2 above are superseded;
+- the KGs lose one edge each: OB 38 -> 37 (`CartService -> RedisCart`), TT
+  455 -> 454 (`TsVoucherService -> TsVoucherMysql`);
+- the datastore level is `USES_DB` only. Annotation files are not edited:
+  their `OWNS_DB` items are ignored when they are read. TT datastore F1 goes
+  from 0.687 to 1.000 because the level no longer mixes the two definitions.

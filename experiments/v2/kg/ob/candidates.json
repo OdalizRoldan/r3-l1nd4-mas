@@ -1,7 +1,7 @@
 {
   "system": "RE2-OB",
   "profile": "config/v2/profiles/ob_upstream.yaml",
-  "profile_sha256": "df7ce81268e3b8a7cd7acb03fe7f969fd55e4ba5ec796eaea82bf22ec6269ffb",
+  "profile_sha256": "a13b106c2412d0ad7853aac4f56e19702402fbf911c755b0dcfb106f49989c36",
   "source": {
     "repo": "https://github.com/GoogleCloudPlatform/microservices-demo",
     "tag": "v0.9.0",
@@ -320,16 +320,6 @@
       "kind": "env_var",
       "ref": "kubernetes-manifests/recommendationservice.yaml#recommendationservice/server/env/PRODUCT_CATALOG_SERVICE_ADDR",
       "detail": "PRODUCT_CATALOG_SERVICE_ADDR=productcatalogservice:3550"
-    },
-    {
-      "type": "OWNS_DB",
-      "src": "CartService",
-      "dst": "RedisCart",
-      "method": null,
-      "source": "S1",
-      "kind": "chart_owner",
-      "ref": "helm-chart/values.yaml#cartDatabase.inClusterRedis.name",
-      "detail": "cartDatabase declares in-cluster redis-cart (create=true)"
     },
     {
       "type": "USES_DB",
