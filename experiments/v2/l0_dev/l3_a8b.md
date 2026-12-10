@@ -48,9 +48,11 @@ extended   60    24    6    0      0.41    5.0  0.37/0.93/1.00   0.50/0.93/1.00
 5. Larger tol only weakens the filter (wrongRej 0.59 -> 0.41 at 60 s) with no gain on the
    true service.
 
-## Proposal (for author approval)
+## Decision (approved by the author on 2026-12-10)
 
 - `G_obs` for L3 and the arms: **strict**.
 - `tol` = **15 s** (one trace/log bin), the smallest value without false rejections on dev;
   to be written in `config/v2/budgets.yaml` when that file is created.
 - The same table on TT is computed only after the freeze, as a report.
+- Recorded as `DEFAULT_G_VARIANT` / `DEFAULT_TOL_S` in
+  `agent_v2/validation/consistency.py`; no further tuning of either value.

@@ -26,6 +26,11 @@ from dataclasses import dataclass, field
 
 CONFIRMED, REJECTED, INCONCLUSIVE = "CONFIRMED", "REJECTED", "INCONCLUSIVE"
 
+# Frozen on dev (RCE-008, approved 2026-12-10, experiments/v2/l0_dev/l3_a8b.md):
+# strict G_obs, tol 15 s. To be copied into config/v2/budgets.yaml when it exists.
+DEFAULT_G_VARIANT = "strict"
+DEFAULT_TOL_S = 15.0
+
 
 @dataclass(frozen=True)
 class Verdict:
