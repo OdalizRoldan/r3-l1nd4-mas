@@ -112,9 +112,13 @@
   Tune thresholds on dev only, then build the full RE2 cache (variants main,
   case360, control360). The quality flag on the normal window only is computed
   from the cache.
-- [ ] **RCE-008** L3 (007 RDS-051) and A8b on dev: L3 verdict on the true
+- [x] **RCE-008** L3 (007 RDS-051) and A8b on dev: L3 verdict on the true
   service, strict vs extended `G_obs`, entry services and entities without
   spans. Decides how much margin the LLM arms have.
+  **Progress (2026-12-09):** measured on dev, `experiments/v2/l0_dev/l3_a8b.md`:
+  strict `G_obs`, tol 15 s gives 0 false rejections, rejects 59 % of wrong
+  candidates, A8b AC@1 0.50 vs A8 0.37. Strict and tol 15 s approved by the author on 2026-12-10 (frozen as
+  defaults in `agent_v2/validation/consistency.py`).
 - [ ] **RCE-009** KG validation protocol (CE12): freeze the TT annotation guide
   (hash), trace cross-check and text sweep as recall bounds, human audit of the
   unobserved KG pairs and >= 100 hard negatives, second person on 30-40 items;
