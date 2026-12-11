@@ -101,7 +101,9 @@ class EntityNames:
     kinds: dict[str, str]
 
     @classmethod
-    def from_kg(cls, kg: dict) -> "EntityNames":
+    def from_kg(cls, kg: dict, candidates: frozenset[str] | None = None) -> "EntityNames":
+        """``candidates``: the closed set to check against; default CANDIDATES[system].
+        A renamed KG (perturbation, RDS-063) passes the renamed candidate set."""
         system = short_system(kg["system"])
         to_node, kinds = {}, {}
         for n in kg["nodes"]:
@@ -114,8 +116,9 @@ class EntityNames:
             if canon in to_node:
                 raise ValueError(f"canonical name {canon!r} maps to two KG nodes")
             to_node[canon], kinds[canon] = n["name"], n["kind"]
-        missing = CANDIDATES[system] - {c for c, k in kinds.items() if k == "service"}
-        extra = {c for c, k in kinds.items() if k == "service"} - CANDIDATES[system]
+        cands = CANDIDATES[system] if candidates is None else frozenset(candidates)
+        missing = cands - {c for c, k in kinds.items() if k == "service"}
+        extra = {c for c, k in kinds.items() if k == "service"} - cands
         if missing or extra:
             raise ValueError(f"KG services differ from the candidate set: "
                              f"missing {sorted(missing)}, extra {sorted(extra)}")
