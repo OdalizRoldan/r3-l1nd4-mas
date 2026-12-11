@@ -9,7 +9,7 @@
 
 ## E0 — Data and non-LLM baselines → CE1, CE2, CE3
 
-- [ ] **RCE-001** Download RE2-OB first, then RE2-SS, RE2-TT, RE3, RE1 into
+- [~] **RCE-001** Download RE2-OB first, then RE2-SS, RE2-TT, RE3, RE1 into
   `data/rcaeval/`; `data_manifest.json` with URLs, sizes, sha256.
   **Progress (2026-11-27):** RE2-OB downloaded and recorded in
   `experiments/v2/data_manifest.json` (md5 matches Zenodo); the rest pending.
@@ -17,6 +17,8 @@
   `data/rcaeval/full/` and recorded in `data_manifest.json`; size, md5 and
   sha256 re-computed from the local zips and md5 re-checked against the Zenodo
   API (record 14590730): all match. RE3 and RE1 still pending.
+  **Status (2026-12-11):** RE2-OB/SS/TT recorded in `experiments/v2/data_manifest.json`;
+  RE3 and RE1 not downloaded.
 - [x] **RCE-002** Schema inspection report `data_schema.md` (columns, units,
   datastore spans present or not, naming per system).
   **Done:** answers which dependencies are untraced per system.
@@ -25,7 +27,7 @@
   cases); section 6 answers the untraced-dependency question per system.
   Flags three truncated RE2-OB cases and 12 RE2-TT cases with a reduced
   workload. RE3 and RE1 to be appended when downloaded.
-- [ ] **RCE-003** Case registry with opaque ids, split and H2/H3 tags.
+- [~] **RCE-003** Case registry with opaque ids, split and H2/H3 tags.
   **Progress (2026-11-27):** `agent_v2/data/registry.py` builds
   `experiments/v2/cases.csv` (RE2-OB: 90 cases, 30 dev / 60 test); leak test in
   `agent_v2/perturbation/leak_test.py`. H2/H3 tags stay `pending` until the KG
@@ -43,8 +45,14 @@
   analysed separately (sensitivity); `agent_v2/scoring/sensitivity.py` reports
   all vs ok-only metrics for any result JSON. Tests in
   `tests/v2/test_quality_sensitivity.py`. H2/H3 tags still `pending`.
-- [ ] **RCE-004** L0 cache for all RE2+RE3 cases (007 M2). Contract fixed first in
+  **Status (2026-12-11):** `experiments/v2/cases.csv` has 270 RE2 rows and no RE3/RE1
+  rows; `h2_untraced_dep` and `h3_missing_call` are `pending` in every row.
+- [~] **RCE-004** L0 cache for all RE2+RE3 cases (007 M2). Contract fixed first in
   `specs/007-redesign-v2/contracts/l0_and_interface.md`; RE2 now, RE3 after its cases are registered.
+  **Status (2026-12-11):** contract `specs/007-redesign-v2/contracts/l0_and_interface.md`
+  and cache builder `agent_v2/evidence/cache.py` exist (007 RDS-020..024, PR #29); dev
+  tuning in `experiments/v2/l0_dev/tuning.md`; no full RE2 cache recorded yet (RCE-004b),
+  RE3 not registered.
 - [~] **RCE-005** KG per system + validation report (007 M3), OB first.
   - 2026-12-01, OB done (branch of this commit): profile
     `config/v2/profiles/ob_upstream.yaml` (upstream OB v0.9.0 `d138db5`,
@@ -65,7 +73,7 @@
     evidence via `cartDatabase`); TT (RCE-030) and SS (RCE-040) profiles;
     `tree-sitter-language-pack` is used via `uv run --with`, not added to
     `pyproject.toml`; CLAUDE.md stack table not updated (outside area).
-- [ ] **RCE-006** Classical baselines B1 on RE2+RE3 (+RE1); compare with
+- [~] **RCE-006** Classical baselines B1 on RE2+RE3 (+RE1); compare with
   published numbers.
   **Progress (2026-11-30):** the RCAEval paper reports only RE2-TT (Table 6), so
   the published reference for RE2-OB is GALA+ (Tian et al., ASE'26, Table 1).
@@ -95,7 +103,10 @@
   the author: ~55 min/case here, stopped twice by memory pressure; the published figures
   are reported instead and the run stays optional (cloud, ~10 h on 16 vCPU). Next: TFG
   Cap. 9 macros, RCD re-runs for variance, RE3/RE1.
-- [ ] **RCE-007** B0 chance, A8 L0-only on all cases.
+  **Status (2026-12-11):** RE2 results in `experiments/v2/baselines/re2-{ob,ss,tt}/`
+  and `experiments/v2/baselines/README.md`; CIRCA on RE2-TT deferred (published figures
+  used), RCD variance re-runs in progress, RE3/RE1 not started.
+- [~] **RCE-007** B0 chance, A8 L0-only on all cases.
   **Progress (2026-11-30):** B0 done on RE2-OB, RE2-SS and RE2-TT (90 cases each) by
   `agent_v2/baselines/chance.py` -> `experiments/v2/baselines/<dataset>/b0_chance.json`.
   Same rule as RCAEval 1.12.3 `Evaluator.chance_accuracy` (expected AC@k = min(k, N)/N),
@@ -104,6 +115,9 @@
   count (after windowing and dropping constant columns) and, for OB/TT, the trace-service
   set are stored as secondary figures. See `experiments/v2/baselines/README.md`. A8 is
   pending (needs the L0 cache, RCE-004).
+  **Status (2026-12-11):** B0 files in `experiments/v2/baselines/re2-{ob,ss,tt}/b0_chance.json`;
+  A8 measured on the 30 dev cases only (`experiments/v2/l0_dev/tuning.md`,
+  `experiments/v2/l0_dev/l3_a8b_dev.json`), not yet on all cases.
 
 ## E0b — L0 and the deterministic layers, no LLM (spec revision 2026-12-09)
 
@@ -164,7 +178,7 @@
 
 ## E3 — Train Ticket (core; needed for H4) → CE8
 
-- [ ] **RCE-030** Train Ticket profile/KG/validation (007), main and factorial
+- [~] **RCE-030** Train Ticket profile/KG/validation (007), main and factorial
   arms, healthy controls.
   - 2026-12-02 static KG done (branch v2/rce-030-kg-tt): Train Ticket
     v0.1.0 (56b95d7) pinned from RE2-TT metadata; S1/S2/S3, S5 empty, no S4;
@@ -179,6 +193,10 @@
     adjudicate. ANNOTATION_GUIDE_TT.md section 12 clarifies the 8 ambiguous
     cases A2 reported. Still pending: the author's tt_human.yaml and the
     decisions listed above.
+  **Status (2026-12-11):** TT KG in `experiments/v2/kg/tt/`, profile
+  `config/v2/profiles/tt_v010.yaml`, stack `infrastructure/memgraph-rcaeval-tt/` (7691),
+  validation `experiments/v2/kg_validation/tt.{json,md}`; human audit pending (RCE-009);
+  arms and healthy controls not started.
 
 ## E4 — Secondary: RE3 and Sock Shop (optional since 2026-12-09; A9t on OB/TT answers the no-traces question)
 
