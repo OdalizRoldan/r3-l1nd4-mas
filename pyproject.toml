@@ -23,3 +23,8 @@ dependencies = [
     "streamlit>=1.59.2",
     "tree-sitter-language-pack==1.28.0",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
