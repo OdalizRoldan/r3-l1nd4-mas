@@ -1,0 +1,57 @@
+# Full bundle for the second end-of-E0 review (2026-12-04): everything the first review
+# (e0.txt) said it could not see, plus the v2 code, the TFG and paper drafts and the history.
+# Later lines override earlier ones for the same path (newer copy on an open branch).
+
+# --- Project rules and the previous review
+origin/dev-v2:CLAUDE.md
+origin/v2/rds-001-constitution:specs/constitution.md
+glob origin/dev-v2:.claude/agents/*.md
+origin/v2/research-reviewer:experiments/v2/reviews/e0_review.md
+
+# --- Specs: v2 system design (007) and RCAEval evaluation (008)
+origin/dev-v2:specs/007-redesign-v2/spec.md
+origin/dev-v2:specs/007-redesign-v2/plan.md
+origin/v2/rds-001-constitution:specs/007-redesign-v2/tasks.md
+origin/dev-v2:specs/008-rcaeval-evaluation/spec.md
+origin/dev-v2:specs/008-rcaeval-evaluation/plan.md
+origin/v2/rce-001-re1-re3:specs/008-rcaeval-evaluation/tasks.md
+origin/v2/rce-013-preregistration:experiments/v2/preregistration.md
+
+# --- Data, baselines, KG validation reports
+origin/dev-v2:experiments/v2/data_schema.md
+origin/dev-v2:experiments/v2/rcaeval_data_notes.md
+origin/v2/rce-001-re1-re3:experiments/v2/data_manifest.json
+origin/dev-v2:experiments/v2/baselines/README.md
+origin/dev-v2:experiments/v2/kg_validation/ob.md
+origin/dev-v2:experiments/v2/kg_validation/tt.md
+
+# --- KG: rules, annotation guides, profiles, adjudication records
+origin/dev-v2:agent_v2/README.md
+origin/dev-v2:agent_v2/kg/README.md
+origin/dev-v2:agent_v2/kg/RULES.md
+origin/dev-v2:agent_v2/kg/validator/reference/ANNOTATION_GUIDE.md
+origin/dev-v2:agent_v2/kg/validator/reference/ANNOTATION_GUIDE_TT.md
+origin/dev-v2:agent_v2/kg/validator/reference/GUIA_REVISION_HUMANA.md
+origin/dev-v2:agent_v2/kg/validator/reference/ob_annotator_adjudication.yaml
+origin/dev-v2:agent_v2/kg/validator/reference/tt_annotator_adjudication.yaml
+glob origin/dev-v2:config/v2/profiles/*.yaml
+
+# --- v2 code (all Python under agent_v2/, newer copies from open branches)
+glob origin/dev-v2:agent_v2/*.py
+glob origin/v2/kg-a3-llm-annotator:agent_v2/kg/*.py
+origin/v2/research-reviewer:agent_v2/review/research_review.py
+
+# --- Docs repo: the first review round and the plan history
+docs:origin/main:reviews/informe_revision1.md
+docs:origin/main:reviews/block_a_numbers_audit.md
+docs:origin/main:reviews/revision1-tfg/RevisiónTFG (1).pdf
+docs:origin/main:reviews/revision1-paper/Correo de UPB - KGSWC-2026 notification for paper 24.pdf
+docs:origin/main:planning/alcance_y_delimitacion.md
+docs:origin/main:planning/desviaciones_perfil.md
+docs:origin/main:bitacora/14_miercoles_25-11-26.md
+
+# --- Docs repo: state of the art, TFG v2 draft, the author's clean copy, paper v2
+docs:origin/tfg/v2-baselines-tt:sota/sota_matrix.md
+glob docs:origin/tfg/v2-baselines-tt:v2/tfg/sections/*.tex
+glob docs:origin/tfg/v2-baselines-tt:v2/tfg_limpio/sections/*.tex
+docs:origin/tfg/v2-baselines-tt:v2/paper/main.tex

@@ -1,0 +1,495 @@
+{
+  "model_requested": "claude-fable-5-2",
+  "model_served": "claude-fable-5-2",
+  "effort": "high",
+  "date_utc": "2026-12-04T21:37:40Z",
+  "request_id": null,
+  "stop_reason": "end_turn",
+  "question_file": "agent_v2\\review\\questions\\e0_full.md",
+  "bundle": "agent_v2\\review\\bundles\\e0_full.txt",
+  "documents": [
+    {
+      "source": "origin/dev-v2:CLAUDE.md",
+      "sha256": "eeee7c3961614b01a69967ec2d243d0d7b94fb7176d587cc6a03fbf6cef766c5"
+    },
+    {
+      "source": "origin/v2/rds-001-constitution:specs/constitution.md",
+      "sha256": "8c30e2e184e6aa509a9fc75b953007e181387cb852e6dc2852cdd35384c594d6"
+    },
+    {
+      "source": "origin/dev-v2:.claude/agents/agent-engineer.md",
+      "sha256": "7a3c7b69b7d63333319b23e95908f6ca52f8ad147b7602f728f15e8bb361e913"
+    },
+    {
+      "source": "origin/dev-v2:.claude/agents/eval-runner.md",
+      "sha256": "32684303d9777dab08b27dd04c135801ed90d963ba52f48ec819f7e2deafaeba"
+    },
+    {
+      "source": "origin/dev-v2:.claude/agents/fact-checker.md",
+      "sha256": "007925a6f0fbcb5827e92ccab4427edf46c47f678b0295888755a8a16988e82b"
+    },
+    {
+      "source": "origin/dev-v2:.claude/agents/kg-engineer.md",
+      "sha256": "ca2beb0b6888f2f1b7e78a23632e27fb0c584535a2b937706dd4a033cbcf1951"
+    },
+    {
+      "source": "origin/dev-v2:.claude/agents/lit-researcher.md",
+      "sha256": "50206a244b029048d94a228db2534dcd9560a979d11cfa185d9e199ace31054e"
+    },
+    {
+      "source": "origin/dev-v2:.claude/agents/paper-writer.md",
+      "sha256": "e360abbc900f295ee5d41a32d1f8654d9e18b3572ad62edeb91e31dd0ea4133c"
+    },
+    {
+      "source": "origin/dev-v2:.claude/agents/spec-writer.md",
+      "sha256": "5a04faebcc37c89e27241e402fc2a3d3bce7da95cd966a2c80a9e413d9f7598d"
+    },
+    {
+      "source": "origin/dev-v2:.claude/agents/stats-analyst.md",
+      "sha256": "3a456a7b65ee8cdf62153eeae5dcedb8afbc30bdc63d772bb9d68556e654b15a"
+    },
+    {
+      "source": "origin/dev-v2:.claude/agents/thesis-writer.md",
+      "sha256": "2aaa81196447f91e408b093f8757e413694595c1c22f8141b3e397259840606c"
+    },
+    {
+      "source": "origin/v2/research-reviewer:experiments/v2/reviews/e0_review.md",
+      "sha256": "33d7c094af7ec40c949eeb7e45d71438ee969e096267dd2754ce846a5c802a70"
+    },
+    {
+      "source": "origin/dev-v2:specs/007-redesign-v2/spec.md",
+      "sha256": "685a46511fab957d93af69fcb95de9857ddeae1be1a0583cacf227b16cdd0d6f"
+    },
+    {
+      "source": "origin/dev-v2:specs/007-redesign-v2/plan.md",
+      "sha256": "9527f3f8d95a5f6602f878b8180e8998853ec0c17d199c8d3a07fa2d5b3f3fa3"
+    },
+    {
+      "source": "origin/v2/rds-001-constitution:specs/007-redesign-v2/tasks.md",
+      "sha256": "f5b77c7c88d92d4e3f291b4b8c846329b87f29341a245f7aae14b209723e25ff"
+    },
+    {
+      "source": "origin/dev-v2:specs/008-rcaeval-evaluation/spec.md",
+      "sha256": "1d8471b4d6857b827460b503755d21df6efcf99bece2ea0dc800922f41a4f2ac"
+    },
+    {
+      "source": "origin/dev-v2:specs/008-rcaeval-evaluation/plan.md",
+      "sha256": "b557ef83f23f0e4ba15686a77e66c163e56c225de21e1d6036f75320c0112857"
+    },
+    {
+      "source": "origin/v2/rce-001-re1-re3:specs/008-rcaeval-evaluation/tasks.md",
+      "sha256": "5ca663640c045e5a0151f7ccb3fa1cac3c55048ed2bc5b2bf10e62f70fab697d"
+    },
+    {
+      "source": "origin/v2/rce-013-preregistration:experiments/v2/preregistration.md",
+      "sha256": "d958d0d18c178f63157e2194b76d7453e8441402aac39ee9aac69a22e8882ef6"
+    },
+    {
+      "source": "origin/dev-v2:experiments/v2/data_schema.md",
+      "sha256": "51fddc768fdbd6d5cc76b6c2e1e12c8e61aac027c99b7290841a173adcc1b95f"
+    },
+    {
+      "source": "origin/dev-v2:experiments/v2/rcaeval_data_notes.md",
+      "sha256": "bbc44f26986748b3e6466b428bda057146e646b6f2def2cc6fbb4175554a0481"
+    },
+    {
+      "source": "origin/v2/rce-001-re1-re3:experiments/v2/data_manifest.json",
+      "sha256": "6316e1b48cb69c04bb10eaaf422ade3e3521d082f28911457225d496a88ae63b"
+    },
+    {
+      "source": "origin/dev-v2:experiments/v2/baselines/README.md",
+      "sha256": "d5fbf6876ce997531d877818b17b7b976a2931ff48f1157150fb768e7d59e4b7"
+    },
+    {
+      "source": "origin/dev-v2:experiments/v2/kg_validation/ob.md",
+      "sha256": "8b555a460a6d7b005622b9a22d5598003bc5aedaf0877244658b72a30045a01c"
+    },
+    {
+      "source": "origin/dev-v2:experiments/v2/kg_validation/tt.md",
+      "sha256": "18627f3d22b999796a1af20dcef9cad2f1464347a7a2ad700a27b18903d8e5bd"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/README.md",
+      "sha256": "3bd7229bc8c3faba50716d57c47413b6985860d09ffde5c790585bc8ee7400ae"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/kg/README.md",
+      "sha256": "63b1562c32ea5950827bebdc8060e068472cb450773356e7cef46490e353c8c3"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/kg/RULES.md",
+      "sha256": "f534ac39c695691bed8b98b7857d01ba012f2b23c427ee8f9879942dc1194648"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/kg/validator/reference/ANNOTATION_GUIDE.md",
+      "sha256": "1bd69c30f6ccfe93df6b849e7cda60a9f07f026c13945d42d5a903db85e4a67c"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/kg/validator/reference/ANNOTATION_GUIDE_TT.md",
+      "sha256": "5246e939a4fd29e40eaa1357d3db6a7a6650791968c7e6404d7eaadc36b04589"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/kg/validator/reference/GUIA_REVISION_HUMANA.md",
+      "sha256": "f2acc7d078e32eb4d4dd979ee92e23e3c8974be8751db80ab71301eb13cf6956"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/kg/validator/reference/ob_annotator_adjudication.yaml",
+      "sha256": "657d77d4e0b1f3db39eb53b3216bda18fe435a2d68efcb4e72a7e84bc1e2e58f"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/kg/validator/reference/tt_annotator_adjudication.yaml",
+      "sha256": "4639728f35b4daeb1a3fc51ecd5b494aff68d9758786494fefafda1ac93e604c"
+    },
+    {
+      "source": "origin/dev-v2:config/v2/profiles/ob_upstream.curated.yaml",
+      "sha256": "22ecf1b812adafb8b12ec443c7eb6b0d1e09d83ed65a8f7b366fb6142bde2c1b"
+    },
+    {
+      "source": "origin/dev-v2:config/v2/profiles/ob_upstream.yaml",
+      "sha256": "df7ce81268e3b8a7cd7acb03fe7f969fd55e4ba5ec796eaea82bf22ec6269ffb"
+    },
+    {
+      "source": "origin/dev-v2:config/v2/profiles/tt_v010.curated.yaml",
+      "sha256": "8e1ef99179aad3541d0a36475f5765b9da8c929c97c3ec123ae1160d8b6f3dd3"
+    },
+    {
+      "source": "origin/dev-v2:config/v2/profiles/tt_v010.yaml",
+      "sha256": "607e705072d0213a678d135ac481962105b2ef3d1c30b02e6975f9f49a408656"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/__init__.py",
+      "sha256": "ce1d542a101a3e03753a347040d840e5b4606a9cdf8bc0a1bc643c3c689bcaf8"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/baselines/__init__.py",
+      "sha256": "014abe99bc541b2ea4c9a3bd319c294bffc9a06082678b0f045955ecfaef799f"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/baselines/chance.py",
+      "sha256": "ca8fda0335f6c00bffa5acf7809ace3a84bc63c3d811b9b88aebecbe8e49368d"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/baselines/rcaeval_classical.py",
+      "sha256": "c7a6617fbeb1cfe37c9ead3b07bc13f1a324ca060129fd97e0591aa7b3f9f519"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/baselines/rcaeval_main_resume.py",
+      "sha256": "b0fb035daeef0044947c993ccc1b9286256e420106383cbaabf317b2763a7de7"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/baselines/rcaeval_trace_adapter.py",
+      "sha256": "adab3645cd2f3602404f825e57e26766de0b4602454c78756732f0e4cde6512e"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/baselines/run_queue.py",
+      "sha256": "a0c5487868c4123278df6ede635cf71d6eb86eeed8f77803378f5173d10c475c"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/data/__init__.py",
+      "sha256": "461b2fe819fc60db7a03899792fe5153ddb6b114622f07dd6b0c9927415deb27"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/data/quality.py",
+      "sha256": "bf42c45d366e3d9a79074b70695955ac4f550a6507f5515042b12a44fb44f074"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/data/rcaeval.py",
+      "sha256": "cb385eb79892dcf23b43db28dd0c53abd16bc137325e27b35d81b7116b1d3228"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/data/registry.py",
+      "sha256": "4f7502fc6581b0e1457e7d71fc6d87840ab8c230f0c7af9979219f052910934e"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/build.py",
+      "sha256": "07c5a039785bfc6d7d6d84282e68f95af24a3f12908420c8eb9a2f3df1d68087"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/cli.py",
+      "sha256": "1756892e3b198d5a99ce9db46575624d893f224af294c39291a4686e855c8345"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/cypher.py",
+      "sha256": "73f473d0b2e8bf12d4e5d9a99031e0e68854fd057037b441a642be8ec5681254"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/fusion.py",
+      "sha256": "5be73d84c8fd9d04627f1efdc04f5a87c79bac4b48657685d2780fe6ff10b668"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/load.py",
+      "sha256": "cce21a1d084c060de06b18b0f6f416e41deb781d6b19243ebd5c0321461383b1"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/model.py",
+      "sha256": "9f8ce0136979dc3ae09af182e65ce11435508a5f9841ed500041eb670fd95414"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/sources/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/sources/rest.py",
+      "sha256": "fb8bde8f9f84062c74d5e800a3e5dd5ce388d09a27830fd04e41d67d097f5964"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/sources/s1_config.py",
+      "sha256": "38460fd4eff84bd83303dc64762764ebb1800c5f7f5fbb897176ed8aff5d53cd"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/sources/s2_code.py",
+      "sha256": "5de4b9ff6ff8d8d715df49abe2ea6e52ef8045db3e31d5078de0a53a0a4c9568"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/sources/s3_contract.py",
+      "sha256": "126a1c6da2af41415e1d71f60bb4a81741e4ab7dc33808945dafa68e811d91a0"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/sources/s4_traces.py",
+      "sha256": "a3a188bbeb40f6a6817564325dbc090e342710f69d97498976c017162a3e5ada"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/sources/s5_curated.py",
+      "sha256": "4d5fa89352ff3cfb87659a33976cff7f74796c67066e191d380a6c8f6cbc43b8"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/validator/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/validator/constraints.py",
+      "sha256": "5411c2a452b715ef0ab0c23fb040f233bae4df67f38614c71662b06dbb99a30c"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/validator/report.py",
+      "sha256": "2764a1be3c5fbc9084580f8393f5e96e07120bcaba1421edbc51da87cef6b58a"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/validator/validate.py",
+      "sha256": "db01a651a2a034d127e96700d155e84a20efe396d9767884835af9096dc4e970"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/perturbation/__init__.py",
+      "sha256": "18aa93e7a789bd4ac7c90204c6e76d5bc51c38530f8f63f17f00ec4c9be633e2"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/perturbation/leak_test.py",
+      "sha256": "0e77c6189788a88729eee265394143eee5c38e9dafb034413531ac5ed8189e84"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/scoring/__init__.py",
+      "sha256": "841eee534abd1e60000e8ada7602ecd7810af53edc06a79c81e59fc1587b92fa"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/scoring/rcaeval_metrics.py",
+      "sha256": "0de61e23951990f52169fe9555f5fbe25c02345350541bc923f861806f330ef9"
+    },
+    {
+      "source": "origin/dev-v2:agent_v2/scoring/sensitivity.py",
+      "sha256": "63d9ae4dc9e7f2f0186b9a9cd5971f05aeae6e0831013657d55d85d69a59c320"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/annotate/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "origin/v2/kg-a3-llm-annotator:agent_v2/kg/annotate/llm_annotator.py",
+      "sha256": "1724531e7e79d5b3479040afa2604d0158abd9fb760c96184e2914df9f976cb7"
+    },
+    {
+      "source": "origin/v2/research-reviewer:agent_v2/review/research_review.py",
+      "sha256": "bfe37c468bf2ad426b7906836df0e85ab8ec78cf7979614e249058b24dbc1c53"
+    },
+    {
+      "source": "docs:origin/main:reviews/informe_revision1.md",
+      "sha256": "e5d58b30f6859c875dcbb28d96cf4fe04add69a05015b4002f703d377a9fd063"
+    },
+    {
+      "source": "docs:origin/main:reviews/block_a_numbers_audit.md",
+      "sha256": "4d53abea5e8ba19862f5c4ba12c11cefefd97d8ce88374dd8e0b1ffba60de42b"
+    },
+    {
+      "source": "docs:origin/main:reviews/revision1-tfg/Revisi\u00f3nTFG (1).pdf",
+      "sha256": "63c600d526deccb8c8468c98acbc3ab6d8b4a75d21252cd027396ef60d059f94"
+    },
+    {
+      "source": "docs:origin/main:reviews/revision1-paper/Correo de UPB - KGSWC-2026 notification for paper 24.pdf",
+      "sha256": "080fe113712e7188c33629446876837cadb45736f455fab5734e9f385d091a9f"
+    },
+    {
+      "source": "docs:origin/main:planning/alcance_y_delimitacion.md",
+      "sha256": "d3f2d907faa8e70eafe59144619c85a2be7ed806c45c1f1b2041758880a3654f"
+    },
+    {
+      "source": "docs:origin/main:planning/desviaciones_perfil.md",
+      "sha256": "1c6adfb5b897d0b31def066731a28942701c940ad14f5cb2a4c5fd6313b0997f"
+    },
+    {
+      "source": "docs:origin/main:bitacora/14_miercoles_25-11-26.md",
+      "sha256": "a078ed84a6cba3cfc5ca7b8c7ed57acc7633ee5740eb900c5e78ad73925815b6"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:sota/sota_matrix.md",
+      "sha256": "dd8d1f521c59c46bb435609463eb17d51cd431c893020583c2d391108e7695dd"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg/sections/00_portada.tex",
+      "sha256": "a3ad582f51587a55fe74f9dad808af8765d2db8798384122f8266bb16c1f28db"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg/sections/01_resumen.tex",
+      "sha256": "4fd56b3e8a9f61d1c0f6fe1de8fb2b7b2c9087ddbf87d5b0bb698275bf5e31ea"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg/sections/02_introduccion.tex",
+      "sha256": "c53504ae4d89bce39965f6725e9e8e41068c45d2a5c832e35804ebce93c8194c"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg/sections/03_objetivos.tex",
+      "sha256": "29858eecc69e7b6e1da264cd659921294c547df04ea59570a2c68294ee8546bd"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg/sections/04_metodologia.tex",
+      "sha256": "1bf7dec47cbc2c40a977a7036ad8cf45668b9a690331e2ac26b53e6ee7e011f5"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg/sections/05_marco_referencial.tex",
+      "sha256": "3c94b7fe4bbfd0d1a581f9d51ab6b1154a254120123d633f256d0c0cc8714a10"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg/sections/06_kg.tex",
+      "sha256": "1488ea1f5960b1e13ab7a4668b1763dd8eb576131cf063037055621c233e78f5"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg/sections/07_sistema_multiagente.tex",
+      "sha256": "84b277b2c4597cf3cd741202df5822842c4bdf76e79675593b3471b1495238a8"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg/sections/08_diseno_experimental.tex",
+      "sha256": "15a63cde25bf67660f229863737e319ec5ed65006abe2db407825ca89b6ad954"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg/sections/09_resultados.tex",
+      "sha256": "4cbdb7131081dcf53d96468e5067eccf7797763ee8c75b1d56ef5a2ab2864b65"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg/sections/10_discusion.tex",
+      "sha256": "5bdb530959b8346ed8d3258b22c70df352d993eb721a53bbbd374c9a501c996f"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg/sections/11_conclusiones.tex",
+      "sha256": "e702424a20bf09ce7ee612c5b3f14549da03a3b8bd0839bfdbd41ec638168d3f"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg/sections/12_anexos.tex",
+      "sha256": "1b826bd1b054dcc7ee76cc9efd4a9baaa193a32cc7bd8940108ef5e9e842a1e3"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg/sections/anexo_a_errata_v1.tex",
+      "sha256": "f64bf60f45561799035d32a1e4623f0a0e8b76dc8701bd49407df437d432283c"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg/sections/anexo_b_prompts.tex",
+      "sha256": "e8baa7753f736400fee48a66c86d5a1e00e800e7e75289d1d434d05b13000956"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg/sections/anexo_c_reglas_extraccion.tex",
+      "sha256": "bee6f2253dc3605cf0827db060b041f8e7c2a3b008179121d676ee4f84c0eeb7"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg/sections/anexo_d_preregistro.tex",
+      "sha256": "fa4e81fdc10663f0f5f780fe1ac5c7a841b9f2de71cdbcc104ac870f65ce0077"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg/sections/anexo_e_reproducibilidad.tex",
+      "sha256": "a2deccd3e35b860cbc8bb5feec6df06b5307843a7b939725b3c802106b63796b"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg_limpio/sections/00_portada.tex",
+      "sha256": "a3ad582f51587a55fe74f9dad808af8765d2db8798384122f8266bb16c1f28db"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg_limpio/sections/01_resumen.tex",
+      "sha256": "dd13153a69b9457bf2cd41c77b453dc527293d827e6f3e9d7b91238e0ed50bfc"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg_limpio/sections/02_introduccion.tex",
+      "sha256": "4cc0d52a959d688426fe1f13d89af8897af296df34b6b6ea31b6ae381e554998"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg_limpio/sections/03_objetivos.tex",
+      "sha256": "5e683cb1985251931fe03cccf843118b3accdbe41df2607d0a38e386ecf170a4"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg_limpio/sections/04_metodologia.tex",
+      "sha256": "1b3336f077349d4d69f5ab2bb120ce106571301b3c52cb5993bac8a47b58dad1"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg_limpio/sections/05_marco_referencial.tex",
+      "sha256": "ec6137065f4c14594d93a84ea101ce13c8bec0f4666ae846255d7a9933d07446"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg_limpio/sections/06_kg.tex",
+      "sha256": "f49ba79617d5ff14df426cd4530d314a6abefef5f10473714edaa47ad729ebf6"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg_limpio/sections/07_sistema_multiagente.tex",
+      "sha256": "976c62cd7bb5fea884655265ffd8122a3586794afbe231b4dca1df0723c6fde4"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg_limpio/sections/08_diseno_experimental.tex",
+      "sha256": "44c35daec4db905ed61341e4e0f99f8219ed3d7078e2d4e596d2266663b82f29"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg_limpio/sections/09_resultados.tex",
+      "sha256": "dad2a8a19c5b2a8af517151081e5b0700c5388aed3c2c97c084704f75afdf791"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg_limpio/sections/10_discusion.tex",
+      "sha256": "7eb3056ecfd7f516123d21f90eb4bd462fd73a74e07d1899a4dc94f20946b46f"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg_limpio/sections/11_conclusiones.tex",
+      "sha256": "9f82c13c991f2585bd2d1e8a3e762d3267ad8210f4981189539bea6ffc406842"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg_limpio/sections/12_anexos.tex",
+      "sha256": "dc59bc9aa2eb47628f95a02ee8457bb345473ce934dc2289107f4210c5ca7325"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg_limpio/sections/anexo_a_errata_v1.tex",
+      "sha256": "97c6a21ad39b6b4e331f4dd4eceebaf934c173db11ea92d9352c37053102ad14"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg_limpio/sections/anexo_b_prompts.tex",
+      "sha256": "1bdef669a5447e4153e2613c90de7e5fd8d56ea27fb5b02c76da7ff3ff059b38"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg_limpio/sections/anexo_c_reglas_extraccion.tex",
+      "sha256": "e40545dcfeec381213b12d2bbfdac5f311cebfb99435ea0d89a49d11c212035b"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg_limpio/sections/anexo_d_preregistro.tex",
+      "sha256": "a7dcd385c6f57e0870316b6ff5b3056e56970abc9a48ecf323dc077c1c168332"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/tfg_limpio/sections/anexo_e_reproducibilidad.tex",
+      "sha256": "78e824d2de425ced7e7f24549d0e93b1f3582176f0fd8862b4d8c01a12ab9f9d"
+    },
+    {
+      "source": "docs:origin/tfg/v2-baselines-tt:v2/paper/main.tex",
+      "sha256": "a49a6045e74c722e099e06924ea22f4d4d91f15e15bd2c9547a9d07238ba0cc0"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1383,
+    "output_tokens": 38440,
+    "cache_creation_input_tokens": 371773,
+    "cache_read_input_tokens": 0
+  },
+  "cost_usd_estimate": 5.2664
+}

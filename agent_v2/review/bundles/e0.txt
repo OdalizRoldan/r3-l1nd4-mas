@@ -1,0 +1,17 @@
+# Bundle for the end-of-E0 review (2026-12-04). One source per line: git ref:path or a file.
+# Branch refs are used for work still in open pull requests.
+origin/dev-v2:CLAUDE.md
+origin/dev-v2:specs/constitution.md
+origin/dev-v2:specs/007-redesign-v2/spec.md
+origin/dev-v2:specs/007-redesign-v2/plan.md
+origin/dev-v2:specs/008-rcaeval-evaluation/spec.md
+origin/dev-v2:specs/008-rcaeval-evaluation/plan.md
+origin/v2/e0-classical-baselines:specs/008-rcaeval-evaluation/tasks.md
+origin/v2/rce-013-preregistration:experiments/v2/preregistration.md
+origin/dev-v2:experiments/v2/data_schema.md
+origin/dev-v2:experiments/v2/rcaeval_data_notes.md
+origin/v2/e0-classical-baselines:experiments/v2/baselines/README.md
+origin/dev-v2:experiments/v2/kg_validation/ob.md
+origin/v2/rce-030-kg-tt:experiments/v2/kg_validation/tt.md
+origin/v2/rce-030-kg-tt:agent_v2/kg/RULES.md
+origin/v2/kg-a3-llm-annotator:agent_v2/kg/annotate/llm_annotator.py
