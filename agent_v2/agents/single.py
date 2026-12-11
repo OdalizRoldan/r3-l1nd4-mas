@@ -47,10 +47,11 @@ class Budgets:
     max_output_tokens: int    # cumulative
     max_wall_clock_s: float
     max_l3_rounds: int        # finalize attempts that may return to the agent
+    max_subagent_llm_calls: int = 4   # per delegation, hierarchical graph only (RDS-052)
 
     @classmethod
     def from_dict(cls, d: dict) -> "Budgets":
-        return cls(**{k: d[k] for k in cls.__dataclass_fields__})
+        return cls(**{k: d[k] for k in cls.__dataclass_fields__ if k in d})
 
 
 class LeakGateError(RuntimeError):
@@ -114,13 +115,17 @@ class SingleAgent:
         self.evidence = EvidenceTools(cache, tol, g_variant)
         self.system = cache["system"]
         self.case_id = cache["case_id"]
+        self._setup_tools(knowledge, with_l3)
+        self._bound = chat_model.bind_tools([_openai_tool(s) for s in self.tool_specs])
+        self._t0: float | None = None
+        self.graph = self._build()
+
+    def _setup_tools(self, knowledge: KnowledgeBackend, with_l3: bool) -> None:
+        """Tool set and system prompt; the hierarchical orchestrator overrides this."""
         k_specs = knowledge.tool_specs()
         self.knowledge_names = {s["name"] for s in k_specs}
         self.tool_specs = list(k_specs) + self.evidence.specs(with_l3)
         self.system_prompt = P.system_prompt(knowledge.name, knowledge.context(), with_l3)
-        self._bound = chat_model.bind_tools([_openai_tool(s) for s in self.tool_specs])
-        self._t0: float | None = None
-        self.graph = self._build()
 
     # --- budget ------------------------------------------------------------------------
     def _exhausted(self, c: dict) -> str | None:

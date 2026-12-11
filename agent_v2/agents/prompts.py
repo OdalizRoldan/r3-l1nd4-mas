@@ -102,3 +102,73 @@ def case_message(cache: dict) -> str:
                                    "onset": r["onset"]} for r in cache["prerank"]],
     }
     return "Case input:\n" + json.dumps(body, ensure_ascii=False, indent=1)
+
+
+# --- hierarchical graph (RDS-052) ------------------------------------------------------
+# The orchestrator prompt is SYSTEM_TEMPLATE with this one sentence replaced, so it stays
+# identical across knowledge backends modulo the knowledge block.
+SINGLE_EVIDENCE_SENTENCE = "Use the evidence tools to read the details of any entity."
+DELEGATION_SENTENCE = ("To read the details of the evidence, delegate to the evidence agents: "
+                       "{agents}. Each one sees only its own kind of evidence for this case and "
+                       "answers your question in text, citing evidence ids.")
+AGENT_PHRASES = {"metrics": "ask_metrics_agent (metric series)",
+                 "logs": "ask_logs_agent (log templates)",
+                 "traces": "ask_traces_agent (trace call edges and the observed topology)"}
+ASK_DESCRIPTIONS = {
+    "metrics": "Ask the metrics evidence agent a question about the anomalous metric series "
+               "of this case. It answers in text, citing evidence ids.",
+    "logs": "Ask the logs evidence agent a question about the log templates of this case. "
+            "It answers in text, citing evidence ids.",
+    "traces": "Ask the traces evidence agent a question about the observed call edges, their "
+              "latency and counts, and the observed topology of this case. It answers in "
+              "text, citing evidence ids.",
+}
+
+EVIDENCE_AGENT_TEMPLATE = """You are an evidence analyst for the root-cause analysis of one incident in a microservice system. A fault was injected into one application service at time 0; all times are seconds relative to it.
+
+You see only the {modality} evidence of this case: {what}. Use your tools to read the details of the entities the question is about. Do not guess about other kinds of evidence and do not name a root cause unless the {modality} evidence alone supports it.
+
+Answer the question in a few short sentences or bullet points: which entities show what, when it starts relative to time 0, and the ids of the evidence items you rely on. Use canonical names exactly as written in the input."""
+MODALITY_WHAT = {"metrics": "anomalous metric series per entity",
+                 "logs": "log templates per entity with normal and anomalous counts",
+                 "traces": "observed call edges with counts and latency, and the observed "
+                           "topology"}
+SUB_BUDGET_NOTE = ("Budget: answer the question now with what you have read; do not call "
+                   "more tools.")
+
+
+def orchestrator_prompt(backend: str, context: str = "", agents=("metrics", "logs", "traces"),
+                        with_l3: bool = True) -> str:
+    text = system_prompt(backend, context, with_l3)
+    if SINGLE_EVIDENCE_SENTENCE not in text:
+        raise AssertionError("single-agent evidence sentence not found in the template")
+    phrase = ", ".join(AGENT_PHRASES[a] for a in agents)
+    return text.replace(SINGLE_EVIDENCE_SENTENCE, DELEGATION_SENTENCE.format(agents=phrase))
+
+
+def evidence_agent_prompt(modality: str) -> str:
+    return EVIDENCE_AGENT_TEMPLATE.format(modality=modality, what=MODALITY_WHAT[modality])
+
+
+def evidence_case_message(cache: dict, modality: str) -> str:
+    """What an evidence agent sees: entities and its own modality only.
+
+    No onsets and no evidence-only ranking: both combine all modalities.
+    """
+    avail = cache["availability"]
+    if modality == "logs":
+        available = bool(avail.get("logs"))
+    elif modality == "traces":
+        available = bool(avail.get("traces"))
+    else:
+        available = True
+    body = {
+        "case_id": cache["case_id"],
+        "candidates": sorted(cache["candidates"]),
+        "entry_service": cache["sli"],
+        "entities": [{"name": n, "kind": v["kind"]} for n, v in sorted(cache["entities"].items())],
+        "modality": modality,
+        "available": available,
+        "evidence": [_item(e) for e in cache["evidence"] if e.get("modality") == modality],
+    }
+    return "Case input:\n" + json.dumps(body, ensure_ascii=False, indent=1)
