@@ -164,7 +164,17 @@
   no_incident, format_failure with its reasons, error) per case in `cases.jsonl`.
 - [x] **RDS-051** L3 consistency per plan §7 with unit tests (S7-like case):
   `agent_v2/validation/consistency.py`, `tests/v2/test_l3_consistency.py`.
-- [ ] **RDS-052** Hierarchical graph (orchestrator + 3 evidence agents).
+- [x] **RDS-052** Hierarchical graph (orchestrator + 3 evidence agents).
+  `agent_v2/agents/hierarchical.py` (2026-12-11): orchestrator = single-agent graph with
+  knowledge tools + `ask_{metrics,logs,traces}_agent` + `verify_hypothesis` (no direct
+  evidence tool); evidence agents restricted to one L0 modality (no onsets or pre-ranking,
+  which mix modalities), free-text findings with evidence ids; one shared budget counter set,
+  sub-agents never take the orchestrator's last LLM call, `max_subagent_llm_calls` per
+  delegation (provisional, RCE-011); final node unchanged. Arms A2, A4, A5, A6, A7 in
+  `config/v2/arms.yaml`; A9t waits for how L3 works without traces (RCE-041). Parity test
+  extended (orchestrator prompt = single prompt with one sentence replaced). Smoke on 3 RE2-OB
+  dev cases x {A2, A4}, gpt-oss-120b: `experiments/v2/runs/smoke3-A{2,4}-gptoss/`.
+  `tests/v2/test_hierarchical_agent.py`.
 - [x] **RDS-053** Single-agent graph.
   **Done (2026-12-11):** `agent_v2/agents/single.py` (LangGraph: agent, tools, finalize),
   `evidence_tools.py` (L0 evidence per entity, observed topology, `verify_hypothesis`),
