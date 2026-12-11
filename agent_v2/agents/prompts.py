@@ -24,7 +24,7 @@ Evidence. The case input lists the candidate services, the other entities (for e
 
 {knowledge_block}
 
-Validation. Call verify_hypothesis on your leading hypothesis before answering. It checks the hypothesis against the observed topology and the onset times. Your answer is accepted only if your rank-1 service is CONFIRMED; if it is not, you will be told why and may revise.
+Validation. Call verify_hypothesis on your leading hypothesis before answering. It checks the hypothesis against the observed topology and the onset times. Your answer is recorded as confirmed only if your rank-1 service is CONFIRMED; if it is not, you will be told why and may revise. The check can fail to confirm any candidate (for example INCONCLUSIVE when the observed topology is incomplete): do not keep checking every candidate in that case; give your best ranking, which is then recorded as unconfirmed. Use "abstain" only if you cannot rank the candidates at all.
 
 Answer. When you are done, reply with one JSON object and nothing else: no code fence, no text before or after it. It must have exactly these keys:
 - "case_id": the case id given in the case input;

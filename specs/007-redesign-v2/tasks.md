@@ -107,7 +107,11 @@
   0.432, Qwen3-Embedding-8B 0.421 / 0.647 / 0.730. Winner `qwen3-embedding-8b`, frozen in
   `config/v2/arms.yaml` (k = 5). Weakest tools for both: `get_dependents`, `get_paths`.
   `experiments/v2/rag/retrieval_eval.{json,md}`, `tests/v2/test_retrieval_eval.py`.
-- [ ] **RDS-043** Test: prompts and tool schemas identical across backends.
+- [x] **RDS-043** Test: prompts and tool schemas identical across backends.
+  **Done (2026-12-11):** `tests/v2/test_single_agent.py`: system prompts of kg, rag, kg_text
+  and none are identical once the knowledge block is removed (kg and rag fully identical);
+  tool schemas identical (kg = rag = TOOL_SPECS, the same evidence and L3 tools for all);
+  no prompt or tool description names a system, a backend or a service.
 
 ## M5 — Agents, L3, output → CA5, CA7, CA8, CA9, CA15
 
@@ -116,11 +120,27 @@
   `agent_v2/scoring/closed_set.py` (no folding, no repair, back-map for perturbed
   runs, primary and answered views, chance over the closed set); logging of
   `format_failure` waits for the runner.
+  **Done (2026-12-11):** the graph's final node parses the reply strictly (`json.loads`,
+  no fence stripping, no repair, the model is not asked to fix it) and validates it with
+  `closed_set.validate`; `agent_v2/runner.py` records every outcome (scored, abstain,
+  no_incident, format_failure with its reasons, error) per case in `cases.jsonl`.
 - [x] **RDS-051** L3 consistency per plan §7 with unit tests (S7-like case):
   `agent_v2/validation/consistency.py`, `tests/v2/test_l3_consistency.py`.
 - [ ] **RDS-052** Hierarchical graph (orchestrator + 3 evidence agents).
-- [ ] **RDS-053** Single-agent graph.
-- [ ] **RDS-054** Finalize-only-on-confirmed node + budgets in graph state.
+- [x] **RDS-053** Single-agent graph.
+  **Done (2026-12-11):** `agent_v2/agents/single.py` (LangGraph: agent, tools, finalize),
+  `evidence_tools.py` (L0 evidence per entity, observed topology, `verify_hypothesis`),
+  `prompts.py` (one template, knowledge block per backend; case input per contract §3);
+  arms A1, A3 and dev-only variants in `config/v2/arms.yaml`; runner `agent_v2/runner.py`
+  (resumable, dev split only unless `--allow-test`). Offline tests with a scripted model;
+  live smoke on 3 RE2-OB dev cases with gpt-oss-120b (no numbers reported: not a result).
+- [x] **RDS-054** Finalize-only-on-confirmed node + budgets in graph state.
+  **Done (2026-12-11):** the finalize node runs L3 on rank 1 in code; not CONFIRMED and
+  budget left -> back to the agent with the L3 reason (at most `max_l3_rounds`); else the
+  ranking is emitted with `validation: unconfirmed`. Counters (LLM calls, tool calls,
+  input/output tokens, wall clock) live in graph state and are checked before every LLM
+  and tool call; the last allowed call goes without tools. Budget values in
+  `config/v2/arms.yaml` are PROVISIONAL, to be calibrated in RCE-011.
 - [x] **RDS-055** Test asserting scoring modules import no LLM client.
   `tests/v2/test_closed_set_scoring.py::TestNoLLMInScoring`.
 - [ ] **RDS-056** (optional) Interventional CIRCA-style variant.
@@ -136,6 +156,10 @@
   **Progress (2026-12-10):** rename-leak tokens derived from the KG export (services,
   datastores, gRPC methods, REST service segments, `hipstershop`) and
   `assert_no_rename_leak`; wiring as a gate waits for the runner.
+  **Progress (2026-12-11):** label gate wired: every text that reaches the model (system
+  prompt, case input, tool results, control messages) passes `assert_no_leak`; a hit
+  stops the case before the model sees it (`error`, tested). The rename gate needs the
+  rename maps (RDS-063): `--rename-map` is refused until then.
 
 ## M7 — Reporting → CA14
 
