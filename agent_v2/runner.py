@@ -1,0 +1,242 @@
+"""Runner for the LLM arms (spec 007 RDS-050, RDS-064; spec 008 runs).
+
+    uv run python -m agent_v2.runner --arm A1 --model gpt-oss-120b --system OB --split dev \
+        --limit 3 --run-id smoke-a1
+
+For each case of the registry (``experiments/v2/cases.csv``) of the requested split:
+
+1. loads the L0 cache ``experiments/v2/cache_l0/main/<case_id>.json`` (built beforehand);
+2. builds the knowledge backend of the arm, the chat model and the graph;
+3. **leak gate (hard, RDS-064):** every text that reaches the model passes
+   ``assert_no_leak`` for the case's label tokens; a hit stops the case before the model
+   sees it and the case is recorded as ``error``. Perturbed runs will add
+   ``assert_no_rename_leak`` with the original names; rename maps do not exist yet
+   (RDS-063), so ``--rename-map`` is refused rather than silently ignored;
+4. runs the graph and classifies the result with ``closed_set.validate``: ``scored``,
+   ``abstain``, ``no_incident``, ``format_failure`` (with its reasons, RDS-050) or
+   ``error`` (provider/runtime failure, budget exhausted with no valid answer, leak gate);
+5. appends one JSON line per case to ``experiments/v2/runs/<run_id>/cases.jsonl`` and the
+   full transcript to ``transcripts/<case_id>.json`` (not versioned).
+
+Resumable: cases already in ``cases.jsonl`` are skipped unless ``--fresh``. A run directory
+is bound to its configuration (arm, model, split, config hashes in ``run.json``); resuming
+with a different configuration is refused.
+
+The test split is refused unless ``--allow-test`` is given; test runs happen only after the
+freeze (spec 008).
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import time
+import traceback
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from agent_v2.agents import prompts as P
+from agent_v2.agents.single import Budgets, LeakGateError, SingleAgent
+from agent_v2.data.rcaeval import Case
+from agent_v2.knowledge.interface import make_backend
+from agent_v2.perturbation.leak_test import assert_no_leak
+from agent_v2.scoring.closed_set import Outcome, error, score, validate
+
+ROOT = Path(__file__).resolve().parents[1]
+ARMS_YAML = ROOT / "config/v2/arms.yaml"
+MODELS_YAML = ROOT / "config/v2/models.yaml"
+CASES_CSV = ROOT / "experiments/v2/cases.csv"
+CACHE_DIR = ROOT / "experiments/v2/cache_l0/main"
+RUNS_DIR = ROOT / "experiments/v2/runs"
+
+
+def sha256_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def load_arms(path: Path = ARMS_YAML) -> dict:
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def read_cases(path: Path = CASES_CSV) -> list[dict]:
+    with path.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def select_cases(rows: list[dict], split: str, system: str | None, dataset: str,
+                 ids: list[str] | None, limit: int | None, allow_test: bool) -> list[dict]:
+    if split == "test" and not allow_test:
+        raise SystemExit("the test split is closed until the freeze; pass --allow-test only "
+                         "for the frozen evaluation (spec 008)")
+    out = [r for r in rows if r["split"] == split and r["dataset"] == dataset
+           and (system is None or r["system"] == system)]
+    if ids:
+        known = {r["case_id"] for r in out}
+        missing = [i for i in ids if i not in known]
+        if missing:
+            raise SystemExit(f"cases not in the selected split/system: {missing}")
+        out = [r for r in out if r["case_id"] in set(ids)]
+    return out[:limit] if limit else out
+
+
+def case_of(row: dict, data_root: Path) -> Case:
+    """The label tuple of a registry row, used only to build the leak-gate tokens."""
+    path = data_root / f"{row['dataset']}-{row['system']}" / f"{row['service']}_{row['fault']}" \
+        / str(row["rep"])
+    return Case(row["dataset"], row["system"], row["service"], row["fault"], int(row["rep"]),
+                path.resolve())
+
+
+def make_guard(case: Case, log: list):
+    def guard(obj: Any) -> None:
+        try:
+            assert_no_leak(obj, case)
+        except AssertionError as e:
+            raise LeakGateError(str(e)) from None
+        log.append(1)
+    return guard
+
+
+def classify(result, system: str, case_id: str) -> Outcome:
+    if result.outcome_hint == "format_failure":
+        if result.output is None:
+            return Outcome(case_id, "format_failure", errors=tuple(result.errors))
+        o = validate(result.output, system, case_id)
+        return o if o.outcome == "format_failure" else \
+            Outcome(case_id, "format_failure", errors=tuple(result.errors))
+    if result.output is None:
+        return error(case_id, "; ".join(result.errors) or "no output")
+    return validate(result.output, system, case_id)
+
+
+def config_hashes(arm_cfg: dict, model_name: str, cfg: dict) -> dict:
+    prompt = P.SYSTEM_TEMPLATE + P.KNOWLEDGE_TOOLS + P.KNOWLEDGE_TEXT + P.KNOWLEDGE_NONE \
+        + P.BUDGET_NOTE + P.NOT_CONFIRMED_NOTE
+    return {"arms_yaml": sha256_text(json.dumps(cfg, sort_keys=True)),
+            "models_yaml": sha256_text(MODELS_YAML.read_text(encoding="utf-8")),
+            "prompts": sha256_text(prompt),
+            "arm": sha256_text(json.dumps(arm_cfg, sort_keys=True)),
+            "model": model_name}
+
+
+def run_case(row: dict, arm_cfg: dict, cfg: dict, provider, data_root: Path,
+             cache_dir: Path, backend_kw: dict, knowledge_cache: dict) -> tuple[dict, list]:
+    cid, system = row["case_id"], row["system"]
+    t0 = time.time()
+    rec: dict[str, Any] = {"case_id": cid, "system": system}
+    transcript: list = []
+    try:
+        cache_path = cache_dir / f"{cid}.json"
+        if not cache_path.exists():
+            raise FileNotFoundError(f"no L0 cache for {cid}; build it with agent_v2.evidence.cache")
+        cache = json.loads(cache_path.read_text(encoding="utf-8"))
+        key = (arm_cfg["knowledge"], system)
+        if key not in knowledge_cache:
+            knowledge_cache[key] = make_backend(arm_cfg["knowledge"], system, **backend_kw)
+        scans: list = []
+        agent = SingleAgent(provider.chat_model(), knowledge_cache[key], cache,
+                            Budgets.from_dict(cfg["budgets"]), tol=float(cfg["l3"]["tol_s"]),
+                            g_variant=cfg["l3"]["g_variant"], with_l3=bool(arm_cfg["l3"]),
+                            guard=make_guard(case_of(row, data_root), scans))
+        res = agent.run()
+        out = classify(res, system, cid)
+        transcript = res.transcript
+        rec.update(outcome=out.outcome, ranking=list(out.ranking), errors=list(out.errors),
+                   output=res.output, counters=res.counters, l3_rounds=res.l3_rounds,
+                   verdicts=res.verdicts, leak_gate={"label_scans": len(scans), "hits": 0,
+                                                     "rename_gate": "inactive (no rename map)"})
+    except LeakGateError as e:
+        rec.update(outcome="error", ranking=[], errors=[f"leak gate: {e}"], output=None,
+                   leak_gate={"hits": "blocked"})
+    except Exception as e:     # provider or runtime failure: recorded, never retried silently
+        rec.update(outcome="error", ranking=[], output=None,
+                   errors=[f"{type(e).__name__}: {e}"], trace=traceback.format_exc(limit=3))
+    rec["latency_s"] = round(time.time() - t0, 2)
+    return rec, transcript
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Run an LLM arm over registry cases")
+    ap.add_argument("--arm", required=True)
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--split", default="dev", choices=["dev", "test"])
+    ap.add_argument("--dataset", default="RE2")
+    ap.add_argument("--system", default=None)
+    ap.add_argument("--case", action="append", dest="cases")
+    ap.add_argument("--limit", type=int)
+    ap.add_argument("--run-id", required=True)
+    ap.add_argument("--fresh", action="store_true")
+    ap.add_argument("--allow-test", action="store_true")
+    ap.add_argument("--rename-map", type=Path)
+    ap.add_argument("--data-root", type=Path, default=ROOT / "data/rcaeval/full")
+    ap.add_argument("--cache-dir", type=Path, default=CACHE_DIR)
+    ap.add_argument("--runs-dir", type=Path, default=RUNS_DIR)
+    a = ap.parse_args(argv)
+
+    if a.rename_map:
+        raise SystemExit("rename maps are not implemented yet (RDS-063); refusing to run a "
+                         "perturbed arm without its rename leak gate")
+    cfg = load_arms()
+    if a.arm not in cfg["arms"]:
+        raise SystemExit(f"unknown arm {a.arm!r}; known: {sorted(cfg['arms'])}")
+    arm_cfg = cfg["arms"][a.arm]
+    if arm_cfg["architecture"] != "single":
+        raise SystemExit(f"arm {a.arm} is {arm_cfg['architecture']}; only single exists (RDS-052 pending)")
+    from agent_v2.providers.base import make_provider
+    provider = make_provider(a.model)
+    if provider.spec.provider == "anthropic":
+        print("[runner] note: this model is billed per token")
+    backend_kw = {"embedder_id": cfg["rag"]["embedder"], "k": cfg["rag"]["k"]} \
+        if arm_cfg["knowledge"] == "rag" else {}
+
+    rows = select_cases(read_cases(), a.split, a.system, a.dataset, a.cases, a.limit, a.allow_test)
+    run_dir = a.runs_dir / a.run_id
+    (run_dir / "transcripts").mkdir(parents=True, exist_ok=True)
+    meta = {"run_id": a.run_id, "arm": a.arm, "arm_config": arm_cfg, "split": a.split,
+            "dataset": a.dataset, "system": a.system,
+            "config_sha256": config_hashes(arm_cfg, a.model, cfg),
+            "budgets": cfg["budgets"], "l3": cfg["l3"], "provider": provider.describe()}
+    run_json, jsonl = run_dir / "run.json", run_dir / "cases.jsonl"
+    if a.fresh and jsonl.exists():
+        jsonl.unlink()
+    if run_json.exists() and jsonl.exists():
+        old = json.loads(run_json.read_text(encoding="utf-8"))
+        if old["config_sha256"] != meta["config_sha256"] or old["arm"] != a.arm:
+            raise SystemExit(f"{run_dir} was made with another configuration; use --fresh or a new --run-id")
+    run_json.write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
+    done = set()
+    if jsonl.exists():
+        done = {json.loads(l)["case_id"] for l in jsonl.read_text(encoding="utf-8").splitlines() if l}
+
+    knowledge_cache: dict = {}
+    for i, row in enumerate(rows, 1):
+        if row["case_id"] in done:
+            continue
+        rec, transcript = run_case(row, arm_cfg, cfg, provider, a.data_root, a.cache_dir,
+                                   backend_kw, knowledge_cache)
+        rec.update(arm=a.arm, model=a.model, backend=arm_cfg["knowledge"])
+        with jsonl.open("a", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        (run_dir / "transcripts" / f"{row['case_id']}.json").write_text(
+            json.dumps(transcript, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"[runner] {i}/{len(rows)} {row['case_id']} {rec['outcome']} "
+              f"{rec.get('counters', {})} {rec['latency_s']}s")
+
+    recs = [json.loads(l) for l in jsonl.read_text(encoding="utf-8").splitlines() if l]
+    answers = {r["case_id"]: r["service"] for r in read_cases()}
+    outs = [Outcome(r["case_id"], r["outcome"], tuple(r["ranking"]), tuple(r["errors"]))
+            for r in recs]
+    summary = {"run_id": a.run_id, "arm": a.arm, "model": a.model, "n": len(outs),
+               "primary": score(outs, answers, "primary"),
+               "answered": score(outs, answers, "answered"),
+               "note": "development run; not a result"}
+    (run_dir / "summary.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps(summary["primary"]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,38 @@
+# Arm configuration frozen during development (spec 007 plan §5, spec 008).
+# Only the entries decided so far; the rest is added as each decision is recorded.
+
+# RAG backend (A3/A4). Embedder chosen by the labelled retrieval check RDS-042:
+# experiments/v2/rag/retrieval_eval.{json,md} (37 queries over OB and TT, decision rule in
+# agent_v2/knowledge/rag/retrieval_eval.py). Overall recall@5 0.421 vs 0.264 (nomic-embed-text).
+# Query embeddings at run time need the endpoint in VLLM_BASE_URL; the document vectors are
+# the cached index recorded in experiments/v2/rag/<sys>/index_qwen3-embedding-8b.json.
+rag:
+  embedder: qwen3-embedding-8b
+  k: 5
+
+# Arms of spec 008 that the runner can run. Only the single-agent arms exist so far (RDS-053);
+# the hierarchical arms (A2, A4, A5, A6, A7, A9t) wait for RDS-052.
+arms:
+  A1: {architecture: single, knowledge: kg, l3: true}
+  A3: {architecture: single, knowledge: rag, l3: true}
+  # Development-only single-agent variants (not arms of the evaluation): used to exercise
+  # the other backends and the no-L3 path before the hierarchical graph exists.
+  dev-single-kg_text: {architecture: single, knowledge: kg_text, l3: true}
+  dev-single-none: {architecture: single, knowledge: none, l3: true}
+  dev-single-kg-nol3: {architecture: single, knowledge: kg, l3: false}
+
+# L3 parameters, frozen on dev (RCE-008, 2026-12-10; agent_v2/validation/consistency.py).
+l3:
+  g_variant: strict
+  tol_s: 15
+
+# Per-case budgets, identical across arms (spec 007 "Budgets", CA15).
+# PROVISIONAL development values (2026-12-11), not frozen: to be calibrated on the dev split
+# in RCE-011 and frozen before any test run.
+budgets:
+  max_llm_calls: 20
+  max_tool_calls: 40
+  max_input_tokens: 400000
+  max_output_tokens: 40000
+  max_wall_clock_s: 900
+  max_l3_rounds: 2
