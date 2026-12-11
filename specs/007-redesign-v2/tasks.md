@@ -45,6 +45,9 @@
   tool parser for it: HTTP 400 on every tool call; schema replies fenced). Pending: Sonnet 4.6
   (billed, needs the author's approval); vLLM version and tool parser not exposed by the
   proxy (`unknown`, to be filled by the endpoint operator). `experiments/v2/model_admission.{json,md}`.
+  **Decision (2026-12-11):** no Anthropic API budget for now; development and smoke runs use
+  the admitted open models only. The Sonnet 4.6 gate is deferred until tokens are purchased
+  (expected end of the week or the next one).
 - [ ] **RDS-012** (optional, blocked on tokens) Google provider.
   **Done:** gate passed or recorded as deferred.
 
