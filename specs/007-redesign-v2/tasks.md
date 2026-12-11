@@ -111,7 +111,16 @@
   cites its Cypher and is checked against the KG export on Memgraph 7689; `kg_text` =
   whole KG as text (OB ~1.8k chars, TT ~31k chars); `none` = no tools, no context.
   `tests/v2/test_knowledge_interface.py`.
-- [ ] **RDS-041** RAG corpus over raw artifacts + `rag` backend.
+- [x] **RDS-041** RAG corpus over raw artifacts + `rag` backend.
+  `agent_v2/knowledge/rag/` + `backends/rag.py` (2026-12-10): corpus = the KG's own inputs
+  (S1 config, S2 code as enumerated by the S2 extractor, S3 contracts, S5 curated file;
+  no S4), sha256-checked against the KG build; 60-line chunks, 15 overlap, path header;
+  exact cosine search (deterministic); one query per tool call from a fixed template that
+  names no system; same argument errors as `kg`. Indexes built with both RDS-042
+  candidates: OB 52 files / 146 chunks, TT 551 files / 909 chunks
+  (`experiments/v2/rag/<sys>/index_<embedder>.json`; vectors in the unversioned cache).
+  `tests/v2/test_rag_backend.py`. vLLM endpoint on 2026-12-10: Qwen3-Embedding-8B,
+  Mistral-Small-4 and Qwen3.8-27B answer; gpt-oss-120b returns 500 (backend down).
 - [ ] **RDS-042** Labelled retrieval set; nomic vs Qwen3-Embedding-8B
   recall@5/10; freeze winner.
 - [ ] **RDS-043** Test: prompts and tool schemas identical across backends.

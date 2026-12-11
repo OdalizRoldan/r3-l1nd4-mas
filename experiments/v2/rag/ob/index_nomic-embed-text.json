@@ -1,0 +1,32 @@
+{
+ "system": "OB",
+ "embedder": {
+  "id": "nomic-embed-text",
+  "provider": "ollama",
+  "model": "nomic-embed-text",
+  "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+ },
+ "dims": 768,
+ "embed_seconds": 70.5,
+ "chunks_sha256": "f97ac073f85976751fef1f71e0a1b7f5ff6fcd0988c1ab183e220796075d81c5",
+ "vectors_sha256": "d4b459c2901e76b65ab3049c2d83fee4a62e54b043ad99d1c976362068804f00",
+ "corpus": {
+  "system": "OB",
+  "source": {
+   "repo": "https://github.com/GoogleCloudPlatform/microservices-demo",
+   "tag": "v0.9.0",
+   "commit": "d138db567079e2ef982d46b2993f8349cb18e2b2"
+  },
+  "chunk_lines": 60,
+  "chunk_overlap": 15,
+  "n_files": 52,
+  "n_chunks": 146,
+  "by_source": {
+   "S1": 13,
+   "S2": 37,
+   "S3": 1,
+   "S5": 1
+  },
+  "files_sha256": "8f8969fee926947c9994dc884f08d5c60dbf78f3caa685c110e04d162ca5a832"
+ }
+}

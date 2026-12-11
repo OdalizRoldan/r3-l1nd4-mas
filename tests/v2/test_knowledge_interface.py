@@ -67,8 +67,9 @@ class TestToolSpecs(unittest.TestCase):
         kg = make_backend("kg", "OB", executor=Recorder([]))
         self.assertIs(kg.tool_specs(), TOOL_SPECS)
 
-    def test_rag_is_not_built_yet(self):
-        with self.assertRaises(NotImplementedError):
+    def test_rag_needs_an_index(self):
+        # The rag backend itself is tested in test_rag_backend.py.
+        with self.assertRaises(ValueError):
             make_backend("rag", "OB")
 
 
