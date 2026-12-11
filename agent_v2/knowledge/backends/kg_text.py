@@ -13,8 +13,8 @@ from agent_v2.knowledge.interface import EntityNames, KnowledgeBackend, load_kg
 _RELS = ("CALLS", "DEPENDS_ON", "USES_DB")
 
 
-def serialise(kg: dict) -> str:
-    names = EntityNames.from_kg(kg)
+def serialise(kg: dict, candidates: frozenset[str] | None = None) -> str:
+    names = EntityNames.from_kg(kg, candidates)
     canon = names.to_canonical
     nodes = {n["name"]: n for n in kg["nodes"]}
     ent_lines, rel_lines, exp = [], set(), {}
@@ -37,9 +37,11 @@ def serialise(kg: dict) -> str:
 class KGTextBackend(KnowledgeBackend):
     name = "kg_text"
 
-    def __init__(self, system: str):
+    def __init__(self, system: str, kg: dict | None = None,
+                 candidates: frozenset[str] | None = None):
+        """``kg``/``candidates``: a renamed KG and its candidate set (perturbed runs)."""
         super().__init__(system)
-        self._text = serialise(load_kg(self.system))
+        self._text = serialise(kg if kg is not None else load_kg(self.system), candidates)
 
     def context(self) -> str:
         return self._text

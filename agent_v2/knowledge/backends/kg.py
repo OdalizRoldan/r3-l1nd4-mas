@@ -72,10 +72,15 @@ def default_executor(system: str) -> MemgraphExecutor:
 class KGBackend(KnowledgeBackend):
     name = "kg"
 
-    def __init__(self, system: str, executor: Executor | None = None):
+    def __init__(self, system: str, executor: Executor | None = None, kg: dict | None = None,
+                 candidates: frozenset[str] | None = None):
+        """Perturbed runs pass the renamed ``kg``, its ``candidates`` and an executor bound
+        to a separate stack holding the renamed graph (see agent_v2/perturbation/apply.py)."""
         super().__init__(system)
-        kg = load_kg(self.system)
-        self.names = EntityNames.from_kg(kg)
+        if kg is not None and executor is None:
+            raise ValueError("a renamed KG needs an executor for its own Memgraph stack")
+        kg = kg if kg is not None else load_kg(self.system)
+        self.names = EntityNames.from_kg(kg, candidates)
         self.kg_system = kg["system"]                     # RE2-OB, as stored on the nodes
         self.ex = executor if executor is not None else default_executor(self.system)
 

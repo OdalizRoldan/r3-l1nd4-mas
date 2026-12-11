@@ -165,11 +165,23 @@
   tracked in 008 RCE-006.
 - [ ] **RDS-061** Simple-harness agent.
 - [ ] **RDS-062** Check OpenRCA / Flow-of-Action code; adapt one or record why not.
-- [~] **RDS-063** Rename maps (neutral, plausible), apply to all channels,
+- [x] **RDS-063** Rename maps (neutral, plausible), apply to all channels,
   back-mapping.
   **Status (2026-12-11):** back-mapping exists in the scorer (`back_map` in
   `agent_v2/scoring/closed_set.py`); no rename maps and no channel rewriting found.
+  **Done (2026-12-11):** neutral level only (spec 008 revision 2026-12-09).
+  `agent_v2/perturbation/rename_map.py`: deterministic map per system from the KG export
+  (svc/store/client/op/route/pkg tokens, sha256-seeded order, not alphabetical), every
+  `rename_tokens` entry covered; maps in `experiments/v2/perturbation/{ob,tt}_neutral.json`
+  (OB 41 tokens, TT 166) with sha256 in `manifest.json`. `apply.py`: renamed KG (kg_text,
+  EntityNames, Cypher for a separate stack; never 7689/7691), RAG chunks and a re-embedded
+  index under `cache/neutral/`, L0 cache entries, prompts/case inputs; each artifact passes
+  the rename leak gate. Backends accept an injected renamed KG and candidate set.
+  Checked on the real OB/TT RAG chunks and 5 real L0 dev entries (gate passes).
+  `tests/v2/test_rename.py`.
 - [~] **RDS-064** Leak test as hard gate in the runner.
+  **Note (2026-12-11):** the rename gate functions exist (`agent_v2/perturbation/apply.py`,
+  RDS-063); wiring them into the runner lands with the single-agent runner (PR #43).
   **Progress (2026-12-10):** rename-leak tokens derived from the KG export (services,
   datastores, gRPC methods, REST service segments, `hipstershop`) and
   `assert_no_rename_leak`; wiring as a gate waits for the runner.

@@ -39,9 +39,12 @@ class RAGBackend(KnowledgeBackend):
     name = "rag"
 
     def __init__(self, system: str, embedder=None, index=None, k: int = DEFAULT_K,
-                 embedder_id: str | None = None):
+                 embedder_id: str | None = None, kg: dict | None = None,
+                 candidates: frozenset[str] | None = None):
+        """Perturbed runs pass the renamed ``kg`` (names only), its ``candidates`` and the
+        renamed ``index`` (agent_v2/perturbation/apply.py)."""
         super().__init__(system)
-        self.names = EntityNames.from_kg(load_kg(self.system))
+        self.names = EntityNames.from_kg(kg if kg is not None else load_kg(self.system), candidates)
         if index is None:
             from agent_v2.knowledge.rag.index import load_index
             if embedder_id is None:
