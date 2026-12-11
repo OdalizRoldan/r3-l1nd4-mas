@@ -12,17 +12,23 @@
 - [ ] **RDS-001** Apply the constitution amendment (spec "Constitution
   amendment"), dated, v1 sections kept as history.
   **Done:** amendment entry at the foot of `specs/constitution.md`; user approved.
-- [ ] **RDS-002** Create layout of plan §1 (empty packages, `config/v2/`,
+- [~] **RDS-002** Create layout of plan §1 (empty packages, `config/v2/`,
   `experiments/v2/`, `tests/v2/`), add `data/` to `.gitignore`, README line in
   each v1 folder.
   **Done:** `git status` shows only new paths and README additions.
+  **Status (2026-12-11):** `agent_v2/`, `config/v2/`, `experiments/v2/` and `tests/v2/`
+  exist and `/data/` is in `.gitignore`; no v1-folder README line pointing to v2 was found
+  (`agent/README.md`, `experiments/README.md`).
 - [ ] **RDS-003** v1 integrity test: checksums of frozen `experiments/*.json`
   and node/edge counts on 7687 (73/85) and 7688 (67/77).
   **Done:** `uv run pytest tests/v2/test_v1_frozen.py` passes; in CI the
   Memgraph part is skipped.
-- [ ] **RDS-004** Memgraph stacks 7689/7690/7691 (Lab 3002-3004) with own
+- [~] **RDS-004** Memgraph stacks 7689/7690/7691 (Lab 3002-3004) with own
   volumes; CLAUDE.md table updated.
   **Done:** each stack up with 0 nodes; 7687/7688 counts unchanged.
+  **Status (2026-12-11):** `infrastructure/memgraph-rcaeval-ob/` (7689/3002) and
+  `infrastructure/memgraph-rcaeval-tt/` (7691/3004) exist and are in the CLAUDE.md table;
+  7690/3003 is only reserved for RE2-SS (comment in the TT compose file), no stack yet.
 
 ## M1 — Providers and models → CA10
 
@@ -53,29 +59,61 @@
 
 ## M2 — L0 evidence → FR2
 
-- [ ] **RDS-020** Case loader for RCAEval formats (after 008 RCE-002 schema
+- [x] **RDS-020** Case loader for RCAEval formats (after 008 RCE-002 schema
   inspection); opaque case ids; no paths reach the LLM.
-- [ ] **RDS-021** Metrics anomalies (robust z, first crossing).
-- [ ] **RDS-022** drain3 log templates, normal vs anomalous counts.
-- [ ] **RDS-023** Trace topology + per-edge stats + disappearing edges.
-- [ ] **RDS-024** Onsets, evidence-only pre-ranking (L0-only arm), evidence ids,
+  **Status (2026-12-11):** `agent_v2/data/rcaeval.py` (loader), opaque ids from
+  `agent_v2/data/registry.py`, label/path leak check in `agent_v2/perturbation/leak_test.py`;
+  merged with L0 in PR #29.
+- [x] **RDS-021** Metrics anomalies (robust z, first crossing).
+  **Status (2026-12-11):** `agent_v2/evidence/metrics.py`; tests in
+  `tests/v2/test_evidence_l0.py` (onset, first crossing, short spike, flat window).
+- [x] **RDS-022** drain3 log templates, normal vs anomalous counts.
+  **Status (2026-12-11):** `agent_v2/evidence/logs.py`; new-template onset and
+  order-invariance tests in `tests/v2/test_evidence_l0.py`.
+- [x] **RDS-023** Trace topology + per-edge stats + disappearing edges.
+  **Status (2026-12-11):** `agent_v2/evidence/traces.py`; disappearing-edge test in
+  `tests/v2/test_evidence_l0.py`.
+- [x] **RDS-024** Onsets, evidence-only pre-ranking (L0-only arm), evidence ids,
   cache with sha256.
   **Done (M2):** tests on 3 fixture cases; cache files identical across two runs.
+  **Status (2026-12-11):** `agent_v2/evidence/cache.py` (sha256, prerank, evidence ids)
+  and `test_cache_is_deterministic_leak_free_and_ranked` in `tests/v2/test_evidence_l0.py`
+  (synthetic fixtures). Threshold tuning on dev in `experiments/v2/l0_dev/tuning.md`; the
+  full RE2 cache build is tracked in 008 RCE-004/RCE-004b.
 
 ## M3 — KG multi-source and validator → CA2, CA3, CA4
 
-- [ ] **RDS-030** Pin source versions matching RCAEval deployments (OB
+- [~] **RDS-030** Pin source versions matching RCAEval deployments (OB
   upstream, Sock Shop, Train Ticket); record SHAs. Verify whether Sock Shop
   upstream is one repo per service (R1 poly-repo case).
-- [ ] **RDS-031** S1 config extractor (reuse 003/005 logic in `agent_v2/kg/`).
-- [ ] **RDS-032** S2 tree-sitter extractors (Go, Python, Node.js, Java, C#).
-- [ ] **RDS-033** S3 contracts (proto, OpenAPI). S4 traces. S5 curated YAML
+  **Status (2026-12-11):** OB pinned at `d138db5` (`config/v2/profiles/ob_upstream.yaml`)
+  and Train Ticket at `56b95d7` (`config/v2/profiles/tt_v010.yaml`); Sock Shop not pinned
+  and the poly-repo check is not recorded.
+- [x] **RDS-031** S1 config extractor (reuse 003/005 logic in `agent_v2/kg/`).
+  **Status (2026-12-11):** `agent_v2/kg/sources/s1_config.py`, used for the OB and TT
+  KGs (`experiments/v2/kg/{ob,tt}/`).
+- [x] **RDS-032** S2 tree-sitter extractors (Go, Python, Node.js, Java, C#).
+  **Status (2026-12-11):** `agent_v2/kg/sources/s2_code.py` (node-kind table for go,
+  python, csharp, java, javascript) and `agent_v2/kg/sources/rest.py` (Java/Python REST
+  clients); tests in `tests/v2/test_kg_v2.py`, `tests/v2/test_kg_v2_tt.py`.
+- [x] **RDS-033** S3 contracts (proto, OpenAPI). S4 traces. S5 curated YAML
   with mandatory justification.
-- [ ] **RDS-034** Fusion with `sources`, `rule`, confidence; rules table doc.
-- [ ] **RDS-035** Manual reference annotation per system, done before looking
+  **Status (2026-12-11):** `agent_v2/kg/sources/s3_contract.py` (proto for OB, Spring
+  controllers for TT; no OpenAPI file parser, none needed by OB/TT),
+  `s4_traces.py`, `s5_curated.py` (rejects entries without `justification`).
+- [x] **RDS-034** Fusion with `sources`, `rule`, confidence; rules table doc.
+  **Status (2026-12-11):** `agent_v2/kg/fusion.py` and rules table `agent_v2/kg/RULES.md`.
+- [~] **RDS-035** Manual reference annotation per system, done before looking
   at the fused output; adjudication log; second annotator if available.
-- [ ] **RDS-036** Validator: P/R/F1 (with and without S4), constraint
+  **Status (2026-12-11):** references and adjudication logs for OB and TT in
+  `agent_v2/kg/validator/reference/` (`ob.yaml`, `ob_a2.yaml`, `tt.yaml`, `tt_a2.yaml`,
+  `*_annotator_adjudication.yaml`); the human files exist only as templates
+  (`ob_human_TEMPLATE.yaml`, `tt_human_TEMPLATE.yaml`) and the TT human audit is pending
+  (008 RCE-009); Sock Shop not started.
+- [x] **RDS-036** Validator: P/R/F1 (with and without S4), constraint
   assertions, drift report.
+  **Status (2026-12-11):** `agent_v2/kg/validator/{validate,constraints,report}.py`;
+  reports `experiments/v2/kg_validation/ob.{json,md}` and `tt.{json,md}`.
 - [ ] **RDS-037** TODO(lit): integrate applicable methods from the
   KG-validation literature review.
   **Done (M3):** `experiments/v2/kg_validation/<system>.{json,md}` for OB first.
@@ -147,11 +185,17 @@
 
 ## M6 — Baselines and perturbation → CA12, CA13
 
-- [ ] **RDS-060** RCAEval classical baselines wrapper -> v2 schema.
+- [x] **RDS-060** RCAEval classical baselines wrapper -> v2 schema.
+  **Status (2026-12-11):** `agent_v2/baselines/rcaeval_classical.py`,
+  `rcaeval_trace_adapter.py`, `rcaeval_main_resume.py`, `run_queue.py` write
+  `experiments/v2/baselines/<dataset>/<method>.json` keyed by opaque case id; runs are
+  tracked in 008 RCE-006.
 - [ ] **RDS-061** Simple-harness agent.
 - [ ] **RDS-062** Check OpenRCA / Flow-of-Action code; adapt one or record why not.
-- [ ] **RDS-063** Rename maps (neutral, plausible), apply to all channels,
+- [~] **RDS-063** Rename maps (neutral, plausible), apply to all channels,
   back-mapping.
+  **Status (2026-12-11):** back-mapping exists in the scorer (`back_map` in
+  `agent_v2/scoring/closed_set.py`); no rename maps and no channel rewriting found.
 - [~] **RDS-064** Leak test as hard gate in the runner.
   **Progress (2026-12-10):** rename-leak tokens derived from the KG export (services,
   datastores, gRPC methods, REST service segments, `hipstershop`) and
