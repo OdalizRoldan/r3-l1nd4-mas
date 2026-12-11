@@ -26,13 +26,25 @@
 
 ## M1 — Providers and models → CA10
 
-- [ ] **RDS-010** `agent_v2/providers/` with anthropic and openai_compat
+- [x] **RDS-010** `agent_v2/providers/` with anthropic and openai_compat
   (`VLLM_BASE_URL` from `.env`); `config/v2/models.yaml` per plan §8;
   `.env.example` updated (no real URL).
   **Done:** offline unit tests with mocked clients pass.
-- [ ] **RDS-011** Admission gate script; run on the four selected models;
+  **Status (2026-12-11):** `agent_v2/providers/` (`base.py`: one `Provider` over
+  `ChatAnthropic` / `ChatOpenAI`, temperature 0, `chat()` returns text, tool calls and token
+  usage; `describe()` records the `/v1/models` entry and upstream model id, never the endpoint
+  or backend address; retries for tunnel drops), `config/v2/models.yaml` (plan §8 plus
+  `apertus-70b` as candidate), `.env.example` with an empty `VLLM_BASE_URL`;
+  `tests/v2/test_providers.py` (offline). The endpoint is a LiteLLM proxy in front of vLLM.
+- [~] **RDS-011** Admission gate script; run on the four selected models;
   record vLLM version, quantization, tool parser.
   **Done:** `experiments/v2/model_admission.json` with pass/fail per model.
+  **Status (2026-12-11):** `agent_v2/providers/admission.py` (10 tool-calling + 10
+  schema prompts, synthetic names, strict JSON; 90% each). Admitted: gpt-oss-120b,
+  Qwen3.8-27B, Mistral-Small-4 (100% / 100% each). Not admitted: Apertus-70B (server has no
+  tool parser for it: HTTP 400 on every tool call; schema replies fenced). Pending: Sonnet 4.6
+  (billed, needs the author's approval); vLLM version and tool parser not exposed by the
+  proxy (`unknown`, to be filled by the endpoint operator). `experiments/v2/model_admission.{json,md}`.
 - [ ] **RDS-012** (optional, blocked on tokens) Google provider.
   **Done:** gate passed or recorded as deferred.
 
