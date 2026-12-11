@@ -38,3 +38,5 @@ Thumbs.db
 # RCAEval and other downloaded datasets (spec 008): never committed
 /data/
 experiments/v2/rag/cache/
+experiments/v2/cache_l0/
+experiments/v2/runs/*/transcripts/
