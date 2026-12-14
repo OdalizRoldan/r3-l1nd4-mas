@@ -136,8 +136,15 @@
   (`experiments/v2/rag/<sys>/index_<embedder>.json`; vectors in the unversioned cache).
   `tests/v2/test_rag_backend.py`. vLLM endpoint on 2026-12-10: Qwen3-Embedding-8B,
   Mistral-Small-4 and Qwen3.8-27B answer; gpt-oss-120b returns 500 (backend down).
-- [ ] **RDS-042** Labelled retrieval set; nomic vs Qwen3-Embedding-8B
+- [x] **RDS-042** Labelled retrieval set; nomic vs Qwen3-Embedding-8B
   recall@5/10; freeze winner.
+  `agent_v2/knowledge/rag/retrieval_eval.py` (2026-12-11): 37 tool-call queries (OB 17, TT 20,
+  all five tools; seeded sample of KG-derived candidates, rule fixed before running), gold =
+  chunks covering the S1-S3 evidence of the answering KG edges; built from topology, not
+  cases (no split leakage). Overall recall@5 / recall@10 / hit@5: nomic 0.264 / 0.307 /
+  0.432, Qwen3-Embedding-8B 0.421 / 0.647 / 0.730. Winner `qwen3-embedding-8b`, frozen in
+  `config/v2/arms.yaml` (k = 5). Weakest tools for both: `get_dependents`, `get_paths`.
+  `experiments/v2/rag/retrieval_eval.{json,md}`, `tests/v2/test_retrieval_eval.py`.
 - [ ] **RDS-043** Test: prompts and tool schemas identical across backends.
 
 ## M5 — Agents, L3, output → CA5, CA7, CA8, CA9, CA15
