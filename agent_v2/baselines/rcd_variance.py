@@ -66,7 +66,8 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"{len(files)} runs found for {a.method} on {a.dataset}; spec 008 asks for >= 3")
     out = summarise(files)
     out.update({"method": a.method, "dataset": a.dataset})
-    dest = BASE / "rcd_variance" / f"{a.dataset}_{a.method}_summary.json"
+    dest = BASE / "rcd_variance" / "summary" / f"{a.dataset}_{a.method}.json"
+    dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     s = out["stats"]["overall_errors_as_miss"]
     print(f"{a.method} {a.dataset}: {out['n_runs']} runs; errors-as-miss AC@1 mean "

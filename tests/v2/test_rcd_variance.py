@@ -57,5 +57,5 @@ def test_refuses_fewer_than_three_runs(tree):
 
 def test_summary_file_written(tree):
     assert rv.main(["--dataset", "ds"]) == 0
-    out = json.loads((tree / "rcd_variance/ds_rcd_summary.json").read_text(encoding="utf-8"))
+    out = json.loads((tree / "rcd_variance/summary/ds_rcd.json").read_text(encoding="utf-8"))
     assert out["method"] == "rcd" and out["dataset"] == "ds" and out["n_runs"] == 3

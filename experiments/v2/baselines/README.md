@@ -249,7 +249,7 @@ RCD is unseeded, so the spec asks for at least three runs with mean and range. O
 there are three: repetition 1 is `re2-tt/rcd.json`, repetitions 2 and 3 are
 `rcd_variance/rep{2,3}/re2-tt/rcd.json`, same command and the same 60-minute limit per case.
 `agent_v2/baselines/rcd_variance.py` writes the summary
-`rcd_variance/re2-tt_rcd_summary.json` (per-run metrics in both views, mean, sample SD,
+`rcd_variance/summary/re2-tt_rcd.json` (per-run metrics in both views, mean, sample SD,
 min and max over runs, sha256 of every input).
 
 | RE2-TT, failed = miss (n = 90 each) | Rep 1 | Rep 2 | Rep 3 | Mean | SD | Range |

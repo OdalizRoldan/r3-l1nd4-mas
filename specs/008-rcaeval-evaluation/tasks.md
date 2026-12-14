@@ -107,7 +107,7 @@
   and `experiments/v2/baselines/README.md`; CIRCA on RE2-TT deferred (published figures
   used), RCD variance re-runs in progress, RE3/RE1 not started.
   **Progress (2026-12-14):** RCD variance on RE2-TT closed: 3 runs (rep 1 + `rcd_variance/rep{2,3}`),
-  summary `experiments/v2/baselines/rcd_variance/re2-tt_rcd_summary.json` by
+  summary `experiments/v2/baselines/rcd_variance/summary/re2-tt_rcd.json` by
   `agent_v2/baselines/rcd_variance.py`; failed = miss AC@1 mean 0.115 (0.100 to 0.133), AC@3
   0.182 (0.156 to 0.211). The AC@3 gap to RCAEval Table 6 (0.64) is larger than the run spread:
   recorded as a reproduction discrepancy (README, RCD variance). 5 timeouts in reps 2-3 (machine
