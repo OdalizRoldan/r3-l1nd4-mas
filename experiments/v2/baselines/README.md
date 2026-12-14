@@ -45,7 +45,8 @@ Table 1 (Train Ticket, AC@1 / AC@3).
 | CIRCA | not reproduced (see note) | | | 0.32 / 0.47 / 0.46 | 0.5333 / 0.7111 | - |
 | mmCIRCA (n = 83, timed-out cases dropped) | 0.1687 | 0.3614 | 0.3325 | 0.06 / 0.11 / 0.13 | - | OK |
 | mmCIRCA (n = 90, timed out = miss) | 0.1556 | 0.3333 | 0.3067 | - | - | |
-| RCD (unseeded, single run) | 0.1333 | 0.2111 | 0.2022 | 0.10 / 0.64 / 0.54 | - | OK |
+| RCD, repetition 1 (n = 90) | 0.1333 | 0.2111 | 0.2022 | 0.10 / 0.64 / 0.54 | - | OK |
+| RCD, 3 runs, failed = miss: mean [min, max] | 0.1148 [0.1000, 0.1333] | 0.1815 [0.1556, 0.2111] | 0.1815 [0.1600, 0.2022] | 0.10 / 0.64 / 0.54 | - | OK (each run) |
 | TraceRCA (n = 73, failed cases dropped) | 0.6849 | 0.7808 | 0.7781 | 0.66 / 0.79 / 0.77 | 0.6444 / 0.7556 | n/a (adapter) |
 | TraceRCA (n = 90, failed = miss) | 0.5556 | 0.6333 | 0.6311 | - | - | n/a (adapter) |
 | MicroRank (n = 73, failed cases dropped) | 0.1507 | 0.3699 | 0.3014 | 0.16 / 0.37 / 0.31 | - | n/a (adapter) |
@@ -61,7 +62,8 @@ the run continues (`rcaeval_main_resume.py`). Such cases are reported like any o
 case: dropped in `overall` and counted as misses in `overall_errors_as_miss`, and the number
 of timeouts is given per method below the table. The limit is wall-clock time, so the machine
 must not sleep during a run. mmCIRCA timed out on 7 of the 90 cases, all of them
-`ts-train-service` or `ts-travel-service` cases; RCD had no timeouts. The RCAEval paper does
+`ts-train-service` or `ts-travel-service` cases; RCD had no timeouts in repetition 1 and 2 and 3
+timeouts in repetitions 2 and 3 (see the RCD variance section). The RCAEval paper does
 not state a limit, so its figures may include cases that ran longer.
 
 RE2-TT deviations from RCAEval Table 6, still to be explained before the figures are used in
@@ -76,7 +78,8 @@ after about 9 minutes. None of the 39 fallback cases has a hit in the top 5; on 
 cases where PC succeeded mmCIRCA reaches AC@1 0.3182, AC@3 0.6818, Avg@5 0.6273. The table
 keeps the fallback cases as scored (they are what RCAEval's own evaluation counts); why the
 paper's figures are lower is still open (probe script kept outside the repo). RCD matches at AC@1 (0.13 vs 0.10) but is far below at AC@3
-(0.21 vs 0.64); RCD is unseeded (see the RCD note below), so a single run can differ.
+(0.21 vs 0.64). Three runs (RCD variance section) put AC@3 between 0.16 and 0.21, so the
+gap to 0.64 is not run-to-run variance.
 
 CIRCA on RE2-TT was not reproduced; the thesis uses the published figures. It was started
 twice and took about 55 minutes per case on this machine (7 of 90 cases in 6.5 h, 2 of them
@@ -159,7 +162,8 @@ for every fault (per-fault values in the JSON).
   (AC@1 0.267). It is also the slowest method: 6.5 h of wall time for 90 cases, alongside
   another run. **RCD is not deterministic:** `RCAEval/e2e/rcd.py` shuffles the columns with
   `np.random.permutation` and `main.py` passes no seed (`seed=None`). This is a single run
-  with RCAEval's defaults, so its run-to-run variance is not yet measured.
+  with RCAEval's defaults; run-to-run variance is measured on RE2-TT only (RCD variance
+  section); RE2-OB and RE2-SS still have a single run.
 - **MicroRank scores AC@1 = 0 on RE2-OB, and this is the method, not the adapter.** It puts
   `frontendservice` first in 89 of 90 cases (frontend is never the injected service) and
   never ranks `checkoutservice` or `emailservice`, although their spans are in `traces.csv`
@@ -238,3 +242,34 @@ Every run is resumable: re-run the same command and it continues where it stoppe
   lock.
 - Train Ticket traces are large (about 250 MB per case); trace runs on RE2-TT should not be
   run alongside other memory-heavy jobs.
+
+## RCD variance (spec 008 §4, CE3)
+
+RCD is unseeded, so the spec asks for at least three runs with mean and range. On RE2-TT
+there are three: repetition 1 is `re2-tt/rcd.json`, repetitions 2 and 3 are
+`rcd_variance/rep{2,3}/re2-tt/rcd.json`, same command and the same 60-minute limit per case.
+`agent_v2/baselines/rcd_variance.py` writes the summary
+`rcd_variance/re2-tt_rcd_summary.json` (per-run metrics in both views, mean, sample SD,
+min and max over runs, sha256 of every input).
+
+| RE2-TT, failed = miss (n = 90 each) | Rep 1 | Rep 2 | Rep 3 | Mean | SD | Range |
+|---|---|---|---|---|---|---|
+| AC@1 | 0.1333 | 0.1000 | 0.1111 | 0.1148 | 0.0170 | 0.1000 to 0.1333 |
+| AC@3 | 0.2111 | 0.1778 | 0.1556 | 0.1815 | 0.0280 | 0.1556 to 0.2111 |
+| Avg@5 | 0.2022 | 0.1822 | 0.1600 | 0.1815 | 0.0211 | 0.1600 to 0.2022 |
+
+- Failed cases dropped instead (`overall`): AC@1 mean 0.1168 (0.1023 to 0.1333), AC@3 mean
+  0.1846 (0.1609 to 0.2111), on n = 90, 88 and 87.
+- Every run passes the cross-check against RCAEval's own printed output.
+- Failures are all timeouts: none in repetition 1; 2 in repetition 2 (ts-order-service loss
+  rep 3, socket rep 3) and 3 in repetition 3 (ts-order-service delay rep 1, ts-train-service
+  socket rep 1, disk rep 1; two of them flagged `truncated`). Repetitions 2 and 3 ran while
+  the machine was also running other jobs, and the limit is wall-clock time, so the extra
+  timeouts are more likely machine load than the method. They count as misses in the
+  primary view, as for every method.
+- Conclusion for CE3: RCD on RE2-TT matches RCAEval Table 6 at AC@1 (0.10) in all three
+  runs and stays far below it at AC@3 (0.16 to 0.21 vs 0.64) and Avg@5 (0.16 to 0.20 vs
+  0.54). The gap is larger than the spread between runs, so it is a reproduction
+  discrepancy, recorded as such, not noise.
+- Pending: three runs on RE2-OB and RE2-SS (single runs so far; RE2-OB took about 6.5 h).
+
