@@ -1,0 +1,54 @@
+{
+ "run_id": "smoke3-A4-gptoss",
+ "arm": "A4",
+ "arm_config": {
+  "architecture": "hierarchical",
+  "knowledge": "rag",
+  "l3": true
+ },
+ "split": "dev",
+ "dataset": "RE2",
+ "system": "OB",
+ "config_sha256": {
+  "arms_yaml": "a8f884875690b98f7a9356dcc8b4426f984acd2bb31ebb1c17edead09270cd3e",
+  "models_yaml": "35197cb1cabd0aadbbcb45ae8ca045857f8bdd58049ddb8e686c872daaee7a3e",
+  "prompts": "f359d9bce022872611657e248ee83d2300a6755652e29ab87b0ae8a25c4b30e1",
+  "arm": "bda2e457a22807ea62208e4e057cdd693b7746be3ce1adb055ef975679c9ab94",
+  "model": "gpt-oss-120b"
+ },
+ "budgets": {
+  "max_llm_calls": 20,
+  "max_tool_calls": 40,
+  "max_input_tokens": 400000,
+  "max_output_tokens": 40000,
+  "max_wall_clock_s": 900,
+  "max_l3_rounds": 2,
+  "max_subagent_llm_calls": 4
+ },
+ "l3": {
+  "g_variant": "strict",
+  "tol_s": 15
+ },
+ "provider": {
+  "name": "gpt-oss-120b",
+  "provider": "openai_compat",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "base_url_env": "VLLM_BASE_URL",
+  "server": "LiteLLM proxy in front of vLLM",
+  "models_entry": {
+   "id": "openai/gpt-oss-120b",
+   "object": "model",
+   "created": 1677610602,
+   "owned_by": "openai",
+   "max_input_tokens": 131072,
+   "max_output_tokens": 131072
+  },
+  "upstream_model": "openai/gpt-oss-120b",
+  "vllm_version": "unknown",
+  "quantization": "unknown",
+  "tool_parser": "unknown",
+  "max_input_tokens": 131072
+ }
+}

@@ -41,6 +41,7 @@ from typing import Any
 import yaml
 
 from agent_v2.agents import prompts as P
+from agent_v2.agents.hierarchical import AGENTS, HierarchicalAgent
 from agent_v2.agents.single import Budgets, LeakGateError, SingleAgent
 from agent_v2.data.rcaeval import Case
 from agent_v2.knowledge.interface import make_backend
@@ -120,6 +121,10 @@ def classify(result, system: str, case_id: str, back_map=None) -> Outcome:
 def config_hashes(arm_cfg: dict, model_name: str, cfg: dict) -> dict:
     prompt = P.SYSTEM_TEMPLATE + P.KNOWLEDGE_TOOLS + P.KNOWLEDGE_TEXT + P.KNOWLEDGE_NONE \
         + P.BUDGET_NOTE + P.NOT_CONFIRMED_NOTE
+    if arm_cfg.get("architecture", "single") == "hierarchical":
+        prompt += P.DELEGATION_SENTENCE + json.dumps(P.AGENT_PHRASES, sort_keys=True) \
+            + json.dumps(P.ASK_DESCRIPTIONS, sort_keys=True) + P.EVIDENCE_AGENT_TEMPLATE \
+            + json.dumps(P.MODALITY_WHAT, sort_keys=True) + P.SUB_BUDGET_NOTE
     return {"arms_yaml": sha256_text(json.dumps(cfg, sort_keys=True)),
             "models_yaml": sha256_text(MODELS_YAML.read_text(encoding="utf-8")),
             "prompts": sha256_text(prompt),
@@ -156,12 +161,17 @@ def run_case(row: dict, arm_cfg: dict, cfg: dict, provider, data_root: Path,
                 else make_backend(arm_cfg["knowledge"], system, **backend_kw)
         gated = pert is not None and rename_gate is None
         scans: list = []
-        agent = SingleAgent(provider.chat_model(), knowledge_cache[key], cache,
-                            Budgets.from_dict(cfg["budgets"]), tol=float(cfg["l3"]["tol_s"]),
-                            g_variant=cfg["l3"]["g_variant"], with_l3=bool(arm_cfg["l3"]),
-                            guard=make_guard(case_of(row, data_root), scans,
-                                             pert.tokens if gated else ()),
-                            back_map=pert.back_map if pert else None)
+        common = dict(budgets=Budgets.from_dict(cfg["budgets"]), tol=float(cfg["l3"]["tol_s"]),
+                      g_variant=cfg["l3"]["g_variant"], with_l3=bool(arm_cfg["l3"]),
+                      guard=make_guard(case_of(row, data_root), scans,
+                                       pert.tokens if gated else ()),
+                      back_map=pert.back_map if pert else None)
+        if arm_cfg.get("architecture", "single") == "hierarchical":
+            agent = HierarchicalAgent(provider.chat_model(), knowledge_cache[key], cache,
+                                      evidence_agents=tuple(arm_cfg.get("evidence_agents", AGENTS)),
+                                      **common)
+        else:
+            agent = SingleAgent(provider.chat_model(), knowledge_cache[key], cache, **common)
         if gated:
             gate_state = {"state": "on", **pert.preflight(agent)}   # before any LLM call
         res = agent.run()
@@ -217,8 +227,8 @@ def main(argv: list[str] | None = None) -> int:
     if a.arm not in cfg["arms"]:
         raise SystemExit(f"unknown arm {a.arm!r}; known: {sorted(cfg['arms'])}")
     arm_cfg = cfg["arms"][a.arm]
-    if arm_cfg["architecture"] != "single":
-        raise SystemExit(f"arm {a.arm} is {arm_cfg['architecture']}; only single exists (RDS-052 pending)")
+    if arm_cfg["architecture"] not in ("single", "hierarchical"):
+        raise SystemExit(f"arm {a.arm}: unknown architecture {arm_cfg['architecture']!r}")
     from agent_v2.providers.base import make_provider
     provider = make_provider(a.model)
     if provider.spec.provider == "anthropic":
