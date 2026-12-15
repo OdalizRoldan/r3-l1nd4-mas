@@ -190,7 +190,21 @@
   `rcaeval_trace_adapter.py`, `rcaeval_main_resume.py`, `run_queue.py` write
   `experiments/v2/baselines/<dataset>/<method>.json` keyed by opaque case id; runs are
   tracked in 008 RCE-006.
-- [ ] **RDS-061** Simple-harness agent.
+- [x] **RDS-061** Simple-harness agent.
+  **Status (2026-12-15):** `agent_v2/baselines/simple_harness.py`, arm `B2` in
+  `config/v2/arms.yaml` (`architecture: simple_harness, knowledge: none, l3: false,
+  raw_tables: true`), registered in the runner (`--data-root` needed). It reuses the
+  single-agent graph (same case input, budgets and their accounting, tool-free last call,
+  strict JSON finalize, leak gate) with `with_l3=False`, a minimal prompt (no knowledge or
+  validation paragraph; the answer paragraph is the single-agent one verbatim) and the
+  generic tools of plan §9: `list_services`, `get_l0_summary` and `query_metrics` /
+  `query_logs` / `query_traces` over the case's raw RCAEval tables cut to the L0 window,
+  times relative to time 0, output capped per call. Reading of FR14 taken: "L0 evidence
+  and raw tables" means both; `raw_tables: false` gives the L0-only variant if that
+  reading is changed. Not in the perturbation set (raw tables are not renamed by
+  `apply.py`). Tests: `tests/v2/test_simple_harness.py`. Smoke on the 3 OB dev cases of
+  `smoke2-*` with gpt-oss-120b: `experiments/v2/runs/smoke-B2-gptoss` (development run,
+  not a result).
 - [ ] **RDS-062** Check OpenRCA / Flow-of-Action code; adapt one or record why not.
 - [x] **RDS-063** Rename maps (neutral, plausible), apply to all channels,
   back-mapping.

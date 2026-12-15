@@ -115,11 +115,15 @@ def classify(result, system: str, case_id: str) -> Outcome:
 def config_hashes(arm_cfg: dict, model_name: str, cfg: dict) -> dict:
     prompt = P.SYSTEM_TEMPLATE + P.KNOWLEDGE_TOOLS + P.KNOWLEDGE_TEXT + P.KNOWLEDGE_NONE \
         + P.BUDGET_NOTE + P.NOT_CONFIRMED_NOTE
-    return {"arms_yaml": sha256_text(json.dumps(cfg, sort_keys=True)),
-            "models_yaml": sha256_text(MODELS_YAML.read_text(encoding="utf-8")),
-            "prompts": sha256_text(prompt),
-            "arm": sha256_text(json.dumps(arm_cfg, sort_keys=True)),
-            "model": model_name}
+    out = {"arms_yaml": sha256_text(json.dumps(cfg, sort_keys=True)),
+           "models_yaml": sha256_text(MODELS_YAML.read_text(encoding="utf-8")),
+           "prompts": sha256_text(prompt),
+           "arm": sha256_text(json.dumps(arm_cfg, sort_keys=True)),
+           "model": model_name}
+    if arm_cfg.get("architecture") == "simple_harness":
+        from agent_v2.baselines.simple_harness import prompt_texts
+        out["prompts"] = sha256_text(prompt_texts())
+    return out
 
 
 def run_case(row: dict, arm_cfg: dict, cfg: dict, provider, data_root: Path,
@@ -133,14 +137,22 @@ def run_case(row: dict, arm_cfg: dict, cfg: dict, provider, data_root: Path,
         if not cache_path.exists():
             raise FileNotFoundError(f"no L0 cache for {cid}; build it with agent_v2.evidence.cache")
         cache = json.loads(cache_path.read_text(encoding="utf-8"))
-        key = (arm_cfg["knowledge"], system)
-        if key not in knowledge_cache:
-            knowledge_cache[key] = make_backend(arm_cfg["knowledge"], system, **backend_kw)
         scans: list = []
-        agent = SingleAgent(provider.chat_model(), knowledge_cache[key], cache,
-                            Budgets.from_dict(cfg["budgets"]), tol=float(cfg["l3"]["tol_s"]),
-                            g_variant=cfg["l3"]["g_variant"], with_l3=bool(arm_cfg["l3"]),
-                            guard=make_guard(case_of(row, data_root), scans))
+        if arm_cfg.get("architecture") == "simple_harness":       # baseline B2 (RDS-061)
+            from agent_v2.baselines import simple_harness
+            case = case_of(row, data_root)
+            agent = simple_harness.build(provider.chat_model(), cache,
+                                         Budgets.from_dict(cfg["budgets"]), case.path,
+                                         bool(arm_cfg.get("raw_tables")),
+                                         guard=make_guard(case, scans))
+        else:
+            key = (arm_cfg["knowledge"], system)
+            if key not in knowledge_cache:
+                knowledge_cache[key] = make_backend(arm_cfg["knowledge"], system, **backend_kw)
+            agent = SingleAgent(provider.chat_model(), knowledge_cache[key], cache,
+                                Budgets.from_dict(cfg["budgets"]), tol=float(cfg["l3"]["tol_s"]),
+                                g_variant=cfg["l3"]["g_variant"], with_l3=bool(arm_cfg["l3"]),
+                                guard=make_guard(case_of(row, data_root), scans))
         res = agent.run()
         out = classify(res, system, cid)
         transcript = res.transcript
@@ -183,7 +195,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.arm not in cfg["arms"]:
         raise SystemExit(f"unknown arm {a.arm!r}; known: {sorted(cfg['arms'])}")
     arm_cfg = cfg["arms"][a.arm]
-    if arm_cfg["architecture"] != "single":
+    if arm_cfg["architecture"] not in ("single", "simple_harness"):
         raise SystemExit(f"arm {a.arm} is {arm_cfg['architecture']}; only single exists (RDS-052 pending)")
     from agent_v2.providers.base import make_provider
     provider = make_provider(a.model)
