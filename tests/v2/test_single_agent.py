@@ -313,12 +313,12 @@ def test_runner_leak_gate_blocks_case_label(tmp_path):
     assert model.calls == []                 # the model never saw the case
 
 
-def test_runner_refuses_test_split_and_rename_maps():
+def test_runner_refuses_test_split_and_unknown_perturbations():
     with pytest.raises(SystemExit):
         R.select_cases([_row()], "test", None, "RE2", None, None, allow_test=False)
-    with pytest.raises(SystemExit, match="RDS-063"):
+    with pytest.raises(SystemExit):
         R.main(["--arm", "A1", "--model", "gpt-oss-120b", "--run-id", "x",
-                "--rename-map", "m.json"])
+                "--perturbation", "plausible"])
 
 
 def test_runner_is_resumable(tmp_path, monkeypatch):

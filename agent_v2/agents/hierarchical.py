@@ -61,14 +61,14 @@ def ask_spec(modality: str) -> dict:
 class HierarchicalAgent(SingleAgent):
     def __init__(self, chat_model: Any, knowledge, cache: dict, budgets, tol: float,
                  g_variant: str = "strict", with_l3: bool = True, guard=None, clock=None,
-                 evidence_agents: tuple[str, ...] = AGENTS):
+                 evidence_agents: tuple[str, ...] = AGENTS, back_map=None):
         unknown = set(evidence_agents) - set(AGENTS)
         if unknown or not evidence_agents:
             raise ValueError(f"evidence agents must be a non-empty subset of {AGENTS}")
         self.agents = tuple(a for a in AGENTS if a in evidence_agents)
         kw = {"clock": clock} if clock else {}
         super().__init__(chat_model, knowledge, cache, budgets, tol, g_variant, with_l3,
-                         guard, **kw)
+                         guard, back_map=back_map, **kw)
         self.delegations: list[dict] = []
 
     # The parent's __init__ calls this through _setup_tools; see single.SingleAgent.

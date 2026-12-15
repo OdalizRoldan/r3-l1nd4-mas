@@ -216,7 +216,7 @@
   the rename leak gate. Backends accept an injected renamed KG and candidate set.
   Checked on the real OB/TT RAG chunks and 5 real L0 dev entries (gate passes).
   `tests/v2/test_rename.py`.
-- [~] **RDS-064** Leak test as hard gate in the runner.
+- [x] **RDS-064** Leak test as hard gate in the runner.
   **Note (2026-12-11):** the rename gate functions exist (`agent_v2/perturbation/apply.py`,
   RDS-063); wiring them into the runner lands with the single-agent runner (PR #43).
   **Progress (2026-12-10):** rename-leak tokens derived from the KG export (services,
@@ -226,6 +226,20 @@
   prompt, case input, tool results, control messages) passes `assert_no_leak`; a hit
   stops the case before the model sees it (`error`, tested). The rename gate needs the
   rename maps (RDS-063): `--rename-map` is refused until then.
+  **Status (2026-12-15):** done. `runner --perturbation neutral` loads the versioned map per
+  system (`agent_v2/perturbation/gate.py`, `Perturbation.load`: manifest sha256 and KG
+  export sha256 checked) and runs on the renamed L0 entry, renamed backend (kg_text, rag on
+  `cache/neutral/`, kg on a separate stack via `--perturbed-kg-uri`, none) and renamed
+  candidates; replies are validated through `back_map` (scorer unchanged). Before the first
+  LLM call a preflight scans every channel (system prompt, case input, tool specs, control
+  messages, whole L0 entry, backend surface: kg_text context, entity names, every RAG chunk,
+  a node/edge dump of the bound Memgraph stack); during the run the guard checks every
+  model-visible text, tool results included, against label plus original-name tokens. A
+  hit records the case as `error` (`leak gate: rename leak in channel ...`). The gate is on
+  by default; `--disable-rename-leak-gate REASON` is the only way off (printed, in
+  `run.json` and in every record, part of the config hash, refused on the test split).
+  `tests/v2/test_leak_gate.py` (clean renamed case per backend, a leak per channel,
+  runtime tool-result leak, disabled flag, unperturbed condition unchanged).
 
 ## M7 — Reporting → CA14
 

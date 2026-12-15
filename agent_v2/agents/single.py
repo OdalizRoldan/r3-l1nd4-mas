@@ -32,7 +32,7 @@ from __future__ import annotations
 import json
 import time
 from dataclasses import asdict, dataclass, field
-from typing import Any, Callable, TypedDict
+from typing import Any, Callable, Mapping, TypedDict
 
 from agent_v2.agents import prompts as P
 from agent_v2.agents.evidence_tools import EvidenceTools
@@ -110,7 +110,11 @@ class SingleAgent:
     def __init__(self, chat_model: Any, knowledge: KnowledgeBackend, cache: dict,
                  budgets: Budgets, tol: float, g_variant: str = "strict", with_l3: bool = True,
                  guard: Callable[[Any], None] | None = None,
-                 clock: Callable[[], float] = time.monotonic):
+                 clock: Callable[[], float] = time.monotonic,
+                 back_map: Mapping[str, str] | None = None):
+        """``back_map`` (perturbed runs): neutral -> original names; the reply is validated
+        through it and L3 runs on the neutral rank-1 name the renamed cache knows."""
+        self.back_map = back_map
         self.model, self.knowledge, self.cache = chat_model, knowledge, cache
         self.budgets, self.with_l3, self.clock = budgets, with_l3, clock
         self.guard = guard or (lambda obj: None)
@@ -205,12 +209,12 @@ class SingleAgent:
         except json.JSONDecodeError as e:
             return {"outcome": "format_failure", "final": None,
                     "errors": s["errors"] + [f"reply is not a JSON object: {e.msg}"]}
-        res = validate(out, self.system, self.case_id)
+        res = validate(out, self.system, self.case_id, back_map=self.back_map)
         if res.outcome == "format_failure":
             return {"outcome": "format_failure", "final": out, "errors": s["errors"] + list(res.errors)}
         if out["status"] != "incident" or not self.with_l3:
             return {"outcome": "done", "final": {**out, "validation": "not_run"}}
-        rank1 = res.ranking[0]
+        rank1 = res.ranking[0] if self.back_map is None else out["ranking"][0]["service"]
         v = self.evidence.verify(rank1)
         verdicts = s["verdicts"] + [{"service": rank1, "by": "finalize", **v}]
         if v["status"] == CONFIRMED:
