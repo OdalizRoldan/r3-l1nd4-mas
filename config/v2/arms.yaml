@@ -10,11 +10,18 @@ rag:
   embedder: qwen3-embedding-8b
   k: 5
 
-# Arms of spec 008 that the runner can run. Only the single-agent arms exist so far (RDS-053);
-# the hierarchical arms (A2, A4, A5, A6, A7, A9t) wait for RDS-052.
+# Arms of spec 008 that the runner can run (spec 008 §3, arms table). Hierarchical arms use
+# all three evidence agents unless `evidence_agents` says otherwise (RDS-052).
+# A9t (A2/A4 without the trace evidence agent) is not listed yet: how L3 works without
+# traces (it reads the observed topology from them) is open (RCE-041).
 arms:
   A1: {architecture: single, knowledge: kg, l3: true}
+  A2: {architecture: hierarchical, knowledge: kg, l3: true}
   A3: {architecture: single, knowledge: rag, l3: true}
+  A4: {architecture: hierarchical, knowledge: rag, l3: true}
+  A5: {architecture: hierarchical, knowledge: kg_text, l3: true}
+  A6: {architecture: hierarchical, knowledge: none, l3: true}
+  A7: {architecture: hierarchical, knowledge: kg, l3: false}
   # Development-only single-agent variants (not arms of the evaluation): used to exercise
   # the other backends and the no-L3 path before the hierarchical graph exists.
   dev-single-kg_text: {architecture: single, knowledge: kg_text, l3: true}
@@ -36,3 +43,4 @@ budgets:
   max_output_tokens: 40000
   max_wall_clock_s: 900
   max_l3_rounds: 2
+  max_subagent_llm_calls: 4    # per delegation in the hierarchical arms; shared counters
