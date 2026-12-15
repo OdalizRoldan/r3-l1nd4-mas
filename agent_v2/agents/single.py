@@ -13,9 +13,11 @@ LangGraph, three nodes:
   ``format_failure`` (FR5: never repaired, and the model is not asked to fix it, which
   would be a repair by an LLM). For ``status == incident`` the code runs L3 on rank 1 itself
   (finalize-only-on-confirmed is enforced in code, spec 007 "Architecture v2"). CONFIRMED
-  ends the case with ``validation: confirmed``. Otherwise, if budget remains, the L3 reason
-  goes back to the agent; on exhaustion the last valid ranking is emitted with
-  ``validation: unconfirmed``. ``abstain`` and ``no_incident`` end with ``not_run``. The
+  ends the case with ``validation: confirmed``. Otherwise, if budget remains and L3 can
+  confirm some candidate of the case, the L3 reason goes back to the agent (with advice that
+  depends on REJECTED vs INCONCLUSIVE); when no candidate is confirmable (for example no
+  anomalous entry service) or on exhaustion, the ranking is emitted with
+  ``validation: unconfirmed`` (RCE-011). ``abstain`` and ``no_incident`` end with ``not_run``. The
   model writes ``validation: not_run``; the code sets the final value.
 
 Without L3 (arm A7) ``verify_hypothesis`` is not offered and ``finalize`` accepts the first
@@ -214,14 +216,20 @@ class SingleAgent:
         if v["status"] == CONFIRMED:
             return {"outcome": "done", "final": {**out, "validation": "confirmed"},
                     "verdicts": verdicts}
-        rounds = s["l3_rounds"] + 1
         unconfirmed = {**out, "validation": "unconfirmed"}
+        if not self.evidence.confirmable():
+            # No candidate of this case can be CONFIRMED (e.g. no anomalous entry service):
+            # another round cannot reach confirmation and only invites a worse rank 1
+            # (RCE-011, issue 2). Accepted as unconfirmed without spending an L3 round.
+            return {"outcome": "done", "final": unconfirmed, "verdicts": verdicts}
+        rounds = s["l3_rounds"] + 1
         if rounds > self.budgets.max_l3_rounds or self._exhausted(s["counters"]):
             return {"outcome": "done", "final": unconfirmed, "verdicts": verdicts,
                     "l3_rounds": rounds}
         note = P.NOT_CONFIRMED_NOTE.format(service=rank1, status=v["status"],
                                            reason=v["reason"],
-                                           unexplained=v["unexplained"] or "none")
+                                           unexplained=v["unexplained"] or "none",
+                                           advice=P.ADVICE[v["status"]])
         self.guard(note)
         return {"messages": s["messages"] + [HumanMessage(content=note)], "last_valid": unconfirmed,
                 "verdicts": verdicts, "l3_rounds": rounds}

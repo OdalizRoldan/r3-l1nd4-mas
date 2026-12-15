@@ -34,8 +34,10 @@ l3:
   tol_s: 15
 
 # Per-case budgets, identical across arms (spec 007 "Budgets", CA15).
-# PROVISIONAL development values (2026-12-11), not frozen: to be calibrated on the dev split
-# in RCE-011 and frozen before any test run.
+# PROVISIONAL development values (2026-12-11), not frozen. RCE-011 (2026-12-15,
+# experiments/v2/tuning/rce011_log.md) proposes keeping them: none binds on RE2-OB dev with
+# gpt-oss-120b except max_llm_calls in 1-2 hierarchical cases; to be checked on the RE3-TT
+# pilot and frozen by the author before any test run.
 budgets:
   max_llm_calls: 20
   max_tool_calls: 40

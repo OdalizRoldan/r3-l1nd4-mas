@@ -31,8 +31,10 @@ import argparse
 import csv
 import hashlib
 import json
+import threading
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -115,7 +117,7 @@ def classify(result, system: str, case_id: str) -> Outcome:
 
 def config_hashes(arm_cfg: dict, model_name: str, cfg: dict) -> dict:
     prompt = P.SYSTEM_TEMPLATE + P.KNOWLEDGE_TOOLS + P.KNOWLEDGE_TEXT + P.KNOWLEDGE_NONE \
-        + P.BUDGET_NOTE + P.NOT_CONFIRMED_NOTE
+        + P.BUDGET_NOTE + P.NOT_CONFIRMED_NOTE + P.ADVICE_REJECTED + P.ADVICE_INCONCLUSIVE
     if arm_cfg.get("architecture", "single") == "hierarchical":
         prompt += P.DELEGATION_SENTENCE + json.dumps(P.AGENT_PHRASES, sort_keys=True) \
             + json.dumps(P.ASK_DESCRIPTIONS, sort_keys=True) + P.EVIDENCE_AGENT_TEMPLATE \
@@ -184,6 +186,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--data-root", type=Path, default=ROOT / "data/rcaeval/full")
     ap.add_argument("--cache-dir", type=Path, default=CACHE_DIR)
     ap.add_argument("--runs-dir", type=Path, default=RUNS_DIR)
+    ap.add_argument("--workers", type=int, default=1,
+                    help="cases run concurrently (default 1). Budgets are per case; wall-clock "
+                         "figures of concurrent runs include endpoint queueing.")
     a = ap.parse_args(argv)
 
     if a.rename_map:
@@ -222,18 +227,32 @@ def main(argv: list[str] | None = None) -> int:
         done = {json.loads(l)["case_id"] for l in jsonl.read_text(encoding="utf-8").splitlines() if l}
 
     knowledge_cache: dict = {}
-    for i, row in enumerate(rows, 1):
-        if row["case_id"] in done:
-            continue
+    todo = [(i, row) for i, row in enumerate(rows, 1) if row["case_id"] not in done]
+    if todo and a.workers > 1:
+        # Build the shared backend once, before the threads start.
+        key = (arm_cfg["knowledge"], todo[0][1]["system"])
+        knowledge_cache[key] = make_backend(arm_cfg["knowledge"], key[1], **backend_kw)
+    lock = threading.Lock()
+
+    def one(i: int, row: dict) -> None:
         rec, transcript = run_case(row, arm_cfg, cfg, provider, a.data_root, a.cache_dir,
                                    backend_kw, knowledge_cache)
         rec.update(arm=a.arm, model=a.model, backend=arm_cfg["knowledge"])
-        with jsonl.open("a", encoding="utf-8", newline="\n") as f:
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-        (run_dir / "transcripts" / f"{row['case_id']}.json").write_text(
-            json.dumps(transcript, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"[runner] {i}/{len(rows)} {row['case_id']} {rec['outcome']} "
-              f"{rec.get('counters', {})} {rec['latency_s']}s")
+        with lock:
+            with jsonl.open("a", encoding="utf-8", newline="\n") as f:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            (run_dir / "transcripts" / f"{row['case_id']}.json").write_text(
+                json.dumps(transcript, ensure_ascii=False, indent=1), encoding="utf-8")
+            print(f"[runner] {i}/{len(rows)} {row['case_id']} {rec['outcome']} "
+                  f"{rec.get('counters', {})} {rec['latency_s']}s", flush=True)
+
+    if a.workers > 1:
+        with ThreadPoolExecutor(max_workers=a.workers) as ex:
+            for fut in [ex.submit(one, i, row) for i, row in todo]:
+                fut.result()
+    else:
+        for i, row in todo:
+            one(i, row)
 
     recs = [json.loads(l) for l in jsonl.read_text(encoding="utf-8").splitlines() if l]
     answers = {r["case_id"]: r["service"] for r in read_cases()}

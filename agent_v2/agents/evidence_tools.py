@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from agent_v2.validation.consistency import check_cached
+from agent_v2.validation.consistency import CONFIRMED, check_cached
 
 _ENTITY = {"type": "string", "description": "Canonical entity name, as in the case input."}
 _SERVICE = {"type": "string", "description": "Canonical candidate service name."}
@@ -58,6 +58,7 @@ class EvidenceTools:
         self.cache, self.tol, self.g_variant = cache, tol, g_variant
         self.entities = set(cache["entities"])
         self.candidates = set(cache["candidates"])
+        self._confirmable: bool | None = None
 
     def specs(self, with_l3: bool) -> list[dict[str, Any]]:
         return EVIDENCE_SPECS + ([VERIFY_SPEC] if with_l3 else [])
@@ -108,3 +109,13 @@ class EvidenceTools:
 
     def verify(self, service: str) -> dict:
         return check_cached(service, self.cache, self.tol, self.g_variant).as_dict()
+
+    def confirmable(self) -> bool:
+        """Whether L3 can CONFIRM any candidate of this case. Control flow only: the
+        finalize node uses it to skip L3 rounds that cannot succeed; never shown to the
+        model (RCE-011)."""
+        if self._confirmable is None:
+            self._confirmable = any(
+                check_cached(c, self.cache, self.tol, self.g_variant).status == CONFIRMED
+                for c in sorted(self.candidates))
+        return self._confirmable
