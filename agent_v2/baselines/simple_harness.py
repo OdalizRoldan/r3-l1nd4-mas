@@ -337,6 +337,7 @@ class SimpleHarness(SingleAgent):
                  clock: Callable[[], float] = time.monotonic):
         self.model, self.knowledge, self.cache = chat_model, None, cache
         self.budgets, self.with_l3, self.clock = budgets, False, clock
+        self.back_map = None    # B2 never runs perturbed (raw tables are not renamed)
         self.guard = guard or (lambda obj: None)
         self.evidence = None              # L3 is never run (with_l3 is False)
         self.system = cache["system"]

@@ -9,9 +9,11 @@ For each case of the registry (``experiments/v2/cases.csv``) of the requested sp
 2. builds the knowledge backend of the arm, the chat model and the graph;
 3. **leak gate (hard, RDS-064):** every text that reaches the model passes
    ``assert_no_leak`` for the case's label tokens; a hit stops the case before the model
-   sees it and the case is recorded as ``error``. Perturbed runs will add
-   ``assert_no_rename_leak`` with the original names; rename maps do not exist yet
-   (RDS-063), so ``--rename-map`` is refused rather than silently ignored;
+   sees it and the case is recorded as ``error``. Perturbed runs (``--perturbation
+   neutral``) get the renamed L0 entry, backend and candidates, plus the rename leak gate
+   (``agent_v2/perturbation/gate.py``): a preflight over every channel before the first
+   LLM call and the original names added to the runtime guard. It can only be turned off
+   with ``--disable-rename-leak-gate REASON`` (logged; refused on the test split);
 4. runs the graph and classifies the result with ``closed_set.validate``: ``scored``,
    ``abstain``, ``no_incident``, ``format_failure`` (with its reasons, RDS-050) or
    ``error`` (provider/runtime failure, budget exhausted with no valid answer, leak gate);
@@ -39,10 +41,13 @@ from typing import Any
 import yaml
 
 from agent_v2.agents import prompts as P
+from agent_v2.agents.hierarchical import AGENTS, HierarchicalAgent
 from agent_v2.agents.single import Budgets, LeakGateError, SingleAgent
 from agent_v2.data.rcaeval import Case
 from agent_v2.knowledge.interface import make_backend
+from agent_v2.perturbation.gate import Perturbation
 from agent_v2.perturbation.leak_test import assert_no_leak
+from agent_v2.perturbation.rename_map import OUT_DIR as RENAME_DIR
 from agent_v2.scoring.closed_set import Outcome, error, score, validate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,55 +95,74 @@ def case_of(row: dict, data_root: Path) -> Case:
                 path.resolve())
 
 
-def make_guard(case: Case, log: list):
+def make_guard(case: Case, log: list, extra_tokens=()):
+    """Label gate; ``extra_tokens``: the original names of a perturbed run (rename gate)."""
     def guard(obj: Any) -> None:
         try:
-            assert_no_leak(obj, case)
+            assert_no_leak(obj, case, extra_tokens)
         except AssertionError as e:
             raise LeakGateError(str(e)) from None
         log.append(1)
     return guard
 
 
-def classify(result, system: str, case_id: str) -> Outcome:
+def classify(result, system: str, case_id: str, back_map=None) -> Outcome:
     if result.outcome_hint == "format_failure":
         if result.output is None:
             return Outcome(case_id, "format_failure", errors=tuple(result.errors))
-        o = validate(result.output, system, case_id)
+        o = validate(result.output, system, case_id, back_map)
         return o if o.outcome == "format_failure" else \
             Outcome(case_id, "format_failure", errors=tuple(result.errors))
     if result.output is None:
         return error(case_id, "; ".join(result.errors) or "no output")
-    return validate(result.output, system, case_id)
+    return validate(result.output, system, case_id, back_map)
 
 
 def config_hashes(arm_cfg: dict, model_name: str, cfg: dict) -> dict:
     prompt = P.SYSTEM_TEMPLATE + P.KNOWLEDGE_TOOLS + P.KNOWLEDGE_TEXT + P.KNOWLEDGE_NONE \
         + P.BUDGET_NOTE + P.NOT_CONFIRMED_NOTE
-    out = {"arms_yaml": sha256_text(json.dumps(cfg, sort_keys=True)),
-           "models_yaml": sha256_text(MODELS_YAML.read_text(encoding="utf-8")),
-           "prompts": sha256_text(prompt),
-           "arm": sha256_text(json.dumps(arm_cfg, sort_keys=True)),
-           "model": model_name}
+    if arm_cfg.get("architecture", "single") == "hierarchical":
+        prompt += P.DELEGATION_SENTENCE + json.dumps(P.AGENT_PHRASES, sort_keys=True) \
+            + json.dumps(P.ASK_DESCRIPTIONS, sort_keys=True) + P.EVIDENCE_AGENT_TEMPLATE \
+            + json.dumps(P.MODALITY_WHAT, sort_keys=True) + P.SUB_BUDGET_NOTE
     if arm_cfg.get("architecture") == "simple_harness":
         from agent_v2.baselines.simple_harness import prompt_texts
-        out["prompts"] = sha256_text(prompt_texts())
-    return out
+        prompt = prompt_texts()
+    return {"arms_yaml": sha256_text(json.dumps(cfg, sort_keys=True)),
+            "models_yaml": sha256_text(MODELS_YAML.read_text(encoding="utf-8")),
+            "prompts": sha256_text(prompt),
+            "arm": sha256_text(json.dumps(arm_cfg, sort_keys=True)),
+            "model": model_name}
 
 
 def run_case(row: dict, arm_cfg: dict, cfg: dict, provider, data_root: Path,
-             cache_dir: Path, backend_kw: dict, knowledge_cache: dict) -> tuple[dict, list]:
+             cache_dir: Path, backend_kw: dict, knowledge_cache: dict,
+             perturbations: dict[str, Perturbation] | None = None,
+             rename_gate: str | None = None) -> tuple[dict, list]:
+    """``perturbations`` (per system) makes this a perturbed run; ``rename_gate`` is None
+    (on) or the logged reason it was disabled."""
     cid, system = row["case_id"], row["system"]
     t0 = time.time()
     rec: dict[str, Any] = {"case_id": cid, "system": system}
     transcript: list = []
+    gate_state = "inactive (unperturbed run)" if perturbations is None else \
+        "on" if rename_gate is None else f"DISABLED: {rename_gate}"
     try:
         cache_path = cache_dir / f"{cid}.json"
         if not cache_path.exists():
             raise FileNotFoundError(f"no L0 cache for {cid}; build it with agent_v2.evidence.cache")
         cache = json.loads(cache_path.read_text(encoding="utf-8"))
+        pert = None
+        if perturbations is not None:
+            if system not in perturbations:
+                raise ValueError(f"no rename map loaded for system {system}")
+            pert = perturbations[system]
+            cache = pert.rename_cache(cache)
+        gated = pert is not None and rename_gate is None
         scans: list = []
         if arm_cfg.get("architecture") == "simple_harness":       # baseline B2 (RDS-061)
+            if pert is not None:
+                raise ValueError("B2 cannot run perturbed: its raw tables are not renamed")
             from agent_v2.baselines import simple_harness
             case = case_of(row, data_root)
             agent = simple_harness.build(provider.chat_model(), cache,
@@ -148,21 +172,31 @@ def run_case(row: dict, arm_cfg: dict, cfg: dict, provider, data_root: Path,
         else:
             key = (arm_cfg["knowledge"], system)
             if key not in knowledge_cache:
-                knowledge_cache[key] = make_backend(arm_cfg["knowledge"], system, **backend_kw)
-            agent = SingleAgent(provider.chat_model(), knowledge_cache[key], cache,
-                                Budgets.from_dict(cfg["budgets"]), tol=float(cfg["l3"]["tol_s"]),
-                                g_variant=cfg["l3"]["g_variant"], with_l3=bool(arm_cfg["l3"]),
-                                guard=make_guard(case_of(row, data_root), scans))
+                knowledge_cache[key] = pert.backend(arm_cfg["knowledge"], **backend_kw) if pert \
+                    else make_backend(arm_cfg["knowledge"], system, **backend_kw)
+            common = dict(budgets=Budgets.from_dict(cfg["budgets"]), tol=float(cfg["l3"]["tol_s"]),
+                          g_variant=cfg["l3"]["g_variant"], with_l3=bool(arm_cfg["l3"]),
+                          guard=make_guard(case_of(row, data_root), scans,
+                                           pert.tokens if gated else ()),
+                          back_map=pert.back_map if pert else None)
+            if arm_cfg.get("architecture", "single") == "hierarchical":
+                agent = HierarchicalAgent(provider.chat_model(), knowledge_cache[key], cache,
+                                          evidence_agents=tuple(arm_cfg.get("evidence_agents", AGENTS)),
+                                          **common)
+            else:
+                agent = SingleAgent(provider.chat_model(), knowledge_cache[key], cache, **common)
+            if gated:
+                gate_state = {"state": "on", **pert.preflight(agent)}   # before any LLM call
         res = agent.run()
-        out = classify(res, system, cid)
+        out = classify(res, system, cid, pert.back_map if pert else None)
         transcript = res.transcript
         rec.update(outcome=out.outcome, ranking=list(out.ranking), errors=list(out.errors),
                    output=res.output, counters=res.counters, l3_rounds=res.l3_rounds,
                    verdicts=res.verdicts, leak_gate={"label_scans": len(scans), "hits": 0,
-                                                     "rename_gate": "inactive (no rename map)"})
+                                                     "rename_gate": gate_state})
     except LeakGateError as e:
         rec.update(outcome="error", ranking=[], errors=[f"leak gate: {e}"], output=None,
-                   leak_gate={"hits": "blocked"})
+                   leak_gate={"hits": "blocked", "rename_gate": gate_state})
     except Exception as e:     # provider or runtime failure: recorded, never retried silently
         rec.update(outcome="error", ranking=[], output=None,
                    errors=[f"{type(e).__name__}: {e}"], trace=traceback.format_exc(limit=3))
@@ -182,21 +216,32 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--run-id", required=True)
     ap.add_argument("--fresh", action="store_true")
     ap.add_argument("--allow-test", action="store_true")
-    ap.add_argument("--rename-map", type=Path)
+    ap.add_argument("--perturbation", choices=["neutral"],
+                    help="run on renamed artifacts; the rename leak gate is on")
+    ap.add_argument("--rename-dir", type=Path, default=RENAME_DIR)
+    ap.add_argument("--perturbed-kg-uri", help="Bolt URI of the separate renamed-KG stack")
+    ap.add_argument("--disable-rename-leak-gate", metavar="REASON",
+                    help="turn the rename gate off (logged in run.json and every record)")
     ap.add_argument("--data-root", type=Path, default=ROOT / "data/rcaeval/full")
     ap.add_argument("--cache-dir", type=Path, default=CACHE_DIR)
     ap.add_argument("--runs-dir", type=Path, default=RUNS_DIR)
     a = ap.parse_args(argv)
 
-    if a.rename_map:
-        raise SystemExit("rename maps are not implemented yet (RDS-063); refusing to run a "
-                         "perturbed arm without its rename leak gate")
+    rename_gate = a.disable_rename_leak_gate
+    if rename_gate is not None:
+        if not a.perturbation:
+            raise SystemExit("--disable-rename-leak-gate only applies to --perturbation runs")
+        if not rename_gate.strip():
+            raise SystemExit("--disable-rename-leak-gate needs a non-empty reason")
+        if a.split == "test":
+            raise SystemExit("the rename leak gate cannot be disabled on the test split")
+        print(f"[runner] WARNING: rename leak gate DISABLED ({rename_gate})")
     cfg = load_arms()
     if a.arm not in cfg["arms"]:
         raise SystemExit(f"unknown arm {a.arm!r}; known: {sorted(cfg['arms'])}")
     arm_cfg = cfg["arms"][a.arm]
-    if arm_cfg["architecture"] not in ("single", "simple_harness"):
-        raise SystemExit(f"arm {a.arm} is {arm_cfg['architecture']}; only single exists (RDS-052 pending)")
+    if arm_cfg["architecture"] not in ("single", "hierarchical", "simple_harness"):
+        raise SystemExit(f"arm {a.arm}: unknown architecture {arm_cfg['architecture']!r}")
     from agent_v2.providers.base import make_provider
     provider = make_provider(a.model)
     if provider.spec.provider == "anthropic":
@@ -205,12 +250,25 @@ def main(argv: list[str] | None = None) -> int:
         if arm_cfg["knowledge"] == "rag" else {}
 
     rows = select_cases(read_cases(), a.split, a.system, a.dataset, a.cases, a.limit, a.allow_test)
+    perturbations = None
+    if a.perturbation:
+        perturbations = {s: Perturbation.load(s, a.rename_dir)
+                         for s in sorted({r["system"] for r in rows})}
+        if arm_cfg["knowledge"] == "kg":
+            backend_kw = {"kg_uri": a.perturbed_kg_uri}
     run_dir = a.runs_dir / a.run_id
     (run_dir / "transcripts").mkdir(parents=True, exist_ok=True)
     meta = {"run_id": a.run_id, "arm": a.arm, "arm_config": arm_cfg, "split": a.split,
             "dataset": a.dataset, "system": a.system,
             "config_sha256": config_hashes(arm_cfg, a.model, cfg),
             "budgets": cfg["budgets"], "l3": cfg["l3"], "provider": provider.describe()}
+    if perturbations is not None:
+        meta["perturbation"] = {"level": a.perturbation,
+                                "maps": {s: p.describe() for s, p in perturbations.items()},
+                                "rename_gate": "on" if rename_gate is None
+                                else {"disabled": rename_gate}}
+        meta["config_sha256"]["perturbation"] = sha256_text(
+            json.dumps(meta["perturbation"], sort_keys=True))
     run_json, jsonl = run_dir / "run.json", run_dir / "cases.jsonl"
     if a.fresh and jsonl.exists():
         jsonl.unlink()
@@ -228,7 +286,7 @@ def main(argv: list[str] | None = None) -> int:
         if row["case_id"] in done:
             continue
         rec, transcript = run_case(row, arm_cfg, cfg, provider, a.data_root, a.cache_dir,
-                                   backend_kw, knowledge_cache)
+                                   backend_kw, knowledge_cache, perturbations, rename_gate)
         rec.update(arm=a.arm, model=a.model, backend=arm_cfg["knowledge"])
         with jsonl.open("a", encoding="utf-8", newline="\n") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")

@@ -164,7 +164,17 @@
   no_incident, format_failure with its reasons, error) per case in `cases.jsonl`.
 - [x] **RDS-051** L3 consistency per plan §7 with unit tests (S7-like case):
   `agent_v2/validation/consistency.py`, `tests/v2/test_l3_consistency.py`.
-- [ ] **RDS-052** Hierarchical graph (orchestrator + 3 evidence agents).
+- [x] **RDS-052** Hierarchical graph (orchestrator + 3 evidence agents).
+  `agent_v2/agents/hierarchical.py` (2026-12-11): orchestrator = single-agent graph with
+  knowledge tools + `ask_{metrics,logs,traces}_agent` + `verify_hypothesis` (no direct
+  evidence tool); evidence agents restricted to one L0 modality (no onsets or pre-ranking,
+  which mix modalities), free-text findings with evidence ids; one shared budget counter set,
+  sub-agents never take the orchestrator's last LLM call, `max_subagent_llm_calls` per
+  delegation (provisional, RCE-011); final node unchanged. Arms A2, A4, A5, A6, A7 in
+  `config/v2/arms.yaml`; A9t waits for how L3 works without traces (RCE-041). Parity test
+  extended (orchestrator prompt = single prompt with one sentence replaced). Smoke on 3 RE2-OB
+  dev cases x {A2, A4}, gpt-oss-120b: `experiments/v2/runs/smoke3-A{2,4}-gptoss/`.
+  `tests/v2/test_hierarchical_agent.py`.
 - [x] **RDS-053** Single-agent graph.
   **Done (2026-12-11):** `agent_v2/agents/single.py` (LangGraph: agent, tools, finalize),
   `evidence_tools.py` (L0 evidence per entity, observed topology, `verify_hypothesis`),
@@ -220,7 +230,7 @@
   the rename leak gate. Backends accept an injected renamed KG and candidate set.
   Checked on the real OB/TT RAG chunks and 5 real L0 dev entries (gate passes).
   `tests/v2/test_rename.py`.
-- [~] **RDS-064** Leak test as hard gate in the runner.
+- [x] **RDS-064** Leak test as hard gate in the runner.
   **Note (2026-12-11):** the rename gate functions exist (`agent_v2/perturbation/apply.py`,
   RDS-063); wiring them into the runner lands with the single-agent runner (PR #43).
   **Progress (2026-12-10):** rename-leak tokens derived from the KG export (services,
@@ -230,6 +240,20 @@
   prompt, case input, tool results, control messages) passes `assert_no_leak`; a hit
   stops the case before the model sees it (`error`, tested). The rename gate needs the
   rename maps (RDS-063): `--rename-map` is refused until then.
+  **Status (2026-12-15):** done. `runner --perturbation neutral` loads the versioned map per
+  system (`agent_v2/perturbation/gate.py`, `Perturbation.load`: manifest sha256 and KG
+  export sha256 checked) and runs on the renamed L0 entry, renamed backend (kg_text, rag on
+  `cache/neutral/`, kg on a separate stack via `--perturbed-kg-uri`, none) and renamed
+  candidates; replies are validated through `back_map` (scorer unchanged). Before the first
+  LLM call a preflight scans every channel (system prompt, case input, tool specs, control
+  messages, whole L0 entry, backend surface: kg_text context, entity names, every RAG chunk,
+  a node/edge dump of the bound Memgraph stack); during the run the guard checks every
+  model-visible text, tool results included, against label plus original-name tokens. A
+  hit records the case as `error` (`leak gate: rename leak in channel ...`). The gate is on
+  by default; `--disable-rename-leak-gate REASON` is the only way off (printed, in
+  `run.json` and in every record, part of the config hash, refused on the test split).
+  `tests/v2/test_leak_gate.py` (clean renamed case per backend, a leak per channel,
+  runtime tool-result leak, disabled flag, unperturbed condition unchanged).
 
 ## M7 — Reporting → CA14
 
