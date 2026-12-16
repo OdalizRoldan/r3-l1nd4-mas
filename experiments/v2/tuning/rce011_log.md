@@ -372,3 +372,24 @@ pre-ranking only in A8/A8b (iteration 4). New points raised by iteration 4 follo
    evidence") and RDS-052 still describe the evidence as part of the case input; under
    option C it is reached through tools. A pointer to this iteration should be added there
    by the owner of `specs/007-redesign-v2/` (not edited here).
+
+### Iteration 5: `max_llm_calls` 30 (author's decision 2026-12-16)
+
+Option C input, only the budget changed (20 -> 30, all arms). Hierarchical arms, 30 OB dev
+cases, gpt-oss-120b, one run each (`tune-5-{A2,A4}-gptoss`).
+
+| Run | AC@1 | AC@3 | Avg@5 | FF | cases at the cap | max LLM calls | tokens in / out | deleg/case | wrong confirmed |
+|---|---|---|---|---|---|---|---|---|---|
+| tune-4 A2 (cap 20) | 0.600 | 0.767 | 0.740 | 3 | 14 | 20 | 38.7k / 6.5k | 3.33 | 6 |
+| tune-4b A2 (cap 20) | 0.467 | 0.800 | 0.720 | 0 | 12 | 20 | 39.2k / 6.8k | 3.33 | 12 |
+| tune-5 A2 (cap 30) | 0.567 | 0.833 | 0.787 | 0 | 0 | 26 | 41.8k / 7.5k | 3.13 | 12 |
+| tune-4 A4 (cap 20) | 0.533 | 0.800 | 0.740 | 0 | 6 | 20 | 45.9k / 7.0k | 3.20 | 11 |
+| tune-5 A4 (cap 30) | 0.633 | 0.800 | 0.767 | 2 | 0 | 26 | 49.6k / 7.5k | 3.27 | 8 |
+
+- The budget no longer binds: no case reaches 30 (maximum 26), and the 3 empty forced replies
+  of tune-4 A2 do not recur. Cost: about +8% input tokens per case.
+- tune-5 A4 has 2 format failures unrelated to the budget (20 and 24 LLM calls): a wrong
+  `case_id` and a truncated JSON string. Strict parsing records them as failures (RDS-050).
+- verify_hypothesis is now called in 30/30 cases in both arms (25-29/30 at cap 20).
+- Rank-1 agreement with the cap-20 runs: A2 20/30, A4 19/30, the same range as two identical
+  runs (17/30), so accuracy differences remain within noise.

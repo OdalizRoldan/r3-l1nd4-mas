@@ -46,6 +46,16 @@ In particular L0 uses no profile knowledge: no `client_op_regex`, no `ts-X-mongo
 convention, no datastore owner. Whatever structure the evidence implies, all arms see
 alike; structure beyond it is what the knowledge sources are compared on.
 
+**Amended 2026-12-16 (option C, author's decision; RCE-011 iteration 4):** "the L0 evidence"
+is no longer pasted into the case input. Every LLM arm receives the same reduced case input:
+case id, time 0, windows, candidates, the SLI entity, entities (name, kind, candidate flag) and
+per-modality availability (`agent_v2.agents.prompts.CASE_INPUT_KEYS`). The evidence items,
+anomalous entities, onsets and the evidence-only pre-ranking are reached through tools: the
+single agent via `get_evidence_summary` and the per-entity evidence tools, the hierarchical
+orchestrator only through its evidence agents, B2 via `get_l0_summary`. The pre-ranking is
+never shown to an LLM arm; it stays in A8/A8b. All arms still see the same L0 evidence;
+only the channel changes.
+
 ## 4. Windows and healthy controls
 
 - `W_n = W_a = 600 s`, the same as the B1 baselines (RCAEval `--length 20`). The data have

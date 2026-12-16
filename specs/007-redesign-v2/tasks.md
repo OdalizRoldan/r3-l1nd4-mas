@@ -178,6 +178,10 @@
   extended (orchestrator prompt = single prompt with one sentence replaced). Smoke on 3 RE2-OB
   dev cases x {A2, A4}, gpt-oss-120b: `experiments/v2/runs/smoke3-A{2,4}-gptoss/`.
   `tests/v2/test_hierarchical_agent.py`.
+  **Amended (2026-12-16, option C):** the orchestrator's case input no longer carries the L0
+  evidence (contract §3 amendment); it reaches evidence only through the evidence agents.
+  Delegation rose from 0.6-1.0 to 3.2-3.3 per case on OB dev (rce011_log.md, iteration 4);
+  `max_llm_calls` raised to 30 for all arms because the hierarchical arms hit 20 in 6-14/30.
 - [x] **RDS-053** Single-agent graph.
   **Done (2026-12-11):** `agent_v2/agents/single.py` (LangGraph: agent, tools, finalize),
   `evidence_tools.py` (L0 evidence per entity, observed topology, `verify_hypothesis`),
