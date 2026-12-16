@@ -257,8 +257,23 @@
 
 ## M7 — Reporting → CA14
 
-- [ ] **RDS-070** `macros.py` with provenance comments; `--out` to the docs repo.
+- [x] **RDS-070** `macros.py` with provenance comments; `--out` to the docs repo.
   **Done:** a fixture JSON produces macros and a table that compile in LaTeX.
+  **Status (2026-12-16):** `agent_v2/reporting/macros.py` reads run directories
+  (`run.json` + `cases.jsonl`) and the case registry; it writes
+  `\genres@set{res-<split>-<arm>-<model>[-p<level>]-<metric>-<ds>-<sys>}{value}`, each
+  preceded by `% <path> | <key> | <commit> | sha256:<hash>` lines (the docs-repo
+  convention, read through `\NUM{}`), plus a booktabs tabular of `\NUM{}` cells. Case is
+  the unit: repetitions are averaged per case before averaging over cases; the model is a
+  factor. Refuses the test split without `--allow-test`, cases outside the declared split,
+  config-hash differences within an arm, unbalanced repetitions, uncommitted sources
+  without `--allow-dirty` (both flags recorded in the header) and overwriting files it did
+  not write. `tests/v2/test_reporting_macros.py` (24 tests: golden macros/table from a
+  synthetic fixture, worked-out case-level values, provenance hashes, duplicate names,
+  refusals, CLI writes only its files, pdflatex compile in three load orders with the
+  baseline preamble and a LaTeX duplicate-name error; LaTeX tests skip without
+  pdflatex). The results JSON of RCE-050 (`experiments/v2/results/`) is not read yet: its
+  format is not defined.
 
 ## M8 — Freeze
 
