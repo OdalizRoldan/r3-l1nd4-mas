@@ -125,6 +125,9 @@ def config_hashes(arm_cfg: dict, model_name: str, cfg: dict) -> dict:
         prompt += P.DELEGATION_SENTENCE + json.dumps(P.AGENT_PHRASES, sort_keys=True) \
             + json.dumps(P.ASK_DESCRIPTIONS, sort_keys=True) + P.EVIDENCE_AGENT_TEMPLATE \
             + json.dumps(P.MODALITY_WHAT, sort_keys=True) + P.SUB_BUDGET_NOTE
+    if arm_cfg.get("architecture") == "simple_harness":
+        from agent_v2.baselines.simple_harness import prompt_texts
+        prompt = prompt_texts()
     return {"arms_yaml": sha256_text(json.dumps(cfg, sort_keys=True)),
             "models_yaml": sha256_text(MODELS_YAML.read_text(encoding="utf-8")),
             "prompts": sha256_text(prompt),
@@ -155,25 +158,35 @@ def run_case(row: dict, arm_cfg: dict, cfg: dict, provider, data_root: Path,
                 raise ValueError(f"no rename map loaded for system {system}")
             pert = perturbations[system]
             cache = pert.rename_cache(cache)
-        key = (arm_cfg["knowledge"], system)
-        if key not in knowledge_cache:
-            knowledge_cache[key] = pert.backend(arm_cfg["knowledge"], **backend_kw) if pert \
-                else make_backend(arm_cfg["knowledge"], system, **backend_kw)
         gated = pert is not None and rename_gate is None
         scans: list = []
-        common = dict(budgets=Budgets.from_dict(cfg["budgets"]), tol=float(cfg["l3"]["tol_s"]),
-                      g_variant=cfg["l3"]["g_variant"], with_l3=bool(arm_cfg["l3"]),
-                      guard=make_guard(case_of(row, data_root), scans,
-                                       pert.tokens if gated else ()),
-                      back_map=pert.back_map if pert else None)
-        if arm_cfg.get("architecture", "single") == "hierarchical":
-            agent = HierarchicalAgent(provider.chat_model(), knowledge_cache[key], cache,
-                                      evidence_agents=tuple(arm_cfg.get("evidence_agents", AGENTS)),
-                                      **common)
+        if arm_cfg.get("architecture") == "simple_harness":       # baseline B2 (RDS-061)
+            if pert is not None:
+                raise ValueError("B2 cannot run perturbed: its raw tables are not renamed")
+            from agent_v2.baselines import simple_harness
+            case = case_of(row, data_root)
+            agent = simple_harness.build(provider.chat_model(), cache,
+                                         Budgets.from_dict(cfg["budgets"]), case.path,
+                                         bool(arm_cfg.get("raw_tables")),
+                                         guard=make_guard(case, scans))
         else:
-            agent = SingleAgent(provider.chat_model(), knowledge_cache[key], cache, **common)
-        if gated:
-            gate_state = {"state": "on", **pert.preflight(agent)}   # before any LLM call
+            key = (arm_cfg["knowledge"], system)
+            if key not in knowledge_cache:
+                knowledge_cache[key] = pert.backend(arm_cfg["knowledge"], **backend_kw) if pert \
+                    else make_backend(arm_cfg["knowledge"], system, **backend_kw)
+            common = dict(budgets=Budgets.from_dict(cfg["budgets"]), tol=float(cfg["l3"]["tol_s"]),
+                          g_variant=cfg["l3"]["g_variant"], with_l3=bool(arm_cfg["l3"]),
+                          guard=make_guard(case_of(row, data_root), scans,
+                                           pert.tokens if gated else ()),
+                          back_map=pert.back_map if pert else None)
+            if arm_cfg.get("architecture", "single") == "hierarchical":
+                agent = HierarchicalAgent(provider.chat_model(), knowledge_cache[key], cache,
+                                          evidence_agents=tuple(arm_cfg.get("evidence_agents", AGENTS)),
+                                          **common)
+            else:
+                agent = SingleAgent(provider.chat_model(), knowledge_cache[key], cache, **common)
+            if gated:
+                gate_state = {"state": "on", **pert.preflight(agent)}   # before any LLM call
         res = agent.run()
         out = classify(res, system, cid, pert.back_map if pert else None)
         transcript = res.transcript
@@ -227,7 +240,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.arm not in cfg["arms"]:
         raise SystemExit(f"unknown arm {a.arm!r}; known: {sorted(cfg['arms'])}")
     arm_cfg = cfg["arms"][a.arm]
-    if arm_cfg["architecture"] not in ("single", "hierarchical"):
+    if arm_cfg["architecture"] not in ("single", "hierarchical", "simple_harness"):
         raise SystemExit(f"arm {a.arm}: unknown architecture {arm_cfg['architecture']!r}")
     from agent_v2.providers.base import make_provider
     provider = make_provider(a.model)

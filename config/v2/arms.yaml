@@ -27,6 +27,11 @@ arms:
   dev-single-kg_text: {architecture: single, knowledge: kg_text, l3: true}
   dev-single-none: {architecture: single, knowledge: none, l3: true}
   dev-single-kg-nol3: {architecture: single, knowledge: kg, l3: false}
+  # Baseline B2, simple-harness LLM agent (spec 007 FR14, RDS-061;
+  # agent_v2/baselines/simple_harness.py): the single-agent loop, budgets and strict output
+  # with generic tools over the case's L0 evidence and its raw tables; no knowledge source,
+  # no L3, minimal prompt. Needs --data-root (raw tables of the case).
+  B2: {architecture: simple_harness, knowledge: none, l3: false, raw_tables: true}
 
 # L3 parameters, frozen on dev (RCE-008, 2026-12-10; agent_v2/validation/consistency.py).
 l3:
