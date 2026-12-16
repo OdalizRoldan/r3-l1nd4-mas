@@ -10,6 +10,7 @@ v1 lives in `agent/` and is frozen at tag `v1.0-online-boutique`; nothing here i
 | `data/quality.py` | Data-quality flag per case (`ok` / `truncated` / `reduced_workload`), rule in spec 008 plan 2.1 |
 | `scoring/sensitivity.py` | Sensitivity analysis: metrics of a result JSON on all cases vs `quality_flag == ok` |
 | `reporting/macros.py` | Run directories -> LaTeX macros and booktabs table with provenance (RDS-070) |
+| `stats/compare.py`, `stats/methods.py` | Paired statistics of run directories -> results JSON + markdown summary (spec 008 RCE-050) |
 | `perturbation/leak_test.py` | Blocking leak test: no case label (and, for perturbed runs, no original name) in model inputs |
 | `kg/` | Multi-source KG per system (S1 manifests, S2 code via tree-sitter, S3 protos, S4 dev-split traces, S5 curated) with provenance, Memgraph loader and validator (P/R/F1, constraints, inter-annotator kappa); see `kg/README.md` |
 
@@ -37,6 +38,69 @@ uv run python -m agent_v2.reporting.macros experiments/v2/runs/<run_a> experimen
 - Refused: test split without `--allow-test`; runs of one arm with different config hashes;
   cases outside the declared split; unbalanced repetitions; sources not committed without
   `--allow-dirty`; overwriting a file this tool did not write.
+
+## Statistics (RCE-050)
+
+`stats/compare.py` computes the statistics of spec 008 §4 / plan §4 / preregistration §6 from
+run directories, with no LLM, API or KG access. Loading and validation are those of
+`reporting/macros.py` (same split guard, configuration check, balanced repetitions and
+per-case averaging, `case_hit_table`); `stats/methods.py` holds the pure functions (exact
+McNemar, Holm, stratified cluster bootstrap, TOST, rank-1 agreement).
+
+```bash
+uv run python -m agent_v2.stats.compare experiments/v2/runs/<A2 run> experiments/v2/runs/<A4 run> [...] \
+    --out experiments/v2/results/<name>.json --md-out experiments/v2/results/<name>.md \
+    [--pair A2:A4 ...] [--primary A2:A4] [--seed 20261216] [--resamples 10000] \
+    [--alpha 0.05] [--alternative two-sided|greater] [--tost-margin M] [--allow-test]
+```
+
+- Unit = case: repetitions of a case are averaged first; arms are paired only within one
+  model (model = factor). Pairs are `FIRST:SECOND` (difference = first minus second); an
+  arm may carry a perturbation condition, `A2:A2@neutral`. Default pairs (those present):
+  `A2:A4` (primary, H1), `A1:A3` (fallback rule), `A2:A1`, `A4:A3` (H7), `A2:A7` (H6),
+  `A9t-A2:A9t-A4` (H4).
+- Refused: test split without `--allow-test`; paired arms whose case sets differ (pairing
+  error); paired arms with different numbers of repetitions; unbalanced repetitions inside
+  an arm; an explicit pair whose other arm has no runs for a model; sources not committed
+  without `--allow-dirty`; overwriting a file this tool did not write.
+- Open points of the preregistration are parameters, not decisions, and are listed in the
+  output (`open_points`): alpha and seed (OPEN-7), H1 direction (OPEN-3), McNemar on
+  averaged repetitions (OPEN-12), bootstrap scheme (OPEN-13), TOST margin (OPEN-15), Holm
+  on sensitivity blocks (OPEN-2/4). The cross-model logistic regression / GEE (OPEN-16) is
+  not implemented.
+
+Results JSON, schema `rce050-stats/1` (sorted keys, floats rounded to 6 decimals, no
+timestamps; identical inputs and parameters give an identical file):
+
+| Key | Content |
+|---|---|
+| `schema`, `generator`, `commit` | schema id, `agent_v2.stats.compare`, short HEAD (`+dirty` / `nogit` with `--allow-dirty`) |
+| `split`, `status`, `allow_test`, `warnings` | split of the runs; `development: ... NOT evaluation results` for dev; dirty-source note |
+| `parameters` | unit and model rules, view and subset definitions, `bootstrap` {`resamples`, `seed`, `rng`, `ci_level`, `ci_method`, `cluster`, `strata`}, `alpha`, `primary_pair`, `primary_alternative`, `mcnemar_binarize_threshold`, `tost_margin_ac1`, `noise_rule_ac1` |
+| `open_points` | OPEN-n of the preregistration that the values above stand in for |
+| `inputs` | `registry` {`path`, `sha256`}; `runs[]` {`path`, `arm`, `model`, `condition`, `split`, `records`, `run_json_sha256`, `cases_jsonl_sha256`}; `code_sha256` {path: sha256} of the analysis code (all sha256 of the LF-normalized file) |
+| `arms[]` | `arm`, `condition`, `model`, `reps`, `runs`, `n_cases`, `results`, `per_case_primary` {case_id: [hit@1..hit@5] averaged over repetitions} |
+| `comparisons[]` | `first`, `second`, `model`, `role` (`primary` / `secondary`), `reps`, `n_cases`, `results` |
+| `multiplicity` | `block` (the block whose p-values enter Holm), `confirmatory` and `secondary` {`method`, `alternative`, `alpha`, `tests[]` {`test`, `p`, `p_holm`, `reject_at_alpha`}} |
+| `nondeterminism[]` | arms with >= 2 repetitions: `arm`, `model`, `runs`, `n_cases`, `reps`, `all_agree`, `modal_share_counts`, `pairwise[]`, `mean_pairwise_agreement` |
+
+`results` is `[view][subset][scope]`: view `primary` (non-scored = miss) or `answered`
+(scored records only; pairs use cases answered by both arms), subset `all` or `quality_ok`,
+scope `pooled` or `<dataset>-<system>`. A block is `null` when it has no case. An arm block
+holds `n`, `n_clusters`, `n_strata`, `singleton_strata` and `metrics` {`AC@1`, `AC@3`,
+`Avg@5`: {`estimate`, `ci`}}. A comparison block holds the same design counts, `first` and
+`second` (metric means), `difference` {metric: {`estimate`, `ci`}}, `mcnemar_ac1` {`b` (first
+hits, second misses), `c`, `n_discordant`, `p_two_sided`, `p_greater`, `p_less`,
+`binarize`, `ties_at_threshold`}, `within_run_noise_ac1` (single repetition and |dAC@1| <
+0.1, preregistration §6.6) and, with `--tost-margin`, `tost_ac1` {`margin`, `alpha`,
+`ci_level`, `ci`, `equivalence_shown`, `wording`}. The wording is "not shown to be
+equivalent" unless the (1 - 2 alpha) interval lies inside the margin.
+
+Bootstrap: clusters (dataset, system, service, fault) are drawn with replacement inside
+each (dataset, system, fault) stratum, as many as the stratum has; the statistic is the mean
+over the drawn cases; one `PCG64(seed)` generator per call, strata and clusters in sorted
+order, so every arm and pair with the same case layout uses the same resamples. On the dev
+split (RE2-OB rep 1) each cluster is a single case.
 
 Rules: downloaded data is untrusted (scripts run with `python -I`, nothing from `data/` is imported
 or executed); the case registry is read by scoring code only, never by prompt-building code.
