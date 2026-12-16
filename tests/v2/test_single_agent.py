@@ -168,6 +168,26 @@ def test_unconfirmed_after_l3_rounds_exhausted():
     assert r.output["ranking"][0]["service"] == "checkoutservice"
 
 
+def test_no_l3_round_when_no_candidate_is_confirmable():
+    # Entry service without anomaly: every non-entry hypothesis is INCONCLUSIVE at best, so a
+    # round cannot reach confirmation; the first valid answer is kept, unconfirmed.
+    cache = make_cache()
+    cache["anomalous_entities"] = cache["anomalous_candidates"] = ["checkoutservice",
+                                                                   "paymentservice"]
+    cache["entities"]["frontend"]["onset"] = None
+    a = agent([text(answer(CASE_ID, ["paymentservice"]))], cache=cache)
+    r = a.run()
+    assert r.output["validation"] == "unconfirmed" and r.l3_rounds == 0
+    assert r.verdicts[-1]["status"] == "INCONCLUSIVE" and len(a.model.calls) == 1
+
+
+def test_not_confirmed_note_advice_depends_on_status():
+    a = agent([text(answer(CASE_ID, ["checkoutservice"])),        # REJECTED by L3
+               text(answer(CASE_ID, ["paymentservice"]))])
+    a.run()
+    assert P.ADVICE_REJECTED in a.model.calls[1]["last"]
+
+
 def test_no_l3_accepts_first_valid_answer():
     a = agent([text(answer(CASE_ID, ["checkoutservice"]))], with_l3=False)
     r = a.run()
@@ -332,6 +352,10 @@ def test_runner_is_resumable(tmp_path, monkeypatch):
     assert summary["primary"]["n_cases"] == 2
     R.main(args + ["--fresh"])
     assert len(model.calls) == 4
+    R.main(args + ["--fresh", "--workers", "2"])  # concurrent cases: same records
+    assert len(model.calls) == 6
+    lines = (tmp_path / "runs/t/cases.jsonl").read_text().splitlines()
+    assert sorted(json.loads(l)["case_id"] for l in lines) == sorted(r["case_id"] for r in rows)
 
 
 # --- prompt parity (RDS-043) -----------------------------------------------------------
@@ -374,7 +398,7 @@ def test_prompts_name_no_system_backend_or_service():
     tokens |= {"memgraph", "cypher", "neo4j", "rag", "kg", "vector", "embedding",
                "retrieval", "knowledge graph", "online boutique", "train ticket", "sock shop"}
     texts = [P.SYSTEM_TEMPLATE, P.KNOWLEDGE_TOOLS, P.KNOWLEDGE_TEXT, P.KNOWLEDGE_NONE,
-             P.BUDGET_NOTE, P.NOT_CONFIRMED_NOTE] + \
+             P.BUDGET_NOTE, P.NOT_CONFIRMED_NOTE, P.ADVICE_REJECTED, P.ADVICE_INCONCLUSIVE] + \
         [s["description"] for s in EVIDENCE_SPECS + [VERIFY_SPEC]]
     for t in texts:
         low = t.lower()
@@ -391,3 +415,4 @@ def test_case_message_carries_contract_inputs_only():
                          "evidence_only_ranking"}
     assert body["candidates"] == sorted(CANDIDATES["OB"])
     assert {"name": "redis", "kind": "datastore", "candidate": False, "onset": None} in body["entities"]
+

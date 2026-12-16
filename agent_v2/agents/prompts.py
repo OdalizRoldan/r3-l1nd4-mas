@@ -24,7 +24,7 @@ Evidence. The case input lists the candidate services, the other entities (for e
 
 {knowledge_block}
 
-Validation. Call verify_hypothesis on your leading hypothesis before answering. It checks the hypothesis against the observed topology and the onset times. Your answer is recorded as confirmed only if your rank-1 service is CONFIRMED; if it is not, you will be told why and may revise. The check can fail to confirm any candidate (for example INCONCLUSIVE when the observed topology is incomplete): do not keep checking every candidate in that case; give your best ranking, which is then recorded as unconfirmed. Use "abstain" only if you cannot rank the candidates at all.
+Validation. Call verify_hypothesis on your leading hypothesis before answering. It checks the hypothesis against the observed topology and the onset times; it does not prove it. CONFIRMED means "consistent with the evidence": several candidates can be CONFIRMED in the same case, typically the true cause and the services that call it, because a fault propagates from a service to its callers. When more than one candidate is consistent, prefer the one whose own anomaly is not explained by an anomalous service it calls, and use the evidence (onsets, the kind of anomaly, error logs, trace latency and errors) to decide. REJECTED means the evidence contradicts the hypothesis: never put a REJECTED service at rank 1. INCONCLUSIVE means the check cannot decide (for example when the user-facing entry service shows no anomaly); it is not evidence against the hypothesis. Services without an anomaly are REJECTED by construction, so do not check them. Your answer is recorded as confirmed only if your rank-1 service is CONFIRMED; otherwise you may be told why and may revise, keeping your hypothesis if the evidence still supports it. Use "abstain" only if you cannot rank the candidates at all.
 
 Answer. When you are done, reply with one JSON object and nothing else: no code fence, no text before or after it. It must have exactly these keys:
 - "case_id": the case id given in the case input;
@@ -51,8 +51,13 @@ BUDGET_NOTE = ("Budget: the step budget for this case is nearly used up. Do not 
                "tools. Reply now with the final JSON object.")
 NOT_CONFIRMED_NOTE = ("Your rank-1 service {service!r} was not confirmed by the consistency "
                       "check: {status}, {reason}. Unexplained anomalous services: "
-                      "{unexplained}. Revise your analysis and reply with a new final JSON "
-                      "object.")
+                      "{unexplained}. {advice} Reply with a final JSON object.")
+ADVICE_REJECTED = ("The evidence contradicts this hypothesis: move it below a service that "
+                   "the check does not reject.")
+ADVICE_INCONCLUSIVE = ("This is not evidence against the hypothesis: keep it at rank 1 if the "
+                       "evidence still supports it best; change the ranking only if another "
+                       "candidate is better supported.")
+ADVICE = {"REJECTED": ADVICE_REJECTED, "INCONCLUSIVE": ADVICE_INCONCLUSIVE}
 
 
 def knowledge_block(backend: str, context: str = "") -> str:

@@ -202,3 +202,23 @@ def test_embedder_must_match_index():
 def test_factory_builds_rag():
     b = make_backend("rag", "RE2-OB", embedder=FakeEmbedder(), index=_toy_index())
     assert isinstance(b, RAGBackend) and b.context() == ""
+
+
+def test_strip_license_removes_header_only():
+    from agent_v2.knowledge.backends.rag import strip_license
+    text = ("File: src/x/main.go (lines 1-9)\n// Copyright 2018 Google LLC\n//\n"
+            "// Licensed under the Apache License, Version 2.0 (the \"License\");\n"
+            "// you may not use this file except in compliance with the License.\n"
+            "// You may obtain a copy of the License at\n//\n"
+            "//      http://www.apache.org/licenses/LICENSE-2.0\n//\n"
+            "// Unless required by applicable law or agreed to in writing, software\n"
+            "// distributed under the License is distributed on an \"AS IS\" BASIS,\n"
+            "// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n"
+            "// See the License for the specific language governing permissions and\n"
+            "// limitations under the License.\n\npackage main\n// calls paymentservice\n")
+    out = strip_license(text)
+    assert out.splitlines()[0] == "File: src/x/main.go (lines 1-9)"
+    assert "License" not in out and "Copyright" not in out
+    assert out.splitlines()[1:] == ["package main", "// calls paymentservice"]
+    plain = "File: a.yaml (lines 1-2)\nkind: Service\n"
+    assert strip_license(plain) == plain

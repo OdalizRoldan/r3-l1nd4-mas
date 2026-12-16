@@ -152,11 +152,29 @@
 
 ## E1 — Development and freeze → CE4
 
-- [ ] **RCE-010** Admission gate results (007 RDS-011); choose second
+- [~] **RCE-010** Admission gate results (007 RDS-011); choose second
   factorial model (default gpt-oss-120b).
-- [ ] **RCE-011** Tune prompts, budgets, windows, `tol` on dev (30 cases) only.
-- [ ] **RCE-012** Measure tokens/case; refine cost estimate (plan §6); user
+  **Decision (author, 2026-12-15):** gpt-oss-120b is the second factorial model (admitted,
+  `experiments/v2/model_admission.md`). Sonnet 4.6 gate still pending (billed).
+- [~] **RCE-011** Tune prompts, budgets, windows, `tol` on dev (30 cases) only.
+  **Progress (2026-12-15):** four iterations with gpt-oss-120b (the second factorial model,
+  author's decision 2026-12-15) on the 30 RE2-OB dev cases, log
+  `experiments/v2/tuning/rce011_log.md`, runs `experiments/v2/runs/tune-{0..3}-*-gptoss/`.
+  Kept: prompt states what CONFIRMED / REJECTED / INCONCLUSIVE mean; verdict-specific
+  not-confirmed note; finalize skips the L3 round when no candidate is confirmable (fixes the
+  abstain / drift loop; refinement of RDS-054 for the author to accept); RAG chunks shown
+  without license-header lines (retrieval unchanged); runner `--workers`. Reverted: listing
+  anomalous callees in the L3 output (iteration 2, worse). Final configuration, AC@1 on dev:
+  A1 0.567 / 0.467 (two runs), A3 0.567 / 0.600, A2 0.600, A4 0.600 (A8b 0.50). Run-to-run
+  rank-1 agreement at T=0 is 18-22 / 30, so single-run differences below about 0.1 are
+  noise. Budgets, `tol` 15 s, strict `G_obs` and 600/600 s windows proposed unchanged
+  (not binding on OB dev; to be checked on the RE3-TT pilot). Pending: author's acceptance
+  and the freeze; Sonnet runs.
+- [~] **RCE-012** Measure tokens/case; refine cost estimate (plan §6); user
   confirms scope.
+  **Progress (2026-12-15):** gpt-oss-120b on RE2-OB dev, mean tokens per case (input +
+  output): A1 about 40k, A3 about 52k, A2 about 37k, A4 about 47k, single kg_text about
+  27k, single none about 25k (`experiments/v2/tuning/rce011_log.md`). TT and Sonnet pending.
 - [~] **RCE-013** Write `preregistration.md` (single primary endpoint per spec §3-4, power
   simulation, fallback rule; H1-H7, metrics, Holm family, TOST
   margins, budgets, models, arms); user commits and tags

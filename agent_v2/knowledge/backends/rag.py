@@ -8,8 +8,16 @@ any RAG baseline.
 
 Arguments are checked exactly as in the ``kg`` backend (canonical names, same errors). The
 query templates name only the tool's intent and the entities passed in, never the system.
+
+Boilerplate (RCE-011): the lines of the standard license header (copyright line, Apache 2.0
+notice) are removed from the chunk text shown to the model. One fixed rule for every system
+and file; retrieval itself (vectors, ranking, k) is unchanged, so the same chunks are
+returned, only without the header lines, which carry no information about the system and
+cost input tokens.
 """
 from __future__ import annotations
+
+import re
 
 from agent_v2.knowledge.interface import (TOOL_SPECS, EntityNames, KnowledgeBackend, ToolResult,
                                           load_kg, validate_args)
@@ -29,6 +37,35 @@ QUERIES = {
     "describe_service": ("What does {service} do? Operations exposed by {service}, its API "
                          "contract, implementation language and deployment."),
 }
+
+
+_LICENSE_LINE = re.compile(
+    r"^\s*(?:#|//|/?\*+|<!--)?\s*(?:"
+    r"Copyright (?:\(c\) )?\d{4}.*|"
+    r"Licensed under the Apache License.*|"
+    r"you may not use this file except in compliance with the License\.?|"
+    r"You may obtain a copy of the License at|"
+    r"https?://www\.apache\.org/licenses/LICENSE-2\.0|"
+    r"Unless required by applicable law or agreed to in writing, software|"
+    r"distributed under the License is distributed on an \"AS IS\" BASIS,|"
+    r"WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied\.|"
+    r"See the License for the specific language governing permissions and|"
+    r"limitations under the License\.?"
+    r")\s*(?:\*/|-->)?\s*$")
+_BLANK_COMMENT = re.compile(r"^\s*(?:#|//|/?\*+/?)?\s*$")
+
+
+def strip_license(text: str) -> str:
+    """Remove license-header lines from a chunk, keeping its ``File:`` heading line and
+    collapsing the comment-only blank lines the header leaves behind."""
+    lines = text.splitlines()
+    head, body = lines[:1], lines[1:]
+    if not any(_LICENSE_LINE.match(l) for l in body):
+        return text
+    kept = [l for l in body if not _LICENSE_LINE.match(l)]
+    while kept and _BLANK_COMMENT.match(kept[0]):
+        kept.pop(0)
+    return "\n".join(head + kept)
 
 
 def build_query(tool: str, args: dict) -> str:
@@ -68,5 +105,5 @@ class RAGBackend(KnowledgeBackend):
         q = build_query(tool, {k: v for k, v in args.items() if k != "max_hops"})
         hits = self.index.search(self.embedder.embed_query(q), self.k)
         return ToolResult(tool, dict(args), True,
-                          lines=[c.text for c, _ in hits],
+                          lines=[strip_license(c.text) for c, _ in hits],
                           refs=[c.id for c, _ in hits])
