@@ -227,7 +227,18 @@
 - [ ] **RCE-040** Sock Shop profile/KG/validation (007; reference from manual
   annotation only, since there are no traces). Main arms with the trace evidence
   agent disabled and L3 in declared-topology fallback mode; healthy controls.
-- [ ] **RCE-041** Implement and test the L3 fallback mode (007) before RCE-040.
+- [~] **RCE-041** Implement and test the L3 fallback mode (007) before RCE-040.
+  **Status (2026-12-16):** implemented (007 plan §7 "Fallback mode"):
+  `agent_v2/validation/consistency.py` (`select_mode`, `declared_edges[_for]`, fallback
+  verdicts with `mode`/`topology`), `agent_v2/evidence/no_traces.py` (no-traces view of a
+  cache, equal to a cache built without `traces.csv`), wiring in `EvidenceTools`, the agents
+  and the runner (`drop_modality: traces`, run record `l3_mode`), arms `A9t-A2`/`A9t-A4` in
+  `config/v2/arms.yaml`; `tests/v2/test_l3_fallback.py`. Trace mode unchanged (RCE-008
+  table reproduced). Dev (RE2-OB, traces dropped, tol 15 s): true service 22 CONFIRMED / 6
+  INCONCLUSIVE / 2 REJECTED, wrongRej 0.58, A8b AC@1 0.47
+  (`experiments/v2/l0_dev/l3_fallback_dev.md`). RE2-SS not run: no dev cases and no KG yet
+  (L3 there is fallback/none until RCE-040). Open for the author: accept 2/30 false
+  rejections or a fallback-only tol; KG-derived topology in the RAG arm of A9t.
 
 ## Analysis and artifact → CE9, CE10, CE11
 
