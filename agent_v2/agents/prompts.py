@@ -6,9 +6,13 @@ the serialised KG (``kg_text``) or a sentence that no structural knowledge is gi
 (``none``). The tool schemas come from ``agent_v2.knowledge.interface.TOOL_SPECS`` for both
 tool backends. No prompt names a system, a backend, or a service; tests enforce it (RDS-043).
 
-The case message carries what contract §3 gives every arm: the candidate list with each
-entity's kind, time 0 (the injection time), the SLI entity and the L0 evidence (evidence
-items, onsets, availability and the evidence-only pre-ranking).
+The case message is the reduced case input of option C (author's decision 2026-12-16,
+spec 008 RCE-011 iteration 4), identical for every LLM arm: case id, time 0 (the injection
+time), the windows, the candidate list, the SLI entity, every entity with its kind and
+candidate flag, and which signals are available. It carries no evidence: the L0 evidence
+items, the anomalous entities and the onsets are read through tools (single agent: its
+evidence tools; hierarchical: the evidence agents; B2: its own tools). The evidence-only
+pre-ranking is given to no LLM arm; it exists only as the deterministic arms A8/A8b.
 """
 from __future__ import annotations
 
@@ -20,7 +24,7 @@ SYSTEM_TEMPLATE = """You are a site reliability engineer doing root-cause analys
 
 A fault was injected into exactly one application service at time 0. Your task is to rank the candidate services by how likely each is to be the root cause.
 
-Evidence. The case input lists the candidate services, the other entities (for example data stores), the user-facing entry service, and the evidence computed for the window around time 0: anomalous metric series, log templates, trace edge statistics, anomaly onset times (seconds relative to time 0) and a ranking computed from that evidence alone. Use the evidence tools to read the details of any entity.
+Evidence. The case input lists the candidate services, the other entities (for example data stores), the user-facing entry service and which kinds of evidence are available. It does not contain the evidence itself: anomalous metric series, log templates, trace edge statistics and anomaly onset times (seconds relative to time 0), computed for the window around time 0. Read the evidence with the evidence tools: get_evidence_summary lists the entities with an anomaly, their onsets and the evidence items; the other evidence tools give the details of one entity.
 
 {knowledge_block}
 
@@ -86,13 +90,21 @@ def _item(e: dict) -> dict:
     return {k: e[k] for k in keep if k in e}
 
 
+CASE_INPUT_KEYS = ("case_id", "time_0", "window_s", "candidates", "entry_service",
+                   "entities", "availability")
+
+
 def case_message(cache: dict) -> str:
-    """The case input every arm receives (contract §3), as JSON text."""
-    entities = [{"name": n, "kind": v["kind"], "candidate": n in cache["candidates"],
-                 "onset": v["onset"]} for n, v in sorted(cache["entities"].items())]
+    """The reduced case input every LLM arm receives (option C, 2026-12-16), as JSON text.
+
+    No evidence items, no anomalous-entity list, no onsets, no evidence-only ranking: the
+    task stays well posed (the candidates, the entities and the entry service define it)
+    and the evidence is reached only through each architecture's tools.
+    """
+    entities = [{"name": n, "kind": v["kind"], "candidate": n in cache["candidates"]}
+                for n, v in sorted(cache["entities"].items())]
     missing = [c for c in cache["candidates"] if c not in cache["entities"]]
-    entities += [{"name": c, "kind": "service", "candidate": True, "onset": None}
-                 for c in sorted(missing)]
+    entities += [{"name": c, "kind": "service", "candidate": True} for c in sorted(missing)]
     body = {
         "case_id": cache["case_id"],
         "time_0": "fault injection time; all times are seconds relative to it",
@@ -101,21 +113,34 @@ def case_message(cache: dict) -> str:
         "entry_service": cache["sli"],
         "entities": entities,
         "availability": cache["availability"],
-        "anomalous_entities": cache["anomalous_entities"],
-        "evidence": [_item(e) for e in cache["evidence"]],
-        "evidence_only_ranking": [{"service": r["service"], "score": r["score"],
-                                   "onset": r["onset"]} for r in cache["prerank"]],
     }
+    assert tuple(body) == CASE_INPUT_KEYS
     return "Case input:\n" + json.dumps(body, ensure_ascii=False, indent=1)
+
+
+def evidence_summary(cache: dict) -> dict:
+    """What the removed case-input fields carried, minus the pre-ranking: the entities with
+    an L0 anomaly (kind, onset over all modalities) and every evidence item. Returned by the
+    single agent's ``get_evidence_summary`` and by B2's ``get_l0_summary`` without an
+    entity; never given to the hierarchical orchestrator (it mixes modalities)."""
+    ents = cache["entities"]
+    return {"anomalous_entities": [{"entity": n, "kind": ents[n]["kind"] if n in ents
+                                    else "service",
+                                    "onset": ents[n]["onset"] if n in ents else None}
+                                   for n in cache["anomalous_entities"]],
+            "evidence": [_item(e) for e in cache["evidence"]]}
 
 
 # --- hierarchical graph (RDS-052) ------------------------------------------------------
 # The orchestrator prompt is SYSTEM_TEMPLATE with this one sentence replaced, so it stays
 # identical across knowledge backends modulo the knowledge block.
-SINGLE_EVIDENCE_SENTENCE = "Use the evidence tools to read the details of any entity."
-DELEGATION_SENTENCE = ("To read the details of the evidence, delegate to the evidence agents: "
-                       "{agents}. Each one sees only its own kind of evidence for this case and "
-                       "answers your question in text, citing evidence ids.")
+SINGLE_EVIDENCE_SENTENCE = ("Read the evidence with the evidence tools: get_evidence_summary "
+                            "lists the entities with an anomaly, their onsets and the evidence "
+                            "items; the other evidence tools give the details of one entity.")
+DELEGATION_SENTENCE = ("Read the evidence by delegating to the evidence agents: {agents}. Each "
+                       "one sees only its own kind of evidence for this case (which entities "
+                       "are anomalous in it and from when) and answers your question in text, "
+                       "citing evidence ids.")
 AGENT_PHRASES = {"metrics": "ask_metrics_agent (metric series)",
                  "logs": "ask_logs_agent (log templates)",
                  "traces": "ask_traces_agent (trace call edges and the observed topology)"}

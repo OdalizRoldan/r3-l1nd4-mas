@@ -135,6 +135,19 @@ All arms consume the same L0 evidence cache, the same window and the same
 closed candidate set of canonical service names; an answer outside it is a
 `format_failure` (L0 contract §2).
 
+**Case input of the LLM arms (option C, author's decision 2026-12-16).** Every
+LLM arm (A1-A7, A9t, A9, A10, B2) receives the same reduced case input: case
+id, a note that time 0 is the injection time, the windows, the candidate list,
+the entry (SLI) service, every entity with its kind and candidate flag, and
+the availability of each signal. It carries no evidence items, no list of
+anomalous entities, no onsets and no evidence-only pre-ranking. The evidence
+is reached only through each architecture's tools: the single agent through
+its evidence tools (`get_evidence_summary` and the per-entity tools), the
+hierarchical orchestrator only through the metrics, logs and traces evidence
+agents (each sees its own modality), B2 through `get_l0_summary` and the raw
+tables. The pre-ranking is given to no LLM arm; it is evaluated only as A8 and
+A8b. Origin: RCE-011 iteration 4 (`experiments/v2/tuning/rce011_log.md`).
+
 | Arm | Definition | Systems |
 |---|---|---|
 | A1 | single, KG, L3 consistency | OB, TT |
@@ -267,6 +280,11 @@ Multiplicity handling for secondary metrics is not specified [OPEN-14].
 
 - 20 cases x 3 runs per main arm and model; per-case agreement reported
   (008 spec §4). Case selection rule and seed [OPEN-10].
+- **Repetitions (author's decision 2026-12-16).** The main arms run 3
+  repetitions per case (T=0); repetitions are averaged per case before the
+  paired analysis. On dev, two identical single runs agreed on rank 1 in only
+  18-22 of 30 cases (RCE-011), so any single-run AC@1 difference below about
+  0.1 on 30 cases is declared within run-to-run noise and is not interpreted.
 
 ### 6.7 Failed, timed-out and malformed cases
 
@@ -376,6 +394,23 @@ family = H1 only), OPEN-17 (pseudo-injection 360/360 s), OPEN-19 in part
 and B3 descriptive only), OPEN-27 (no-traces contrast moved to A9t on OB/TT).
 OPEN-23: the constitution amendment is in PR #14, still to be merged into the
 v2 line before the tag.
+
+**Resolved on 2026-12-16** (author's decisions on the RCE-011 open points,
+`experiments/v2/tuning/rce011_log.md`):
+
+- *Repetitions* (part of OPEN-10): the main arms run 3 repetitions per case;
+  single-run AC@1 differences below about 0.1 on 30 cases are declared within
+  run-to-run noise (section 6.6). Which subset of the non-determinism analysis
+  (20 cases x 3) is still open.
+- *Finalize rule*: the finalize node skips the L3 round when no candidate of
+  the case is confirmable by L3 (answer emitted as `unconfirmed`); accepted as
+  part of RDS-054 and of the frozen design.
+- *RAG license-header filter*: chunk text is shown without the standard license
+  header lines (retrieval unchanged); accepted as part of the A3/A4 definition.
+- *L3 upstream-caller bias*: L3 confirms callers of the true service; declared
+  a limitation, L3 (frozen by RCE-008) is not reopened.
+- *Option C*: reduced case input for every LLM arm, pre-ranking only in A8/A8b
+  (section 4.1).
 
 1. **RE3 in the test sets.** 008 spec §6 puts RE3-OB in E2 (90 = 60 + 30),
    RE3-TT in E3 (120) and RE3-SS in E4 (120); 008 plan §6 counts 330 test

@@ -170,11 +170,33 @@
   noise. Budgets, `tol` 15 s, strict `G_obs` and 600/600 s windows proposed unchanged
   (not binding on OB dev; to be checked on the RE3-TT pilot). Pending: author's acceptance
   and the freeze; Sonnet runs.
+  **Decisions (author, 2026-12-16)** on the five open points of the log: (1) the main arms
+  run 3 repetitions per case and single-run AC@1 differences below about 0.1 on 30 cases are
+  within run-to-run noise; (2) the finalize rule (no L3 round when no candidate is
+  confirmable) is accepted as part of RDS-054; (3) the RAG license-header filter is
+  accepted as part of the A3/A4 definition; (4) the L3 upstream-caller bias is a declared
+  limitation, L3 is not reopened; (5) option C: reduced case input for every LLM arm, the
+  evidence-only pre-ranking only in A8/A8b. Also in `preregistration.md` (RCE-013).
+  **Progress (2026-12-16), iteration 4 (option C):** case input reduced to case id, time 0,
+  windows, candidates, entry service, entities (kind, candidate flag) and availability; the
+  evidence is read through tools (single agent: new `get_evidence_summary` plus the
+  per-entity tools, which now return their own modality's onset; hierarchical: only through
+  the evidence agents; B2: `get_l0_summary` without an entity). Runs
+  `experiments/v2/runs/tune-4{,b}-*-gptoss/`, report `experiments/v2/tuning/rce011_tune4_runs.json`.
+  AC@1 on dev: A1 0.467 / 0.400 (two runs), A3 0.467, A2 0.600 / 0.467, A4 0.533, B2 0.567,
+  all within run-to-run noise of tune-3 (rank-1 agreement between identical runs 21 / 30
+  for A1, 17 / 30 for A2); AC@3 lower in every run (0.733-0.800, the pre-ranking no longer
+  anchors the lower ranks). Delegation 3.2-3.3 per case in every case (was 0.6-1.0). New
+  open point: the hierarchical arms now hit `max_llm_calls = 20` in 6-14 of 30 cases
+  (3 empty forced replies -> `format_failure` in one A2 run); budget choice for the author
+  before the freeze.
 - [~] **RCE-012** Measure tokens/case; refine cost estimate (plan §6); user
   confirms scope.
   **Progress (2026-12-15):** gpt-oss-120b on RE2-OB dev, mean tokens per case (input +
   output): A1 about 40k, A3 about 52k, A2 about 37k, A4 about 47k, single kg_text about
   27k, single none about 25k (`experiments/v2/tuning/rce011_log.md`). TT and Sonnet pending.
+  **Progress (2026-12-16):** with the reduced case input (option C): A1 about 46k, A3 about
+  89k, A2 about 46k, A4 about 53k, B2 about 15k (`rce011_log.md`, iteration 4).
 - [~] **RCE-013** Write `preregistration.md` (single primary endpoint per spec §3-4, power
   simulation, fallback rule; H1-H7, metrics, Holm family, TOST
   margins, budgets, models, arms); user commits and tags
@@ -186,6 +208,14 @@
   **Progress (2026-12-09):** aligned with the revised spec (H1 sole confirmatory
   endpoint, A8b/A9t, healthy controls 360/360 s, errors-as-miss primary);
   7 open points resolved, listed at the top of section 12.
+  **Decisions (author, 2026-12-16), recorded in `preregistration.md` (§4.1, §6.6 and the
+  "Resolved on 2026-12-16" block of §12):** (1) the main arms run 3 repetitions per case;
+  single-run AC@1 differences below about 0.1 on 30 cases are declared within run-to-run
+  noise; (2) finalize skips the L3 round when no candidate is confirmable, accepted as part
+  of RDS-054; (3) the RAG license-header filter is accepted as part of the A3/A4
+  definition; (4) the L3 upstream-caller bias is declared a limitation, L3 is not reopened;
+  (5) option C: reduced case input for every LLM arm, the evidence-only pre-ranking only in
+  A8/A8b.
 
 ## E2 — Online Boutique test → CE5, CE6, CE7
 

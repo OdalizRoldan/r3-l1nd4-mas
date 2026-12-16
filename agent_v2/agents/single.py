@@ -270,6 +270,11 @@ class SingleAgent:
         case = P.case_message(self.cache)
         self.guard(self.system_prompt)
         self.guard(case)
+        # Option C: the evidence is no longer in the case input but reaches the model through
+        # tool results (each guarded when it is returned). Scanning the evidence summary here
+        # keeps the label gate a preflight on everything the old case input carried, so a
+        # leaking cache stops the case before the first LLM call.
+        self.guard(P.evidence_summary(self.cache))
         return [SystemMessage(content=self.system_prompt), HumanMessage(content=case)]
 
     def run(self) -> CaseResult:
