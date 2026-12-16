@@ -41,6 +41,10 @@ arms:
 l3:
   g_variant: strict
   tol_s: 15
+  # Fallback mode only (cases without traces, RCE-041): approved by the author 2026-12-16;
+  # 30 s is the smallest grid value with no false rejection of the true cause on RE2-OB dev
+  # with traces dropped (experiments/v2/l0_dev/l3_fallback_dev.md).
+  tol_fallback_s: 30
 
 # Per-case budgets, identical across arms (spec 007 "Budgets", CA15).
 # PROVISIONAL development values (2026-12-11), not frozen. RCE-011 (2026-12-15,

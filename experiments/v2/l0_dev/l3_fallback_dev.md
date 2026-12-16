@@ -46,3 +46,7 @@ A8b 0.50/0.93/1.00 (re-run on this branch: identical).
   fallback tol (30 s is the smallest value without false rejections on this dev set).
 - Whether the declared topology may come from the KG in the RAG arm of A9t (A9t-A4): L3 is
   shared by both arms, as `G_obs` is in trace mode, but in A9t its graph is KG-derived.
+
+**Decision (2026-12-16, author):** separate fallback tol of 30 s (`l3.tol_fallback_s` in
+`config/v2/arms.yaml`); trace mode keeps 15 s. A9t-A4 using the KG-derived declared topology is
+accepted; no fallback sentence in the system prompt.
