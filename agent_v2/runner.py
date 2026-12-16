@@ -142,6 +142,14 @@ def config_hashes(arm_cfg: dict, model_name: str, cfg: dict) -> dict:
             "model": model_name}
 
 
+def l3_tol(l3_cfg: dict, cache: dict) -> float:
+    """L3 ``tol``: ``tol_s`` (frozen, RCE-008) in trace mode; ``tol_fallback_s`` (approved
+    2026-12-16, RCE-041) when the case has no traces. Falls back to ``tol_s`` if unset."""
+    if select_mode(cache)["mode"] == TRACE:
+        return float(l3_cfg["tol_s"])
+    return float(l3_cfg.get("tol_fallback_s", l3_cfg["tol_s"]))
+
+
 def run_case(row: dict, arm_cfg: dict, cfg: dict, provider, data_root: Path,
              cache_dir: Path, backend_kw: dict, knowledge_cache: dict,
              perturbations: dict[str, Perturbation] | None = None,
@@ -187,11 +195,12 @@ def run_case(row: dict, arm_cfg: dict, cfg: dict, provider, data_root: Path,
                 knowledge_cache[key] = pert.backend(arm_cfg["knowledge"], **backend_kw) if pert \
                     else make_backend(arm_cfg["knowledge"], system, **backend_kw)
             declared = None
+            tol = l3_tol(cfg["l3"], cache)
             if arm_cfg["l3"] and select_mode(cache)["mode"] != TRACE:
                 # L3 fallback on the declared topology (RCE-041); None when no KG exists.
                 declared = declared_edges(pert.renamed_kg, pert.candidates) if pert \
                     else declared_edges_for(system)
-            common = dict(budgets=Budgets.from_dict(cfg["budgets"]), tol=float(cfg["l3"]["tol_s"]),
+            common = dict(budgets=Budgets.from_dict(cfg["budgets"]), tol=tol,
                           g_variant=cfg["l3"]["g_variant"], with_l3=bool(arm_cfg["l3"]),
                           declared=declared,
                           guard=make_guard(case_of(row, data_root), scans,

@@ -221,7 +221,7 @@ def test_evidence_tools_select_the_fallback_and_describe_it(two_cases):
     view = drop_traces(with_t)
     ev = EvidenceTools(view, TOL, declared=declared_edges_for("OB"))
     assert ev.l3_mode == {"mode": FALLBACK, "topology": DECLARED,
-                          "n_edges": len(declared_edges_for("OB"))}
+                          "n_edges": len(declared_edges_for("OB")), "tol_s": TOL}
     assert ev.verify_spec is VERIFY_SPEC_FALLBACK
     assert [s["name"] for s in ev.specs(True)] == [s["name"] for s in EVIDENCE_SPECS + [VERIFY_SPEC]]
     out = ev.call("verify_hypothesis", {"service": "checkoutservice"})
@@ -279,3 +279,25 @@ def test_runner_drops_traces_and_records_the_fallback(two_cases, tmp_path):
     rec, _ = R.run_case(row, {**arm, "drop_modality": "logs"}, _cfg(),
                         FakeProvider(FakeModel(policy)), tmp_path / "data", tmp_path, {}, {})
     assert rec["outcome"] == "error" and "drop_modality" in rec["errors"][0]
+
+
+def test_fallback_uses_its_own_tol(two_cases, tmp_path):
+    """tol_fallback_s (approved 2026-12-16) applies only without traces; tol_s stays for traces."""
+    with_t, _ = two_cases
+    l3 = {"tol_s": 15, "tol_fallback_s": 30, "g_variant": "strict"}
+    assert R.l3_tol(l3, with_t) == 15.0
+    assert R.l3_tol(l3, drop_traces(with_t)) == 30.0
+    assert R.l3_tol({"tol_s": 15, "g_variant": "strict"}, drop_traces(with_t)) == 15.0
+    assert R.load_arms()["l3"]["tol_fallback_s"] == 30 and R.load_arms()["l3"]["tol_s"] == 15
+    row = {"case_id": with_t["case_id"], "dataset": "RE2", "system": "OB",
+           "service": "checkoutservice", "fault": "cpu", "rep": "1", "split": "dev"}
+    (tmp_path / f"{row['case_id']}.json").write_text(json.dumps(with_t))
+    arm = {"architecture": "single", "knowledge": "none", "l3": True, "drop_modality": "traces"}
+    cfg = {**_cfg(), "l3": l3}
+    policy = lambda messages: text(answer(row["case_id"], ["checkoutservice"]))
+    rec, _ = R.run_case(row, arm, cfg, FakeProvider(FakeModel(policy)), tmp_path / "data",
+                        tmp_path, {}, {})
+    assert rec["l3_mode"]["tol_s"] == 30.0
+    rec, _ = R.run_case(row, {k: v for k, v in arm.items() if k != "drop_modality"}, cfg,
+                        FakeProvider(FakeModel(policy)), tmp_path / "data", tmp_path, {}, {})
+    assert rec["l3_mode"]["tol_s"] == 15.0

@@ -91,7 +91,7 @@ class EvidenceTools:
         self.entities = set(cache["entities"])
         self.candidates = set(cache["candidates"])
         self._confirmable: bool | None = None
-        self.l3_mode = select_mode(cache, g_variant, declared)
+        self.l3_mode = {**select_mode(cache, g_variant, declared), "tol_s": tol}
 
     @property
     def verify_spec(self) -> dict[str, Any]:

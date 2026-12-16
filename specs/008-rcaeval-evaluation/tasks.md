@@ -269,6 +269,13 @@
   (`experiments/v2/l0_dev/l3_fallback_dev.md`). RE2-SS not run: no dev cases and no KG yet
   (L3 there is fallback/none until RCE-040). Open for the author: accept 2/30 false
   rejections or a fallback-only tol; KG-derived topology in the RAG arm of A9t.
+  **Decisions (2026-12-16, author):** (1) fallback-only `tol_fallback_s: 30` in
+  `config/v2/arms.yaml` (trace mode keeps the frozen 15 s); on RE2-OB dev with traces dropped it
+  gives 24/6/0 CONFIRMED/INCONCLUSIVE/REJECTED for the true cause (0 false rejections; wrong
+  candidates rejected 51% vs 58% at 15 s). The tol used is recorded in `l3_mode.tol_s`.
+  (2) A9t-A4 (RAG) uses the KG-derived declared topology in L3, like G_obs in trace mode:
+  accepted and to be declared in the preregistration. (3) No fallback sentence in the system
+  prompt; only the verify tool description changes.
 
 ## Analysis and artifact → CE9, CE10, CE11
 
