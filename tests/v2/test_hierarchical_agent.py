@@ -41,7 +41,7 @@ def test_orchestrator_tools_are_knowledge_delegation_and_l3_only():
     assert names == {t["name"] for t in TOOL_SPECS} | {"ask_metrics_agent", "ask_logs_agent",
                                                        "ask_traces_agent", "verify_hypothesis"}
     assert not names & {"get_metric_evidence", "get_log_evidence", "get_trace_evidence",
-                        "get_observed_topology"}
+                        "get_observed_topology", "get_evidence_summary"}
 
 
 def test_delegation_routing_and_confirmed_answer():

@@ -147,7 +147,8 @@ def test_leak_in_system_prompt(pert):
 
 def test_leak_in_case_input(pert):
     cache = pert.rename_cache(make_cache())
-    cache["evidence"][1]["template"] = "rpc error from hipstershop.CartService/GetCart"
+    # Option C: the case input carries no evidence; the entry service is still in it.
+    cache["sli"] = "frontend"
     with pytest.raises(LeakGateError, match="channel case_input"):
         pert.preflight(_agent(pert, cache))
 

@@ -216,7 +216,7 @@ def test_runner_runs_b2_and_hashes_its_prompt(tmp_path):
     arm = R.load_arms()["arms"]["B2"]
     rec, transcript = R.run_case(row, arm, _cfg(), FakeProvider(model), data, tmp_path, {}, {})
     assert rec["outcome"] == "scored" and rec["ranking"][0] == "paymentservice"
-    assert rec["leak_gate"]["label_scans"] == 3 and rec["output"]["validation"] == "not_run"
+    assert rec["leak_gate"]["label_scans"] == 4 and rec["output"]["validation"] == "not_run"
     assert all("paymentservice_cpu/1" not in json.dumps(m) for m in transcript)
     h_b2 = R.config_hashes(arm, "m", {"arms": {}})["prompts"]
     h_a1 = R.config_hashes({"architecture": "single", "knowledge": "kg", "l3": True}, "m",

@@ -38,3 +38,22 @@ def test_report_refuses_test_cases(tmp_path):
     _write(tmp_path / "run", [_rec(row["case_id"], [row["service"]])])
     with pytest.raises(SystemExit):
         report(tmp_path / "run", {row["case_id"]: row})
+
+
+def test_tool_mix_and_rank1_agreement(tmp_path):
+    from agent_v2.tuning_report import rank1_agreement
+    rows = [r for r in R.read_cases() if r["split"] == "dev"][:2]
+    reg = {r["case_id"]: r for r in rows}
+    a = _rec(rows[0]["case_id"], ["frontend"])
+    a["tool_calls_by_name"] = {"get_evidence_summary": 1, "get_dependencies": 2,
+                               "verify_hypothesis": 1}
+    b = _rec(rows[1]["case_id"], ["adservice"])
+    b["tool_calls_by_name"] = {"ask_metrics_agent": 2}
+    _write(tmp_path / "r1", [a, b])
+    mix = report(tmp_path / "r1", reg)["tool_mix"]
+    assert mix["per_case_mean"] == {"knowledge": 1.0, "evidence": 0.5, "verify": 0.5,
+                                    "delegation": 1.0, "harness": 0.0}
+    assert mix["cases_using"]["evidence"] == 1
+    _write(tmp_path / "r2", [_rec(rows[0]["case_id"], ["frontend"]),
+                             _rec(rows[1]["case_id"], ["cartservice"])])
+    assert rank1_agreement(tmp_path / "r1", tmp_path / "r2")["same_rank1"] == 1

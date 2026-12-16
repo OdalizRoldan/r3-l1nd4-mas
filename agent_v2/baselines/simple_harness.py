@@ -7,8 +7,9 @@ the structure at all.
 
 What is shared with the other LLM arms, so the comparison is fair (spec 007 CA15):
 
-- the case input (``agent_v2.agents.prompts.case_message``: candidates, entry service,
-  entities, availability, L0 evidence items and the evidence-only ranking);
+- the case input (``agent_v2.agents.prompts.case_message``, the reduced input of option C,
+  2026-12-16: candidates, entry service, entities with kind, windows, availability; no
+  evidence and no pre-ranking);
 - the loop, budgets and their accounting, the tool-free last call and the strict JSON
   finalize: ``SimpleHarness`` reuses the graph of ``agent_v2.agents.single.SingleAgent``
   with ``with_l3=False`` (first valid answer accepted, ``validation: not_run``; never
@@ -20,8 +21,10 @@ What differs: the prompt has no knowledge or validation paragraph, and the tools
 generic ones of plan §9 instead of the knowledge and evidence tools:
 
 - ``list_services``: candidates, other entities with their kind, entry service;
-- ``get_l0_summary``: everything L0 computed for one entity (metric series, log templates,
-  trace edges, onset);
+- ``get_l0_summary``: without an entity, the case-level L0 summary (anomalous entities with
+  onsets and every evidence item: ``agent_v2.agents.prompts.evidence_summary``, the same data
+  as the single agent's ``get_evidence_summary``); with an entity, everything L0 computed
+  for it (metric series, log templates, trace edges, onset);
 - ``query_metrics`` / ``query_logs`` / ``query_traces``: the case's raw RCAEval tables,
   restricted to the analysis window (normal ``[-w_n, 0)``, anomalous ``[0, w_a)``, seconds
   relative to time 0), summarised so that one call fits the context. Absolute timestamps
@@ -55,7 +58,7 @@ HARNESS_INTRO = """You are a site reliability engineer doing root-cause analysis
 
 A fault was injected into exactly one application service at time 0. Your task is to rank the candidate services by how likely each is to be the root cause.
 
-The case input summarises the evidence computed for the window around time 0. The tools give you the list of services, that summary per entity, and the raw metrics, logs and traces of the same window (times in seconds relative to time 0). Look at whatever you need.
+The case input lists the services and which kinds of evidence are available; it does not contain the evidence. The tools give you the list of services, a summary of the evidence computed for the window around time 0 (for the whole case or per entity), and the raw metrics, logs and traces of the same window (times in seconds relative to time 0). Look at whatever you need.
 
 """
 
@@ -87,10 +90,14 @@ L0_SPECS: list[dict[str, Any]] = [
                     "user-facing entry service.",
      "parameters": _obj({}, [])},
     {"name": "get_l0_summary",
-     "description": "Everything the evidence summary has for one entity: anomaly onset, "
+     "description": "Evidence summary. Without an entity: the entities with an anomaly, with "
+                    "their kind and onset (s from time 0), and every evidence item with its "
+                    "id. With an entity: everything the summary has for it: anomaly onset, "
                     "anomalous metric series, log templates with counts, observed call edges "
                     "with counts and latency.",
-     "parameters": _obj({"entity": _ENTITY}, ["entity"])},
+     "parameters": _obj({"entity": {"type": "string",
+                                    "description": "Canonical entity name, as in the case "
+                                                   "input. Optional."}}, [])},
 ]
 RAW_SPECS: list[dict[str, Any]] = [
     {"name": "query_metrics",
@@ -220,6 +227,10 @@ class HarnessTools:
                                        for n, v in sorted(c["entities"].items())
                                        if n not in c["candidates"]]}
         if tool == "get_l0_summary":
+            if "entity" not in args:
+                if args:
+                    raise ValueError(f"unexpected arguments {sorted(args)}")
+                return P.evidence_summary(self.cache)
             e = self._entity(args, {"entity"})
             if e not in self.cache["entities"]:
                 return {"entity": e, "onset": None, "note": "no evidence computed for it"}

@@ -410,9 +410,13 @@ def test_prompts_name_no_system_backend_or_service():
 def test_case_message_carries_contract_inputs_only():
     msg = P.case_message(make_cache())
     body = json.loads(msg.split("\n", 1)[1])
-    assert set(body) == {"case_id", "time_0", "window_s", "candidates", "entry_service",
-                         "entities", "availability", "anomalous_entities", "evidence",
-                         "evidence_only_ranking"}
+    # Option C (2026-12-16): reduced input, no evidence, onsets, anomalous set or pre-ranking.
+    assert list(body) == list(P.CASE_INPUT_KEYS) == [
+        "case_id", "time_0", "window_s", "candidates", "entry_service", "entities",
+        "availability"]
     assert body["candidates"] == sorted(CANDIDATES["OB"])
-    assert {"name": "redis", "kind": "datastore", "candidate": False, "onset": None} in body["entities"]
+    assert {"name": "redis", "kind": "datastore", "candidate": False} in body["entities"]
+    assert all(set(e) == {"name", "kind", "candidate"} for e in body["entities"])
+    for word in ("onset", "evidence", "anomalous_entities", "prerank", "ranking", "score"):
+        assert word not in msg, word
 

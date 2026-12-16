@@ -14,9 +14,14 @@ Evidence agents. Each is a short tool loop restricted to one L0 modality (contra
 - traces: ``get_trace_evidence``, ``get_observed_topology``.
 
 An evidence agent gets the candidate list, the entities with their kind, its own modality's
-evidence items and availability, and the orchestrator's question. It never sees the
-knowledge tools, the other modalities' evidence, onsets aggregated over modalities, or the
-pre-ranking (both mix modalities). A call to any tool outside its modality returns an error
+evidence items and availability, and the orchestrator's question. Its per-entity tools
+return the onset of its own modality only. It never sees the knowledge tools, the other
+modalities' evidence, onsets aggregated over modalities, or the pre-ranking (both mix
+modalities).
+
+Since option C (2026-12-16) the orchestrator's case input carries no evidence (no items, no
+anomalous entities, no onsets, no pre-ranking; ``prompts.case_message``), so the evidence
+reaches it only through the evidence agents (and the L3 verdicts). A call to any tool outside its modality returns an error
 result. It answers in free text, citing evidence ids; that text is the delegation tool's
 result. Its reply is not validated: only the orchestrator's final answer is (FR5).
 

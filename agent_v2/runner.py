@@ -43,6 +43,7 @@ from typing import Any
 import yaml
 
 from agent_v2.agents import prompts as P
+from agent_v2.agents.evidence_tools import EVIDENCE_SPECS, VERIFY_SPEC, VERIFY_SPEC_FALLBACK
 from agent_v2.agents.hierarchical import AGENTS, HierarchicalAgent
 from agent_v2.agents.single import Budgets, LeakGateError, SingleAgent
 from agent_v2.data.rcaeval import Case
@@ -124,14 +125,16 @@ def classify(result, system: str, case_id: str, back_map=None) -> Outcome:
 
 def config_hashes(arm_cfg: dict, model_name: str, cfg: dict) -> dict:
     prompt = P.SYSTEM_TEMPLATE + P.KNOWLEDGE_TOOLS + P.KNOWLEDGE_TEXT + P.KNOWLEDGE_NONE \
-        + P.BUDGET_NOTE + P.NOT_CONFIRMED_NOTE + P.ADVICE_REJECTED + P.ADVICE_INCONCLUSIVE
+        + P.BUDGET_NOTE + P.NOT_CONFIRMED_NOTE + P.ADVICE_REJECTED + P.ADVICE_INCONCLUSIVE \
+        + json.dumps(P.CASE_INPUT_KEYS) \
+        + json.dumps(EVIDENCE_SPECS + [VERIFY_SPEC, VERIFY_SPEC_FALLBACK], sort_keys=True)
     if arm_cfg.get("architecture", "single") == "hierarchical":
         prompt += P.DELEGATION_SENTENCE + json.dumps(P.AGENT_PHRASES, sort_keys=True) \
             + json.dumps(P.ASK_DESCRIPTIONS, sort_keys=True) + P.EVIDENCE_AGENT_TEMPLATE \
             + json.dumps(P.MODALITY_WHAT, sort_keys=True) + P.SUB_BUDGET_NOTE
     if arm_cfg.get("architecture") == "simple_harness":
         from agent_v2.baselines.simple_harness import prompt_texts
-        prompt = prompt_texts()
+        prompt = prompt_texts() + json.dumps(P.CASE_INPUT_KEYS)
     return {"arms_yaml": sha256_text(json.dumps(cfg, sort_keys=True)),
             "models_yaml": sha256_text(MODELS_YAML.read_text(encoding="utf-8")),
             "prompts": sha256_text(prompt),
@@ -216,6 +219,11 @@ def run_case(row: dict, arm_cfg: dict, cfg: dict, provider, data_root: Path,
         res = agent.run()
         out = classify(res, system, cid, pert.back_map if pert else None)
         transcript = res.transcript
+        by_name: dict[str, int] = {}
+        for m in transcript:
+            for tc in m.get("tool_calls") or []:
+                by_name[tc["name"]] = by_name.get(tc["name"], 0) + 1
+        rec["tool_calls_by_name"] = dict(sorted(by_name.items()))   # top-level agent only
         rec.update(outcome=out.outcome, ranking=list(out.ranking), errors=list(out.errors),
                    output=res.output, counters=res.counters, l3_rounds=res.l3_rounds,
                    verdicts=res.verdicts, leak_gate={"label_scans": len(scans), "hits": 0,

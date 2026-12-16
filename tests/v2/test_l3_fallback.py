@@ -26,7 +26,7 @@ from agent_v2.validation.consistency import (CONFIRMED, DECLARED, FALLBACK, INCO
                                              check, check_cached, declared_edges,
                                              declared_edges_for, select_mode)
 from tests.v2.test_evidence_l0 import T_INJ, LogsTest, TracesTest, log_frame, metrics_frame, trace_frame
-from tests.v2.test_single_agent import FakeModel, FakeProvider, _cfg, answer, text
+from tests.v2.test_single_agent import FakeModel, FakeProvider, _cfg, answer, call, text
 
 TOL = 15
 # Declared topology of a toy system: fe -> co -> pay ; fe -> cart -> db ; fe -> cur
@@ -256,7 +256,11 @@ def test_runner_drops_traces_and_records_the_fallback(two_cases, tmp_path):
     seen: list[str] = []
 
     def policy(messages):
-        seen.append(messages[1].content)
+        # Option C: the case input carries no evidence; read it with get_evidence_summary.
+        if messages[-1].type != "tool":
+            assert '"evidence"' not in messages[1].content
+            return call("get_evidence_summary", {})
+        seen.append(messages[1].content + messages[-1].content)
         return text(answer(row["case_id"], ["checkoutservice"]))
     rec, _ = R.run_case(row, arm, _cfg(), FakeProvider(FakeModel(policy)), tmp_path / "data",
                         tmp_path, {}, {})

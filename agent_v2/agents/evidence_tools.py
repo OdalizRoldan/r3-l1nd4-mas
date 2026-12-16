@@ -4,6 +4,10 @@ The agent sees the L0 evidence of its case only, under canonical names. Every to
 canonical entity name (a candidate service or a datastore entity of the cache) and returns
 plain JSON-able data; an unknown name is an error, never fuzzy-matched (contract §2).
 
+``get_evidence_summary`` (no argument) returns what the case input carried before option C
+(2026-12-16) minus the pre-ranking: the anomalous entities with their onset and every
+evidence item. The per-entity tools return the onset of their own modality.
+
 ``verify_hypothesis`` runs L3 (``agent_v2.validation.consistency``) on a candidate service
 with the frozen parameters (strict ``G_obs``, ``tol`` from ``config/v2/arms.yaml``). In a
 case without traces (RE2-SS, or the A9t view of ``agent_v2.evidence.no_traces``) L3 runs in
@@ -16,10 +20,15 @@ from __future__ import annotations
 
 from typing import Any
 
+from agent_v2.agents.prompts import evidence_summary
 from agent_v2.validation.consistency import CONFIRMED, TRACE, check_cached, select_mode
 
 _ENTITY = {"type": "string", "description": "Canonical entity name, as in the case input."}
 _SERVICE = {"type": "string", "description": "Canonical candidate service name."}
+
+
+def _onset(block: dict | None) -> Any:
+    return None if block is None else block.get("onset")
 
 
 def _obj(props: dict, required: list[str]) -> dict:
@@ -28,19 +37,27 @@ def _obj(props: dict, required: list[str]) -> dict:
 
 
 EVIDENCE_SPECS: list[dict[str, Any]] = [
+    {"name": "get_evidence_summary",
+     "description": "Summary of the evidence of this case: the entities with an anomaly, with "
+                    "their kind and onset (earliest first crossing over all kinds of evidence, "
+                    "s from time 0), and every evidence item (anomalous metric series, log "
+                    "templates, trace edge statistics, onsets) with its id.",
+     "parameters": _obj({}, [])},
     {"name": "get_metric_evidence",
-     "description": "Anomalous metric series of an entity: metric, direction, first crossing "
-                    "time (s from time 0), max |z|, normal and anomalous medians.",
+     "description": "Anomalous metric series of an entity: its metric onset (earliest first "
+                    "crossing over its series, s from time 0) and per series the metric, "
+                    "direction, first crossing time, max |z|, normal and anomalous medians.",
      "parameters": _obj({"entity": _ENTITY}, ["entity"])},
     {"name": "get_log_evidence",
-     "description": "Log templates of an entity with normal and anomalous counts, first "
-                    "crossing time, whether the template is new and whether it has an error "
-                    "keyword.",
+     "description": "Log templates of an entity: its log onset (earliest first crossing over "
+                    "its templates, s from time 0) and per template the normal and anomalous "
+                    "counts, first crossing time, whether the template is new and whether it "
+                    "has an error keyword.",
      "parameters": _obj({"entity": _ENTITY}, ["entity"])},
     {"name": "get_trace_evidence",
-     "description": "Observed call edges into and out of an entity, with call counts and "
-                    "p50/p99 latency (us) in the normal and anomalous windows, and whether "
-                    "the edge disappeared.",
+     "description": "Observed call edges into and out of an entity: its trace onset (s from "
+                    "time 0) and per edge the call counts and p50/p99 latency (us) in the "
+                    "normal and anomalous windows, and whether the edge disappeared.",
      "parameters": _obj({"entity": _ENTITY}, ["entity"])},
     {"name": "get_observed_topology",
      "description": "Caller -> callee edges observed in the traces of the normal window.",
@@ -96,16 +113,22 @@ class EvidenceTools:
 
     def call(self, tool: str, args: dict) -> Any:
         c = self.cache
+        if tool == "get_evidence_summary":
+            if args:
+                raise ValueError("get_evidence_summary takes no arguments")
+            return evidence_summary(c)
+        # Per-entity tools return the onset of their own modality only, so that an evidence
+        # agent of the hierarchical arms never sees onsets combined over modalities.
         if tool == "get_metric_evidence":
             e = self._entity(args)
             m = c["metrics"].get(e)
-            return {"entity": e, "onset": c["entities"][e]["onset"],
+            return {"entity": e, "onset": _onset(m),
                     "series": [] if m is None else m["series"]}
         if tool == "get_log_evidence":
             e = self._entity(args)
             lg = c["logs"].get(e)
             return {"entity": e, "available": bool(c["availability"].get("logs")),
-                    "templates": [] if lg is None else lg["templates"]}
+                    "onset": _onset(lg), "templates": [] if lg is None else lg["templates"]}
         if tool == "get_trace_evidence":
             e = self._entity(args)
             edges = [ed for t in c["traces"].values() for ed in t["edges"]
@@ -113,7 +136,7 @@ class EvidenceTools:
             edges = sorted({(ed["src"], ed["dst"]): ed for ed in edges}.values(),
                            key=lambda ed: (ed["src"], ed["dst"]))
             return {"entity": e, "available": bool(c["availability"].get("traces")),
-                    "edges": edges}
+                    "onset": _onset(c["traces"].get(e)), "edges": edges}
         if tool == "get_observed_topology":
             if args:
                 raise ValueError("get_observed_topology takes no arguments")
