@@ -7,6 +7,11 @@ the labels from ``experiments/v2/cases.csv``; tune on dev only, report test afte
 
   uv run python -m agent_v2.validation.dev_report --cache-root <root> --split dev \
       --out experiments/v2/l0_dev/l3_a8b.json
+
+``--drop-traces`` (RCE-041) measures the L3 fallback instead: each cache is replaced by its
+no-traces view (``agent_v2.evidence.no_traces``) and L3 runs on the system's declared
+topology (``consistency.declared_edges_for``), as in arm A9t and on RE2-SS. A8 is then the
+pre-ranking without traces. Report only: ``tol`` stays frozen (RCE-008).
 """
 from __future__ import annotations
 
@@ -18,23 +23,28 @@ from pathlib import Path
 
 from agent_v2.evidence.cache import CACHE_ROOT, REPO
 from agent_v2.scoring.rcaeval_metrics import hits_at, summarize
-from agent_v2.validation.consistency import REJECTED, a8b_ranking, check_cached
+from agent_v2.evidence.no_traces import drop_traces
+from agent_v2.validation.consistency import (REJECTED, a8b_ranking, check_cached,
+                                             declared_edges_for)
 
 TOLS = (0, 15, 30, 60)
 
 
-def evaluate(rows: list[dict], caches: dict[str, dict], g: str, tol: float) -> dict:
+def evaluate(rows: list[dict], caches: dict[str, dict], g: str, tol: float,
+             declared: dict[str, list] | None = None) -> dict:
+    """``declared`` (per system) is used only by caches without traces (fallback mode)."""
     verdicts, wrong_rej, wrong_n, a8, a8b, per = Counter(), 0, 0, [], [], []
     for r in rows:
         c, true = caches[r["case_id"]], r["service"]
-        v = check_cached(true, c, tol, g)
+        decl = (declared or {}).get(r["system"])
+        v = check_cached(true, c, tol, g, decl)
         verdicts[v.status] += 1
         for s in c["anomalous_candidates"]:
             if s != true:
                 wrong_n += 1
-                wrong_rej += check_cached(s, c, tol, g).status == REJECTED
+                wrong_rej += check_cached(s, c, tol, g, decl).status == REJECTED
         rank = [x["service"] for x in c["prerank"]]
-        rank_b = a8b_ranking(c, tol, g)
+        rank_b = a8b_ranking(c, tol, g, decl)
         a8.append(hits_at(rank, true))
         a8b.append(hits_at(rank_b, true))
         per.append({"case_id": r["case_id"], "fault": r["fault"], "verdict": v.status,
@@ -63,6 +73,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--system", default=None)
     ap.add_argument("--cache-root", type=Path, default=CACHE_ROOT)
     ap.add_argument("--out", type=Path, default=None)
+    ap.add_argument("--drop-traces", action="store_true",
+                    help="measure the L3 fallback on the no-traces view (RCE-041)")
     a = ap.parse_args(argv)
     rows = [r for r in csv.DictReader(open(REPO / "experiments" / "v2" / "cases.csv", encoding="utf-8"))
             if r["split"] == a.split and (a.system is None or r["system"] == a.system)]
@@ -75,7 +87,14 @@ def main(argv: list[str] | None = None) -> int:
     if not rows:
         raise SystemExit("no cached cases found")
     params = {c["provenance"]["params_sha256"] for c in caches.values()}
-    grid = [evaluate(rows, caches, g, t) for g in ("strict", "extended") for t in TOLS]
+    if a.drop_traces:
+        caches = {k: drop_traces(c) for k, c in caches.items()}
+        declared = {s: declared_edges_for(s) for s in {r["system"] for r in rows}}
+        # g_obs is empty in this view; the column reads "declared" (or "none" without a KG).
+        grid = [{**evaluate(rows, caches, "strict", t, declared),
+                 "g_obs": "declared" if all(declared.values()) else "none"} for t in TOLS]
+    else:
+        grid = [evaluate(rows, caches, g, t) for g in ("strict", "extended") for t in TOLS]
     print(f"{'G_obs':9}{'tol':>4}  {'CONF':>4} {'INC':>4} {'REJ':>4}  {'wrongRej':>8}  "
           f"{'|A8b|':>5}  A8 AC@1/3/5      A8b AC@1/3/5")
     for x in grid:
@@ -86,7 +105,8 @@ def main(argv: list[str] | None = None) -> int:
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)
         a.out.write_text(json.dumps({"variant": a.variant, "split": a.split, "params_sha256": sorted(params),
-                                     "grid": grid}, indent=1) + "\n", encoding="utf-8", newline="\n")
+                                     "drop_traces": a.drop_traces, "grid": grid}, indent=1) + "\n",
+                         encoding="utf-8", newline="\n")
     return 0
 
 

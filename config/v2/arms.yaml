@@ -12,8 +12,10 @@ rag:
 
 # Arms of spec 008 that the runner can run (spec 008 §3, arms table). Hierarchical arms use
 # all three evidence agents unless `evidence_agents` says otherwise (RDS-052).
-# A9t (A2/A4 without the trace evidence agent) is not listed yet: how L3 works without
-# traces (it reads the observed topology from them) is open (RCE-041).
+# A9t (A2/A4 without traces, RCE-041): the case's L0 cache is replaced by its no-traces
+# view (agent_v2/evidence/no_traces.py: no trace evidence, onsets and pre-ranking recomputed
+# from metrics and logs), the trace evidence agent is removed, and L3 selects its fallback
+# mode on the declared topology of the system KG (agent_v2/validation/consistency.py).
 arms:
   A1: {architecture: single, knowledge: kg, l3: true}
   A2: {architecture: hierarchical, knowledge: kg, l3: true}
@@ -22,6 +24,8 @@ arms:
   A5: {architecture: hierarchical, knowledge: kg_text, l3: true}
   A6: {architecture: hierarchical, knowledge: none, l3: true}
   A7: {architecture: hierarchical, knowledge: kg, l3: false}
+  A9t-A2: {architecture: hierarchical, knowledge: kg, l3: true, evidence_agents: [metrics, logs], drop_modality: traces}
+  A9t-A4: {architecture: hierarchical, knowledge: rag, l3: true, evidence_agents: [metrics, logs], drop_modality: traces}
   # Development-only single-agent variants (not arms of the evaluation): used to exercise
   # the other backends and the no-L3 path before the hierarchical graph exists.
   dev-single-kg_text: {architecture: single, knowledge: kg_text, l3: true}

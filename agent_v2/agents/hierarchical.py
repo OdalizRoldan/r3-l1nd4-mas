@@ -38,7 +38,7 @@ import json
 from typing import Any
 
 from agent_v2.agents import prompts as P
-from agent_v2.agents.evidence_tools import EVIDENCE_SPECS, VERIFY_SPEC
+from agent_v2.agents.evidence_tools import EVIDENCE_SPECS
 from agent_v2.agents.single import SingleAgent, State, _openai_tool, _text, _usage
 
 MODALITY_TOOLS = {"metrics": ("get_metric_evidence",),
@@ -61,14 +61,14 @@ def ask_spec(modality: str) -> dict:
 class HierarchicalAgent(SingleAgent):
     def __init__(self, chat_model: Any, knowledge, cache: dict, budgets, tol: float,
                  g_variant: str = "strict", with_l3: bool = True, guard=None, clock=None,
-                 evidence_agents: tuple[str, ...] = AGENTS, back_map=None):
+                 evidence_agents: tuple[str, ...] = AGENTS, back_map=None, declared=None):
         unknown = set(evidence_agents) - set(AGENTS)
         if unknown or not evidence_agents:
             raise ValueError(f"evidence agents must be a non-empty subset of {AGENTS}")
         self.agents = tuple(a for a in AGENTS if a in evidence_agents)
         kw = {"clock": clock} if clock else {}
         super().__init__(chat_model, knowledge, cache, budgets, tol, g_variant, with_l3,
-                         guard, back_map=back_map, **kw)
+                         guard, back_map=back_map, declared=declared, **kw)
         self.delegations: list[dict] = []
 
     # The parent's __init__ calls this through _setup_tools; see single.SingleAgent.
@@ -77,7 +77,7 @@ class HierarchicalAgent(SingleAgent):
         self.knowledge_names = {s["name"] for s in k_specs}
         self.ask_names = {f"ask_{a}_agent": a for a in self.agents}
         self.tool_specs = list(k_specs) + [ask_spec(a) for a in self.agents] \
-            + ([VERIFY_SPEC] if with_l3 else [])
+            + ([self.evidence.verify_spec] if with_l3 else [])
         self.system_prompt = P.orchestrator_prompt(knowledge.name, knowledge.context(),
                                                    self.agents, with_l3)
         self._sub_bound: dict[str, Any] = {}

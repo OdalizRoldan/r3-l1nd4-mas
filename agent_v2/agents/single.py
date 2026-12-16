@@ -111,14 +111,16 @@ class SingleAgent:
                  budgets: Budgets, tol: float, g_variant: str = "strict", with_l3: bool = True,
                  guard: Callable[[Any], None] | None = None,
                  clock: Callable[[], float] = time.monotonic,
-                 back_map: Mapping[str, str] | None = None):
+                 back_map: Mapping[str, str] | None = None,
+                 declared: list[list[str]] | None = None):
         """``back_map`` (perturbed runs): neutral -> original names; the reply is validated
-        through it and L3 runs on the neutral rank-1 name the renamed cache knows."""
+        through it and L3 runs on the neutral rank-1 name the renamed cache knows.
+        ``declared``: declared topology for L3's fallback mode (cases without traces)."""
         self.back_map = back_map
         self.model, self.knowledge, self.cache = chat_model, knowledge, cache
         self.budgets, self.with_l3, self.clock = budgets, with_l3, clock
         self.guard = guard or (lambda obj: None)
-        self.evidence = EvidenceTools(cache, tol, g_variant)
+        self.evidence = EvidenceTools(cache, tol, g_variant, declared)
         self.system = cache["system"]
         self.case_id = cache["case_id"]
         self._setup_tools(knowledge, with_l3)

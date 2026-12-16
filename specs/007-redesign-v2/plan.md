@@ -179,6 +179,30 @@ return CONFIRMED(unexplained=...)   # silent callers are allowed (S7 lesson)
 unrelated anomaly rejected; untraced dependency yields INCONCLUSIVE, not
 REJECTED. False-rejection rate vs RCAEval GT is reported (008).
 
+**Fallback mode for cases without traces (spec 008 RCE-041, 2026-12-16).** Used by
+RE2-SS (no `traces.csv`) and by arm A9t (the L0 cache replaced by its no-traces view,
+`agent_v2/evidence/no_traces.py`: trace evidence removed, onsets, anomalous set and
+pre-ranking recomputed from metrics and logs). Selection is automatic and recorded
+(`select_mode`, run record `l3_mode`):
+
+```
+if cache.availability.traces:            mode = trace     # the pseudocode above, unchanged
+elif a declared topology G_decl exists:  mode = fallback, topology = declared
+else:                                    mode = fallback, topology = none
+
+fallback/declared: the pseudocode above with G_obs := G_decl, where
+    G_decl = KG CALLS | DEPENDS_ON | USES_DB edges with >= 1 non-trace source
+             (S1, S2, S3, S5; S4-only edges dropped), canonical names
+    "no spans" reads "outside G_decl" (still cannot reject)
+fallback/none:
+    if h not in S: return REJECTED("no anomaly on h")
+    return INCONCLUSIVE("no topology available")
+```
+
+Same `tol` (15 s, frozen by RCE-008). Fallback verdicts carry `mode: "fallback"` and
+`topology`; trace-mode verdicts are byte-identical to RDS-051. Dev measurement on RE2-OB
+dev with traces dropped: `experiments/v2/l0_dev/l3_fallback_dev.md`.
+
 Optional interventional variant (`validation/interventional.py`): causal
 skeleton = KG `CALLS`/`DEPENDS_ON`/`USES_DB` reversed to the propagation
 direction; per node, regression of its metrics on its parents fitted on the

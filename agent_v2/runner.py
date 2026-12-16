@@ -46,11 +46,13 @@ from agent_v2.agents import prompts as P
 from agent_v2.agents.hierarchical import AGENTS, HierarchicalAgent
 from agent_v2.agents.single import Budgets, LeakGateError, SingleAgent
 from agent_v2.data.rcaeval import Case
+from agent_v2.evidence.no_traces import drop_traces
 from agent_v2.knowledge.interface import make_backend
 from agent_v2.perturbation.gate import Perturbation
 from agent_v2.perturbation.leak_test import assert_no_leak
 from agent_v2.perturbation.rename_map import OUT_DIR as RENAME_DIR
 from agent_v2.scoring.closed_set import Outcome, error, score, validate
+from agent_v2.validation.consistency import TRACE, declared_edges, declared_edges_for, select_mode
 
 ROOT = Path(__file__).resolve().parents[1]
 ARMS_YAML = ROOT / "config/v2/arms.yaml"
@@ -154,6 +156,11 @@ def run_case(row: dict, arm_cfg: dict, cfg: dict, provider, data_root: Path,
         if not cache_path.exists():
             raise FileNotFoundError(f"no L0 cache for {cid}; build it with agent_v2.evidence.cache")
         cache = json.loads(cache_path.read_text(encoding="utf-8"))
+        dropped = arm_cfg.get("drop_modality")
+        if dropped is not None:                              # A9t (RCE-041)
+            if dropped != "traces":
+                raise ValueError(f"drop_modality {dropped!r} is not supported (only traces)")
+            cache = drop_traces(cache)                       # before any renaming
         pert = None
         if perturbations is not None:
             if system not in perturbations:
@@ -176,8 +183,14 @@ def run_case(row: dict, arm_cfg: dict, cfg: dict, provider, data_root: Path,
             if key not in knowledge_cache:
                 knowledge_cache[key] = pert.backend(arm_cfg["knowledge"], **backend_kw) if pert \
                     else make_backend(arm_cfg["knowledge"], system, **backend_kw)
+            declared = None
+            if arm_cfg["l3"] and select_mode(cache)["mode"] != TRACE:
+                # L3 fallback on the declared topology (RCE-041); None when no KG exists.
+                declared = declared_edges(pert.renamed_kg, pert.candidates) if pert \
+                    else declared_edges_for(system)
             common = dict(budgets=Budgets.from_dict(cfg["budgets"]), tol=float(cfg["l3"]["tol_s"]),
                           g_variant=cfg["l3"]["g_variant"], with_l3=bool(arm_cfg["l3"]),
+                          declared=declared,
                           guard=make_guard(case_of(row, data_root), scans,
                                            pert.tokens if gated else ()),
                           back_map=pert.back_map if pert else None)
@@ -189,6 +202,8 @@ def run_case(row: dict, arm_cfg: dict, cfg: dict, provider, data_root: Path,
                 agent = SingleAgent(provider.chat_model(), knowledge_cache[key], cache, **common)
             if gated:
                 gate_state = {"state": "on", **pert.preflight(agent)}   # before any LLM call
+        if arm_cfg.get("l3") and hasattr(agent, "evidence"):
+            rec["l3_mode"] = agent.evidence.l3_mode
         res = agent.run()
         out = classify(res, system, cid, pert.back_map if pert else None)
         transcript = res.transcript

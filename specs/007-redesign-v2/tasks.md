@@ -164,6 +164,9 @@
   no_incident, format_failure with its reasons, error) per case in `cases.jsonl`.
 - [x] **RDS-051** L3 consistency per plan §7 with unit tests (S7-like case):
   `agent_v2/validation/consistency.py`, `tests/v2/test_l3_consistency.py`.
+  **Status (2026-12-16):** fallback mode for cases without traces added for spec 008
+  RCE-041 (plan §7 "Fallback mode", declared topology from the KG, automatic and recorded
+  selection); trace mode unchanged. Unblocks A9t (RDS-052 note). `tests/v2/test_l3_fallback.py`.
 - [x] **RDS-052** Hierarchical graph (orchestrator + 3 evidence agents).
   `agent_v2/agents/hierarchical.py` (2026-12-11): orchestrator = single-agent graph with
   knowledge tools + `ask_{metrics,logs,traces}_agent` + `verify_hypothesis` (no direct
