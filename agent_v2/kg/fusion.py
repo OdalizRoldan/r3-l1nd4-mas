@@ -9,7 +9,7 @@ Edges are keyed by (type, src, dst, method). Each fused edge carries:
 - `confidence`: `high` if >= 2 distinct sources among S1-S4 in `sources`,
   `medium` if 1, `curated` if only S5;
 - `evidence`: every supporting artifact (source, kind, ref, detail);
-- `flags`: `owner_unknown`, `owner_ambiguous`, `method_not_in_contract`.
+- `flags`: `method_not_in_contract`.
 """
 from __future__ import annotations
 
@@ -86,38 +86,15 @@ def fuse(candidates: list[Candidate], profile: Profile, exclude: Iterable[str] =
         rule = "R-DEP" if set(srcs) & set(AUTO) else "R-CUR"
         edges.append(KgEdge("DEPENDS_ON", a, b, None, rule, srcs, _confidence(srcs), _evidence(cs)))
 
-    # --- OWNS_DB (R-OWNS): never derived from USES_DB --------------------------
-    owners: dict[str, list[tuple[str, list[Candidate]]]] = defaultdict(list)
-    for k, cs in sorted(groups.items()):
-        if k[0] == "OWNS_DB":
-            owners[k[2]].append((k[1], cs))
-    owned: dict[str, str] = {}
-    ambiguous: set[str] = set()
-    for ds, lst in owners.items():
-        if len(lst) > 1:
-            ambiguous.add(ds)
-            continue
-        svc, cs = lst[0]
-        srcs = sorted({c.evidence.source for c in cs})
-        rule = "R-OWNS" if set(srcs) & set(AUTO) else "R-CUR"
-        edges.append(KgEdge("OWNS_DB", svc, ds, None, rule, srcs, _confidence(srcs), _evidence(cs)))
-        owned[ds] = svc
-
     # --- USES_DB (R-USES) ------------------------------------------------------
     for k, cs in sorted(groups.items()):
         if k[0] != "USES_DB":
             continue
         srcs = sorted({c.evidence.source for c in cs})
         rule = "R-USES" if set(srcs) & set(AUTO) else "R-CUR"
-        flags = []
-        if k[2] in ambiguous:
-            flags.append("owner_ambiguous")
-        elif k[2] not in owned:
-            flags.append("owner_unknown")
-        edges.append(KgEdge("USES_DB", k[1], k[2], None, rule, srcs, _confidence(srcs), _evidence(cs), flags))
+        edges.append(KgEdge("USES_DB", k[1], k[2], None, rule, srcs, _confidence(srcs), _evidence(cs)))
 
-    return {"nodes": build_nodes(profile, edges), "edges": edges,
-            "owner_ambiguous": sorted(ambiguous), "excluded_sources": sorted(exclude)}
+    return {"nodes": build_nodes(profile, edges), "edges": edges, "excluded_sources": sorted(exclude)}
 
 
 def build_nodes(profile: Profile, edges: list[KgEdge]) -> list[dict[str, Any]]:
@@ -147,6 +124,6 @@ def projections(edges: list[KgEdge] | list[dict[str, Any]]) -> dict[str, set[tup
             pairs.add((g(e, "src"), g(e, "dst")))
         if t == "CALLS":
             methods.add((g(e, "src"), g(e, "dst"), g(e, "method")))
-        if t in ("USES_DB", "OWNS_DB"):
+        if t == "USES_DB":
             ds.add((t, g(e, "src"), g(e, "dst")))
     return {"service_pair": pairs, "method": methods, "datastore": ds}

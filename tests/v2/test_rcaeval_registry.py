@@ -46,10 +46,17 @@ class DiscoverTest(unittest.TestCase):
         with self.assertRaises(RcaevalLayoutError):
             discover_cases(self.root)
 
-    def test_undeclared_dataset_fails_loudly(self):
-        make_tree(self.root, {"RE3-OB": {"checkoutservice_f1": ["1"]}})
+    def test_fault_of_another_dataset_fails_loudly(self):
+        make_tree(self.root, {"RE3-OB": {"checkoutservice_cpu": ["1"]}})
         with self.assertRaises(RcaevalLayoutError):
             discover_cases(self.root)
+
+    def test_second_batch_folder_continues_rep_numbers(self):
+        make_tree(self.root, {"RE3-TT": {"ts-route-service_f3": ["1", "2", "3"],
+                                         "ts-route-service_f3_1": ["1", "2", "3"]}})
+        cases = discover_cases(self.root)
+        self.assertEqual([c.rep for c in cases], [1, 2, 3, 4, 5, 6])
+        self.assertEqual({(c.service, c.fault) for c in cases}, {("ts-route-service", "f3")})
 
     def test_missing_inject_time_fails(self):
         (self.root / "RE2-OB" / "checkoutservice_cpu" / "1").mkdir(parents=True)
@@ -142,6 +149,20 @@ class LeakTestTest(unittest.TestCase):
         with self.assertRaises(AssertionError):
             assert_no_leak(perturbed, self.case, extra_tokens=["paymentservice"])
         assert_no_leak({"kg": ["svc-07 CALLS svc-03"]}, self.case, extra_tokens=["paymentservice"])
+
+    def test_relative_windows_path_is_caught(self):
+        toks = label_tokens(self.case)
+        self.assertTrue(scan(r"read RE2-OB\checkoutservice_cpu\1\metrics.csv", toks))
+        self.assertTrue(scan(r"cache of checkoutservice_cpu\1", toks))
+        self.assertTrue(scan("cache of checkoutservice_cpu/1/traces.csv", toks))
+
+    def test_tokens_match_whole_words_only(self):
+        toks = label_tokens(self.case)
+        # metric evidence with a value, another repetition, a longer service name
+        self.assertFalse(scan("checkoutservice_cpu 1.5 (z=4)", toks))
+        self.assertFalse(scan("RE2-OB/checkoutservice_cpu/12", [self.case.key]))
+        self.assertFalse(scan("cartservice timeout", ["cart"]))
+        self.assertTrue(scan("hipstershop.CartService/AddItem", ["cartservice"]))
 
     def test_data_path_is_caught(self):
         self.assertTrue(scan(f"open {self.case.path}", label_tokens(self.case)))

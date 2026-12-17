@@ -104,23 +104,29 @@ only and is part of the analysis in section 4.
 
 ## 5. Healthy controls
 
-From each test case take a window of the same length entirely before
-`inject_time - W_n` (no overlap with the anomalous or normal window used for
-that case). If the pre-injection segment is too short, the case has no healthy
-control (count reported).
+Pseudo-injection at `inject_time - 360 s` with 360/360 s windows (L0 variant
+`control360`); each test case is also cached at 360/360 (`case360`) so the
+false-positive rate is compared with detection at the same window length. The
+primary analysis stays at 600/600 (`main`). See the L0 contract §4 (decision
+approved 2026-12-09).
 
 ## 6. Cost estimate (to refine after E1)
 
-Approximate run counts on the test split (330 cases):
+Approximate run counts on the RE2 test split of the primary systems (OB 60 +
+TT 90 = 150 cases), after the 2026-12-09 revision:
 
-- Factorial A1-A4, 2 models, all systems: 330 x 4 x 2 = 2 640.
-- Extra arms A5-A9 (+A10), OB test only, 2 models: 90 x 6 x 2 = 1 080.
-- Main arms on 2 further models: 330 x 3 x 2 = 1 980.
-- Non-determinism and perturbation subsets: about 600.
+- Factorial A1-A4, 2 models: 150 x 4 x 2 = 1 200.
+- A6 and A9t (A2 and A4 without traces), 2 models: 150 x 3 x 2 = 900.
+- A5 and A7, OB only, 2 models: 60 x 2 x 2 = 240.
+- B2, 2 models: 150 x 2 = 300.
+- A2, A4, B2 on a third model (if budget allows): 150 x 3 = 450.
+- Non-determinism and perturbation (neutral level) subsets: about 400.
+- A8 and A8b need no LLM.
 
-Total about 6 300 LLM runs. Tokens per case measured in E1; the plan is
-re-scoped (drop TT or extra models) before E2 if the projected cost exceeds
-the budget the user sets.
+Total about 3 500 LLM runs (was about 6 300), before the optional arms (A9 on
+metrics/logs, A10), RE3 and SS. Tokens per case are measured in E1; if the
+projection exceeds the budget the user sets, the optional arms and the third
+model go first, then A1/A3 on TT.
 
 ## 7. Arms mapping to 007 configuration
 
@@ -135,9 +141,11 @@ A5: {architecture: hierarchical, knowledge: kg_text, l3: consistency}
 A6: {architecture: hierarchical, knowledge: none,    l3: consistency}
 A7: {architecture: hierarchical, knowledge: kg,      l3: off}
 A8: {deterministic: l0_prerank}
-A9: {architecture: hierarchical, knowledge: kg,      l3: consistency, drop_modality: [metrics|logs|traces]}
-A10: {architecture: hierarchical, knowledge: kg,     l3: interventional}
-B1: {classical: [baro, baro_ms, rcd, circa, pdiagnose, microrank, tracerca]}
+A8b: {deterministic: l0_prerank, l3: consistency}            # filter: drop REJECTED services
+A9t: {architecture: hierarchical, knowledge: kg|rag, l3: consistency, drop_modality: traces}
+A9: {architecture: hierarchical, knowledge: kg,      l3: consistency, drop_modality: [metrics|logs]}  # optional
+A10: {architecture: hierarchical, knowledge: kg,     l3: interventional}                         # optional
+B1: {classical: [baro, baro_ms, rcd, circa, mmbaro, mmcirca, pdiagnose, microrank, tracerca]}
 B2: {simple_harness: true}
-B3: {contemporary: openrca|flow_of_action}
+B3: {contemporary: openrca|flow_of_action}   # only if runnable
 ```

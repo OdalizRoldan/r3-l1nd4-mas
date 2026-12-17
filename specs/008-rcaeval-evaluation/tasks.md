@@ -17,12 +17,20 @@
   `data/rcaeval/full/` and recorded in `data_manifest.json`; size, md5 and
   sha256 re-computed from the local zips and md5 re-checked against the Zenodo
   API (record 14590730): all match. RE3 and RE1 still pending.
+  **Status (2026-12-11):** RE2-OB/SS/TT recorded in `experiments/v2/data_manifest.json`;
+  RE3 and RE1 not downloaded.
   **Progress (2026-12-04):** RE3 (OB/SS/TT, 30 cases each, code-level faults f1-f5)
   and RE1 (OB/SS/TT, 125 cases each) downloaded and extracted to `data/rcaeval/full/`;
   md5 of all six zips matches the Zenodo API, sha256 recorded in `data_manifest.json`.
   RE3-TT has two `ts-route-service` fault-3 folders (`_f3` and `_f3_1`) with different
   data. Case registration (`cases.csv`) for RE1/RE3 is pending; whether RE3 enters the
   confirmatory sets is open point 1 of the preregistration draft.
+  **Status (2026-12-17):** RE1, RE2 and RE3 (all three systems each) are on disk; the six
+  RE1/RE3 zips were re-hashed on 2026-12-17 and size, md5 and sha256 match
+  `data_manifest.json` (and the Zenodo md5). The 2026-12-11 status line above
+  predates the merge of this branch, and preregistration OPEN-1 was resolved on
+  2026-12-09 (RE3 secondary, RE3-TT engineering pilot). Done; registration of RE1/RE3
+  cases is RCE-003.
 - [x] **RCE-002** Schema inspection report `data_schema.md` (columns, units,
   datastore spans present or not, naming per system).
   **Done:** answers which dependencies are untraced per system.
@@ -31,7 +39,7 @@
   cases); section 6 answers the untraced-dependency question per system.
   Flags three truncated RE2-OB cases and 12 RE2-TT cases with a reduced
   workload. RE3 and RE1 to be appended when downloaded.
-- [ ] **RCE-003** Case registry with opaque ids, split and H2/H3 tags.
+- [~] **RCE-003** Case registry with opaque ids, split and H2/H3 tags.
   **Progress (2026-11-27):** `agent_v2/data/registry.py` builds
   `experiments/v2/cases.csv` (RE2-OB: 90 cases, 30 dev / 60 test); leak test in
   `agent_v2/perturbation/leak_test.py`. H2/H3 tags stay `pending` until the KG
@@ -49,7 +57,14 @@
   analysed separately (sensitivity); `agent_v2/scoring/sensitivity.py` reports
   all vs ok-only metrics for any result JSON. Tests in
   `tests/v2/test_quality_sensitivity.py`. H2/H3 tags still `pending`.
-- [ ] **RCE-004** L0 cache for all RE2+RE3 cases (007 M2).
+  **Status (2026-12-11):** `experiments/v2/cases.csv` has 270 RE2 rows and no RE3/RE1
+  rows; `h2_untraced_dep` and `h3_missing_call` are `pending` in every row.
+- [~] **RCE-004** L0 cache for all RE2+RE3 cases (007 M2). Contract fixed first in
+  `specs/007-redesign-v2/contracts/l0_and_interface.md`; RE2 now, RE3 after its cases are registered.
+  **Status (2026-12-11):** contract `specs/007-redesign-v2/contracts/l0_and_interface.md`
+  and cache builder `agent_v2/evidence/cache.py` exist (007 RDS-020..024, PR #29); dev
+  tuning in `experiments/v2/l0_dev/tuning.md`; no full RE2 cache recorded yet (RCE-004b),
+  RE3 not registered.
 - [~] **RCE-005** KG per system + validation report (007 M3), OB first.
   - 2026-12-01, OB done (branch of this commit): profile
     `config/v2/profiles/ob_upstream.yaml` (upstream OB v0.9.0 `d138db5`,
@@ -70,7 +85,7 @@
     evidence via `cartDatabase`); TT (RCE-030) and SS (RCE-040) profiles;
     `tree-sitter-language-pack` is used via `uv run --with`, not added to
     `pyproject.toml`; CLAUDE.md stack table not updated (outside area).
-- [ ] **RCE-006** Classical baselines B1 on RE2+RE3 (+RE1); compare with
+- [~] **RCE-006** Classical baselines B1 on RE2+RE3 (+RE1); compare with
   published numbers.
   **Progress (2026-11-30):** the RCAEval paper reports only RE2-TT (Table 6), so
   the published reference for RE2-OB is GALA+ (Tian et al., ASE'26, Table 1).
@@ -100,7 +115,19 @@
   the author: ~55 min/case here, stopped twice by memory pressure; the published figures
   are reported instead and the run stays optional (cloud, ~10 h on 16 vCPU). Next: TFG
   Cap. 9 macros, RCD re-runs for variance, RE3/RE1.
-- [ ] **RCE-007** B0 chance, A8 L0-only on all cases.
+  **Status (2026-12-11):** RE2 results in `experiments/v2/baselines/re2-{ob,ss,tt}/`
+  and `experiments/v2/baselines/README.md`; CIRCA on RE2-TT deferred (published figures
+  used), RCD variance re-runs in progress, RE3/RE1 not started.
+  **Progress (2026-12-14):** RCD variance on RE2-TT closed: 3 runs (rep 1 + `rcd_variance/rep{2,3}`),
+  summary `experiments/v2/baselines/rcd_variance/summary/re2-tt_rcd.json` by
+  `agent_v2/baselines/rcd_variance.py`; failed = miss AC@1 mean 0.115 (0.100 to 0.133), AC@3
+  0.182 (0.156 to 0.211). The AC@3 gap to RCAEval Table 6 (0.64) is larger than the run spread:
+  recorded as a reproduction discrepancy (README, RCD variance). 5 timeouts in reps 2-3 (machine
+  load). Pending: 3 RCD runs on RE2-OB and RE2-SS; CIRCA on RE2-TT deferred; RE3/RE1.
+  **RCD variance done (2026-12-16):** three runs on RE2-OB, RE2-SS and RE2-TT, 0 failures on
+  OB/SS; failed = miss AC@1 mean (range) OB 0.667 (0.644-0.678), SS 0.496 (0.467-0.522), TT
+  0.115 (0.100-0.133). Summaries in `experiments/v2/baselines/rcd_variance/summary/`.
+- [~] **RCE-007** B0 chance, A8 L0-only on all cases.
   **Progress (2026-11-30):** B0 done on RE2-OB, RE2-SS and RE2-TT (90 cases each) by
   `agent_v2/baselines/chance.py` -> `experiments/v2/baselines/<dataset>/b0_chance.json`.
   Same rule as RCAEval 1.12.3 `Evaluator.chance_accuracy` (expected AC@k = min(k, N)/N),
@@ -109,40 +136,136 @@
   count (after windowing and dropping constant columns) and, for OB/TT, the trace-service
   set are stored as secondary figures. See `experiments/v2/baselines/README.md`. A8 is
   pending (needs the L0 cache, RCE-004).
+  **Status (2026-12-11):** B0 files in `experiments/v2/baselines/re2-{ob,ss,tt}/b0_chance.json`;
+  A8 measured on the 30 dev cases only (`experiments/v2/l0_dev/tuning.md`,
+  `experiments/v2/l0_dev/l3_a8b_dev.json`), not yet on all cases.
+
+## E0b — L0 and the deterministic layers, no LLM (spec revision 2026-12-09)
+
+- [~] **RCE-004b** L0 first cut merged (PR #29); dev measurement 2026-12-09:
+  P(true in S) 1.0 but |S| = 10/10 on RE2-OB dev, A8 AC@1 0.33 / AC@3 0.83.
+  Tune thresholds on dev only, then build the full RE2 cache (variants main,
+  case360, control360). The quality flag on the normal window only is computed
+  from the cache.
+- [x] **RCE-008** L3 (007 RDS-051) and A8b on dev: L3 verdict on the true
+  service, strict vs extended `G_obs`, entry services and entities without
+  spans. Decides how much margin the LLM arms have.
+  **Progress (2026-12-09):** measured on dev, `experiments/v2/l0_dev/l3_a8b.md`:
+  strict `G_obs`, tol 15 s gives 0 false rejections, rejects 59 % of wrong
+  candidates, A8b AC@1 0.50 vs A8 0.37. Strict and tol 15 s approved by the author on 2026-12-10 (frozen as
+  defaults in `agent_v2/validation/consistency.py`).
+- [~] **RCE-009** KG validation protocol (CE12): freeze the TT annotation guide
+  (hash), trace cross-check and text sweep as recall bounds, human audit of the
+  unobserved KG pairs and >= 100 hard negatives, second person on 30-40 items;
+  OB fully human-annotated. `OWNS_DB`: dropped (author, 2026-12-10;
+  `agent_v2/kg/RULES.md`).
+  **Progress (2026-12-10):** guide frozen (`reference/FROZEN.json`); recall
+  bounds done (traces: 55/55 observed pairs in the KG; text sweep: 154/154);
+  blind sheet of 79 unobserved positives + 120 hard negatives and a 36-item
+  second-person subsample ready (`experiments/v2/kg_validation/tt_audit_prep.md`).
+  Pending: the human answers, OB human annotation.
 
 ## E1 — Development and freeze → CE4
 
-- [ ] **RCE-010** Admission gate results (007 RDS-011); choose second
+- [~] **RCE-010** Admission gate results (007 RDS-011); choose second
   factorial model (default gpt-oss-120b).
-- [ ] **RCE-011** Tune prompts, budgets, windows, `tol` on dev (30 cases) only.
-- [ ] **RCE-012** Measure tokens/case; refine cost estimate (plan §6); user
+  **Decision (author, 2026-12-15):** gpt-oss-120b is the second factorial model (admitted,
+  `experiments/v2/model_admission.md`). Sonnet 4.6 gate still pending (billed).
+- [~] **RCE-011** Tune prompts, budgets, windows, `tol` on dev (30 cases) only.
+  **Progress (2026-12-15):** four iterations with gpt-oss-120b (the second factorial model,
+  author's decision 2026-12-15) on the 30 RE2-OB dev cases, log
+  `experiments/v2/tuning/rce011_log.md`, runs `experiments/v2/runs/tune-{0..3}-*-gptoss/`.
+  Kept: prompt states what CONFIRMED / REJECTED / INCONCLUSIVE mean; verdict-specific
+  not-confirmed note; finalize skips the L3 round when no candidate is confirmable (fixes the
+  abstain / drift loop; refinement of RDS-054 for the author to accept); RAG chunks shown
+  without license-header lines (retrieval unchanged); runner `--workers`. Reverted: listing
+  anomalous callees in the L3 output (iteration 2, worse). Final configuration, AC@1 on dev:
+  A1 0.567 / 0.467 (two runs), A3 0.567 / 0.600, A2 0.600, A4 0.600 (A8b 0.50). Run-to-run
+  rank-1 agreement at T=0 is 18-22 / 30, so single-run differences below about 0.1 are
+  noise. Budgets, `tol` 15 s, strict `G_obs` and 600/600 s windows proposed unchanged
+  (not binding on OB dev; to be checked on the RE3-TT pilot). Pending: author's acceptance
+  and the freeze; Sonnet runs.
+  **Decisions (author, 2026-12-16)** on the five open points of the log: (1) the main arms
+  run 3 repetitions per case and single-run AC@1 differences below about 0.1 on 30 cases are
+  within run-to-run noise; (2) the finalize rule (no L3 round when no candidate is
+  confirmable) is accepted as part of RDS-054; (3) the RAG license-header filter is
+  accepted as part of the A3/A4 definition; (4) the L3 upstream-caller bias is a declared
+  limitation, L3 is not reopened; (5) option C: reduced case input for every LLM arm, the
+  evidence-only pre-ranking only in A8/A8b. Also in `preregistration.md` (RCE-013).
+  **Progress (2026-12-16), iteration 4 (option C):** case input reduced to case id, time 0,
+  windows, candidates, entry service, entities (kind, candidate flag) and availability; the
+  evidence is read through tools (single agent: new `get_evidence_summary` plus the
+  per-entity tools, which now return their own modality's onset; hierarchical: only through
+  the evidence agents; B2: `get_l0_summary` without an entity). Runs
+  `experiments/v2/runs/tune-4{,b}-*-gptoss/`, report `experiments/v2/tuning/rce011_tune4_runs.json`.
+  AC@1 on dev: A1 0.467 / 0.400 (two runs), A3 0.467, A2 0.600 / 0.467, A4 0.533, B2 0.567,
+  all within run-to-run noise of tune-3 (rank-1 agreement between identical runs 21 / 30
+  for A1, 17 / 30 for A2); AC@3 lower in every run (0.733-0.800, the pre-ranking no longer
+  anchors the lower ranks). Delegation 3.2-3.3 per case in every case (was 0.6-1.0). New
+  open point: the hierarchical arms now hit `max_llm_calls = 20` in 6-14 of 30 cases
+  (3 empty forced replies -> `format_failure` in one A2 run); budget choice for the author
+  before the freeze.
+- [~] **RCE-012** Measure tokens/case; refine cost estimate (plan §6); user
   confirms scope.
-- [ ] **RCE-013** Write `preregistration.md` (H1-H7, metrics, Holm family, TOST
+  **Progress (2026-12-15):** gpt-oss-120b on RE2-OB dev, mean tokens per case (input +
+  output): A1 about 40k, A3 about 52k, A2 about 37k, A4 about 47k, single kg_text about
+  27k, single none about 25k (`experiments/v2/tuning/rce011_log.md`). TT and Sonnet pending.
+  **Progress (2026-12-16):** with the reduced case input (option C): A1 about 46k, A3 about
+  89k, A2 about 46k, A4 about 53k, B2 about 15k (`rce011_log.md`, iteration 4).
+- [~] **RCE-013** Write `preregistration.md` (single primary endpoint per spec §3-4, power
+  simulation, fallback rule; H1-H7, metrics, Holm family, TOST
   margins, budgets, models, arms); user commits and tags
   `v2.0-redesign-prereg`.
+  **Progress (2026-12-02):** draft written in `experiments/v2/preregistration.md`
+  (values taken from 007/008 only; section 12 lists 27 open points for the
+  author). Pending: author approval, resolution of the open points, frozen
+  config values from RCE-010..012, and the tag. Not frozen until tagged.
+  **Progress (2026-12-09):** aligned with the revised spec (H1 sole confirmatory
+  endpoint, A8b/A9t, healthy controls 360/360 s, errors-as-miss primary);
+  7 open points resolved, listed at the top of section 12.
+  **Decisions (author, 2026-12-16), recorded in `preregistration.md` (§4.1, §6.6 and the
+  "Resolved on 2026-12-16" block of §12):** (1) the main arms run 3 repetitions per case;
+  single-run AC@1 differences below about 0.1 on 30 cases are declared within run-to-run
+  noise; (2) finalize skips the L3 round when no candidate is confirmable, accepted as part
+  of RDS-054; (3) the RAG license-header filter is accepted as part of the A3/A4
+  definition; (4) the L3 upstream-caller bias is declared a limitation, L3 is not reopened;
+  (5) option C: reduced case input for every LLM arm, the evidence-only pre-ranking only in
+  A8/A8b.
 
 ## E2 — Online Boutique test → CE5, CE6, CE7
 
-- [ ] **RCE-020** Factorial A1-A4 x 2 models on OB test (90).
-- [ ] **RCE-021** Extra arms A5-A9 (+A10 if built) x 2 models on OB test.
+- [ ] **RCE-020** Factorial A1-A4 x 2 models on OB test (RE2 reps 2-3, 60).
+- [ ] **RCE-021** Extra arms A5, A6, A7, A9t x 2 models on OB test (A9 metrics/logs and
+  A10 optional).
 - [ ] **RCE-022** Main arms A2, A4, B2 on the other admitted models.
 - [ ] **RCE-023** B2 simple harness and B3 contemporary agent on OB test.
 - [ ] **RCE-024** Healthy controls for all arms run on OB.
-- [ ] **RCE-025** Perturbation (neutral, plausible) for A2/A4 x 2 models;
+- [ ] **RCE-025** Perturbation (neutral level only since 2026-12-09) for A2/A4 x 2 models;
   leak gate; TOST.
+  **Progress (2026-12-16):** infrastructure ready (branch v2/rce-025-perturb-infra). Renamed
+  KG stacks `infrastructure/memgraph-rcaeval-{ob,tt}-neutral/` (Bolt 7692/7693, Lab
+  3005/3006), loaded by `agent_v2/kg/cli.py load --perturbation neutral --bolt-uri ...`
+  (refuses 7687-7691, refuses to clear an unperturbed graph): OB 27/37, TT 305/454, equal
+  to the exports; Cypher assertions pass and the Memgraph dump has 0 rename tokens
+  (`experiments/v2/perturbation/kg_load_{ob,tt}.json`). Renamed RAG indexes with
+  qwen3-embedding-8b in `experiments/v2/rag/cache/neutral/` (OB 146, TT 909 chunks; records
+  in `experiments/v2/rag/neutral/`). Without an LLM, the runner's preflight passes for
+  A1-A4 on three RE2-OB dev cases and the TT knowledge surface passes; a kg backend bound
+  to 7689 and the unperturbed indexes are caught. How-to:
+  `experiments/v2/perturbation/README.md`. Pending: the runs and TOST.
 - [ ] **RCE-026** Non-determinism subset (20 cases x 3).
 - [ ] **RCE-027** Gate: A2 above chance and compared with BARO; report.
 
 ## E3 — Train Ticket (core; needed for H4) → CE8
 
-- [ ] **RCE-030** Train Ticket profile/KG/validation (007), main and factorial
+- [~] **RCE-030** Train Ticket profile/KG/validation (007), main and factorial
   arms, healthy controls.
   - 2026-12-02 static KG done (branch v2/rce-030-kg-tt): Train Ticket
     v0.1.0 (56b95d7) pinned from RE2-TT metadata; S1/S2/S3, S5 empty, no S4;
     305 nodes / 455 edges; vs A1: pair F1 1.000, method 1.000, datastore
     0.687. Pending: blind A2 + kappa, author's tt_human.yaml, decisions on
     S4 for a test-only system, OWNS_DB rule, unused datastores (RULES.md);
-    Memgraph load (stack 7690/3003); arms and healthy controls.
+    Memgraph load (stack 7691/3004, spec 007 plan section 1); arms and healthy controls.
   - 2026-12-03 blind A2 done (tt_a2.yaml, commit 5974237): kappa A1 vs A2
     service_pair 0.988, method 0.990, datastore 1.000. The only 3
     disagreements are calls to TsNotificationService whose sole call sites are
@@ -150,17 +273,58 @@
     adjudicate. ANNOTATION_GUIDE_TT.md section 12 clarifies the 8 ambiguous
     cases A2 reported. Still pending: the author's tt_human.yaml and the
     decisions listed above.
+  **Status (2026-12-11):** TT KG in `experiments/v2/kg/tt/`, profile
+  `config/v2/profiles/tt_v010.yaml`, stack `infrastructure/memgraph-rcaeval-tt/` (7691),
+  validation `experiments/v2/kg_validation/tt.{json,md}`; human audit pending (RCE-009);
+  arms and healthy controls not started.
 
-## E4 — Sock Shop no-traces experiment → CE8
+## E4 — Secondary: RE3 and Sock Shop (optional since 2026-12-09; A9t on OB/TT answers the no-traces question)
 
 - [ ] **RCE-040** Sock Shop profile/KG/validation (007; reference from manual
   annotation only, since there are no traces). Main arms with the trace evidence
   agent disabled and L3 in declared-topology fallback mode; healthy controls.
-- [ ] **RCE-041** Implement and test the L3 fallback mode (007) before RCE-040.
+- [~] **RCE-041** Implement and test the L3 fallback mode (007) before RCE-040.
+  **Status (2026-12-16):** implemented (007 plan §7 "Fallback mode"):
+  `agent_v2/validation/consistency.py` (`select_mode`, `declared_edges[_for]`, fallback
+  verdicts with `mode`/`topology`), `agent_v2/evidence/no_traces.py` (no-traces view of a
+  cache, equal to a cache built without `traces.csv`), wiring in `EvidenceTools`, the agents
+  and the runner (`drop_modality: traces`, run record `l3_mode`), arms `A9t-A2`/`A9t-A4` in
+  `config/v2/arms.yaml`; `tests/v2/test_l3_fallback.py`. Trace mode unchanged (RCE-008
+  table reproduced). Dev (RE2-OB, traces dropped, tol 15 s): true service 22 CONFIRMED / 6
+  INCONCLUSIVE / 2 REJECTED, wrongRej 0.58, A8b AC@1 0.47
+  (`experiments/v2/l0_dev/l3_fallback_dev.md`). RE2-SS not run: no dev cases and no KG yet
+  (L3 there is fallback/none until RCE-040). Open for the author: accept 2/30 false
+  rejections or a fallback-only tol; KG-derived topology in the RAG arm of A9t.
+  **Decisions (2026-12-16, author):** (1) fallback-only `tol_fallback_s: 30` in
+  `config/v2/arms.yaml` (trace mode keeps the frozen 15 s); on RE2-OB dev with traces dropped it
+  gives 24/6/0 CONFIRMED/INCONCLUSIVE/REJECTED for the true cause (0 false rejections; wrong
+  candidates rejected 51% vs 58% at 15 s). The tol used is recorded in `l3_mode.tol_s`.
+  (2) A9t-A4 (RAG) uses the KG-derived declared topology in L3, like G_obs in trace mode:
+  accepted and to be declared in the preregistration. (3) No fallback sentence in the system
+  prompt; only the verify tool description changes.
 
 ## Analysis and artifact → CE9, CE10, CE11
 
-- [ ] **RCE-050** Statistics per plan §4; results JSON.
+- [~] **RCE-050** Statistics per plan §4; results JSON.
+  **Status (2026-12-16):** tool built, not yet run on test data. `agent_v2/stats/compare.py`
+  (CLI) and `agent_v2/stats/methods.py` (exact McNemar, Holm, stratified cluster bootstrap,
+  TOST, rank-1 agreement); loading, split guard, configuration check and per-case averaging
+  reused from RDS-070 `agent_v2/reporting/macros.py` (new shared `case_hit_table`). Output:
+  results JSON schema `rce050-stats/1` (documented in `agent_v2/README.md`) plus a markdown
+  summary under `experiments/v2/results/`, with run, registry and code sha256 and the
+  commit; deterministic. Per arm AC@1/AC@3/Avg@5 with cluster bootstrap CI95 (clusters
+  (dataset, system, service, fault), strata (dataset, system, fault), 10 000 resamples,
+  seed 20261216); paired differences with the same bootstrap; exact McNemar on the rank-1
+  hit; Holm on the confirmatory family (A2-A4 per model) and on the secondary family; TOST
+  only with `--tost-margin`; every block on primary/answered views, all/`quality_ok`
+  cases, pooled and per system; rank-1 agreement across repetitions (RCE-026). Tests
+  `tests/v2/test_stats.py`. Development check only (dev split, labelled as such):
+  `experiments/v2/results/dev/` (tune-5 A2 vs A4, tune-4 A2 vs A1, tune-4+4b with two
+  repetitions). Open for the author (parameters until decided): alpha and seed (OPEN-7),
+  H1 one-sided or two-sided (OPEN-3), how averaged repetitions enter McNemar (OPEN-12,
+  strict majority used), bootstrap scheme (OPEN-13), TOST margin (OPEN-15), Holm on
+  sensitivity blocks (OPEN-2/4); the cross-model logistic regression / GEE (OPEN-16) is not
+  implemented.
 - [ ] **RCE-051** Macros and tables via 007 RDS-070 into the docs repo.
 - [ ] **RCE-052** Cost-effectiveness tables (successes per 1k tokens).
 - [ ] **RCE-053** Anonymized artifact bundle ready for a DOI deposit.

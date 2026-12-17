@@ -1,0 +1,125 @@
+% GENERATED FILE - do not edit by hand.
+% Produced by agent_v2.reporting.macros (spec 007 RDS-070) from r3-l1nd4-mas commit abc1234.
+% Provenance before each value: <source path> | <key> | <commit> | sha256:<hash>
+% (sha256 of the LF-normalized file, equal to the committed blob for text files).
+% Unit of analysis: the incident (case). Repetitions of one case are averaged before
+% averaging over cases; the model is a factor, never a replicate.
+% Split: dev
+% Runs: experiments/v2/runs/a1-r1, experiments/v2/runs/a1-r2, experiments/v2/runs/a2-r1
+% Load after shared/todo.tex; the order relative to generated/macros.tex does not
+% matter. \NUM{name} prints the value; a name defined twice is a LaTeX error.
+\makeatletter
+\providecommand{\NUM}[1]{[NUM:~#1]}
+\ifdefined\genres@placeholder\else
+  \let\genres@placeholder\NUM
+  \renewcommand{\NUM}[1]{\ifcsname gen@num@#1\endcsname\csname gen@num@#1\endcsname\else\genres@placeholder{#1}\fi}
+\fi
+\providecommand{\genres@set}[2]{\ifcsname gen@num@#1\endcsname\PackageError{genres}{duplicate generated number #1}{}\else\expandafter\def\csname gen@num@#1\endcsname{#2}\fi}
+% --- RE2-OB A1 m-1 ---
+% experiments/v2/runs/a1-r1/run.json | config_sha256, budgets, l3 (equal within arm) | abc1234 | sha256:947690ef52f21fb585d0e61651aafe9459a133863dcd9ca2492cf00fb0095583
+% experiments/v2/runs/a1-r2/run.json | config_sha256, budgets, l3 (equal within arm) | abc1234 | sha256:a99662289bf79bc59e9909d3b62820de7bf95f2ad0dae97fa1ce7d403ff550e8
+% experiments/v2/runs/a1-r1/cases.jsonl | distinct case_id | abc1234 | sha256:8bcdb440aa89ccb9ef3b0f8a7259897e1485dcf55a494c2451bedc62eae7013f
+% experiments/v2/runs/a1-r2/cases.jsonl | distinct case_id | abc1234 | sha256:4f1a0f242fc4fdb719c25b234d9c27e66bdd8e121228a93ccc762899562dbac0
+\genres@set{res-dev-a1-m1-n-re2-ob}{4}
+% experiments/v2/runs/a1-r1/cases.jsonl | records per case_id | abc1234 | sha256:8bcdb440aa89ccb9ef3b0f8a7259897e1485dcf55a494c2451bedc62eae7013f
+% experiments/v2/runs/a1-r2/cases.jsonl | records per case_id | abc1234 | sha256:4f1a0f242fc4fdb719c25b234d9c27e66bdd8e121228a93ccc762899562dbac0
+\genres@set{res-dev-a1-m1-nreps-re2-ob}{2}
+% experiments/v2/runs/a1-r1/cases.jsonl | AC@1 primary view (non-scored = miss), case mean over 2 rep(s) | abc1234 | sha256:8bcdb440aa89ccb9ef3b0f8a7259897e1485dcf55a494c2451bedc62eae7013f
+% experiments/v2/runs/a1-r2/cases.jsonl | AC@1 primary view (non-scored = miss), case mean over 2 rep(s) | abc1234 | sha256:4f1a0f242fc4fdb719c25b234d9c27e66bdd8e121228a93ccc762899562dbac0
+% experiments/v2/cases.csv | service (ground truth) by case_id | abc1234 | sha256:759ef36beda0374c6b19c28445838dd1bdb3d42e3ccd150ed5534c7d5a322b9e
+\genres@set{res-dev-a1-m1-ac1-re2-ob}{0.375}
+% experiments/v2/runs/a1-r1/cases.jsonl | AC@3 primary view (non-scored = miss), case mean over 2 rep(s) | abc1234 | sha256:8bcdb440aa89ccb9ef3b0f8a7259897e1485dcf55a494c2451bedc62eae7013f
+% experiments/v2/runs/a1-r2/cases.jsonl | AC@3 primary view (non-scored = miss), case mean over 2 rep(s) | abc1234 | sha256:4f1a0f242fc4fdb719c25b234d9c27e66bdd8e121228a93ccc762899562dbac0
+% experiments/v2/cases.csv | service (ground truth) by case_id | abc1234 | sha256:759ef36beda0374c6b19c28445838dd1bdb3d42e3ccd150ed5534c7d5a322b9e
+\genres@set{res-dev-a1-m1-ac3-re2-ob}{0.625}
+% experiments/v2/runs/a1-r1/cases.jsonl | Avg@5 primary view (non-scored = miss), case mean over 2 rep(s) | abc1234 | sha256:8bcdb440aa89ccb9ef3b0f8a7259897e1485dcf55a494c2451bedc62eae7013f
+% experiments/v2/runs/a1-r2/cases.jsonl | Avg@5 primary view (non-scored = miss), case mean over 2 rep(s) | abc1234 | sha256:4f1a0f242fc4fdb719c25b234d9c27e66bdd8e121228a93ccc762899562dbac0
+% experiments/v2/cases.csv | service (ground truth) by case_id | abc1234 | sha256:759ef36beda0374c6b19c28445838dd1bdb3d42e3ccd150ed5534c7d5a322b9e
+\genres@set{res-dev-a1-m1-avg5-re2-ob}{0.550}
+% experiments/v2/runs/a1-r1/cases.jsonl | cases with >= 1 scored record | abc1234 | sha256:8bcdb440aa89ccb9ef3b0f8a7259897e1485dcf55a494c2451bedc62eae7013f
+% experiments/v2/runs/a1-r2/cases.jsonl | cases with >= 1 scored record | abc1234 | sha256:4f1a0f242fc4fdb719c25b234d9c27e66bdd8e121228a93ccc762899562dbac0
+\genres@set{res-dev-a1-m1-ans-n-re2-ob}{4}
+% experiments/v2/runs/a1-r1/cases.jsonl | AC@1 answered view (scored records only), case mean over 2 rep(s) | abc1234 | sha256:8bcdb440aa89ccb9ef3b0f8a7259897e1485dcf55a494c2451bedc62eae7013f
+% experiments/v2/runs/a1-r2/cases.jsonl | AC@1 answered view (scored records only), case mean over 2 rep(s) | abc1234 | sha256:4f1a0f242fc4fdb719c25b234d9c27e66bdd8e121228a93ccc762899562dbac0
+% experiments/v2/cases.csv | service (ground truth) by case_id | abc1234 | sha256:759ef36beda0374c6b19c28445838dd1bdb3d42e3ccd150ed5534c7d5a322b9e
+\genres@set{res-dev-a1-m1-ans-ac1-re2-ob}{0.500}
+% experiments/v2/runs/a1-r1/cases.jsonl | AC@3 answered view (scored records only), case mean over 2 rep(s) | abc1234 | sha256:8bcdb440aa89ccb9ef3b0f8a7259897e1485dcf55a494c2451bedc62eae7013f
+% experiments/v2/runs/a1-r2/cases.jsonl | AC@3 answered view (scored records only), case mean over 2 rep(s) | abc1234 | sha256:4f1a0f242fc4fdb719c25b234d9c27e66bdd8e121228a93ccc762899562dbac0
+% experiments/v2/cases.csv | service (ground truth) by case_id | abc1234 | sha256:759ef36beda0374c6b19c28445838dd1bdb3d42e3ccd150ed5534c7d5a322b9e
+\genres@set{res-dev-a1-m1-ans-ac3-re2-ob}{0.875}
+% experiments/v2/runs/a1-r1/cases.jsonl | Avg@5 answered view (scored records only), case mean over 2 rep(s) | abc1234 | sha256:8bcdb440aa89ccb9ef3b0f8a7259897e1485dcf55a494c2451bedc62eae7013f
+% experiments/v2/runs/a1-r2/cases.jsonl | Avg@5 answered view (scored records only), case mean over 2 rep(s) | abc1234 | sha256:4f1a0f242fc4fdb719c25b234d9c27e66bdd8e121228a93ccc762899562dbac0
+% experiments/v2/cases.csv | service (ground truth) by case_id | abc1234 | sha256:759ef36beda0374c6b19c28445838dd1bdb3d42e3ccd150ed5534c7d5a322b9e
+\genres@set{res-dev-a1-m1-ans-avg5-re2-ob}{0.750}
+% experiments/v2/runs/a1-r1/cases.jsonl | count of records with outcome == scored | abc1234 | sha256:8bcdb440aa89ccb9ef3b0f8a7259897e1485dcf55a494c2451bedc62eae7013f
+% experiments/v2/runs/a1-r2/cases.jsonl | count of records with outcome == scored | abc1234 | sha256:4f1a0f242fc4fdb719c25b234d9c27e66bdd8e121228a93ccc762899562dbac0
+\genres@set{res-dev-a1-m1-nscored-re2-ob}{6}
+% experiments/v2/runs/a1-r1/cases.jsonl | count of records with outcome == format_failure | abc1234 | sha256:8bcdb440aa89ccb9ef3b0f8a7259897e1485dcf55a494c2451bedc62eae7013f
+% experiments/v2/runs/a1-r2/cases.jsonl | count of records with outcome == format_failure | abc1234 | sha256:4f1a0f242fc4fdb719c25b234d9c27e66bdd8e121228a93ccc762899562dbac0
+\genres@set{res-dev-a1-m1-nff-re2-ob}{1}
+% experiments/v2/runs/a1-r1/cases.jsonl | count of records with outcome == error | abc1234 | sha256:8bcdb440aa89ccb9ef3b0f8a7259897e1485dcf55a494c2451bedc62eae7013f
+% experiments/v2/runs/a1-r2/cases.jsonl | count of records with outcome == error | abc1234 | sha256:4f1a0f242fc4fdb719c25b234d9c27e66bdd8e121228a93ccc762899562dbac0
+\genres@set{res-dev-a1-m1-nerr-re2-ob}{1}
+% experiments/v2/runs/a1-r1/cases.jsonl | count of records with outcome == abstain | abc1234 | sha256:8bcdb440aa89ccb9ef3b0f8a7259897e1485dcf55a494c2451bedc62eae7013f
+% experiments/v2/runs/a1-r2/cases.jsonl | count of records with outcome == abstain | abc1234 | sha256:4f1a0f242fc4fdb719c25b234d9c27e66bdd8e121228a93ccc762899562dbac0
+\genres@set{res-dev-a1-m1-nabst-re2-ob}{0}
+% experiments/v2/runs/a1-r1/cases.jsonl | count of records with outcome == no_incident | abc1234 | sha256:8bcdb440aa89ccb9ef3b0f8a7259897e1485dcf55a494c2451bedc62eae7013f
+% experiments/v2/runs/a1-r2/cases.jsonl | count of records with outcome == no_incident | abc1234 | sha256:4f1a0f242fc4fdb719c25b234d9c27e66bdd8e121228a93ccc762899562dbac0
+\genres@set{res-dev-a1-m1-nnoinc-re2-ob}{0}
+% experiments/v2/runs/a1-r1/cases.jsonl | counters.input_tokens per case, case mean over 2 rep(s); 1 record(s) without the counter skipped | abc1234 | sha256:8bcdb440aa89ccb9ef3b0f8a7259897e1485dcf55a494c2451bedc62eae7013f
+% experiments/v2/runs/a1-r2/cases.jsonl | counters.input_tokens per case, case mean over 2 rep(s); 1 record(s) without the counter skipped | abc1234 | sha256:4f1a0f242fc4fdb719c25b234d9c27e66bdd8e121228a93ccc762899562dbac0
+\genres@set{res-dev-a1-m1-tokin-re2-ob}{125}
+% experiments/v2/runs/a1-r1/cases.jsonl | counters.output_tokens per case, case mean over 2 rep(s); 1 record(s) without the counter skipped | abc1234 | sha256:8bcdb440aa89ccb9ef3b0f8a7259897e1485dcf55a494c2451bedc62eae7013f
+% experiments/v2/runs/a1-r2/cases.jsonl | counters.output_tokens per case, case mean over 2 rep(s); 1 record(s) without the counter skipped | abc1234 | sha256:4f1a0f242fc4fdb719c25b234d9c27e66bdd8e121228a93ccc762899562dbac0
+\genres@set{res-dev-a1-m1-tokout-re2-ob}{10}
+% experiments/v2/runs/a1-r1/cases.jsonl | counters.input_tokens + output_tokens per case, case mean over 2 rep(s); 1 record(s) without the counter skipped | abc1234 | sha256:8bcdb440aa89ccb9ef3b0f8a7259897e1485dcf55a494c2451bedc62eae7013f
+% experiments/v2/runs/a1-r2/cases.jsonl | counters.input_tokens + output_tokens per case, case mean over 2 rep(s); 1 record(s) without the counter skipped | abc1234 | sha256:4f1a0f242fc4fdb719c25b234d9c27e66bdd8e121228a93ccc762899562dbac0
+\genres@set{res-dev-a1-m1-tok-re2-ob}{135}
+% experiments/v2/runs/a1-r1/cases.jsonl | counters.wall_clock_s per case, case mean over 2 rep(s); 1 record(s) without the counter skipped | abc1234 | sha256:8bcdb440aa89ccb9ef3b0f8a7259897e1485dcf55a494c2451bedc62eae7013f
+% experiments/v2/runs/a1-r2/cases.jsonl | counters.wall_clock_s per case, case mean over 2 rep(s); 1 record(s) without the counter skipped | abc1234 | sha256:4f1a0f242fc4fdb719c25b234d9c27e66bdd8e121228a93ccc762899562dbac0
+\genres@set{res-dev-a1-m1-wall-re2-ob}{2.5}
+% --- RE2-OB A2 m-1 ---
+% experiments/v2/runs/a2-r1/run.json | config_sha256, budgets, l3 (equal within arm) | abc1234 | sha256:46a6a526d3f583ba9b4e6f8ffe1ff687ecc5875c8d859dcd767156f13cbabb37
+% experiments/v2/runs/a2-r1/cases.jsonl | distinct case_id | abc1234 | sha256:2f7d19cdca50ce5a74c1d67d398e3b5a1fbf114dc7b912478880a2e50df83816
+\genres@set{res-dev-a2-m1-n-re2-ob}{4}
+% experiments/v2/runs/a2-r1/cases.jsonl | records per case_id | abc1234 | sha256:2f7d19cdca50ce5a74c1d67d398e3b5a1fbf114dc7b912478880a2e50df83816
+\genres@set{res-dev-a2-m1-nreps-re2-ob}{1}
+% experiments/v2/runs/a2-r1/cases.jsonl | AC@1 primary view (non-scored = miss), case mean over 1 rep(s) | abc1234 | sha256:2f7d19cdca50ce5a74c1d67d398e3b5a1fbf114dc7b912478880a2e50df83816
+% experiments/v2/cases.csv | service (ground truth) by case_id | abc1234 | sha256:759ef36beda0374c6b19c28445838dd1bdb3d42e3ccd150ed5534c7d5a322b9e
+\genres@set{res-dev-a2-m1-ac1-re2-ob}{0.500}
+% experiments/v2/runs/a2-r1/cases.jsonl | AC@3 primary view (non-scored = miss), case mean over 1 rep(s) | abc1234 | sha256:2f7d19cdca50ce5a74c1d67d398e3b5a1fbf114dc7b912478880a2e50df83816
+% experiments/v2/cases.csv | service (ground truth) by case_id | abc1234 | sha256:759ef36beda0374c6b19c28445838dd1bdb3d42e3ccd150ed5534c7d5a322b9e
+\genres@set{res-dev-a2-m1-ac3-re2-ob}{0.750}
+% experiments/v2/runs/a2-r1/cases.jsonl | Avg@5 primary view (non-scored = miss), case mean over 1 rep(s) | abc1234 | sha256:2f7d19cdca50ce5a74c1d67d398e3b5a1fbf114dc7b912478880a2e50df83816
+% experiments/v2/cases.csv | service (ground truth) by case_id | abc1234 | sha256:759ef36beda0374c6b19c28445838dd1bdb3d42e3ccd150ed5534c7d5a322b9e
+\genres@set{res-dev-a2-m1-avg5-re2-ob}{0.750}
+% experiments/v2/runs/a2-r1/cases.jsonl | cases with >= 1 scored record | abc1234 | sha256:2f7d19cdca50ce5a74c1d67d398e3b5a1fbf114dc7b912478880a2e50df83816
+\genres@set{res-dev-a2-m1-ans-n-re2-ob}{4}
+% experiments/v2/runs/a2-r1/cases.jsonl | AC@1 answered view (scored records only), case mean over 1 rep(s) | abc1234 | sha256:2f7d19cdca50ce5a74c1d67d398e3b5a1fbf114dc7b912478880a2e50df83816
+% experiments/v2/cases.csv | service (ground truth) by case_id | abc1234 | sha256:759ef36beda0374c6b19c28445838dd1bdb3d42e3ccd150ed5534c7d5a322b9e
+\genres@set{res-dev-a2-m1-ans-ac1-re2-ob}{0.500}
+% experiments/v2/runs/a2-r1/cases.jsonl | AC@3 answered view (scored records only), case mean over 1 rep(s) | abc1234 | sha256:2f7d19cdca50ce5a74c1d67d398e3b5a1fbf114dc7b912478880a2e50df83816
+% experiments/v2/cases.csv | service (ground truth) by case_id | abc1234 | sha256:759ef36beda0374c6b19c28445838dd1bdb3d42e3ccd150ed5534c7d5a322b9e
+\genres@set{res-dev-a2-m1-ans-ac3-re2-ob}{0.750}
+% experiments/v2/runs/a2-r1/cases.jsonl | Avg@5 answered view (scored records only), case mean over 1 rep(s) | abc1234 | sha256:2f7d19cdca50ce5a74c1d67d398e3b5a1fbf114dc7b912478880a2e50df83816
+% experiments/v2/cases.csv | service (ground truth) by case_id | abc1234 | sha256:759ef36beda0374c6b19c28445838dd1bdb3d42e3ccd150ed5534c7d5a322b9e
+\genres@set{res-dev-a2-m1-ans-avg5-re2-ob}{0.750}
+% experiments/v2/runs/a2-r1/cases.jsonl | count of records with outcome == scored | abc1234 | sha256:2f7d19cdca50ce5a74c1d67d398e3b5a1fbf114dc7b912478880a2e50df83816
+\genres@set{res-dev-a2-m1-nscored-re2-ob}{4}
+% experiments/v2/runs/a2-r1/cases.jsonl | count of records with outcome == format_failure | abc1234 | sha256:2f7d19cdca50ce5a74c1d67d398e3b5a1fbf114dc7b912478880a2e50df83816
+\genres@set{res-dev-a2-m1-nff-re2-ob}{0}
+% experiments/v2/runs/a2-r1/cases.jsonl | count of records with outcome == error | abc1234 | sha256:2f7d19cdca50ce5a74c1d67d398e3b5a1fbf114dc7b912478880a2e50df83816
+\genres@set{res-dev-a2-m1-nerr-re2-ob}{0}
+% experiments/v2/runs/a2-r1/cases.jsonl | count of records with outcome == abstain | abc1234 | sha256:2f7d19cdca50ce5a74c1d67d398e3b5a1fbf114dc7b912478880a2e50df83816
+\genres@set{res-dev-a2-m1-nabst-re2-ob}{0}
+% experiments/v2/runs/a2-r1/cases.jsonl | count of records with outcome == no_incident | abc1234 | sha256:2f7d19cdca50ce5a74c1d67d398e3b5a1fbf114dc7b912478880a2e50df83816
+\genres@set{res-dev-a2-m1-nnoinc-re2-ob}{0}
+% experiments/v2/runs/a2-r1/cases.jsonl | counters.input_tokens per case, case mean over 1 rep(s) | abc1234 | sha256:2f7d19cdca50ce5a74c1d67d398e3b5a1fbf114dc7b912478880a2e50df83816
+\genres@set{res-dev-a2-m1-tokin-re2-ob}{100}
+% experiments/v2/runs/a2-r1/cases.jsonl | counters.output_tokens per case, case mean over 1 rep(s) | abc1234 | sha256:2f7d19cdca50ce5a74c1d67d398e3b5a1fbf114dc7b912478880a2e50df83816
+\genres@set{res-dev-a2-m1-tokout-re2-ob}{10}
+% experiments/v2/runs/a2-r1/cases.jsonl | counters.input_tokens + output_tokens per case, case mean over 1 rep(s) | abc1234 | sha256:2f7d19cdca50ce5a74c1d67d398e3b5a1fbf114dc7b912478880a2e50df83816
+\genres@set{res-dev-a2-m1-tok-re2-ob}{110}
+% experiments/v2/runs/a2-r1/cases.jsonl | counters.wall_clock_s per case, case mean over 1 rep(s) | abc1234 | sha256:2f7d19cdca50ce5a74c1d67d398e3b5a1fbf114dc7b912478880a2e50df83816
+\genres@set{res-dev-a2-m1-wall-re2-ob}{2.0}
+\makeatother

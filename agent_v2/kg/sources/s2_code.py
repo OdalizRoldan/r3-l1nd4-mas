@@ -13,8 +13,6 @@ node kinds only.
 - Datastore drivers (`code.drivers`): invocation or type names mapped to an
   engine; resolved to the deployed datastore of that engine (`USES_DB`).
   Drivers of engines that are not deployed are kept as `dropped` (logged).
-- DDL string literals (`CREATE TABLE`) in a file with a driver: `OWNS_DB`
-  evidence for that engine (none in Online Boutique).
 - REST client calls (spec 008 RCE-030, Train Ticket): invocations of the
   profile's `rest_client` (Java `restTemplate.exchange(url, HttpMethod.X, ...)`,
   Python `urllib.request.Request(url=...)`). The URL argument is evaluated on the
@@ -186,13 +184,6 @@ def _literal_hosts(root, lang: str) -> set[str]:
     return out
 
 
-def _has_ddl(root, lang: str) -> int | None:
-    for n in _walk(root):
-        if n.type in SYNTAX[lang]["string"] and "CREATE TABLE" in _txt(n).upper():
-            return n.start_point[0] + 1
-    return None
-
-
 def extract(source_root: Path, profile: Profile, contract: dict[str, list[str]],
             get_parser: Callable[[str], Any],
             config_targets: dict[str, set[str]] | None = None) -> dict[str, Any]:
@@ -263,11 +254,9 @@ def extract(source_root: Path, profile: Profile, contract: dict[str, list[str]],
 
             specs = (code.get("drivers") or {}).get(lang) or []
             engines_here: dict[str, str] = {}
-            engines_seen: set[str] = set()
             lit_hosts = None
             for spec, line in _drivers(root, lang, specs):
                 engine, ref = spec["engine"], f"{rel}:{line}"
-                engines_seen.add(engine)
                 targets = by_engine.get(engine, [])
                 how = ""
                 if len(targets) > 1 and engine not in undeployed:
@@ -289,15 +278,6 @@ def extract(source_root: Path, profile: Profile, contract: dict[str, list[str]],
                     engines_here[engine] = targets[0]
                     candidates.append(Candidate("USES_DB", caller, targets[0], None, Evidence(
                         "S2", "driver", ref, f"{spec['kind']} {spec['name']} ({engine}){how}")))
-            ddl_line = _has_ddl(root, lang) if engines_seen else None
-            if ddl_line:
-                for engine in sorted(engines_seen):
-                    if engine not in engines_here:
-                        dropped.append({"type": "OWNS_DB", "src": caller, "engine": engine,
-                                        "ref": f"{rel}:{ddl_line}", "reason": "DDL for an undeployed or ambiguous engine"})
-                    else:
-                        candidates.append(Candidate("OWNS_DB", caller, engines_here[engine], None, Evidence(
-                            "S2", "ddl", f"{rel}:{ddl_line}", f"CREATE TABLE literal next to a {engine} driver")))
         files_scanned[caller] = n_files
 
     # One candidate per (type, src, dst, method, ref) is enough.

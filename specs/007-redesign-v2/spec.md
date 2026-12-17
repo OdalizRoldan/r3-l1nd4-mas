@@ -120,9 +120,9 @@ frozen before test (spec 008).
 - **FR8 Extraction rules.** Method-level `CALLS` only when code or trace
   evidence shows that method is invoked; otherwise a service-level
   `DEPENDS_ON`. `USES_DB` = the service holds a driver or connection config to
-  the datastore. `OWNS_DB` = the service is the declared owner (DDL/migrations
-  in its code, or the datastore is deployed in its chart). `OWNS_DB` is never
-  derived from `USES_DB`; ambiguous cases get only `USES_DB` plus a flag. The
+  the datastore. (`OWNS_DB` was dropped on 2026-12-10, author decision: the
+  annotation guides and this rule defined ownership differently and no arm
+  reads it; see `agent_v2/kg/RULES.md`.) The
   rules table is published (plan §3) and goes into the TFG and the paper.
 - **FR9 KG validator (C2, C3, R1).**
   1. P/R/F1 of edges per source and for the fused graph, at service-pair,
@@ -133,7 +133,7 @@ frozen before test (spec 008).
      pairs) is reported.
   2. Schema and constraint checks expressed as executable assertions (every
      edge has at least one source; every method exposed by exactly one service;
-     at most one `OWNS_DB` per datastore; no dangling nodes; label/name
+     no dangling nodes; label/name
      invariants of constitution §4).
   3. Declared-vs-observed drift report: edges declared but never observed, and
      observed but undeclared. **Detection only**; incremental KG update is out

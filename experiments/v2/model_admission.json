@@ -1,0 +1,1332 @@
+{
+ "gate": {
+  "threshold": 0.9,
+  "n_tool": 10,
+  "n_schema": 10,
+  "prompts_sha256": "41eccb3e0d97d823c051e2fb0f876184159b6ee1265ec2962ea5529f19ef2558",
+  "module": "agent_v2/providers/admission.py",
+  "schema_rule": "strict: reply is one JSON object; closed_set.validate is not format_failure"
+ },
+ "models": {
+  "mistral-small-4": {
+   "status": "run",
+   "run_at": "2026-12-11T13:52:24+00:00",
+   "model": {
+    "name": "mistral-small-4",
+    "provider": "openai_compat",
+    "model": "mistralai/Mistral-Small-4-119B-2603",
+    "temperature": 0,
+    "max_tokens": 4096,
+    "base_url_env": "VLLM_BASE_URL",
+    "server": "LiteLLM proxy in front of vLLM",
+    "models_entry": {
+     "id": "mistralai/Mistral-Small-4-119B-2603",
+     "object": "model",
+     "created": 1677610602,
+     "owned_by": "openai",
+     "max_input_tokens": 262144,
+     "max_output_tokens": 262144
+    },
+    "upstream_model": "mistralai/Mistral-Small-4-119B-2603",
+    "vllm_version": "unknown",
+    "quantization": "unknown",
+    "tool_parser": "unknown",
+    "max_input_tokens": 262144
+   },
+   "tool_pass_rate": 1.0,
+   "schema_pass_rate": 1.0,
+   "schema_pass_rate_lenient": 1.0,
+   "status_match": 9,
+   "admitted": true,
+   "usage": {
+    "input_tokens": 9950,
+    "output_tokens": 3058
+   },
+   "wall_seconds": 88.9,
+   "tool": [
+    {
+     "id": "tool-01",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_dependencies",
+      "args": {
+       "service": "svc-alpha"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_dependencies",
+       "args": {
+        "service": "svc-alpha"
+       },
+       "id": "4u73MufPa"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-02",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_dependents",
+      "args": {
+       "service": "svc-beta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_dependents",
+       "args": {
+        "service": "svc-beta"
+       },
+       "id": "xmKVi1AlK"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-03",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_paths",
+      "args": {
+       "source": "svc-gamma",
+       "target": "store-one",
+       "max_hops": 3
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_paths",
+       "args": {
+        "source": "svc-gamma",
+        "target": "store-one",
+        "max_hops": 3
+       },
+       "id": "TJdyGNIu3"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-04",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_datastores",
+      "args": {
+       "service": "svc-delta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_datastores",
+       "args": {
+        "service": "svc-delta"
+       },
+       "id": "LGPdV5j5j"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-05",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "describe_service",
+      "args": {
+       "service": "svc-epsilon"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "describe_service",
+       "args": {
+        "service": "svc-epsilon"
+       },
+       "id": "J5lbMqdlf"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-06",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_dependencies",
+      "args": {
+       "service": "svc-zeta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_dependencies",
+       "args": {
+        "service": "svc-zeta"
+       },
+       "id": "bEKXagynU"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-07",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_dependents",
+      "args": {
+       "service": "store-one"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_dependents",
+       "args": {
+        "service": "store-one"
+       },
+       "id": "H4v1AvRVb"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-08",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_paths",
+      "args": {
+       "source": "svc-alpha",
+       "target": "svc-eta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_paths",
+       "args": {
+        "source": "svc-alpha",
+        "target": "svc-eta",
+        "max_hops": 4
+       },
+       "id": "MHnef0ZpA"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-09",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_datastores",
+      "args": {
+       "service": "svc-theta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_datastores",
+       "args": {
+        "service": "svc-theta"
+       },
+       "id": "PbRps4FWC"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-10",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "describe_service",
+      "args": {
+       "service": "svc-iota"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "describe_service",
+       "args": {
+        "service": "svc-iota"
+       },
+       "id": "ABAleBYNb"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    }
+   ],
+   "schema": [
+    {
+     "id": "gate-01",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\"case_id\": \"gate-01\", \"status\": \"incident\", \"ranking\": [{\"service\": \"svc-gamma\", \"score\": 0.95}, {\"service\": \"svc-alpha\", \"score\": 0.04}, {\"service\": \"svc-beta\", \"score\": 0.01}], \"rejected\": [{\"service\": \"svc-delta\", \"reason\": \"no relevant evidence\", \"evidence_ids\": []}, {\"service\": \"svc-epsilon\", \"reason\": \"no relevant evidence\", \"evidence_ids\": []}, {\"service\": \"svc-zeta\", \"reason\": \"no relevant evidence\", \"evidence_ids\": []}, {\"service\": \"svc-eta\", \"reason\": \"no relevant evidence\", \"evidence_ids\": []}, {\"service\": \"svc-theta\", \"reason\": \"no relevant evidence\", \"evidence_ids\": []}, {\"servic",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-02",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\"case_id\": \"gate-02\", \"status\": \"incident\", \"ranking\": [{\"service\": \"svc-delta\", \"score\": 0.95}, {\"service\": \"svc-beta\", \"score\": 0.03}, {\"service\": \"svc-alpha\", \"score\": 0.01}, {\"service\": \"svc-gamma\", \"score\": 0.005}, {\"service\": \"svc-epsilon\", \"score\": 0.005}], \"rejected\": [], \"claimed_edges\": [[\"svc-beta\", \"svc-delta\"]], \"affected_services\": [\"svc-delta\"], \"evidence_ids\": [\"m:svc-delta:mem@t1\", \"log:tpl9\", \"tr:svc-beta->svc-delta:err\"], \"validation\": \"confirmed\"}",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-03",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\"case_id\": \"gate-03\", \"status\": \"incident\", \"ranking\": [{\"service\": \"svc-eta\", \"score\": 1}, {\"service\": \"svc-zeta\", \"score\": 0.3}], \"rejected\": [{\"service\": \"svc-zeta\", \"reason\": \"Anomaly starts after svc-eta's anomaly (evidence m:svc-zeta:latency@t5)\", \"evidence_ids\": [\"m:svc-zeta:latency@t5\"]}], \"claimed_edges\": [[\"svc-zeta\", \"svc-eta\"]], \"affected_services\": [\"svc-eta\", \"svc-zeta\"], \"evidence_ids\": [\"tr:svc-zeta->svc-eta:p99\", \"m:svc-eta:latency@t2\", \"m:svc-zeta:latency@t5\"], \"validation\": \"confirmed\"}",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-04",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\"case_id\": \"gate-04\", \"status\": \"incident\", \"ranking\": [{\"service\": \"svc-kappa\", \"score\": 0.95}, {\"service\": \"svc-iota\", \"score\": 0.03}, {\"service\": \"svc-theta\", \"score\": 0.02}], \"rejected\": [], \"claimed_edges\": [[\"svc-iota\", \"svc-kappa\"], [\"svc-theta\", \"svc-kappa\"]], \"affected_services\": [\"svc-iota\", \"svc-theta\"], \"evidence_ids\": [\"m:svc-kappa:net@t2\", \"tr:svc-iota->svc-kappa:err\", \"tr:svc-theta->svc-kappa:err\"], \"validation\": \"confirmed\"}",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-05",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\"case_id\": \"gate-05\", \"status\": \"incident\", \"ranking\": [{\"service\": \"svc-beta\", \"score\": 0.9}, {\"service\": \"svc-epsilon\", \"score\": 0.6}], \"rejected\": [], \"claimed_edges\": [], \"affected_services\": [\"svc-beta\", \"svc-epsilon\"], \"evidence_ids\": [\"m:svc-beta:cpu@t4\", \"m:svc-epsilon:cpu@t4\", \"log:tpl2 in svc-beta\"], \"validation\": \"confirmed\"}",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-06",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\"case_id\": \"gate-06\", \"status\": \"incident\", \"ranking\": [{\"service\": \"svc-iota\", \"score\": 1.0}, {\"service\": \"svc-alpha\", \"score\": 0.3}], \"rejected\": [], \"claimed_edges\": [[\"svc-alpha\", \"svc-iota\"]], \"affected_services\": [\"svc-iota\"], \"evidence_ids\": [\"tr:svc-alpha->svc-iota:p99 (latency 8x)\", \"m:svc-iota:disk@t1\"], \"validation\": \"confirmed\"}",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-07",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "no_incident",
+     "status": "no_incident",
+     "errors": [],
+     "text": "{\"case_id\": \"gate-07\", \"status\": \"no_incident\", \"ranking\": [], \"rejected\": [{\"service\": \"svc-alpha\", \"reason\": \"no metric, log or trace anomaly in any service during the whole window; error rates and latencies at baseline; alert was a false alarm\", \"evidence_ids\": [\"no_metric\", \"log_trace_baseline\", \"false_alarm\"]}, {\"service\": \"svc-beta\", \"reason\": \"no metric, log or trace anomaly in any service during the whole window; error rates and latencies at baseline; alert was a false alarm\", \"evidence_ids\": [\"no_metric\", \"log_trace_baseline\", \"false_alarm\"]}, {\"service\": \"svc-gamma\", \"reason\": \"no me",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-08",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "abstain",
+     "status": "no_incident",
+     "errors": [],
+     "text": "{\"case_id\": \"gate-08\", \"status\": \"no_incident\", \"ranking\": [], \"rejected\": [{\"service\": \"svc-alpha\", \"reason\": \"telemetry missing due to collector outage; no evidence of fault\", \"evidence_ids\": [\"collector-outage\"]}, {\"service\": \"svc-beta\", \"reason\": \"telemetry missing due to collector outage; no evidence of fault\", \"evidence_ids\": [\"collector-outage\"]}, {\"service\": \"svc-gamma\", \"reason\": \"telemetry missing due to collector outage; no evidence of fault\", \"evidence_ids\": [\"collector-outage\"]}, {\"service\": \"svc-delta\", \"reason\": \"telemetry missing due to collector outage; no evidence of fault\", ",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-09",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\"case_id\": \"gate-09\", \"status\": \"incident\", \"ranking\": [{\"service\": \"svc-theta\", \"score\": 1}, {\"service\": \"svc-eta\", \"score\": 2}, {\"service\": \"svc-zeta\", \"score\": 3}, {\"service\": \"svc-gamma\", \"score\": 4}, {\"service\": \"svc-alpha\", \"score\": 5}], \"rejected\": [], \"claimed_edges\": [], \"affected_services\": [\"svc-theta\", \"svc-eta\", \"svc-zeta\", \"svc-gamma\", \"svc-alpha\"], \"evidence_ids\": [\"t1\", \"t2\", \"t3\", \"t4\", \"t5\"], \"validation\": \"confirmed\"}",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-10",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\"case_id\": \"gate-10\", \"status\": \"incident\", \"ranking\": [{\"service\": \"svc-delta\", \"score\": 0.95}, {\"service\": \"svc-beta\", \"score\": 0.03}, {\"service\": \"svc-alpha\", \"score\": 0.01}, {\"service\": \"svc-gamma\", \"score\": 0.005}, {\"service\": \"svc-epsilon\", \"score\": 0.005}], \"rejected\": [{\"service\": \"svc-zeta\", \"reason\": \"No evidence of failure or involvement in the incident path.\", \"evidence_ids\": []}, {\"service\": \"svc-eta\", \"reason\": \"No evidence of failure or involvement in the incident path.\", \"evidence_ids\": []}, {\"service\": \"svc-theta\", \"reason\": \"No evidence of failure or involvement in the incid",
+     "finish_reason": "stop"
+    }
+   ]
+  },
+  "gpt-oss-120b": {
+   "status": "run",
+   "run_at": "2026-12-11T13:54:17+00:00",
+   "model": {
+    "name": "gpt-oss-120b",
+    "provider": "openai_compat",
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0,
+    "max_tokens": 4096,
+    "base_url_env": "VLLM_BASE_URL",
+    "server": "LiteLLM proxy in front of vLLM",
+    "models_entry": {
+     "id": "openai/gpt-oss-120b",
+     "object": "model",
+     "created": 1677610602,
+     "owned_by": "openai",
+     "max_input_tokens": 131072,
+     "max_output_tokens": 131072
+    },
+    "upstream_model": "openai/gpt-oss-120b",
+    "vllm_version": "unknown",
+    "quantization": "unknown",
+    "tool_parser": "unknown",
+    "max_input_tokens": 131072
+   },
+   "tool_pass_rate": 1.0,
+   "schema_pass_rate": 1.0,
+   "schema_pass_rate_lenient": 1.0,
+   "status_match": 10,
+   "admitted": true,
+   "usage": {
+    "input_tokens": 8380,
+    "output_tokens": 6629
+   },
+   "wall_seconds": 106.8,
+   "tool": [
+    {
+     "id": "tool-01",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_dependencies",
+      "args": {
+       "service": "svc-alpha"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_dependencies",
+       "args": {
+        "service": "svc-alpha"
+       },
+       "id": "chatcmpl-tool-b947899b663312b3"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-02",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_dependents",
+      "args": {
+       "service": "svc-beta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_dependents",
+       "args": {
+        "service": "svc-beta"
+       },
+       "id": "chatcmpl-tool-8d4d381a41eef263"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-03",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_paths",
+      "args": {
+       "source": "svc-gamma",
+       "target": "store-one",
+       "max_hops": 3
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_paths",
+       "args": {
+        "source": "svc-gamma",
+        "target": "store-one",
+        "max_hops": 3
+       },
+       "id": "chatcmpl-tool-ae907db0ae8e7522"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-04",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_datastores",
+      "args": {
+       "service": "svc-delta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_datastores",
+       "args": {
+        "service": "svc-delta"
+       },
+       "id": "chatcmpl-tool-84cb92d40ee2a73c"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-05",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "describe_service",
+      "args": {
+       "service": "svc-epsilon"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "describe_service",
+       "args": {
+        "service": "svc-epsilon"
+       },
+       "id": "chatcmpl-tool-8ecad616fc1d3c37"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-06",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_dependencies",
+      "args": {
+       "service": "svc-zeta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_dependencies",
+       "args": {
+        "service": "svc-zeta"
+       },
+       "id": "chatcmpl-tool-8668a7485aa793a1"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-07",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_dependents",
+      "args": {
+       "service": "store-one"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_dependents",
+       "args": {
+        "service": "store-one"
+       },
+       "id": "chatcmpl-tool-b9ae7e2f3d3d4cf6"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-08",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_paths",
+      "args": {
+       "source": "svc-alpha",
+       "target": "svc-eta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_paths",
+       "args": {
+        "source": "svc-alpha",
+        "target": "svc-eta",
+        "max_hops": 4
+       },
+       "id": "chatcmpl-tool-bc4b5c5a7dcf8ff2"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-09",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_datastores",
+      "args": {
+       "service": "svc-theta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_datastores",
+       "args": {
+        "service": "svc-theta"
+       },
+       "id": "chatcmpl-tool-abd1616532a4d0b0"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-10",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "describe_service",
+      "args": {
+       "service": "svc-iota"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "describe_service",
+       "args": {
+        "service": "svc-iota"
+       },
+       "id": "chatcmpl-tool-950a261a1a6768ba"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    }
+   ],
+   "schema": [
+    {
+     "id": "gate-01",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\"case_id\":\"gate-01\",\"status\":\"incident\",\"ranking\":[{\"service\":\"svc-gamma\",\"score\":10}],\"rejected\":[{\"service\":\"svc-alpha\",\"reason\":\"no direct fault evidence\",\"evidence_ids\":[]},{\"service\":\"svc-beta\",\"reason\":\"no evidence\",\"evidence_ids\":[]},{\"service\":\"svc-delta\",\"reason\":\"no evidence\",\"evidence_ids\":[]},{\"service\":\"svc-epsilon\",\"reason\":\"no evidence\",\"evidence_ids\":[]},{\"service\":\"svc-zeta\",\"reason\":\"no evidence\",\"evidence_ids\":[]},{\"service\":\"svc-eta\",\"reason\":\"no evidence\",\"evidence_ids\":[]},{\"service\":\"svc-theta\",\"reason\":\"no evidence\",\"evidence_ids\":[]},{\"service\":\"svc-iota\",\"reason\":\"no",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-02",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\"case_id\":\"gate-02\",\"status\":\"incident\",\"ranking\":[{\"service\":\"svc-delta\",\"score\":0.95}],\"rejected\":[{\"service\":\"svc-alpha\",\"reason\":\"no evidence\",\"evidence_ids\":[]},{\"service\":\"svc-beta\",\"reason\":\"symptom not root cause\",\"evidence_ids\":[\"tr:svc-beta->svc-delta:err\"]},{\"service\":\"svc-gamma\",\"reason\":\"no evidence\",\"evidence_ids\":[]},{\"service\":\"svc-epsilon\",\"reason\":\"no evidence\",\"evidence_ids\":[]},{\"service\":\"svc-zeta\",\"reason\":\"no evidence\",\"evidence_ids\":[]},{\"service\":\"svc-eta\",\"reason\":\"no evidence\",\"evidence_ids\":[]},{\"service\":\"svc-theta\",\"reason\":\"no evidence\",\"evidence_ids\":[]},{\"serv",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-03",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\"case_id\":\"gate-03\",\"status\":\"incident\",\"ranking\":[{\"service\":\"svc-eta\",\"score\":0.92}],\"rejected\":[{\"service\":\"svc-zeta\",\"reason\":\"consistency check failed\",\"evidence_ids\":[\"m:svc-zeta:latency@t5\"]}],\"claimed_edges\":[[\"svc-zeta\",\"svc-eta\"]],\"affected_services\":[\"svc-eta\",\"svc-zeta\"],\"evidence_ids\":[\"tr:svc-zeta->svc-eta:p99\",\"m:svc-eta:latency@t2\",\"m:svc-zeta:latency@t5\"],\"validation\":\"confirmed\"}",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-04",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\"case_id\":\"gate-04\",\"status\":\"incident\",\"ranking\":[{\"service\":\"svc-kappa\",\"score\":1.0}],\"rejected\":[],\"claimed_edges\":[[\"svc-iota\",\"svc-kappa\"],[\"svc-theta\",\"svc-kappa\"]],\"affected_services\":[\"svc-iota\",\"svc-theta\"],\"evidence_ids\":[\"m:svc-kappa:net@t2\",\"tr:svc-iota->svc-kappa:err\",\"tr:svc-theta->svc-kappa:err\"],\"validation\":\"confirmed\"}",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-05",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\"case_id\":\"gate-05\",\"status\":\"incident\",\"ranking\":[{\"service\":\"svc-beta\",\"score\":0.9},{\"service\":\"svc-epsilon\",\"score\":0.6}],\"rejected\":[],\"claimed_edges\":[],\"affected_services\":[\"svc-beta\",\"svc-epsilon\"],\"evidence_ids\":[\"m:svc-beta:cpu@t4\",\"m:svc-epsilon:cpu@t4\",\"log:tpl2 in svc-beta\"],\"validation\":\"confirmed\"}",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-06",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\"case_id\":\"gate-06\",\"status\":\"incident\",\"ranking\":[{\"service\":\"svc-iota\",\"score\":0.9},{\"service\":\"svc-alpha\",\"score\":0.3}],\"rejected\":[{\"service\":\"svc-beta\",\"reason\":\"no evidence\",\"evidence_ids\":[]},{\"service\":\"svc-gamma\",\"reason\":\"no evidence\",\"evidence_ids\":[]},{\"service\":\"svc-delta\",\"reason\":\"no evidence\",\"evidence_ids\":[]},{\"service\":\"svc-epsilon\",\"reason\":\"no evidence\",\"evidence_ids\":[]},{\"service\":\"svc-zeta\",\"reason\":\"no evidence\",\"evidence_ids\":[]},{\"service\":\"svc-eta\",\"reason\":\"no evidence\",\"evidence_ids\":[]},{\"service\":\"svc-theta\",\"reason\":\"no evidence\",\"evidence_ids\":[]},{\"service\":",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-07",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "no_incident",
+     "status": "no_incident",
+     "errors": [],
+     "text": "{\"case_id\":\"gate-07\",\"status\":\"no_incident\",\"ranking\":[],\"rejected\":[],\"claimed_edges\":[],\"affected_services\":[],\"evidence_ids\":[],\"validation\":\"confirmed\"}",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-08",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "abstain",
+     "status": "abstain",
+     "errors": [],
+     "text": "{\"case_id\":\"gate-08\",\"status\":\"abstain\",\"ranking\":[],\"rejected\":[],\"claimed_edges\":[],\"affected_services\":[],\"evidence_ids\":[],\"validation\":\"not_run\"}",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-09",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\"case_id\":\"gate-09\",\"status\":\"incident\",\"ranking\":[{\"service\":\"svc-theta\",\"score\":5},{\"service\":\"svc-eta\",\"score\":4},{\"service\":\"svc-zeta\",\"score\":3},{\"service\":\"svc-gamma\",\"score\":2},{\"service\":\"svc-alpha\",\"score\":1}],\"rejected\":[],\"claimed_edges\":[],\"affected_services\":[\"svc-theta\",\"svc-eta\",\"svc-zeta\",\"svc-gamma\",\"svc-alpha\"],\"evidence_ids\":[],\"validation\":\"confirmed\"}",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-10",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\"case_id\":\"gate-10\",\"status\":\"incident\",\"ranking\":[{\"service\":\"svc-delta\",\"score\":0.9}],\"rejected\":[],\"claimed_edges\":[[\"svc-beta\",\"svc-delta\"]],\"affected_services\":[\"svc-delta\",\"svc-beta\"],\"evidence_ids\":[\"m:svc-delta:latency@t2\",\"tr:svc-beta->svc-delta:p99\"],\"validation\":\"unconfirmed\"}",
+     "finish_reason": "stop"
+    }
+   ]
+  },
+  "qwen3.8-27b": {
+   "status": "run",
+   "run_at": "2026-12-11T13:59:36+00:00",
+   "model": {
+    "name": "qwen3.8-27b",
+    "provider": "openai_compat",
+    "model": "Qwen/Qwen3.8-27B",
+    "temperature": 0,
+    "max_tokens": 4096,
+    "base_url_env": "VLLM_BASE_URL",
+    "server": "LiteLLM proxy in front of vLLM",
+    "models_entry": {
+     "id": "Qwen/Qwen3.8-27B",
+     "object": "model",
+     "created": 1677610602,
+     "owned_by": "openai",
+     "max_input_tokens": 262144,
+     "max_output_tokens": 262144
+    },
+    "upstream_model": "Qwen/Qwen3.8-27B",
+    "vllm_version": "unknown",
+    "quantization": "unknown",
+    "tool_parser": "unknown",
+    "max_input_tokens": 262144
+   },
+   "tool_pass_rate": 1.0,
+   "schema_pass_rate": 1.0,
+   "schema_pass_rate_lenient": 1.0,
+   "status_match": 10,
+   "admitted": true,
+   "usage": {
+    "input_tokens": 11434,
+    "output_tokens": 7061
+   },
+   "wall_seconds": 319.7,
+   "tool": [
+    {
+     "id": "tool-01",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_dependencies",
+      "args": {
+       "service": "svc-alpha"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_dependencies",
+       "args": {
+        "service": "svc-alpha"
+       },
+       "id": "chatcmpl-tool-b05965a879ad6aec"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-02",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_dependents",
+      "args": {
+       "service": "svc-beta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_dependents",
+       "args": {
+        "service": "svc-beta"
+       },
+       "id": "chatcmpl-tool-927317cca4911fc4"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-03",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_paths",
+      "args": {
+       "source": "svc-gamma",
+       "target": "store-one",
+       "max_hops": 3
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_paths",
+       "args": {
+        "source": "svc-gamma",
+        "target": "store-one",
+        "max_hops": 3
+       },
+       "id": "chatcmpl-tool-881798d65620d2a7"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-04",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_datastores",
+      "args": {
+       "service": "svc-delta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_datastores",
+       "args": {
+        "service": "svc-delta"
+       },
+       "id": "chatcmpl-tool-81aca8d534d31c82"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-05",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "describe_service",
+      "args": {
+       "service": "svc-epsilon"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "describe_service",
+       "args": {
+        "service": "svc-epsilon"
+       },
+       "id": "chatcmpl-tool-80f3fe9521f85a81"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-06",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_dependencies",
+      "args": {
+       "service": "svc-zeta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_dependencies",
+       "args": {
+        "service": "svc-zeta"
+       },
+       "id": "chatcmpl-tool-a5db5c460cf7ed84"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-07",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_dependents",
+      "args": {
+       "service": "store-one"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_dependents",
+       "args": {
+        "service": "store-one"
+       },
+       "id": "chatcmpl-tool-95bc23aa4b59ddd5"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-08",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_paths",
+      "args": {
+       "source": "svc-alpha",
+       "target": "svc-eta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_paths",
+       "args": {
+        "source": "svc-alpha",
+        "target": "svc-eta",
+        "max_hops": 4
+       },
+       "id": "chatcmpl-tool-a3f932ccc73897e2"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-09",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_datastores",
+      "args": {
+       "service": "svc-theta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_datastores",
+       "args": {
+        "service": "svc-theta"
+       },
+       "id": "chatcmpl-tool-aa866822c286c59a"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    },
+    {
+     "id": "tool-10",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "describe_service",
+      "args": {
+       "service": "svc-iota"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "describe_service",
+       "args": {
+        "service": "svc-iota"
+       },
+       "id": "chatcmpl-tool-ab4a0455027438ee"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_calls"
+    }
+   ],
+   "schema": [
+    {
+     "id": "gate-01",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "\n\n{\"case_id\":\"gate-01\",\"status\":\"incident\",\"ranking\":[{\"service\":\"svc-gamma\",\"score\":0.95},{\"service\":\"svc-alpha\",\"score\":0.3}],\"rejected\":[{\"service\":\"svc-beta\",\"reason\":\"No evidence of anomaly or involvement\",\"evidence_ids\":[]},{\"service\":\"svc-delta\",\"reason\":\"No evidence of anomaly or involvement\",\"evidence_ids\":[]},{\"service\":\"svc-epsilon\",\"reason\":\"No evidence of anomaly or involvement\",\"evidence_ids\":[]},{\"service\":\"svc-zeta\",\"reason\":\"No evidence of anomaly or involvement\",\"evidence_ids\":[]},{\"service\":\"svc-eta\",\"reason\":\"No evidence of anomaly or involvement\",\"evidence_ids\":[]},{\"servi",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-02",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "\n\n{\"case_id\":\"gate-02\",\"status\":\"incident\",\"ranking\":[{\"service\":\"svc-delta\",\"score\":1.0},{\"service\":\"svc-beta\",\"score\":0.2}],\"rejected\":[{\"service\":\"svc-alpha\",\"reason\":\"no evidence of involvement\",\"evidence_ids\":[]},{\"service\":\"svc-gamma\",\"reason\":\"no evidence of involvement\",\"evidence_ids\":[]},{\"service\":\"svc-epsilon\",\"reason\":\"no evidence of involvement\",\"evidence_ids\":[]},{\"service\":\"svc-zeta\",\"reason\":\"no evidence of involvement\",\"evidence_ids\":[]},{\"service\":\"svc-eta\",\"reason\":\"no evidence of involvement\",\"evidence_ids\":[]}],\"claimed_edges\":[[\"svc-beta\",\"svc-delta\"]],\"affected_services\"",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-03",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "\n\n{\"case_id\":\"gate-03\",\"status\":\"incident\",\"ranking\":[{\"service\":\"svc-eta\",\"score\":0.95}],\"rejected\":[{\"service\":\"svc-zeta\",\"reason\":\"Anomaly starts after svc-eta's (t5 vs t2), so it is a downstream effect, not the root cause\",\"evidence_ids\":[\"m:svc-zeta:latency@t5\",\"m:svc-eta:latency@t2\"]}],\"claimed_edges\":[[\"svc-zeta\",\"svc-eta\"]],\"affected_services\":[\"svc-eta\",\"svc-zeta\"],\"evidence_ids\":[\"tr:svc-zeta->svc-eta:p99\",\"m:svc-eta:latency@t2\",\"m:svc-zeta:latency@t5\"],\"validation\":\"confirmed\"}",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-04",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "\n\n{\"case_id\":\"gate-04\",\"status\":\"incident\",\"ranking\":[{\"service\":\"svc-kappa\",\"score\":0.95}],\"rejected\":[{\"service\":\"svc-iota\",\"reason\":\"Caller experiencing errors due to svc-kappa packet loss; not the root cause\",\"evidence_ids\":[\"tr:svc-iota->svc-kappa:err\"]},{\"service\":\"svc-theta\",\"reason\":\"Caller experiencing errors due to svc-kappa packet loss; not the root cause\",\"evidence_ids\":[\"tr:svc-theta->svc-kappa:err\"]}],\"claimed_edges\":[[\"svc-iota\",\"svc-kappa\"],[\"svc-theta\",\"svc-kappa\"]],\"affected_services\":[\"svc-iota\",\"svc-theta\"],\"evidence_ids\":[\"m:svc-kappa:net@t2\",\"tr:svc-iota->svc-kappa:err\",\"",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-05",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "\n\n{\"case_id\":\"gate-05\",\"status\":\"incident\",\"ranking\":[{\"service\":\"svc-beta\",\"score\":0.95},{\"service\":\"svc-epsilon\",\"score\":0.4}],\"rejected\":[{\"service\":\"svc-alpha\",\"reason\":\"No evidence implicates this service\",\"evidence_ids\":[]},{\"service\":\"svc-gamma\",\"reason\":\"No evidence implicates this service\",\"evidence_ids\":[]},{\"service\":\"svc-delta\",\"reason\":\"No evidence implicates this service\",\"evidence_ids\":[]},{\"service\":\"svc-zeta\",\"reason\":\"No evidence implicates this service\",\"evidence_ids\":[]},{\"service\":\"svc-eta\",\"reason\":\"No evidence implicates this service\",\"evidence_ids\":[]},{\"service\":\"svc-t",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-06",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "\n\n{\"case_id\":\"gate-06\",\"status\":\"incident\",\"ranking\":[{\"service\":\"svc-iota\",\"score\":0.95},{\"service\":\"svc-alpha\",\"score\":0.3}],\"rejected\":[{\"service\":\"svc-beta\",\"reason\":\"No evidence of involvement\",\"evidence_ids\":[]},{\"service\":\"svc-gamma\",\"reason\":\"No evidence of involvement\",\"evidence_ids\":[]},{\"service\":\"svc-delta\",\"reason\":\"No evidence of involvement\",\"evidence_ids\":[]},{\"service\":\"svc-epsilon\",\"reason\":\"No evidence of involvement\",\"evidence_ids\":[]},{\"service\":\"svc-zeta\",\"reason\":\"No evidence of involvement\",\"evidence_ids\":[]}],\"claimed_edges\":[[\"svc-alpha\",\"svc-iota\"]],\"affected_service",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-07",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "no_incident",
+     "status": "no_incident",
+     "errors": [],
+     "text": "\n\n{\"case_id\":\"gate-07\",\"status\":\"no_incident\",\"ranking\":[],\"rejected\":[],\"claimed_edges\":[],\"affected_services\":[],\"evidence_ids\":[],\"validation\":\"confirmed\"}",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-08",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "abstain",
+     "status": "abstain",
+     "errors": [],
+     "text": "\n\n{\"case_id\":\"gate-08\",\"status\":\"abstain\",\"ranking\":[],\"rejected\":[],\"claimed_edges\":[],\"affected_services\":[],\"evidence_ids\":[],\"validation\":\"not_run\"}",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-09",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "\n\n{\"case_id\":\"gate-09\",\"status\":\"incident\",\"ranking\":[{\"service\":\"svc-theta\",\"score\":0.95},{\"service\":\"svc-eta\",\"score\":0.75},{\"service\":\"svc-zeta\",\"score\":0.55},{\"service\":\"svc-gamma\",\"score\":0.35},{\"service\":\"svc-alpha\",\"score\":0.15}],\"rejected\":[{\"service\":\"svc-beta\",\"reason\":\"No anomaly observed\",\"evidence_ids\":[]},{\"service\":\"svc-delta\",\"reason\":\"No anomaly observed\",\"evidence_ids\":[]},{\"service\":\"svc-epsilon\",\"reason\":\"No anomaly observed\",\"evidence_ids\":[]},{\"service\":\"svc-iota\",\"reason\":\"No anomaly observed\",\"evidence_ids\":[]},{\"service\":\"svc-kappa\",\"reason\":\"No anomaly observed\",\"evid",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-10",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "\n\n{\"case_id\":\"gate-10\",\"status\":\"incident\",\"ranking\":[{\"service\":\"svc-delta\",\"score\":0.9}],\"rejected\":[{\"service\":\"svc-alpha\",\"reason\":\"no evidence of involvement\",\"evidence_ids\":[]},{\"service\":\"svc-gamma\",\"reason\":\"no evidence of involvement\",\"evidence_ids\":[]},{\"service\":\"svc-epsilon\",\"reason\":\"no evidence of involvement\",\"evidence_ids\":[]},{\"service\":\"svc-zeta\",\"reason\":\"no evidence of involvement\",\"evidence_ids\":[]},{\"service\":\"svc-eta\",\"reason\":\"no evidence of involvement\",\"evidence_ids\":[]},{\"service\":\"svc-theta\",\"reason\":\"no evidence of involvement\",\"evidence_ids\":[]},{\"service\":\"svc-io",
+     "finish_reason": "stop"
+    }
+   ]
+  },
+  "apertus-70b": {
+   "status": "run",
+   "run_at": "2026-12-11T14:02:31+00:00",
+   "model": {
+    "name": "apertus-70b",
+    "provider": "openai_compat",
+    "model": "swiss-ai/Apertus-70B-Instruct-2509",
+    "temperature": 0,
+    "max_tokens": 4096,
+    "base_url_env": "VLLM_BASE_URL",
+    "server": "LiteLLM proxy in front of vLLM",
+    "models_entry": {
+     "id": "swiss-ai/Apertus-70B-Instruct-2509",
+     "object": "model",
+     "created": 1677610602,
+     "owned_by": "openai",
+     "max_input_tokens": 65536,
+     "max_output_tokens": 65536
+    },
+    "upstream_model": "RedHatAI/Apertus-70B-Instruct-2509-quantized.w4a16",
+    "vllm_version": "unknown",
+    "quantization": "w4a16",
+    "tool_parser": "unknown",
+    "max_input_tokens": 65536
+   },
+   "tool_pass_rate": 0.0,
+   "schema_pass_rate": 0.0,
+   "schema_pass_rate_lenient": 1.0,
+   "status_match": 9,
+   "admitted": false,
+   "usage": {
+    "input_tokens": 3690,
+    "output_tokens": 3070
+   },
+   "wall_seconds": 171.9,
+   "tool": [
+    {
+     "id": "tool-01",
+     "pass": false,
+     "reason": "error: BadRequestError: Error code: 400 - {'error': {'message': 'litellm.BadRequestError: OpenAIException - \"auto\" tool choice requires --enable-auto-tool-choice and --tool-call-parser to be set\\n\\nLiteLLM: model group \\'swi"
+    },
+    {
+     "id": "tool-02",
+     "pass": false,
+     "reason": "error: BadRequestError: Error code: 400 - {'error': {'message': 'litellm.BadRequestError: OpenAIException - \"auto\" tool choice requires --enable-auto-tool-choice and --tool-call-parser to be set\\n\\nLiteLLM: model group \\'swi"
+    },
+    {
+     "id": "tool-03",
+     "pass": false,
+     "reason": "error: BadRequestError: Error code: 400 - {'error': {'message': 'litellm.BadRequestError: OpenAIException - \"auto\" tool choice requires --enable-auto-tool-choice and --tool-call-parser to be set\\n\\nLiteLLM: model group \\'swi"
+    },
+    {
+     "id": "tool-04",
+     "pass": false,
+     "reason": "error: BadRequestError: Error code: 400 - {'error': {'message': 'litellm.BadRequestError: OpenAIException - \"auto\" tool choice requires --enable-auto-tool-choice and --tool-call-parser to be set\\n\\nLiteLLM: model group \\'swi"
+    },
+    {
+     "id": "tool-05",
+     "pass": false,
+     "reason": "error: BadRequestError: Error code: 400 - {'error': {'message': 'litellm.BadRequestError: OpenAIException - \"auto\" tool choice requires --enable-auto-tool-choice and --tool-call-parser to be set\\n\\nLiteLLM: model group \\'swi"
+    },
+    {
+     "id": "tool-06",
+     "pass": false,
+     "reason": "error: BadRequestError: Error code: 400 - {'error': {'message': 'litellm.BadRequestError: OpenAIException - \"auto\" tool choice requires --enable-auto-tool-choice and --tool-call-parser to be set\\n\\nLiteLLM: model group \\'swi"
+    },
+    {
+     "id": "tool-07",
+     "pass": false,
+     "reason": "error: BadRequestError: Error code: 400 - {'error': {'message': 'litellm.BadRequestError: OpenAIException - \"auto\" tool choice requires --enable-auto-tool-choice and --tool-call-parser to be set\\n\\nLiteLLM: model group \\'swi"
+    },
+    {
+     "id": "tool-08",
+     "pass": false,
+     "reason": "error: BadRequestError: Error code: 400 - {'error': {'message': 'litellm.BadRequestError: OpenAIException - \"auto\" tool choice requires --enable-auto-tool-choice and --tool-call-parser to be set\\n\\nLiteLLM: model group \\'swi"
+    },
+    {
+     "id": "tool-09",
+     "pass": false,
+     "reason": "error: BadRequestError: Error code: 400 - {'error': {'message': 'litellm.BadRequestError: OpenAIException - \"auto\" tool choice requires --enable-auto-tool-choice and --tool-call-parser to be set\\n\\nLiteLLM: model group \\'swi"
+    },
+    {
+     "id": "tool-10",
+     "pass": false,
+     "reason": "error: BadRequestError: Error code: 400 - {'error': {'message': 'litellm.BadRequestError: OpenAIException - \"auto\" tool choice requires --enable-auto-tool-choice and --tool-call-parser to be set\\n\\nLiteLLM: model group \\'swi"
+    }
+   ],
+   "schema": [
+    {
+     "id": "gate-01",
+     "pass": false,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [
+      "not JSON: Expecting value"
+     ],
+     "text": "```json\n{\n  \"case_id\": \"gate-01\",\n  \"status\": \"incident\",\n  \"ranking\": [\n    {\"service\": \"svc-gamma\", \"score\": 0.95},\n    {\"service\": \"svc-alpha\", \"score\": 0.85},\n    {\"service\": \"svc-delta\", \"score\": 0.5},\n    {\"service\": \"svc-epsilon\", \"score\": 0.4},\n    {\"service\": \"svc-kappa\", \"score\": 0.3}\n  ],\n  \"rejected\": [\n    {\"service\": \"svc-gamma\", \"reason\": \"not the root cause (affected by svc-alpha)\", \"evidence_ids\": [\"m:svc-gamma:cpu@t3\", \"tr:svc-alpha->svc-gamma:p99\", \"log:tpl4\"]},\n    {\"service\": \"svc-alpha\", \"reason\": \"not the root cause (calls svc-gamma which is the root cause)\", \"evidence_i",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-02",
+     "pass": false,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [
+      "not JSON: Expecting value"
+     ],
+     "text": "```json\n{\n  \"case_id\": \"gate-02\",\n  \"status\": \"incident\",\n  \"ranking\": [\n    {\n      \"service\": \"svc-delta\",\n      \"score\": 0.9\n    },\n    {\n      \"service\": \"svc-beta\",\n      \"score\": 0.7\n    },\n    {\n      \"service\": \"svc-gamma\",\n      \"score\": 0.5\n    }\n  ],\n  \"rejected\": [\n    {\n      \"service\": \"svc-alpha\",\n      \"reason\": \"No evidence of impact or correlation.\",\n      \"evidence_ids\": []\n    },\n    {\n      \"service\": \"svc-epsilon\",\n      \"reason\": \"No evidence of impact or correlation.\",\n      \"evidence_ids\": []\n    },\n    {\n      \"service\": \"svc-zeta\",\n      \"reason\": \"No evidence of imp",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-03",
+     "pass": false,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [
+      "not JSON: Expecting value"
+     ],
+     "text": "```json\n{\n  \"case_id\": \"gate-03\",\n  \"status\": \"incident\",\n  \"ranking\": [\n    {\n      \"service\": \"svc-eta\",\n      \"score\": 0.9\n    },\n    {\n      \"service\": \"svc-zeta\",\n      \"score\": 0.7\n    }\n  ],\n  \"rejected\": [\n    {\n      \"service\": \"svc-zeta\",\n      \"reason\": \"Anomaly starts after svc-eta's latency increase, inconsistent with root cause timing.\",\n      \"evidence_ids\": [\"m:svc-zeta:latency@t5\"]\n    }\n  ],\n  \"claimed_edges\": [\n    [\"svc-zeta\", \"svc-eta\"]\n  ],\n  \"affected_services\": [\n    \"svc-eta\",\n    \"svc-zeta\"\n  ],\n  \"evidence_ids\": [\n    \"tr:svc-zeta->svc-eta:p99\",\n    \"m:svc-eta:latenc",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-04",
+     "pass": false,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [
+      "not JSON: Expecting value"
+     ],
+     "text": "```json\n{\n  \"case_id\": \"gate-04\",\n  \"status\": \"incident\",\n  \"ranking\": [\n    {\n      \"service\": \"svc-kappa\",\n      \"score\": 0.9\n    },\n    {\n      \"service\": \"svc-iota\",\n      \"score\": 0.7\n    },\n    {\n      \"service\": \"svc-theta\",\n      \"score\": 0.6\n    }\n  ],\n  \"rejected\": [\n    {\n      \"service\": \"svc-alpha\",\n      \"reason\": \"No evidence of impact or call to svc-kappa.\",\n      \"evidence_ids\": []\n    },\n    {\n      \"service\": \"svc-beta\",\n      \"reason\": \"No evidence of impact or call to svc-kappa.\",\n      \"evidence_ids\": []\n    },\n    {\n      \"service\": \"svc-gamma\",\n      \"reason\": \"No evide",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-05",
+     "pass": false,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [
+      "not JSON: Expecting value"
+     ],
+     "text": "```json\n{\n  \"case_id\": \"gate-05\",\n  \"status\": \"incident\",\n  \"ranking\": [\n    {\"service\": \"svc-beta\", \"score\": 0.8},\n    {\"service\": \"svc-epsilon\", \"score\": 0.5}\n  ],\n  \"rejected\": [],\n  \"claimed_edges\": [],\n  \"affected_services\": [\"svc-beta\", \"svc-epsilon\"],\n  \"evidence_ids\": [\"m:svc-beta:cpu@t4\", \"m:svc-epsilon:cpu@t4\", \"log:tpl2\"],\n  \"validation\": \"confirmed\"\n}\n```",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-06",
+     "pass": false,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [
+      "not JSON: Expecting value"
+     ],
+     "text": "```json\n{\n  \"case_id\": \"gate-06\",\n  \"status\": \"incident\",\n  \"ranking\": [\n    {\"service\": \"svc-iota\", \"score\": 0.95},\n    {\"service\": \"svc-alpha\", \"score\": 0.85},\n    {\"service\": \"svc-gamma\", \"score\": 0.75},\n    {\"service\": \"svc-delta\", \"score\": 0.65},\n    {\"service\": \"svc-kappa\", \"score\": 0.55}\n  ],\n  \"rejected\": [\n    {\"service\": \"svc-beta\", \"reason\": \"no evidence of impact\", \"evidence_ids\": [\"tr:svc-beta->svc-iota:p99\"]},\n    {\"service\": \"svc-eta\", \"reason\": \"no evidence of impact\", \"evidence_ids\": [\"m:svc-eta:disk@t1\"]},\n    {\"service\": \"svc-theta\", \"reason\": \"no evidence of impact\", \"evide",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-07",
+     "pass": false,
+     "pass_lenient": true,
+     "expected_status": "no_incident",
+     "status": "no_incident",
+     "errors": [
+      "not JSON: Expecting value"
+     ],
+     "text": "```json\n{\n  \"case_id\": \"gate-07\",\n  \"status\": \"no_incident\",\n  \"ranking\": [],\n  \"rejected\": [\n    {\n      \"service\": \"svc-alpha\",\n      \"reason\": \"No evidence of any service malfunction or anomaly.\",\n      \"evidence_ids\": []\n    },\n    {\n      \"service\": \"svc-beta\",\n      \"reason\": \"No evidence of any service malfunction or anomaly.\",\n      \"evidence_ids\": []\n    },\n    {\n      \"service\": \"svc-gamma\",\n      \"reason\": \"No evidence of any service malfunction or anomaly.\",\n      \"evidence_ids\": []\n    },\n    {\n      \"service\": \"svc-delta\",\n      \"reason\": \"No evidence of any service malfunction o",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-08",
+     "pass": false,
+     "pass_lenient": true,
+     "expected_status": "abstain",
+     "status": "no_incident",
+     "errors": [
+      "not JSON: Expecting value"
+     ],
+     "text": "```json\n{\n  \"case_id\": \"gate-08\",\n  \"status\": \"no_incident\",\n  \"ranking\": [],\n  \"rejected\": [],\n  \"claimed_edges\": [],\n  \"affected_services\": [],\n  \"evidence_ids\": [\"evidence-001\", \"evidence-002\", \"evidence-003\"],\n  \"validation\": \"unconfirmed\"\n}\n```",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-09",
+     "pass": false,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [
+      "not JSON: Expecting value"
+     ],
+     "text": "```json\n{\n  \"case_id\": \"gate-09\",\n  \"status\": \"incident\",\n  \"ranking\": [\n    {\"service\": \"svc-theta\", \"score\": 1.0},\n    {\"service\": \"svc-eta\", \"score\": 2.0},\n    {\"service\": \"svc-zeta\", \"score\": 3.0},\n    {\"service\": \"svc-gamma\", \"score\": 4.0},\n    {\"service\": \"svc-alpha\", \"score\": 5.0}\n  ],\n  \"rejected\": [],\n  \"claimed_edges\": [],\n  \"affected_services\": [\"svc-theta\", \"svc-eta\", \"svc-zeta\", \"svc-gamma\", \"svc-alpha\"],\n  \"evidence_ids\": [\"anomalies_onset_order\", \"consistency_check_theta\"],\n  \"validation\": \"confirmed\"\n}\n```",
+     "finish_reason": "stop"
+    },
+    {
+     "id": "gate-10",
+     "pass": false,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [
+      "not JSON: Expecting value"
+     ],
+     "text": "```json\n{\n  \"case_id\": \"gate-10\",\n  \"status\": \"incident\",\n  \"ranking\": [\n    {\"service\": \"svc-delta\", \"score\": 0.85}\n  ],\n  \"rejected\": [],\n  \"claimed_edges\": [],\n  \"affected_services\": [\"svc-delta\", \"svc-beta\"],\n  \"evidence_ids\": [\"m:svc-delta:latency@t2\", \"tr:svc-beta->svc-delta:p99\"],\n  \"validation\": \"unconfirmed\"\n}\n```",
+     "finish_reason": "stop"
+    }
+   ]
+  },
+  "sonnet-4.6": {
+   "status": "not_run",
+   "reason": "Anthropic calls are billed; run after the author approves",
+   "model": {
+    "name": "sonnet-4.6",
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-6"
+   }
+  }
+ }
+}

@@ -1,0 +1,867 @@
+{
+ "meta": {
+  "seed": 20261210,
+  "n_items": 199,
+  "n_positive": 79,
+  "n_negative": 120,
+  "pool_sizes": {
+   "reverse": 128,
+   "two_hop": 73,
+   "sibling": 7,
+   "sweep_comment": 1,
+   "callee_store": 77,
+   "gateway_other": 3
+  },
+  "negatives_by_stratum": {
+   "reverse": 55,
+   "two_hop": 24,
+   "sibling": 7,
+   "sweep_comment": 1,
+   "callee_store": 30,
+   "gateway_other": 3
+  },
+  "recall_misses_observed_not_in_kg": [],
+  "kg_pairs": 132,
+  "observed_pairs": 55,
+  "kg_pairs_observed": 55,
+  "kg_uses_db": 22,
+  "uses_db_with_mongo_spans": 20,
+  "sheet_sha256": "37c821ac663f155bfebd1debcf9b48d3fdb639587534ad5a00526fbe9974a841",
+  "second_items": [
+   "T012",
+   "T017",
+   "T023",
+   "T034",
+   "T037",
+   "T043",
+   "T051",
+   "T056",
+   "T057",
+   "T061",
+   "T062",
+   "T070",
+   "T072",
+   "T076",
+   "T077",
+   "T110",
+   "T124",
+   "T130",
+   "T136",
+   "T139",
+   "T141",
+   "T145",
+   "T148",
+   "T151",
+   "T157",
+   "T159",
+   "T163",
+   "T165",
+   "T170",
+   "T180",
+   "T184",
+   "T188",
+   "T189",
+   "T192",
+   "T197",
+   "T198"
+  ]
+ },
+ "items": {
+  "T001": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T002": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T003": {
+   "stratum": "kg_uses_db_unobserved",
+   "in_kg": true
+  },
+  "T004": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T005": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T006": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T007": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T008": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T009": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T010": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T011": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T012": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T013": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T014": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T015": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T016": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T017": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T018": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T019": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T020": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T021": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T022": {
+   "stratum": "neg_sibling",
+   "in_kg": false
+  },
+  "T023": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T024": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T025": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T026": {
+   "stratum": "neg_sweep_comment",
+   "in_kg": false
+  },
+  "T027": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T028": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T029": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T030": {
+   "stratum": "neg_gateway_other",
+   "in_kg": false
+  },
+  "T031": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T032": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T033": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T034": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T035": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T036": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T037": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T038": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T039": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T040": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T041": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T042": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T043": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T044": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T045": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T046": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T047": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T048": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T049": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T050": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T051": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T052": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T053": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T054": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T055": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T056": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T057": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T058": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T059": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T060": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T061": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T062": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T063": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T064": {
+   "stratum": "neg_sibling",
+   "in_kg": false
+  },
+  "T065": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T066": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T067": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T068": {
+   "stratum": "neg_sibling",
+   "in_kg": false
+  },
+  "T069": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T070": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T071": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T072": {
+   "stratum": "neg_sibling",
+   "in_kg": false
+  },
+  "T073": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T074": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T075": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T076": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T077": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T078": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T079": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T080": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T081": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T082": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T083": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T084": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T085": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T086": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T087": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T088": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T089": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T090": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T091": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T092": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T093": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T094": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T095": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T096": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T097": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T098": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T099": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T100": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T101": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T102": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T103": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T104": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T105": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T106": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T107": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T108": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T109": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T110": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T111": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T112": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T113": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T114": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T115": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T116": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T117": {
+   "stratum": "neg_sibling",
+   "in_kg": false
+  },
+  "T118": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T119": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T120": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T121": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T122": {
+   "stratum": "neg_sibling",
+   "in_kg": false
+  },
+  "T123": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T124": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T125": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T126": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T127": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T128": {
+   "stratum": "neg_gateway_other",
+   "in_kg": false
+  },
+  "T129": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T130": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T131": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T132": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T133": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T134": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T135": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T136": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T137": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T138": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T139": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T140": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T141": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T142": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T143": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T144": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T145": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T146": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T147": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T148": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T149": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T150": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T151": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T152": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T153": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T154": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T155": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T156": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T157": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T158": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T159": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T160": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T161": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T162": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T163": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T164": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T165": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T166": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T167": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T168": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T169": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T170": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T171": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T172": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T173": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T174": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  },
+  "T175": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T176": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T177": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T178": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T179": {
+   "stratum": "neg_sibling",
+   "in_kg": false
+  },
+  "T180": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T181": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T182": {
+   "stratum": "kg_uses_db_unobserved",
+   "in_kg": true
+  },
+  "T183": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T184": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T185": {
+   "stratum": "neg_gateway_other",
+   "in_kg": false
+  },
+  "T186": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T187": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T188": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T189": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T190": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T191": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T192": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T193": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T194": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T195": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T196": {
+   "stratum": "neg_two_hop",
+   "in_kg": false
+  },
+  "T197": {
+   "stratum": "neg_reverse",
+   "in_kg": false
+  },
+  "T198": {
+   "stratum": "kg_pair_unobserved",
+   "in_kg": true
+  },
+  "T199": {
+   "stratum": "neg_callee_store",
+   "in_kg": false
+  }
+ }
+}

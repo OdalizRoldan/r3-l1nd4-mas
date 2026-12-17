@@ -73,9 +73,17 @@ def parse_printed_avg5(stdout: str) -> dict[str, float]:
 
 
 def parse_result_name(name: str) -> tuple[str, str, int]:
-    """``checkoutservice_cpu_1.json`` -> (service, fault, rep); service may contain '-'."""
+    """``checkoutservice_cpu_1.json`` -> (service, fault, rep); service may contain '-'.
+
+    RCAEval names the second-batch cases of RE3-TT ``ts-route-service_f3_1-2.json``
+    (batch 1, folder 2); they map to the loader's rep numbering (``REPS_PER_BATCH``).
+    """
+    from agent_v2.data.rcaeval import REPS_PER_BATCH
     stem = name[:-5] if name.endswith(".json") else name
     service, fault, rep = stem.rsplit("_", 2)
+    if "-" in rep:
+        batch, n = rep.split("-", 1)
+        return service, fault, int(n) + REPS_PER_BATCH * int(batch)
     return service, fault, int(rep)
 
 

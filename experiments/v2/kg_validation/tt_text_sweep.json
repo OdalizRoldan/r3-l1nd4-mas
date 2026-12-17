@@ -1,0 +1,2154 @@
+{
+ "system": "RE2-TT",
+ "source_commit": "56b95d722806f608a212ab5dfc5005f2130d814d",
+ "files_scanned": 593,
+ "rule": "whole-token k8s workload name on a line of another service's folder",
+ "skipped": [
+  "/src/test/",
+  "/old-docs/",
+  "/node_modules/",
+  "ts-ui-dashboard/static/"
+ ],
+ "n_pairs": 155,
+ "pairs": [
+  {
+   "src": "ts-admin-basic-info-service",
+   "dst": "ts-config-service",
+   "dst_kind": "service",
+   "src_name": "TsAdminBasicInfoService",
+   "dst_name": "TsConfigService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:29",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:242"
+   ]
+  },
+  {
+   "src": "ts-admin-basic-info-service",
+   "dst": "ts-contacts-service",
+   "dst_kind": "service",
+   "src_name": "TsAdminBasicInfoService",
+   "dst_name": "TsContactsService",
+   "n_hits": 4,
+   "active_hits": 4,
+   "url_hits": 4,
+   "refs": [
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:38",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:53",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:68",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:84"
+   ]
+  },
+  {
+   "src": "ts-admin-basic-info-service",
+   "dst": "ts-price-service",
+   "dst_kind": "service",
+   "src_name": "TsAdminBasicInfoService",
+   "dst_name": "TsPriceService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:30"
+   ]
+  },
+  {
+   "src": "ts-admin-basic-info-service",
+   "dst": "ts-station-service",
+   "dst_kind": "service",
+   "src_name": "TsAdminBasicInfoService",
+   "dst_name": "TsStationService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:27"
+   ]
+  },
+  {
+   "src": "ts-admin-basic-info-service",
+   "dst": "ts-train-service",
+   "dst_kind": "service",
+   "src_name": "TsAdminBasicInfoService",
+   "dst_name": "TsTrainService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:28",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:188"
+   ]
+  },
+  {
+   "src": "ts-admin-order-service",
+   "dst": "ts-order-other-service",
+   "dst_kind": "service",
+   "src_name": "TsAdminOrderService",
+   "dst_name": "TsOrderOtherService",
+   "n_hits": 7,
+   "active_hits": 6,
+   "url_hits": 4,
+   "refs": [
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:50",
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:53",
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:61",
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:65",
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:89",
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:120",
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:148"
+   ]
+  },
+  {
+   "src": "ts-admin-order-service",
+   "dst": "ts-order-service",
+   "dst_kind": "service",
+   "src_name": "TsAdminOrderService",
+   "dst_name": "TsOrderService",
+   "n_hits": 7,
+   "active_hits": 6,
+   "url_hits": 4,
+   "refs": [
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:33",
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:36",
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:44",
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:48",
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:79",
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:110",
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:138"
+   ]
+  },
+  {
+   "src": "ts-admin-route-service",
+   "dst": "ts-route-service",
+   "dst_kind": "service",
+   "src_name": "TsAdminRouteService",
+   "dst_name": "TsRouteService",
+   "n_hits": 3,
+   "active_hits": 3,
+   "url_hits": 3,
+   "refs": [
+    "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java:28",
+    "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java:41",
+    "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java:54"
+   ]
+  },
+  {
+   "src": "ts-admin-travel-service",
+   "dst": "ts-travel-service",
+   "dst_kind": "service",
+   "src_name": "TsAdminTravelService",
+   "dst_name": "TsTravelService",
+   "n_hits": 6,
+   "active_hits": 6,
+   "url_hits": 4,
+   "refs": [
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:37",
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:46",
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:49",
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:78",
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:104",
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:125"
+   ]
+  },
+  {
+   "src": "ts-admin-travel-service",
+   "dst": "ts-travel2-service",
+   "dst_kind": "service",
+   "src_name": "TsAdminTravelService",
+   "dst_name": "TsTravel2Service",
+   "n_hits": 6,
+   "active_hits": 6,
+   "url_hits": 4,
+   "refs": [
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:54",
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:62",
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:66",
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:80",
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:106",
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:127"
+   ]
+  },
+  {
+   "src": "ts-admin-user-service",
+   "dst": "ts-user-service",
+   "dst_kind": "service",
+   "src_name": "TsAdminUserService",
+   "dst_name": "TsUserService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-admin-user-service/src/main/java/adminuser/service/AdminUserServiceImpl.java:29"
+   ]
+  },
+  {
+   "src": "ts-assurance-service",
+   "dst": "ts-assurance-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsAssuranceService",
+   "dst_name": "TsAssuranceMongo",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "ts-assurance-service/src/main/resources/application.yml:9"
+   ]
+  },
+  {
+   "src": "ts-auth-service",
+   "dst": "ts-auth-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsAuthService",
+   "dst_name": "TsAuthMongo",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 0,
+   "refs": [
+    "ts-auth-service/src/main/resources/application.yaml:8",
+    "ts-auth-service/src/main/resources/application.yaml:9"
+   ]
+  },
+  {
+   "src": "ts-auth-service",
+   "dst": "ts-user-service",
+   "dst_kind": "service",
+   "src_name": "TsAuthService",
+   "dst_name": "TsUserService",
+   "n_hits": 1,
+   "active_hits": 0,
+   "url_hits": 0,
+   "refs": [
+    "ts-auth-service/src/main/java/auth/controller/AuthController.java:23"
+   ]
+  },
+  {
+   "src": "ts-auth-service",
+   "dst": "ts-verification-code-service",
+   "dst_kind": "service",
+   "src_name": "TsAuthService",
+   "dst_name": "TsVerificationCodeService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-auth-service/src/main/java/auth/service/impl/TokenServiceImpl.java:57"
+   ]
+  },
+  {
+   "src": "ts-basic-service",
+   "dst": "ts-price-service",
+   "dst_kind": "service",
+   "src_name": "TsBasicService",
+   "dst_name": "TsPriceService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:164"
+   ]
+  },
+  {
+   "src": "ts-basic-service",
+   "dst": "ts-route-service",
+   "dst_kind": "service",
+   "src_name": "TsBasicService",
+   "dst_name": "TsRouteService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:146"
+   ]
+  },
+  {
+   "src": "ts-basic-service",
+   "dst": "ts-station-service",
+   "dst_kind": "service",
+   "src_name": "TsBasicService",
+   "dst_name": "TsStationService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:109",
+    "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:120"
+   ]
+  },
+  {
+   "src": "ts-basic-service",
+   "dst": "ts-train-service",
+   "dst_kind": "service",
+   "src_name": "TsBasicService",
+   "dst_name": "TsTrainService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-basic-service/src/main/java/fdse/microservice/service/BasicServiceImpl.java:133"
+   ]
+  },
+  {
+   "src": "ts-cancel-service",
+   "dst": "ts-inside-payment-service",
+   "dst_kind": "service",
+   "src_name": "TsCancelService",
+   "dst_name": "TsInsidePaymentService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:254"
+   ]
+  },
+  {
+   "src": "ts-cancel-service",
+   "dst": "ts-notification-service",
+   "dst_kind": "service",
+   "src_name": "TsCancelService",
+   "dst_name": "TsNotificationService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:135"
+   ]
+  },
+  {
+   "src": "ts-cancel-service",
+   "dst": "ts-order-other-service",
+   "dst_kind": "service",
+   "src_name": "TsCancelService",
+   "dst_name": "TsOrderOtherService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:241",
+    "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:291"
+   ]
+  },
+  {
+   "src": "ts-cancel-service",
+   "dst": "ts-order-service",
+   "dst_kind": "service",
+   "src_name": "TsCancelService",
+   "dst_name": "TsOrderService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:229",
+    "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:279"
+   ]
+  },
+  {
+   "src": "ts-cancel-service",
+   "dst": "ts-user-service",
+   "dst_kind": "service",
+   "src_name": "TsCancelService",
+   "dst_name": "TsUserService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:267"
+   ]
+  },
+  {
+   "src": "ts-config-service",
+   "dst": "ts-config-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsConfigService",
+   "dst_name": "TsConfigMongo",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "ts-config-service/src/main/resources/application.yml:6"
+   ]
+  },
+  {
+   "src": "ts-consign-price-service",
+   "dst": "ts-consign-price-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsConsignPriceService",
+   "dst_name": "TsConsignPriceMongo",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "ts-consign-price-service/src/main/resources/application.yml:6"
+   ]
+  },
+  {
+   "src": "ts-consign-service",
+   "dst": "ts-consign-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsConsignService",
+   "dst_name": "TsConsignMongo",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "ts-consign-service/src/main/resources/application.yml:6"
+   ]
+  },
+  {
+   "src": "ts-consign-service",
+   "dst": "ts-consign-price-service",
+   "dst_kind": "service",
+   "src_name": "TsConsignService",
+   "dst_name": "TsConsignPriceService",
+   "n_hits": 3,
+   "active_hits": 3,
+   "url_hits": 2,
+   "refs": [
+    "ts-consign-service/pom.xml:12",
+    "ts-consign-service/src/main/java/consign/service/ConsignServiceImpl.java:57",
+    "ts-consign-service/src/main/java/consign/service/ConsignServiceImpl.java:89"
+   ]
+  },
+  {
+   "src": "ts-contacts-service",
+   "dst": "ts-contacts-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsContactsService",
+   "dst_name": "TsContactsMongo",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "ts-contacts-service/src/main/resources/application.yml:9"
+   ]
+  },
+  {
+   "src": "ts-execute-service",
+   "dst": "ts-order-other-service",
+   "dst_kind": "service",
+   "src_name": "TsExecuteService",
+   "dst_name": "TsOrderOtherService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:129",
+    "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:152"
+   ]
+  },
+  {
+   "src": "ts-execute-service",
+   "dst": "ts-order-service",
+   "dst_kind": "service",
+   "src_name": "TsExecuteService",
+   "dst_name": "TsOrderService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:117",
+    "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:140"
+   ]
+  },
+  {
+   "src": "ts-food-map-service",
+   "dst": "ts-food-map-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsFoodMapService",
+   "dst_name": "TsFoodMapMongo",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "ts-food-map-service/src/main/resources/application.yml:9"
+   ]
+  },
+  {
+   "src": "ts-food-service",
+   "dst": "ts-food-map-service",
+   "dst_kind": "service",
+   "src_name": "TsFoodService",
+   "dst_name": "TsFoodMapService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:134",
+    "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:205"
+   ]
+  },
+  {
+   "src": "ts-food-service",
+   "dst": "ts-food-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsFoodService",
+   "dst_name": "TsFoodMongo",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "ts-food-service/src/main/resources/application.yml:9"
+   ]
+  },
+  {
+   "src": "ts-food-service",
+   "dst": "ts-station-service",
+   "dst_kind": "service",
+   "src_name": "TsFoodService",
+   "dst_name": "TsStationService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:168",
+    "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:187"
+   ]
+  },
+  {
+   "src": "ts-food-service",
+   "dst": "ts-travel-service",
+   "dst_kind": "service",
+   "src_name": "TsFoodService",
+   "dst_name": "TsTravelService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:153"
+   ]
+  },
+  {
+   "src": "ts-inside-payment-service",
+   "dst": "ts-inside-payment-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsInsidePaymentService",
+   "dst_name": "TsInsidePaymentMongo",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "ts-inside-payment-service/src/main/resources/application.yml:10"
+   ]
+  },
+  {
+   "src": "ts-inside-payment-service",
+   "dst": "ts-order-other-service",
+   "dst_kind": "service",
+   "src_name": "TsInsidePaymentService",
+   "dst_name": "TsOrderOtherService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:47",
+    "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:328"
+   ]
+  },
+  {
+   "src": "ts-inside-payment-service",
+   "dst": "ts-order-service",
+   "dst_kind": "service",
+   "src_name": "TsInsidePaymentService",
+   "dst_name": "TsOrderService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:45",
+    "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:319"
+   ]
+  },
+  {
+   "src": "ts-inside-payment-service",
+   "dst": "ts-payment-service",
+   "dst_kind": "service",
+   "src_name": "TsInsidePaymentService",
+   "dst_name": "TsPaymentService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:101",
+    "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:280"
+   ]
+  },
+  {
+   "src": "ts-order-other-service",
+   "dst": "ts-order-other-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsOrderOtherService",
+   "dst_name": "TsOrderOtherMongo",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "ts-order-other-service/src/main/resources/application.yml:10"
+   ]
+  },
+  {
+   "src": "ts-order-other-service",
+   "dst": "ts-station-service",
+   "dst_kind": "service",
+   "src_name": "TsOrderOtherService",
+   "dst_name": "TsStationService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-order-other-service/src/main/java/other/service/OrderOtherServiceImpl.java:200"
+   ]
+  },
+  {
+   "src": "ts-order-service",
+   "dst": "ts-order-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsOrderService",
+   "dst_name": "TsOrderMongo",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "ts-order-service/src/main/resources/application.yml:10"
+   ]
+  },
+  {
+   "src": "ts-order-service",
+   "dst": "ts-station-service",
+   "dst_kind": "service",
+   "src_name": "TsOrderService",
+   "dst_name": "TsStationService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-order-service/src/main/java/order/service/OrderServiceImpl.java:186"
+   ]
+  },
+  {
+   "src": "ts-payment-service",
+   "dst": "ts-payment-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsPaymentService",
+   "dst_name": "TsPaymentMongo",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "ts-payment-service/src/main/resources/application.yml:10"
+   ]
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-assurance-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveOtherService",
+   "dst_name": "TsAssuranceService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:297"
+   ]
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-consign-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveOtherService",
+   "dst_name": "TsConsignService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:396"
+   ]
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-contacts-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveOtherService",
+   "dst_name": "TsContactsService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:354"
+   ]
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-food-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveOtherService",
+   "dst_name": "TsFoodService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:383"
+   ]
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-notification-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveOtherService",
+   "dst_name": "TsNotificationService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:269"
+   ]
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-order-other-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveOtherService",
+   "dst_name": "TsOrderOtherService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:368"
+   ]
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-seat-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveOtherService",
+   "dst_name": "TsSeatService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:255"
+   ]
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-security-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveOtherService",
+   "dst_name": "TsSecurityService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:326"
+   ]
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-station-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveOtherService",
+   "dst_name": "TsStationService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:313"
+   ]
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-ticketinfo-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveOtherService",
+   "dst_name": "TsTicketinfoService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:119"
+   ]
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-travel2-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveOtherService",
+   "dst_name": "TsTravel2Service",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:340"
+   ]
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-user-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveOtherService",
+   "dst_name": "TsUserService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:282"
+   ]
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-assurance-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveService",
+   "dst_name": "TsAssuranceService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:290"
+   ]
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-consign-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveService",
+   "dst_name": "TsConsignService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:388"
+   ]
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-contacts-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveService",
+   "dst_name": "TsContactsService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:347"
+   ]
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-food-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveService",
+   "dst_name": "TsFoodService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:375"
+   ]
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-notification-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveService",
+   "dst_name": "TsNotificationService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:264"
+   ]
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-order-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveService",
+   "dst_name": "TsOrderService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:361"
+   ]
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-seat-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveService",
+   "dst_name": "TsSeatService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:251"
+   ]
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-security-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveService",
+   "dst_name": "TsSecurityService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:318"
+   ]
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-station-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveService",
+   "dst_name": "TsStationService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:304"
+   ]
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-ticketinfo-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveService",
+   "dst_name": "TsTicketinfoService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:111"
+   ]
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-travel-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveService",
+   "dst_name": "TsTravelService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:332"
+   ]
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-user-service",
+   "dst_kind": "service",
+   "src_name": "TsPreserveService",
+   "dst_name": "TsUserService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:277"
+   ]
+  },
+  {
+   "src": "ts-price-service",
+   "dst": "ts-price-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsPriceService",
+   "dst_name": "TsPriceMongo",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "ts-price-service/src/main/resources/application.yml:6"
+   ]
+  },
+  {
+   "src": "ts-rebook-service",
+   "dst": "ts-inside-payment-service",
+   "dst_kind": "service",
+   "src_name": "TsRebookService",
+   "dst_name": "TsInsidePaymentService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:365",
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:377"
+   ]
+  },
+  {
+   "src": "ts-rebook-service",
+   "dst": "ts-order-other-service",
+   "dst_kind": "service",
+   "src_name": "TsRebookService",
+   "dst_name": "TsOrderOtherService",
+   "n_hits": 5,
+   "active_hits": 4,
+   "url_hits": 4,
+   "refs": [
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:279",
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:280",
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:296",
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:313",
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:332"
+   ]
+  },
+  {
+   "src": "ts-rebook-service",
+   "dst": "ts-order-service",
+   "dst_kind": "service",
+   "src_name": "TsRebookService",
+   "dst_name": "TsOrderService",
+   "n_hits": 5,
+   "active_hits": 4,
+   "url_hits": 4,
+   "refs": [
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:276",
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:277",
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:294",
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:311",
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:330"
+   ]
+  },
+  {
+   "src": "ts-rebook-service",
+   "dst": "ts-seat-service",
+   "dst_kind": "service",
+   "src_name": "TsRebookService",
+   "dst_name": "TsSeatService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:209"
+   ]
+  },
+  {
+   "src": "ts-rebook-service",
+   "dst": "ts-station-service",
+   "dst_kind": "service",
+   "src_name": "TsRebookService",
+   "dst_name": "TsStationService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:348"
+   ]
+  },
+  {
+   "src": "ts-rebook-service",
+   "dst": "ts-travel-service",
+   "dst_kind": "service",
+   "src_name": "TsRebookService",
+   "dst_name": "TsTravelService",
+   "n_hits": 2,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:256",
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:257"
+   ]
+  },
+  {
+   "src": "ts-rebook-service",
+   "dst": "ts-travel2-service",
+   "dst_kind": "service",
+   "src_name": "TsRebookService",
+   "dst_name": "TsTravel2Service",
+   "n_hits": 2,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:259",
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:260"
+   ]
+  },
+  {
+   "src": "ts-route-plan-service",
+   "dst": "ts-route-service",
+   "dst_kind": "service",
+   "src_name": "TsRoutePlanService",
+   "dst_name": "TsRouteService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:158",
+    "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:290"
+   ]
+  },
+  {
+   "src": "ts-route-plan-service",
+   "dst": "ts-station-service",
+   "dst_kind": "service",
+   "src_name": "TsRoutePlanService",
+   "dst_name": "TsStationService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:278"
+   ]
+  },
+  {
+   "src": "ts-route-plan-service",
+   "dst": "ts-travel-service",
+   "dst_kind": "service",
+   "src_name": "TsRoutePlanService",
+   "dst_name": "TsTravelService",
+   "n_hits": 4,
+   "active_hits": 4,
+   "url_hits": 4,
+   "refs": [
+    "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:193",
+    "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:236",
+    "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:310",
+    "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:339"
+   ]
+  },
+  {
+   "src": "ts-route-plan-service",
+   "dst": "ts-travel2-service",
+   "dst_kind": "service",
+   "src_name": "TsRoutePlanService",
+   "dst_name": "TsTravel2Service",
+   "n_hits": 4,
+   "active_hits": 4,
+   "url_hits": 4,
+   "refs": [
+    "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:203",
+    "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:238",
+    "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:325",
+    "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:341"
+   ]
+  },
+  {
+   "src": "ts-route-service",
+   "dst": "ts-route-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsRouteService",
+   "dst_name": "TsRouteMongo",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "ts-route-service/src/main/resources/application.yml:6"
+   ]
+  },
+  {
+   "src": "ts-seat-service",
+   "dst": "ts-config-service",
+   "dst_kind": "service",
+   "src_name": "TsSeatService",
+   "dst_name": "TsConfigService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:309"
+   ]
+  },
+  {
+   "src": "ts-seat-service",
+   "dst": "ts-order-other-service",
+   "dst_kind": "service",
+   "src_name": "TsSeatService",
+   "dst_name": "TsOrderOtherService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:96",
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:239"
+   ]
+  },
+  {
+   "src": "ts-seat-service",
+   "dst": "ts-order-service",
+   "dst_kind": "service",
+   "src_name": "TsSeatService",
+   "dst_name": "TsOrderService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:60",
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:201"
+   ]
+  },
+  {
+   "src": "ts-seat-service",
+   "dst": "ts-travel-service",
+   "dst_kind": "service",
+   "src_name": "TsSeatService",
+   "dst_name": "TsTravelService",
+   "n_hits": 4,
+   "active_hits": 4,
+   "url_hits": 4,
+   "refs": [
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:49",
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:71",
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:190",
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:213"
+   ]
+  },
+  {
+   "src": "ts-seat-service",
+   "dst": "ts-travel2-service",
+   "dst_kind": "service",
+   "src_name": "TsSeatService",
+   "dst_name": "TsTravel2Service",
+   "n_hits": 4,
+   "active_hits": 4,
+   "url_hits": 4,
+   "refs": [
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:85",
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:107",
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:228",
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:251"
+   ]
+  },
+  {
+   "src": "ts-security-service",
+   "dst": "ts-order-other-service",
+   "dst_kind": "service",
+   "src_name": "TsSecurityService",
+   "dst_name": "TsOrderOtherService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:129"
+   ]
+  },
+  {
+   "src": "ts-security-service",
+   "dst": "ts-order-service",
+   "dst_kind": "service",
+   "src_name": "TsSecurityService",
+   "dst_name": "TsOrderService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:114"
+   ]
+  },
+  {
+   "src": "ts-security-service",
+   "dst": "ts-security-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsSecurityService",
+   "dst_name": "TsSecurityMongo",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "ts-security-service/src/main/resources/application.yml:6"
+   ]
+  },
+  {
+   "src": "ts-station-service",
+   "dst": "ts-station-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsStationService",
+   "dst_name": "TsStationMongo",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "ts-station-service/src/main/resources/application.yml:6"
+   ]
+  },
+  {
+   "src": "ts-ticket-office-service",
+   "dst": "ts-ticket-office-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsTicketOfficeService",
+   "dst_name": "TsTicketOfficeMongo",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "ts-ticket-office-service/bin/db.js:8"
+   ]
+  },
+  {
+   "src": "ts-ticketinfo-service",
+   "dst": "ts-basic-service",
+   "dst_kind": "service",
+   "src_name": "TsTicketinfoService",
+   "dst_name": "TsBasicService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-ticketinfo-service/src/main/java/ticketinfo/service/TicketInfoServiceImpl.java:26",
+    "ts-ticketinfo-service/src/main/java/ticketinfo/service/TicketInfoServiceImpl.java:37"
+   ]
+  },
+  {
+   "src": "ts-train-service",
+   "dst": "ts-train-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsTrainService",
+   "dst_name": "TsTrainMongo",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "ts-train-service/src/main/resources/application.yml:6"
+   ]
+  },
+  {
+   "src": "ts-travel-plan-service",
+   "dst": "ts-route-plan-service",
+   "dst_kind": "service",
+   "src_name": "TsTravelPlanService",
+   "dst_name": "TsRoutePlanService",
+   "n_hits": 3,
+   "active_hits": 3,
+   "url_hits": 3,
+   "refs": [
+    "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:226",
+    "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:237",
+    "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:249"
+   ]
+  },
+  {
+   "src": "ts-travel-plan-service",
+   "dst": "ts-seat-service",
+   "dst_kind": "service",
+   "src_name": "TsTravelPlanService",
+   "dst_name": "TsSeatService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:214"
+   ]
+  },
+  {
+   "src": "ts-travel-plan-service",
+   "dst": "ts-station-service",
+   "dst_kind": "service",
+   "src_name": "TsTravelPlanService",
+   "dst_name": "TsStationService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:297"
+   ]
+  },
+  {
+   "src": "ts-travel-plan-service",
+   "dst": "ts-ticketinfo-service",
+   "dst_kind": "service",
+   "src_name": "TsTravelPlanService",
+   "dst_name": "TsTicketinfoService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:285"
+   ]
+  },
+  {
+   "src": "ts-travel-plan-service",
+   "dst": "ts-travel-service",
+   "dst_kind": "service",
+   "src_name": "TsTravelPlanService",
+   "dst_name": "TsTravelService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:260"
+   ]
+  },
+  {
+   "src": "ts-travel-plan-service",
+   "dst": "ts-travel2-service",
+   "dst_kind": "service",
+   "src_name": "TsTravelPlanService",
+   "dst_name": "TsTravel2Service",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-travel-plan-service/src/main/java/travelplan/service/TravelPlanServiceImpl.java:272"
+   ]
+  },
+  {
+   "src": "ts-travel-service",
+   "dst": "ts-order-service",
+   "dst_kind": "service",
+   "src_name": "TsTravelService",
+   "dst_name": "TsOrderService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:221"
+   ]
+  },
+  {
+   "src": "ts-travel-service",
+   "dst": "ts-route-service",
+   "dst_kind": "service",
+   "src_name": "TsTravelService",
+   "dst_name": "TsRouteService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:338"
+   ]
+  },
+  {
+   "src": "ts-travel-service",
+   "dst": "ts-seat-service",
+   "dst_kind": "service",
+   "src_name": "TsTravelService",
+   "dst_name": "TsSeatService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:369"
+   ]
+  },
+  {
+   "src": "ts-travel-service",
+   "dst": "ts-ticketinfo-service",
+   "dst_kind": "service",
+   "src_name": "TsTravelService",
+   "dst_name": "TsTicketinfoService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:211",
+    "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:324"
+   ]
+  },
+  {
+   "src": "ts-travel-service",
+   "dst": "ts-train-service",
+   "dst_kind": "service",
+   "src_name": "TsTravelService",
+   "dst_name": "TsTrainService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:312"
+   ]
+  },
+  {
+   "src": "ts-travel-service",
+   "dst": "ts-travel-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsTravelService",
+   "dst_name": "TsTravelMongo",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "ts-travel-service/src/main/resources/application.yml:10"
+   ]
+  },
+  {
+   "src": "ts-travel2-service",
+   "dst": "ts-order-other-service",
+   "dst_kind": "service",
+   "src_name": "TsTravel2Service",
+   "dst_name": "TsOrderOtherService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:229"
+   ]
+  },
+  {
+   "src": "ts-travel2-service",
+   "dst": "ts-route-service",
+   "dst_kind": "service",
+   "src_name": "TsTravel2Service",
+   "dst_name": "TsRouteService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:356"
+   ]
+  },
+  {
+   "src": "ts-travel2-service",
+   "dst": "ts-seat-service",
+   "dst_kind": "service",
+   "src_name": "TsTravel2Service",
+   "dst_name": "TsSeatService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:386"
+   ]
+  },
+  {
+   "src": "ts-travel2-service",
+   "dst": "ts-ticketinfo-service",
+   "dst_kind": "service",
+   "src_name": "TsTravel2Service",
+   "dst_name": "TsTicketinfoService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:216",
+    "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:342"
+   ]
+  },
+  {
+   "src": "ts-travel2-service",
+   "dst": "ts-train-service",
+   "dst_kind": "service",
+   "src_name": "TsTravel2Service",
+   "dst_name": "TsTrainService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:330"
+   ]
+  },
+  {
+   "src": "ts-travel2-service",
+   "dst": "ts-travel2-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsTravel2Service",
+   "dst_name": "TsTravel2Mongo",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "ts-travel2-service/src/main/resources/application.yml:10"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-admin-basic-info-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsAdminBasicInfoService",
+   "n_hits": 5,
+   "active_hits": 5,
+   "url_hits": 5,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:338",
+    "ts-ui-dashboard/nginx.conf:342",
+    "ts-ui-dashboard/nginx.conf:347",
+    "ts-ui-dashboard/nginx.conf:352",
+    "ts-ui-dashboard/nginx.conf:357"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-admin-order-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsAdminOrderService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:363"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-admin-route-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsAdminRouteService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:369"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-admin-travel-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsAdminTravelService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:375"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-admin-user-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsAdminUserService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:381"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-assurance-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsAssuranceService",
+   "n_hits": 8,
+   "active_hits": 8,
+   "url_hits": 8,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:231",
+    "ts-ui-dashboard/nginx.conf:234",
+    "ts-ui-dashboard/nginx.conf:237",
+    "ts-ui-dashboard/nginx.conf:240",
+    "ts-ui-dashboard/nginx.conf:243",
+    "ts-ui-dashboard/nginx.conf:246",
+    "ts-ui-dashboard/nginx.conf:249",
+    "ts-ui-dashboard/nginx.conf:252"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-auth-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsAuthService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:54",
+    "ts-ui-dashboard/nginx.conf:58"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-avatar-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsAvatarService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:386"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-basic-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsBasicService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:151"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-cancel-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsCancelService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:194",
+    "ts-ui-dashboard/nginx.conf:197"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-config-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsConfigService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:78"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-consign-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsConsignService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:291",
+    "ts-ui-dashboard/nginx.conf:294"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-contacts-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsContactsService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:100",
+    "ts-ui-dashboard/nginx.conf:104"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-execute-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsExecuteService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:90",
+    "ts-ui-dashboard/nginx.conf:93"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-food-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsFoodService",
+   "n_hits": 6,
+   "active_hits": 6,
+   "url_hits": 6,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:313",
+    "ts-ui-dashboard/nginx.conf:316",
+    "ts-ui-dashboard/nginx.conf:319",
+    "ts-ui-dashboard/nginx.conf:322",
+    "ts-ui-dashboard/nginx.conf:325",
+    "ts-ui-dashboard/nginx.conf:328"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-inside-payment-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsInsidePaymentService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:172"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-news-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsNewsService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:333"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-notification-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsNotificationService",
+   "n_hits": 3,
+   "active_hits": 3,
+   "url_hits": 3,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:161",
+    "ts-ui-dashboard/nginx.conf:164",
+    "ts-ui-dashboard/nginx.conf:167"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-order-other-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsOrderOtherService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:116"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-order-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsOrderService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:110"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-payment-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsPaymentService",
+   "n_hits": 3,
+   "active_hits": 3,
+   "url_hits": 3,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:178",
+    "ts-ui-dashboard/nginx.conf:181",
+    "ts-ui-dashboard/nginx.conf:184"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-preserve-other-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsPreserveOtherService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:128"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-preserve-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsPreserveService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:122"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-price-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsPriceService",
+   "n_hits": 5,
+   "active_hits": 5,
+   "url_hits": 5,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:134",
+    "ts-ui-dashboard/nginx.conf:137",
+    "ts-ui-dashboard/nginx.conf:140",
+    "ts-ui-dashboard/nginx.conf:143",
+    "ts-ui-dashboard/nginx.conf:146"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-rebook-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsRebookService",
+   "n_hits": 3,
+   "active_hits": 3,
+   "url_hits": 3,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:189",
+    "ts-ui-dashboard/nginx.conf:206",
+    "ts-ui-dashboard/nginx.conf:209"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-route-plan-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsRoutePlanService",
+   "n_hits": 3,
+   "active_hits": 3,
+   "url_hits": 3,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:302",
+    "ts-ui-dashboard/nginx.conf:305",
+    "ts-ui-dashboard/nginx.conf:308"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-route-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsRouteService",
+   "n_hits": 5,
+   "active_hits": 5,
+   "url_hits": 5,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:214",
+    "ts-ui-dashboard/nginx.conf:217",
+    "ts-ui-dashboard/nginx.conf:220",
+    "ts-ui-dashboard/nginx.conf:223",
+    "ts-ui-dashboard/nginx.conf:226"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-security-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsSecurityService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:84"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-station-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsStationService",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 2,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:68",
+    "ts-ui-dashboard/nginx.conf:201"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-ticket-office-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsTicketOfficeService",
+   "n_hits": 6,
+   "active_hits": 6,
+   "url_hits": 6,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:257",
+    "ts-ui-dashboard/nginx.conf:260",
+    "ts-ui-dashboard/nginx.conf:263",
+    "ts-ui-dashboard/nginx.conf:266",
+    "ts-ui-dashboard/nginx.conf:269",
+    "ts-ui-dashboard/nginx.conf:272"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-ticketinfo-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsTicketinfoService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:156"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-train-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsTrainService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:73"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-travel-plan-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsTravelPlanService",
+   "n_hits": 4,
+   "active_hits": 4,
+   "url_hits": 4,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:277",
+    "ts-ui-dashboard/nginx.conf:280",
+    "ts-ui-dashboard/nginx.conf:283",
+    "ts-ui-dashboard/nginx.conf:286"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-travel-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsTravelService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:42"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-travel2-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsTravel2Service",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:46"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-user-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsUserService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:51"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-verification-code-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsVerificationCodeService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:62"
+   ]
+  },
+  {
+   "src": "ts-ui-dashboard",
+   "dst": "ts-voucher-service",
+   "dst_kind": "service",
+   "src_name": "TsUiDashboard",
+   "dst_name": "TsVoucherService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-ui-dashboard/nginx.conf:297"
+   ]
+  },
+  {
+   "src": "ts-user-service",
+   "dst": "ts-auth-service",
+   "dst_kind": "service",
+   "src_name": "TsUserService",
+   "dst_name": "TsAuthService",
+   "n_hits": 3,
+   "active_hits": 3,
+   "url_hits": 2,
+   "refs": [
+    "ts-user-service/src/main/java/user/service/impl/UserServiceImpl.java:32",
+    "ts-user-service/src/main/java/user/service/impl/UserServiceImpl.java:60",
+    "ts-user-service/src/main/java/user/service/impl/UserServiceImpl.java:73"
+   ]
+  },
+  {
+   "src": "ts-user-service",
+   "dst": "ts-user-mongo",
+   "dst_kind": "datastore",
+   "src_name": "TsUserService",
+   "dst_name": "TsUserMongo",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 0,
+   "refs": [
+    "ts-user-service/src/main/resources/application.yaml:9",
+    "ts-user-service/src/main/resources/application.yaml:10"
+   ]
+  },
+  {
+   "src": "ts-voucher-service",
+   "dst": "ts-order-other-service",
+   "dst_kind": "service",
+   "src_name": "TsVoucherService",
+   "dst_name": "TsOrderOtherService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-voucher-service/server.py:53"
+   ]
+  },
+  {
+   "src": "ts-voucher-service",
+   "dst": "ts-order-service",
+   "dst_kind": "service",
+   "src_name": "TsVoucherService",
+   "dst_name": "TsOrderService",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 1,
+   "refs": [
+    "ts-voucher-service/server.py:55"
+   ]
+  },
+  {
+   "src": "ts-voucher-service",
+   "dst": "ts-voucher-mysql",
+   "dst_kind": "datastore",
+   "src_name": "TsVoucherService",
+   "dst_name": "TsVoucherMysql",
+   "n_hits": 3,
+   "active_hits": 3,
+   "url_hits": 0,
+   "refs": [
+    "ts-voucher-service/server.py:29",
+    "ts-voucher-service/server.py:64",
+    "ts-voucher-service/server.py:105"
+   ]
+  }
+ ]
+}

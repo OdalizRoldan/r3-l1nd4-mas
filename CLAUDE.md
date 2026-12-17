@@ -72,7 +72,7 @@ ad-hoc `docker run` (a stray Memgraph collides on `:7687`).
 | Online Boutique — **frozen** | `infrastructure/memgraph/` | 7687 | http://localhost:3000 |
 | OpenTelemetry Demo | `infrastructure/memgraph-otel/` | **7688** | http://localhost:3001 |
 | RCAEval RE2-OB (v2 KG, `agent_v2/kg/`) | `infrastructure/memgraph-rcaeval-ob/` | **7689** | http://localhost:3002 |
-| RCAEval RE2-TT (v2 KG, `agent_v2/kg/`) | `infrastructure/memgraph-rcaeval-tt/` | **7690** | http://localhost:3003 |
+| RCAEval RE2-TT (v2 KG, `agent_v2/kg/`) | `infrastructure/memgraph-rcaeval-tt/` | **7691** | http://localhost:3004 |
 
 - **Engine:** `memgraph/memgraph-mage` (Memgraph 3.10.1 + MAGE algorithms).
 - **Topology:** one DB container + one Lab UI container each, separate volumes.

@@ -91,15 +91,6 @@ datastores:
 # run. S2 finds drivers for them; fusion drops those candidates (logged).
 undeployed_engines: [spanner, alloydb]
 
-# S1 owner evidence (R-OWNS): a chart values block scoped to one service that
-# declares an in-cluster datastore. Key -> (service k8s name, path to the
-# datastore name inside the block, path to the "create" switch).
-helm_owner_blocks:
-  - key: cartDatabase
-    service: cartservice
-    name_path: [inClusterRedis, name]
-    create_path: [inClusterRedis, create]
-
 # How the system RCAEval ran differs from the v1 thesis fork
 # (infrastructure/k8s-cluster @ research/thesis, KG v1 73 nodes / 85 edges).
 # Rendered into experiments/v2/kg_validation/ob.md by the validator.

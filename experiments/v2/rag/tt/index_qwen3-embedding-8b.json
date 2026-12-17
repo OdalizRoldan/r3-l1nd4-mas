@@ -1,0 +1,40 @@
+{
+ "system": "TT",
+ "embedder": {
+  "id": "qwen3-embedding-8b",
+  "provider": "openai_compat",
+  "model": "Qwen/Qwen3-Embedding-8B",
+  "base_url_env": "VLLM_BASE_URL",
+  "models_entry": {
+   "id": "Qwen/Qwen3-Embedding-8B",
+   "object": "model",
+   "created": 1677610602,
+   "owned_by": "openai",
+   "max_input_tokens": 40960,
+   "max_output_tokens": 40960
+  }
+ },
+ "dims": 4096,
+ "embed_seconds": 164.9,
+ "chunks_sha256": "1654b5e729768a879b29dded62374b9c8f53ebd3ad6d400f9881b9d08dc7a0e2",
+ "vectors_sha256": "e2bed9d518ef854dcae44951d70616119602b449b134132e307c511f6c4f7d11",
+ "corpus": {
+  "system": "TT",
+  "source": {
+   "repo": "https://github.com/FudanSELab/train-ticket",
+   "tag": "v0.1.0",
+   "commit": "56b95d722806f608a212ab5dfc5005f2130d814d"
+  },
+  "chunk_lines": 60,
+  "chunk_overlap": 15,
+  "n_files": 551,
+  "n_chunks": 909,
+  "by_source": {
+   "S1": 41,
+   "S2": 470,
+   "S3": 39,
+   "S5": 1
+  },
+  "files_sha256": "cdd5164be7a30bfc3434a5a200add5c8eb8d7952aff02fce954e48deb46d41be"
+ }
+}

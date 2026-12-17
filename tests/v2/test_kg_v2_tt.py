@@ -225,7 +225,6 @@ class RestTreeSitterTest(unittest.TestCase):
             ("S2", "DEPENDS_ON", "TsRebookService", "TsOrderService", ""),        # POST: no endpoint
             ("S2", "USES_DB", "TsOrderService", "TsOrderMongo", ""),             # identity from S1 config
             ("S2", "USES_DB", "TsVoucherService", "TsVoucherMysql", ""),
-            ("S2", "OWNS_DB", "TsVoucherService", "TsVoucherMysql", ""),          # DDL next to the driver
             ("S3", "EXPOSES", "TsOrderService", "TsOrderService.GET /api/v1/orderservice/order/{orderId}",
              "GET /api/v1/orderservice/order/{orderId}"),
             ("S3", "EXPOSES", "TsOrderService", "TsOrderService.DELETE /api/v1/orderservice/order/{orderId}",
@@ -238,8 +237,8 @@ class RestTreeSitterTest(unittest.TestCase):
         drv = next(c for c in doc["candidates"] if c["kind"] == "driver" and c["src"] == "TsOrderService")
         self.assertIn("own configuration (S1)", drv["detail"])
         kg = kg_document(prof, doc)
-        self.assertEqual(kg["edge_counts"], {"CALLS": 1, "DEPENDS_ON": 1, "EXPOSES": 2, "OWNS_DB": 1, "USES_DB": 2})
-        self.assertEqual(run_python_checks(kg)[2]["passed"], True)
+        self.assertEqual(kg["edge_counts"], {"CALLS": 1, "DEPENDS_ON": 1, "EXPOSES": 2, "USES_DB": 2})
+        self.assertNotIn("K3", {c["id"] for c in run_python_checks(kg)})  # retired with OWNS_DB
 
 
 class ConfigFileTest(unittest.TestCase):
@@ -254,7 +253,7 @@ class ProfileTtTest(unittest.TestCase):
     def test_real_profile(self):
         p = load_profile(PROFILE)
         self.assertEqual(p.system, "RE2-TT")
-        self.assertEqual(p.bolt_uri, "bolt://localhost:7690")
+        self.assertEqual(p.bolt_uri, "bolt://localhost:7691")
         self.assertEqual(p.contract_kind, "spring_mvc")
         self.assertNotIn("trace", p.raw)
         self.assertEqual(len(p.services), 42)

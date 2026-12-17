@@ -47,6 +47,9 @@ front `v2/<front>`; release tags `v2.0-redesign-dev-freeze`,
 
 ## 2. L0 evidence (deterministic)
 
+> Refined by `contracts/l0_and_interface.md` (2026-12-08): names, candidate set, windows,
+> z floor, drain3 ids, `G_obs` variants, cache. Where they differ, the contract wins.
+
 Input per case: `metrics.json`/metrics CSV, `logs.csv`, `traces.csv`,
 `inject_time.txt` (formats confirmed in 008 E0).
 
@@ -78,7 +81,7 @@ versions in 008 E0):
 | Source | Method | Produces |
 |---|---|---|
 | S1 config | manifests, env vars, URLs (reuse 003/005 parsers: DSN, URL, specific-before-generic rules) | service-level `DEPENDS_ON`, `USES_DB` candidates |
-| S2 code | tree-sitter AST queries per language (Go, Python, Node.js, Java, C#): client stub invocations, HTTP client calls with resolvable targets, DB driver usage, migrations/DDL | method-level `CALLS`, `USES_DB`, `OWNS_DB` evidence |
+| S2 code | tree-sitter AST queries per language (Go, Python, Node.js, Java, C#): client stub invocations, HTTP client calls with resolvable targets, DB driver usage, migrations/DDL | method-level `CALLS`, `USES_DB` evidence |
 | S3 contract | `.proto`, OpenAPI/Swagger | `RpcMethod`/`Endpoint` nodes, `EXPOSES` |
 | S4 observed | normal-period traces of the RCAEval cases | `CALLS` (method if span names carry it) |
 | S5 curated | YAML with mandatory `justification` and reference | anything the rest cannot resolve |
@@ -90,7 +93,6 @@ Rules table (published in TFG and paper):
 | R-CALL-M | `CALLS{method}` | S2 invocation of that method, or S4 span of that method | none: without it, R-DEP |
 | R-DEP | `DEPENDS_ON` | S1 configured target, no method evidence | kept service-level |
 | R-USES | `USES_DB` | S1 connection config or S2 driver use | none |
-| R-OWNS | `OWNS_DB` | S2 DDL/migrations in the service, or datastore deployed in the service's chart | if absent: `USES_DB` only + flag `owner_unknown` |
 | R-EXP | `EXPOSES` | S3 contract | none |
 | R-CUR | any | S5 entry with justification | logged in the adjudication file |
 
@@ -121,6 +123,8 @@ contributing sources; confidence `high` if >= 2 independent sources (S1-S4),
 Output: `experiments/v2/kg_validation/<system>.json` + markdown.
 
 ## 5. Knowledge interface and backends
+
+> Constraints on names, RAG chunk metadata and `kg_text`: `contracts/l0_and_interface.md` §2, §11.
 
 Tools (same names, args and return shape in every backend):
 `get_dependencies(service)`, `get_dependents(service)`,
@@ -174,6 +178,30 @@ return CONFIRMED(unexplained=...)   # silent callers are allowed (S7 lesson)
 `tol` in `budgets.yaml`. Unit tests: S7-like partial failure confirmed; earlier
 unrelated anomaly rejected; untraced dependency yields INCONCLUSIVE, not
 REJECTED. False-rejection rate vs RCAEval GT is reported (008).
+
+**Fallback mode for cases without traces (spec 008 RCE-041, 2026-12-16).** Used by
+RE2-SS (no `traces.csv`) and by arm A9t (the L0 cache replaced by its no-traces view,
+`agent_v2/evidence/no_traces.py`: trace evidence removed, onsets, anomalous set and
+pre-ranking recomputed from metrics and logs). Selection is automatic and recorded
+(`select_mode`, run record `l3_mode`):
+
+```
+if cache.availability.traces:            mode = trace     # the pseudocode above, unchanged
+elif a declared topology G_decl exists:  mode = fallback, topology = declared
+else:                                    mode = fallback, topology = none
+
+fallback/declared: the pseudocode above with G_obs := G_decl, where
+    G_decl = KG CALLS | DEPENDS_ON | USES_DB edges with >= 1 non-trace source
+             (S1, S2, S3, S5; S4-only edges dropped), canonical names
+    "no spans" reads "outside G_decl" (still cannot reject)
+fallback/none:
+    if h not in S: return REJECTED("no anomaly on h")
+    return INCONCLUSIVE("no topology available")
+```
+
+Same `tol` (15 s, frozen by RCE-008). Fallback verdicts carry `mode: "fallback"` and
+`topology`; trace-mode verdicts are byte-identical to RDS-051. Dev measurement on RE2-OB
+dev with traces dropped: `experiments/v2/l0_dev/l3_fallback_dev.md`.
 
 Optional interventional variant (`validation/interventional.py`): causal
 skeleton = KG `CALLS`/`DEPENDS_ON`/`USES_DB` reversed to the propagation

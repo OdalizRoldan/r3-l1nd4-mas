@@ -1,21 +1,19 @@
 {
   "system": "RE2-OB",
   "kg_version": "v2",
-  "profile_sha256": "df7ce81268e3b8a7cd7acb03fe7f969fd55e4ba5ec796eaea82bf22ec6269ffb",
+  "profile_sha256": "a13b106c2412d0ad7853aac4f56e19702402fbf911c755b0dcfb106f49989c36",
   "source": {
     "repo": "https://github.com/GoogleCloudPlatform/microservices-demo",
     "tag": "v0.9.0",
     "commit": "d138db567079e2ef982d46b2993f8349cb18e2b2"
   },
   "excluded_sources": [],
-  "owner_ambiguous": [],
   "n_nodes": 27,
-  "n_edges": 38,
+  "n_edges": 37,
   "edge_counts": {
     "CALLS": 20,
     "DEPENDS_ON": 1,
     "EXPOSES": 15,
-    "OWNS_DB": 1,
     "USES_DB": 1
   },
   "nodes": [
@@ -1388,26 +1386,6 @@
           "kind": "env_var",
           "ref": "kubernetes-manifests/loadgenerator.yaml#loadgenerator/frontend-check/env/FRONTEND_ADDR",
           "detail": "FRONTEND_ADDR=frontend:80"
-        }
-      ]
-    },
-    {
-      "type": "OWNS_DB",
-      "src": "CartService",
-      "dst": "RedisCart",
-      "method": null,
-      "rule": "R-OWNS",
-      "sources": [
-        "S1"
-      ],
-      "confidence": "medium",
-      "flags": [],
-      "evidence": [
-        {
-          "source": "S1",
-          "kind": "chart_owner",
-          "ref": "helm-chart/values.yaml#cartDatabase.inClusterRedis.name",
-          "detail": "cartDatabase declares in-cluster redis-cart (create=true)"
         }
       ]
     },

@@ -24,7 +24,7 @@ SOURCE_NAMES = {
     "S4": "observed (normal-window traces, dev split)",
     "S5": "curated (YAML with justification)",
 }
-EDGE_TYPES = ("CALLS", "DEPENDS_ON", "USES_DB", "OWNS_DB", "EXPOSES")
+EDGE_TYPES = ("CALLS", "DEPENDS_ON", "USES_DB", "EXPOSES")  # OWNS_DB dropped 2026-12-10
 FORBIDDEN_PORTS = (7687, 7688)  # v1 (frozen) and OTel demo stacks
 
 _PASCAL = re.compile(r"^[A-Z][A-Za-z0-9]*$")
@@ -37,7 +37,7 @@ class ProfileError(ValueError):
 @dataclass(frozen=True)
 class Evidence:
     source: str          # S1..S5
-    kind: str            # env_var, chart_owner, stub_call, driver, proto_rpc, client_span, parent_child, curated
+    kind: str            # env_var, stub_call, driver, proto_rpc, client_span, parent_child, curated
     ref: str             # artifact locator (relative path[:line] or channel description)
     detail: str = ""     # short human-readable detail
 

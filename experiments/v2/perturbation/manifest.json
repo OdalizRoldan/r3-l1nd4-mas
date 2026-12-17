@@ -1,0 +1,12 @@
+{
+ "ob_neutral.json": {
+  "sha256": "d4dbbe1c00084d7fa3c4034a32804ee065582a1a57ba251d4ac37db01e4716a8",
+  "kg_sha256": "536ecd21ec04eeec4619b51a41b8eb822b233e15c570743f8691e4ffbd4a17f6",
+  "n_entries": 41
+ },
+ "tt_neutral.json": {
+  "sha256": "4cf2a4784b30baabdcb0fc306a1a1d831c9057187d53ea6fa8abbd4482abf4bc",
+  "kg_sha256": "647762a85eb7630cdd990dd5a1e5ad0fb723f3f2ed574ef3a6b4f77901c9e59f",
+  "n_entries": 166
+ }
+}

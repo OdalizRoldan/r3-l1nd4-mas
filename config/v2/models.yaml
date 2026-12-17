@@ -1,0 +1,42 @@
+# Models for the v2 arms (spec 007 FR10/FR11, plan section 8).
+# A model enters the grid only after passing the admission gate (RDS-011):
+# experiments/v2/model_admission.json.
+#
+# openai_compat models are served behind VLLM_BASE_URL (ephemeral ngrok URL, read from the
+# environment or .env, never committed). The endpoint is a LiteLLM proxy in front of vLLM.
+#
+# candidate: true marks a model outside the selected set that may be admitted if it passes
+# the gate (spec FR11: Apertus-70B, tool calling unverified).
+models:
+  sonnet-4.6:
+    provider: anthropic
+    model: claude-sonnet-4-6
+    temperature: 0
+  gpt-oss-120b:
+    provider: openai_compat
+    base_url_env: VLLM_BASE_URL
+    model: openai/gpt-oss-120b
+    temperature: 0
+  qwen3.8-27b:
+    provider: openai_compat
+    base_url_env: VLLM_BASE_URL
+    model: Qwen/Qwen3.8-27B
+    temperature: 0
+  mistral-small-4:
+    provider: openai_compat
+    base_url_env: VLLM_BASE_URL
+    model: mistralai/Mistral-Small-4-119B-2603
+    temperature: 0
+  apertus-70b:
+    provider: openai_compat
+    base_url_env: VLLM_BASE_URL
+    model: swiss-ai/Apertus-70B-Instruct-2509
+    temperature: 0
+    candidate: true
+  gemini:
+    provider: google
+    model: TODO
+    enabled: false      # needs purchased tokens (RDS-012)
+embeddings:
+  qwen3-embedding-8b: {provider: openai_compat, base_url_env: VLLM_BASE_URL, model: Qwen/Qwen3-Embedding-8B}
+  nomic-embed-text: {provider: ollama, model: nomic-embed-text}

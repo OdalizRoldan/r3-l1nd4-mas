@@ -31,7 +31,7 @@ Cuatro listas, en el archivo YAML:
 |---|---|
 | `calls` | Cada llamada REST hecha por el codigo de un servicio desplegado a otro servicio: origen, destino, metodo (endpoint), evidencia. |
 | `dependencies` | Dependencias servicio-a-servicio sin metodo identificable (por ejemplo, rutas de un proxy). |
-| `datastores` | Aristas servicio -> almacen de datos, con relacion `USES_DB` u `OWNS_DB`. |
+| `datastores` | Aristas servicio -> almacen de datos, con relacion `USES_DB`. |
 | `excluded` | Lo que se considero y se descarto, con el motivo. |
 
 Se anota el sistema **tal como se despliega**: los manifiestos de
@@ -203,19 +203,16 @@ entrada `dependencies` desde `TsUiDashboard` con `kind: HTTP-proxy`, aunque
 haya varias `location` hacia el mismo destino. No se derivan `calls` de las
 rutas del proxy. Archivo: `ts-ui-dashboard/nginx.conf`.
 
-## 8. Almacenes de datos: USES_DB vs OWNS_DB
+## 8. Almacenes de datos: USES_DB
 
 - `USES_DB`: el servicio lee o escribe el almacen en el despliegue. Evidencia:
   la configuracion que lo apunta al almacen (`spring.data.mongodb.host` en
   `application.yml`, una cadena de conexion o un `host` en el codigo) y, si es
   posible, el codigo que lo usa (un repositorio de Spring Data, un driver).
   Una configuracion comentada no cuenta.
-- `OWNS_DB`: el servicio es **la unica carga de trabajo** configurada para usar
-  ese almacen. Para comprobarlo, buscar el nombre del almacen en toda la
-  configuracion y el codigo. Un dueno lleva **dos** entradas: una `USES_DB` y
-  una `OWNS_DB`.
-- Si dos servicios usan el mismo almacen, ninguno es dueno: ambos llevan solo
-  `USES_DB`.
+- No se anota quien es dueno del almacen: la relacion `OWNS_DB` se elimino el
+  2026-12-10 (`agent_v2/kg/RULES.md`). Si dos servicios usan el mismo almacen,
+  ambos llevan `USES_DB`.
 
 ## 9. Que se excluye (y se lista en `excluded`)
 
@@ -284,10 +281,6 @@ secciones 5 a 10.
 6. **Rutas del proxy que no existen en el destino.** La seccion 7 cuenta
    destinos, no rutas: cada destino distinto de un `proxy_pass` es una entrada
    `dependencies`, exista o no la ruta en sus controladores.
-7. **Alcance de la busqueda para `OWNS_DB`.** Se busca el nombre del almacen en
-   `ts-*/` (codigo y `src/main/resources/`) y en
-   `deployment/kubernetes-manifests/quickstart-k8s/`. Otros manifiestos
-   (`docker-compose.yml`, helm, etc.) no definen el despliegue anotado y no se
-   consideran.
+7. (Retirada el 2026-12-10 junto con `OWNS_DB`.)
 8. **Almacen desplegado que ningun servicio nombra.** No es arista: va a
    `excluded` con el motivo "desplegado sin uso" (seccion 9).

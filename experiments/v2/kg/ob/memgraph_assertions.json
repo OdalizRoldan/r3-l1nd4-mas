@@ -1,7 +1,7 @@
 {
   "bolt_uri": "bolt://localhost:7689",
   "nodes": 27,
-  "edges": 38,
+  "edges": 37,
   "assertions": [
     {
       "id": "K1",
@@ -10,11 +10,6 @@
     },
     {
       "id": "K2",
-      "passed": true,
-      "violations": []
-    },
-    {
-      "id": "K3",
       "passed": true,
       "violations": []
     },

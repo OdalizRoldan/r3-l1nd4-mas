@@ -4,8 +4,6 @@ Produces:
 - service-level `DEPENDS_ON` candidates: an env var of workload A whose value
   is `host[:port]` or a URL whose host is a k8s Service selecting workload B;
 - `USES_DB` candidates: same, when B is a declared datastore;
-- `OWNS_DB` candidates: a chart values block scoped to one service declares an
-  in-cluster datastore and switches it on (profile `helm_owner_blocks`);
 - the list of deployed workloads (for the deployment-conformance check).
 
 Service configuration files shipped with a workload (profile `config_files`,
@@ -118,26 +116,6 @@ def extract(source_root: Path, profile: Profile) -> dict[str, Any]:
                 rel = f.relative_to(source_root).as_posix()
                 candidates.append(Candidate(etype, caller, tgt["name"], None, Evidence(
                     "S1", "env_var", f"{rel}#{wname}/{c['name']}/env/{env['name']}", f"{env['name']}={val}")))
-
-    # Chart values: service-scoped datastore block (R-OWNS evidence).
-    values_path = source_root / src["helm_values"] if src.get("helm_values") else None
-    if values_path and values_path.exists():
-        values = yaml.safe_load(values_path.read_text(encoding="utf-8")) or {}
-        for blk in profile.raw.get("helm_owner_blocks", []):
-            node = values.get(blk["key"])
-            if not isinstance(node, dict):
-                continue
-            name, create = node, node
-            for k in blk["name_path"]:
-                name = name.get(k, {}) if isinstance(name, dict) else None
-            for k in blk["create_path"]:
-                create = create.get(k) if isinstance(create, dict) else None
-            if create is True and isinstance(name, str) and name in reg and reg[name]["_node"] == "datastore":
-                owner = reg[blk["service"]]["name"]
-                rel = values_path.relative_to(source_root).as_posix()
-                candidates.append(Candidate("OWNS_DB", owner, reg[name]["name"], None, Evidence(
-                    "S1", "chart_owner", f"{rel}#{blk['key']}." + ".".join(blk["name_path"]),
-                    f"{blk['key']} declares in-cluster {name} (create=true)")))
 
     cfg = extract_config_files(source_root, profile)
     candidates += cfg["candidates"]

@@ -1,0 +1,44 @@
+{
+ "system": "OB",
+ "embedder": {
+  "id": "qwen3-embedding-8b",
+  "provider": "openai_compat",
+  "model": "Qwen/Qwen3-Embedding-8B",
+  "base_url_env": "VLLM_BASE_URL",
+  "models_entry": {
+   "id": "Qwen/Qwen3-Embedding-8B",
+   "object": "model",
+   "created": 1677610602,
+   "owned_by": "openai",
+   "max_input_tokens": 40960,
+   "max_output_tokens": 40960
+  }
+ },
+ "dims": 4096,
+ "embed_seconds": 35.2,
+ "chunks_sha256": "2480ee4635d4a0421863041568c831451d8eac33910e4dcbdcaccb645e102ed1",
+ "vectors_sha256": "421bf2ddcb3369428bb85df1b01d9ca26a4717747495726c190a6ec1b8fed409",
+ "perturbation": {
+  "level": "neutral",
+  "kg_sha256": "536ecd21ec04eeec4619b51a41b8eb822b233e15c570743f8691e4ffbd4a17f6",
+  "source_chunks_sha256": "f97ac073f85976751fef1f71e0a1b7f5ff6fcd0988c1ab183e220796075d81c5"
+ },
+ "corpus": {
+  "system": "OB",
+  "source": {
+   "repo": "https://github.com/GoogleCloudPlatform/microservices-demo",
+   "tag": "v0.9.0",
+   "commit": "d138db567079e2ef982d46b2993f8349cb18e2b2"
+  },
+  "chunk_lines": 60,
+  "chunk_overlap": 15,
+  "n_files": 52,
+  "n_chunks": 146,
+  "by_source": {
+   "S1": 13,
+   "S2": 37,
+   "S3": 1,
+   "S5": 1
+  }
+ }
+}

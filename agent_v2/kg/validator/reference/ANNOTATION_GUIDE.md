@@ -28,7 +28,7 @@ Cuatro listas, en el archivo YAML:
 |---|---|
 | `calls` | Cada llamada gRPC hecha por el codigo de un servicio desplegado: origen, destino, metodo, evidencia. |
 | `dependencies` | Dependencias servicio-a-servicio que no son gRPC (por ejemplo HTTP). |
-| `datastores` | Aristas servicio -> almacen de datos, con relacion `USES_DB` u `OWNS_DB`. |
+| `datastores` | Aristas servicio -> almacen de datos, con relacion `USES_DB`. |
 | `excluded` | Lo que se considero y se descarto, con el motivo. |
 
 Se anota el sistema **tal como se despliega por defecto**: los manifiestos de
@@ -118,17 +118,14 @@ Por ejemplo, un servicio que hace peticiones HTTP a otro. Buscar clientes HTTP
 carga) y la variable de entorno que da el host. `kind` describe el tipo
 (`HTTP`, etc.).
 
-## 7. Almacenes de datos: USES_DB vs OWNS_DB
+## 7. Almacenes de datos: USES_DB
 
 - `USES_DB`: el servicio lee o escribe el almacen en el despliegue por defecto.
   Evidencia: la variable de entorno o configuracion que lo apunta al almacen y,
   si es posible, la linea de codigo que lee/escribe.
-- `OWNS_DB`: el servicio es **la unica carga de trabajo** configurada para usar
-  ese almacen (la unica cuya configuracion lo declara). Para comprobarlo, buscar
-  el nombre del almacen en todos los manifiestos. Un dueno lleva **dos**
-  entradas: una `USES_DB` y una `OWNS_DB`.
-- Si dos servicios usan el mismo almacen, ninguno es dueno: ambos llevan solo
-  `USES_DB`.
+- No se anota quien es dueno del almacen: la relacion `OWNS_DB` se elimino el
+  2026-12-10 (`agent_v2/kg/RULES.md`). Si dos servicios usan el mismo almacen,
+  ambos llevan `USES_DB`.
 
 ## 8. Que se excluye (y se lista en `excluded`)
 

@@ -69,7 +69,7 @@ def _ds_item(x: dict[str, Any]) -> tuple:
 def manual_reference(ref: dict[str, Any]) -> dict[str, set[tuple]]:
     methods = {(c["src"], c["dst"], c["method"]) for c in ref.get("calls") or []}
     pairs = {(s, d) for s, d, _ in methods} | {(x["src"], x["dst"]) for x in ref.get("dependencies") or []}
-    ds = {_ds_item(x) for x in ref.get("datastores") or []}
+    ds = {d for d in (_ds_item(x) for x in ref.get("datastores") or []) if d[0] in DS_TYPES}
     return {"service_pair": pairs, "method": methods, "datastore": ds}
 
 
@@ -138,7 +138,7 @@ def candidate_universe(profile: Profile, contract: dict[str, list[str]]) -> dict
     return {"service_pair": pairs, "method": methods}
 
 
-DS_TYPES = ("USES_DB", "OWNS_DB")
+DS_TYPES = ("USES_DB",)  # OWNS_DB dropped 2026-12-10; annotated OWNS_DB items are ignored
 
 
 def annotation_universe(profile: Profile, contract: dict[str, list[str]]) -> dict[str, set[tuple]]:
@@ -232,7 +232,7 @@ def inter_annotator(profile: Profile, contract: dict[str, list[str]], var: dict[
                         "sizes": {lvl: len(a["sets"][lvl]) for lvl in LEVELS}} for a in anns],
         "universe_sizes": {lvl: len(full[lvl]) for lvl in LEVELS},
         "universe_note": "service_pair and method: the candidate universe of the source kappa; datastore: "
-                         "every (USES_DB|OWNS_DB, service, datastore) of the profile; plus any annotated item "
+                         "every (USES_DB, service, datastore) of the profile; plus any annotated item "
                          "outside it",
         "out_of_universe": {lvl: [list(e) for e in v] for lvl, v in out_of_universe.items()},
         "pairs": pairs_out,

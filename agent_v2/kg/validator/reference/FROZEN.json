@@ -1,0 +1,16 @@
+{
+ "frozen_on": "2026-12-10",
+ "spec": "008 CE12 / RCE-009",
+ "note": "sha256 over the file with LF line endings. Any later change is a deviation: append it to 'deviations' with date and reason, then update the hash.",
+ "files": {
+  "ANNOTATION_GUIDE_TT.md": "c9e4d7c258025fa3ae7a12624a5437889d90f16bc7dfb4d670596a50544fdb51",
+  "ANNOTATION_GUIDE.md": "fe6467cbf296472a4a05a0a1e5f81744437f0f89375393989a2c3978e8cfba7c",
+  "GUIA_REVISION_HUMANA.md": "d08e7b9413cc0dc19b7a90c34b8c5b316c980c374a79324c4e3619ab97b94b5d",
+  "tt_human_TEMPLATE.yaml": "c5e0e599b96d664e51095a2d3e073398df5768a602d6da32f56853221d66caa9",
+  "ob_human_TEMPLATE.yaml": "0b9d511d3c5059a87ac00de43031df5cc8c776108ba40c996be7443b9b3cd40f",
+  "audit/AUDITORIA_TT.md": "d1018226c87ffc46d845b8cb7534e6af45a23cd8c2704834fb98bbaddee2e34b",
+  "audit/tt_audit_sheet.csv": "37c821ac663f155bfebd1debcf9b48d3fdb639587534ad5a00526fbe9974a841",
+  "audit/tt_audit_second.csv": "a6457f160a400d525a48a157bb1f6405c8ad678ee6d4b806797bf0a9a4dead7d"
+ },
+ "deviations": []
+}

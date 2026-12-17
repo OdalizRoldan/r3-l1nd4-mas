@@ -1,0 +1,695 @@
+{
+ "system": "RE2-TT",
+ "dataset": "RE2",
+ "n_cases": 90,
+ "cases_by_quality": {
+  "ok": 76,
+  "truncated": 2,
+  "reduced_workload": 12
+ },
+ "window": "normal, inject_time - 600 s to inject_time",
+ "rule": "strict G_obs (L0 contract \u00a77)",
+ "n_pairs": 55,
+ "pairs": [
+  {
+   "src": "ts-admin-basic-info-service",
+   "dst": "ts-config-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  },
+  {
+   "src": "ts-admin-basic-info-service",
+   "dst": "ts-price-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  },
+  {
+   "src": "ts-admin-travel-service",
+   "dst": "ts-travel-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  },
+  {
+   "src": "ts-admin-travel-service",
+   "dst": "ts-travel2-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  },
+  {
+   "src": "ts-basic-service",
+   "dst": "ts-price-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-basic-service",
+   "dst": "ts-route-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-basic-service",
+   "dst": "ts-station-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  },
+  {
+   "src": "ts-basic-service",
+   "dst": "ts-train-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-consign-service",
+   "dst": "ts-consign-price-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  },
+  {
+   "src": "ts-food-service",
+   "dst": "ts-food-map-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  },
+  {
+   "src": "ts-food-service",
+   "dst": "ts-station-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  },
+  {
+   "src": "ts-food-service",
+   "dst": "ts-travel-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  },
+  {
+   "src": "ts-inside-payment-service",
+   "dst": "ts-order-other-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  },
+  {
+   "src": "ts-inside-payment-service",
+   "dst": "ts-order-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  },
+  {
+   "src": "ts-inside-payment-service",
+   "dst": "ts-payment-service",
+   "n_cases": 78,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 1
+   }
+  },
+  {
+   "src": "ts-order-other-service",
+   "dst": "ts-station-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  },
+  {
+   "src": "ts-order-service",
+   "dst": "ts-station-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-assurance-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-contacts-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-food-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-order-other-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-seat-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-security-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-station-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-ticketinfo-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-travel2-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-preserve-other-service",
+   "dst": "ts-user-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-assurance-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-contacts-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-food-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-order-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-seat-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-security-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-station-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-ticketinfo-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-travel-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-preserve-service",
+   "dst": "ts-user-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-seat-service",
+   "dst": "ts-config-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-seat-service",
+   "dst": "ts-order-other-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-seat-service",
+   "dst": "ts-order-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-seat-service",
+   "dst": "ts-travel-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-seat-service",
+   "dst": "ts-travel2-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-security-service",
+   "dst": "ts-order-other-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-security-service",
+   "dst": "ts-order-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-ticketinfo-service",
+   "dst": "ts-basic-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  },
+  {
+   "src": "ts-travel-service",
+   "dst": "ts-order-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-travel-service",
+   "dst": "ts-route-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  },
+  {
+   "src": "ts-travel-service",
+   "dst": "ts-seat-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-travel-service",
+   "dst": "ts-ticketinfo-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  },
+  {
+   "src": "ts-travel-service",
+   "dst": "ts-train-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  },
+  {
+   "src": "ts-travel2-service",
+   "dst": "ts-order-other-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-travel2-service",
+   "dst": "ts-route-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  },
+  {
+   "src": "ts-travel2-service",
+   "dst": "ts-seat-service",
+   "n_cases": 77,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1
+   }
+  },
+  {
+   "src": "ts-travel2-service",
+   "dst": "ts-ticketinfo-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  },
+  {
+   "src": "ts-travel2-service",
+   "dst": "ts-train-service",
+   "n_cases": 89,
+   "by_quality": {
+    "ok": 76,
+    "truncated": 1,
+    "reduced_workload": 12
+   }
+  }
+ ],
+ "mongo_clients": [
+  {
+   "service": "ts-assurance-service",
+   "n_cases": 77,
+   "collections": [
+    "ts.assurance"
+   ],
+   "instance_by_convention": "ts-assurance-mongo"
+  },
+  {
+   "service": "ts-auth-service",
+   "n_cases": 89,
+   "collections": [
+    "ts-auth-mongo.user"
+   ],
+   "instance_by_convention": "ts-auth-mongo"
+  },
+  {
+   "service": "ts-config-service",
+   "n_cases": 89,
+   "collections": [
+    "ts.config"
+   ],
+   "instance_by_convention": "ts-config-mongo"
+  },
+  {
+   "service": "ts-consign-price-service",
+   "n_cases": 89,
+   "collections": [
+    "ts.consign_price"
+   ],
+   "instance_by_convention": "ts-consign-price-mongo"
+  },
+  {
+   "service": "ts-consign-service",
+   "n_cases": 89,
+   "collections": [
+    "ts.consign_record"
+   ],
+   "instance_by_convention": "ts-consign-mongo"
+  },
+  {
+   "service": "ts-contacts-service",
+   "n_cases": 77,
+   "collections": [
+    "ts.contacts"
+   ],
+   "instance_by_convention": "ts-contacts-mongo"
+  },
+  {
+   "service": "ts-food-map-service",
+   "n_cases": 89,
+   "collections": [
+    "ts.stores",
+    "ts.trainfoods"
+   ],
+   "instance_by_convention": "ts-food-map-mongo"
+  },
+  {
+   "service": "ts-food-service",
+   "n_cases": 77,
+   "collections": [
+    "ts.foodorder"
+   ],
+   "instance_by_convention": "ts-food-mongo"
+  },
+  {
+   "service": "ts-inside-payment-service",
+   "n_cases": 78,
+   "collections": [
+    "ts.addMoney",
+    "ts.payment"
+   ],
+   "instance_by_convention": "ts-inside-payment-mongo"
+  },
+  {
+   "service": "ts-order-other-service",
+   "n_cases": 89,
+   "collections": [
+    "ts.orders"
+   ],
+   "instance_by_convention": "ts-order-other-mongo"
+  },
+  {
+   "service": "ts-order-service",
+   "n_cases": 89,
+   "collections": [
+    "ts.orders"
+   ],
+   "instance_by_convention": "ts-order-mongo"
+  },
+  {
+   "service": "ts-payment-service",
+   "n_cases": 78,
+   "collections": [
+    "ts.payment"
+   ],
+   "instance_by_convention": "ts-payment-mongo"
+  },
+  {
+   "service": "ts-price-service",
+   "n_cases": 89,
+   "collections": [
+    "ts.price_config"
+   ],
+   "instance_by_convention": "ts-price-mongo"
+  },
+  {
+   "service": "ts-route-service",
+   "n_cases": 89,
+   "collections": [
+    "ts.routes"
+   ],
+   "instance_by_convention": "ts-route-mongo"
+  },
+  {
+   "service": "ts-security-service",
+   "n_cases": 77,
+   "collections": [
+    "ts.security_config"
+   ],
+   "instance_by_convention": "ts-security-mongo"
+  },
+  {
+   "service": "ts-station-service",
+   "n_cases": 90,
+   "collections": [
+    "ts.station"
+   ],
+   "instance_by_convention": "ts-station-mongo"
+  },
+  {
+   "service": "ts-train-service",
+   "n_cases": 89,
+   "collections": [
+    "ts.trainType"
+   ],
+   "instance_by_convention": "ts-train-mongo"
+  },
+  {
+   "service": "ts-travel-service",
+   "n_cases": 89,
+   "collections": [
+    "ts.trip"
+   ],
+   "instance_by_convention": "ts-travel-mongo"
+  },
+  {
+   "service": "ts-travel2-service",
+   "n_cases": 89,
+   "collections": [
+    "ts.trip"
+   ],
+   "instance_by_convention": "ts-travel2-mongo"
+  },
+  {
+   "service": "ts-user-service",
+   "n_cases": 78,
+   "collections": [
+    "ts-user-mongo.user"
+   ],
+   "instance_by_convention": "ts-user-mongo"
+  }
+ ]
+}

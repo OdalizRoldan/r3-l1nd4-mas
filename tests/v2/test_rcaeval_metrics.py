@@ -43,6 +43,9 @@ class ResultParsingTest(unittest.TestCase):
     def test_result_name_with_dashed_service(self):
         self.assertEqual(parse_result_name("ts-order-service_delay_2.json"),
                          ("ts-order-service", "delay", 2))
+        # RE3-TT second batch (ts-route-service_f3_1/<n>), labelled "1-<n>" by RCAEval
+        self.assertEqual(parse_result_name("ts-route-service_f3_1-2.json"),
+                         ("ts-route-service", "f3", 5))
 
     def test_parse_printed_avg5(self):
         out = "--- Evaluation results ---\nAvg@5-CPU:   0.64\nAvg@5-SOCKET: 0.67\n---\nAvg speed: 0.17\n"
