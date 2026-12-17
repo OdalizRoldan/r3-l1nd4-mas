@@ -53,6 +53,8 @@
   and cache builder `agent_v2/evidence/cache.py` exist (007 RDS-020..024, PR #29); dev
   tuning in `experiments/v2/l0_dev/tuning.md`; no full RE2 cache recorded yet (RCE-004b),
   RE3 not registered.
+  **RE2 cache built (2026-12-17, RCE-004b):** all 270 RE2 cases, variant `main`, one parameter
+  hash; manifest `experiments/v2/l0_cache/re2_main_manifest.json`. RE3 still to register.
 - [~] **RCE-005** KG per system + validation report (007 M3), OB first.
   - 2026-12-01, OB done (branch of this commit): profile
     `config/v2/profiles/ob_upstream.yaml` (upstream OB v0.9.0 `d138db5`,
