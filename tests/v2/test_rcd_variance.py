@@ -59,3 +59,19 @@ def test_summary_file_written(tree):
     assert rv.main(["--dataset", "ds"]) == 0
     out = json.loads((tree / "rcd_variance/summary/ds_rcd.json").read_text(encoding="utf-8"))
     assert out["method"] == "rcd" and out["dataset"] == "ds" and out["n_runs"] == 3
+
+
+def test_legacy_file_without_errors_view(tree):
+    legacy = _result(0.30)
+    del legacy["overall_errors_as_miss"]
+    _write(tree, "ds/rcd.json", legacy)
+    s = rv.summarise(rv.run_files("ds"))
+    assert s["runs"][0]["overall_errors_as_miss"]["AC@1"] == pytest.approx(0.30)
+
+
+def test_legacy_file_with_failures_refused(tree):
+    legacy = _result(0.30, errors=1)
+    del legacy["overall_errors_as_miss"]
+    _write(tree, "ds/rcd.json", legacy)
+    with pytest.raises(SystemExit):
+        rv.summarise(rv.run_files("ds"))

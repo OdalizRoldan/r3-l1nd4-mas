@@ -271,5 +271,23 @@ min and max over runs, sha256 of every input).
   runs and stays far below it at AC@3 (0.16 to 0.21 vs 0.64) and Avg@5 (0.16 to 0.20 vs
   0.54). The gap is larger than the spread between runs, so it is a reproduction
   discrepancy, recorded as such, not noise.
-- Pending: three runs on RE2-OB and RE2-SS (single runs so far; RE2-OB took about 6.5 h).
+
+RE2-OB and RE2-SS have three runs each too (repetitions 2 and 3 ran on 2026-12-15/16 with no
+per-case limit, matching repetition 1; summaries `rcd_variance/summary/re2-{ob,ss}_rcd.json`).
+No case failed, so both views coincide, and every run passes the cross-check. Repetition 1 of
+RE2-OB predates the errors-as-miss view; with no failed case it equals `overall`, and the
+summary tool fills it in that case only (it refuses a legacy file with failures).
+
+| Failed = miss (n = 90 each) | Rep 1 | Rep 2 | Rep 3 | Mean | SD | Range |
+|---|---|---|---|---|---|---|
+| RE2-OB AC@1 | 0.6778 | 0.6778 | 0.6444 | 0.6667 | 0.0192 | 0.6444 to 0.6778 |
+| RE2-OB AC@3 | 0.7889 | 0.7778 | 0.7333 | 0.7667 | 0.0294 | 0.7333 to 0.7889 |
+| RE2-OB Avg@5 | 0.7733 | 0.7644 | 0.7244 | 0.7541 | 0.0260 | 0.7244 to 0.7733 |
+| RE2-SS AC@1 | 0.5000 | 0.4667 | 0.5222 | 0.4963 | 0.0280 | 0.4667 to 0.5222 |
+| RE2-SS AC@3 | 0.6889 | 0.6556 | 0.6778 | 0.6741 | 0.0170 | 0.6556 to 0.6889 |
+| RE2-SS Avg@5 | 0.6689 | 0.6511 | 0.6733 | 0.6644 | 0.0118 | 0.6511 to 0.6733 |
+
+- The run-to-run range is 3 to 6 points of AC@1 on every system (about 2 to 5 cases of 90).
+  Each RCD figure in the comparison tables is repetition 1; the mean and range above are
+  what the text reports for RCD.
 

@@ -112,6 +112,9 @@
   0.182 (0.156 to 0.211). The AC@3 gap to RCAEval Table 6 (0.64) is larger than the run spread:
   recorded as a reproduction discrepancy (README, RCD variance). 5 timeouts in reps 2-3 (machine
   load). Pending: 3 RCD runs on RE2-OB and RE2-SS; CIRCA on RE2-TT deferred; RE3/RE1.
+  **RCD variance done (2026-12-16):** three runs on RE2-OB, RE2-SS and RE2-TT, 0 failures on
+  OB/SS; failed = miss AC@1 mean (range) OB 0.667 (0.644-0.678), SS 0.496 (0.467-0.522), TT
+  0.115 (0.100-0.133). Summaries in `experiments/v2/baselines/rcd_variance/summary/`.
 - [~] **RCE-007** B0 chance, A8 L0-only on all cases.
   **Progress (2026-11-30):** B0 done on RE2-OB, RE2-SS and RE2-TT (90 cases each) by
   `agent_v2/baselines/chance.py` -> `experiments/v2/baselines/<dataset>/b0_chance.json`.
