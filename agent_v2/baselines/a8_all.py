@@ -156,9 +156,11 @@ def main(argv: list[str] | None = None) -> int:
             doc = {"provenance": {**prov, "method": arm,
                                   "definition": ("L0 pre-ranking" if arm == "a8" else
                                                  "L0 pre-ranking minus the services L3 rejects")},
-                   **_views(per, arm), "l3": l3_summary, "errors": errors,
-                   "per_case": [{k: v for k, v in p.items() if k not in ("a8", "a8b") or k == arm}
-                                for p in per]}
+                   **_views(per, arm), "l3": l3_summary,
+                   # same layout as the other baselines: error case ids, per-case hits on top
+                   "errors": [e["case_id"] for e in errors], "error_details": errors,
+                   "per_case": [{**{k: v for k, v in p.items() if k not in ("a8", "a8b")},
+                                 **p[arm]} for p in per if "error" not in p]}
             out = a.out_root / DATASETS[system] / f"{arm}.json"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -196,9 +198,7 @@ def compare(out_root: Path, rows: list[dict]) -> dict:
             for c in json.loads(p.read_text(encoding="utf-8"))["per_case"]:
                 if "error" in c:
                     continue
-                if m in ("a8", "a8b"):
-                    hits[c["case_id"]] = c[m]["hits"]
-                elif "hits" in c:
+                if "hits" in c:
                     hits[c["case_id"]] = c["hits"]
                 else:
                     hits[c["case_id"]] = hits_at(c["service_ranking"], true[c["case_id"]])

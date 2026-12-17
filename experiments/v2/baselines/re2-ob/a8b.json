@@ -2,8 +2,8 @@
  "provenance": {
   "dataset": "re2-ob",
   "variant": "main",
-  "commit": "d545385f3df91e312223d47b7d1685cc23c43045",
-  "run_date_utc": "2026-12-17T14:32:32+00:00",
+  "commit": "7837f33fad4d54b392eb06511074c09a99f69ce0",
+  "run_date_utc": "2026-12-17T19:12:00+00:00",
   "script": "agent_v2/baselines/a8_all.py",
   "cache_root": "experiments/v2/cache_l0",
   "manifest": "experiments/v2/l0_cache/re2_main_manifest.json",
@@ -133,6 +133,7 @@
   "mean_a8_len": 10.0
  },
  "errors": [],
+ "error_details": [],
  "per_case": [
   {
    "case_id": "c0162c972f2",
@@ -149,23 +150,21 @@
    "true_reason": "consistent",
    "wrong_candidates": 8,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "checkoutservice",
-     "currencyservice",
-     "cartservice",
-     "paymentservice",
-     "emailservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "checkoutservice",
+    "currencyservice",
+    "cartservice",
+    "paymentservice",
+    "emailservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c04d7d17af5",
@@ -182,26 +181,24 @@
    "true_reason": "consistent",
    "wrong_candidates": 9,
    "wrong_rejected": 2,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "frontend",
-     "checkoutservice",
-     "productcatalogservice",
-     "cartservice",
-     "adservice",
-     "currencyservice",
-     "shippingservice"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     1,
-     1
-    ],
-    "rank": 4
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "frontend",
+    "checkoutservice",
+    "productcatalogservice",
+    "cartservice",
+    "adservice",
+    "currencyservice",
+    "shippingservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
   },
   {
    "case_id": "c06c37ec801",
@@ -218,22 +215,20 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "productcatalogservice",
-     "frontend",
-     "adservice"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "productcatalogservice",
+    "frontend",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c09f10292c2",
@@ -250,23 +245,21 @@
    "true_reason": "consistent",
    "wrong_candidates": 4,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "frontend",
-     "cartservice",
-     "productcatalogservice",
-     "checkoutservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "frontend",
+    "cartservice",
+    "productcatalogservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c0c13d7e162",
@@ -283,20 +276,18 @@
    "true_reason": "no symptomatic entry service",
    "wrong_candidates": 4,
    "wrong_rejected": 3,
-   "a8b": {
-    "service_ranking": [
-     "currencyservice",
-     "emailservice"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "currencyservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c13edad28b2",
@@ -313,19 +304,17 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 7,
-   "a8b": {
-    "service_ranking": [
-     "emailservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "emailservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c153a70dd6a",
@@ -342,21 +331,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 8,
    "wrong_rejected": 6,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "frontend",
-     "emailservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "frontend",
+    "emailservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c16398bcfca",
@@ -373,21 +360,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 5,
-   "a8b": {
-    "service_ranking": [
-     "currencyservice",
-     "checkoutservice",
-     "frontend"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "currencyservice",
+    "checkoutservice",
+    "frontend"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c16c651e9cd",
@@ -404,22 +389,20 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "currencyservice",
-     "checkoutservice",
-     "frontend",
-     "adservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "currencyservice",
+    "checkoutservice",
+    "frontend",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c1742fae04c",
@@ -436,23 +419,21 @@
    "true_reason": "consistent",
    "wrong_candidates": 6,
    "wrong_rejected": 2,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "checkoutservice",
-     "emailservice",
-     "currencyservice",
-     "frontend"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "checkoutservice",
+    "emailservice",
+    "currencyservice",
+    "frontend"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c18fcfce9c5",
@@ -469,24 +450,22 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 2,
-   "a8b": {
-    "service_ranking": [
-     "frontend",
-     "currencyservice",
-     "checkoutservice",
-     "emailservice",
-     "paymentservice",
-     "shippingservice"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "frontend",
+    "currencyservice",
+    "checkoutservice",
+    "emailservice",
+    "paymentservice",
+    "shippingservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c19f8550540",
@@ -503,19 +482,17 @@
    "true_reason": "consistent",
    "wrong_candidates": 5,
    "wrong_rejected": 5,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "recommendationservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c1a44aa6bcc",
@@ -532,21 +509,19 @@
    "true_reason": "no symptomatic entry service",
    "wrong_candidates": 5,
    "wrong_rejected": 3,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "shippingservice",
-     "checkoutservice"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "shippingservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c1f3e165830",
@@ -563,23 +538,21 @@
    "true_reason": "consistent",
    "wrong_candidates": 9,
    "wrong_rejected": 5,
-   "a8b": {
-    "service_ranking": [
-     "frontend",
-     "productcatalogservice",
-     "recommendationservice",
-     "currencyservice",
-     "cartservice"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "frontend",
+    "productcatalogservice",
+    "recommendationservice",
+    "currencyservice",
+    "cartservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c25b46e80df",
@@ -596,22 +569,20 @@
    "true_reason": "consistent",
    "wrong_candidates": 6,
    "wrong_rejected": 3,
-   "a8b": {
-    "service_ranking": [
-     "checkoutservice",
-     "adservice",
-     "emailservice",
-     "frontend"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "checkoutservice",
+    "adservice",
+    "emailservice",
+    "frontend"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c28909f450e",
@@ -628,20 +599,18 @@
    "true_reason": "consistent",
    "wrong_candidates": 6,
    "wrong_rejected": 5,
-   "a8b": {
-    "service_ranking": [
-     "currencyservice",
-     "adservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "currencyservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c31cdbd2341",
@@ -658,22 +627,20 @@
    "true_reason": "consistent",
    "wrong_candidates": 8,
    "wrong_rejected": 5,
-   "a8b": {
-    "service_ranking": [
-     "frontend",
-     "recommendationservice",
-     "checkoutservice",
-     "productcatalogservice"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     1,
-     1
-    ],
-    "rank": 4
-   }
+   "service_ranking": [
+    "frontend",
+    "recommendationservice",
+    "checkoutservice",
+    "productcatalogservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
   },
   {
    "case_id": "c331c1cee10",
@@ -690,22 +657,20 @@
    "true_reason": "consistent",
    "wrong_candidates": 6,
    "wrong_rejected": 3,
-   "a8b": {
-    "service_ranking": [
-     "checkoutservice",
-     "emailservice",
-     "currencyservice",
-     "adservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "checkoutservice",
+    "emailservice",
+    "currencyservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c34f9239e83",
@@ -722,19 +687,17 @@
    "true_reason": "no symptomatic entry service",
    "wrong_candidates": 4,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "checkoutservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "checkoutservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c3563eda88b",
@@ -751,22 +714,20 @@
    "true_reason": "consistent",
    "wrong_candidates": 6,
    "wrong_rejected": 3,
-   "a8b": {
-    "service_ranking": [
-     "emailservice",
-     "checkoutservice",
-     "adservice",
-     "paymentservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "emailservice",
+    "checkoutservice",
+    "adservice",
+    "paymentservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c385ac6df32",
@@ -783,23 +744,21 @@
    "true_reason": "consistent",
    "wrong_candidates": 6,
    "wrong_rejected": 2,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "frontend",
-     "checkoutservice",
-     "productcatalogservice",
-     "emailservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "frontend",
+    "checkoutservice",
+    "productcatalogservice",
+    "emailservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c399b3cd9db",
@@ -816,22 +775,20 @@
    "true_reason": "earlier unexplained anomaly at recommendationservice",
    "wrong_candidates": 7,
    "wrong_rejected": 3,
-   "a8b": {
-    "service_ranking": [
-     "checkoutservice",
-     "frontend",
-     "recommendationservice",
-     "adservice"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": null
-   }
+   "service_ranking": [
+    "checkoutservice",
+    "frontend",
+    "recommendationservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
   },
   {
    "case_id": "c3e772b9b18",
@@ -848,21 +805,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 6,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "checkoutservice",
-     "emailservice",
-     "frontend"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "checkoutservice",
+    "emailservice",
+    "frontend"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c3e7edc7b50",
@@ -879,20 +834,18 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 6,
-   "a8b": {
-    "service_ranking": [
-     "checkoutservice",
-     "emailservice"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "checkoutservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c410a89dc06",
@@ -909,23 +862,21 @@
    "true_reason": "consistent",
    "wrong_candidates": 6,
    "wrong_rejected": 2,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "paymentservice",
-     "frontend",
-     "cartservice",
-     "emailservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "paymentservice",
+    "frontend",
+    "cartservice",
+    "emailservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c42383355d9",
@@ -942,22 +893,20 @@
    "true_reason": "consistent",
    "wrong_candidates": 8,
    "wrong_rejected": 5,
-   "a8b": {
-    "service_ranking": [
-     "checkoutservice",
-     "frontend",
-     "currencyservice",
-     "recommendationservice"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "checkoutservice",
+    "frontend",
+    "currencyservice",
+    "recommendationservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c434ca41126",
@@ -974,22 +923,20 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "currencyservice",
-     "checkoutservice",
-     "frontend",
-     "paymentservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "currencyservice",
+    "checkoutservice",
+    "frontend",
+    "paymentservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c47ee40ee9a",
@@ -1006,22 +953,20 @@
    "true_reason": "consistent",
    "wrong_candidates": 8,
    "wrong_rejected": 5,
-   "a8b": {
-    "service_ranking": [
-     "frontend",
-     "currencyservice",
-     "checkoutservice",
-     "adservice"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "frontend",
+    "currencyservice",
+    "checkoutservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c49be387b10",
@@ -1038,19 +983,17 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 7,
-   "a8b": {
-    "service_ranking": [
-     "emailservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "emailservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c4a9d4ee2bc",
@@ -1067,19 +1010,17 @@
    "true_reason": "consistent",
    "wrong_candidates": 5,
    "wrong_rejected": 5,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "recommendationservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c4c9fa2ba48",
@@ -1096,24 +1037,22 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 2,
-   "a8b": {
-    "service_ranking": [
-     "checkoutservice",
-     "cartservice",
-     "paymentservice",
-     "frontend",
-     "shippingservice",
-     "emailservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "checkoutservice",
+    "cartservice",
+    "paymentservice",
+    "frontend",
+    "shippingservice",
+    "emailservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c4d5d06efc4",
@@ -1130,20 +1069,18 @@
    "true_reason": "no symptomatic entry service",
    "wrong_candidates": 4,
    "wrong_rejected": 3,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "emailservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "emailservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c4fba4f5369",
@@ -1160,21 +1097,19 @@
    "true_reason": "no symptomatic entry service",
    "wrong_candidates": 7,
    "wrong_rejected": 5,
-   "a8b": {
-    "service_ranking": [
-     "checkoutservice",
-     "emailservice",
-     "paymentservice"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "checkoutservice",
+    "emailservice",
+    "paymentservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c518be99545",
@@ -1191,20 +1126,18 @@
    "true_reason": "consistent",
    "wrong_candidates": 5,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "shippingservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "shippingservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c51bc6d3f75",
@@ -1221,20 +1154,18 @@
    "true_reason": "consistent",
    "wrong_candidates": 6,
    "wrong_rejected": 5,
-   "a8b": {
-    "service_ranking": [
-     "emailservice",
-     "checkoutservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "emailservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c55f6c6aa70",
@@ -1251,22 +1182,20 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "checkoutservice",
-     "frontend",
-     "emailservice",
-     "paymentservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "checkoutservice",
+    "frontend",
+    "emailservice",
+    "paymentservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c5626318250",
@@ -1283,23 +1212,21 @@
    "true_reason": "consistent",
    "wrong_candidates": 9,
    "wrong_rejected": 5,
-   "a8b": {
-    "service_ranking": [
-     "frontend",
-     "recommendationservice",
-     "checkoutservice",
-     "paymentservice",
-     "emailservice"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "frontend",
+    "recommendationservice",
+    "checkoutservice",
+    "paymentservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c58ff4277b7",
@@ -1316,21 +1243,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 6,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "frontend",
-     "currencyservice",
-     "checkoutservice"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "frontend",
+    "currencyservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c5bbf72e05b",
@@ -1347,22 +1272,20 @@
    "true_reason": "consistent",
    "wrong_candidates": 6,
    "wrong_rejected": 3,
-   "a8b": {
-    "service_ranking": [
-     "paymentservice",
-     "frontend",
-     "checkoutservice",
-     "emailservice"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "paymentservice",
+    "frontend",
+    "checkoutservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c5ed4222b7b",
@@ -1379,22 +1302,20 @@
    "true_reason": "consistent",
    "wrong_candidates": 8,
    "wrong_rejected": 5,
-   "a8b": {
-    "service_ranking": [
-     "frontend",
-     "cartservice",
-     "recommendationservice",
-     "productcatalogservice"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "frontend",
+    "cartservice",
+    "recommendationservice",
+    "productcatalogservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c5ed775f582",
@@ -1411,20 +1332,18 @@
    "true_reason": "no symptomatic entry service",
    "wrong_candidates": 7,
    "wrong_rejected": 6,
-   "a8b": {
-    "service_ranking": [
-     "emailservice",
-     "cartservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "emailservice",
+    "cartservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c5f3c50aa6d",
@@ -1441,21 +1360,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 6,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "checkoutservice",
-     "emailservice",
-     "adservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "checkoutservice",
+    "emailservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c5ff0f6f5de",
@@ -1472,21 +1389,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 9,
    "wrong_rejected": 7,
-   "a8b": {
-    "service_ranking": [
-     "frontend",
-     "currencyservice",
-     "checkoutservice"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "frontend",
+    "currencyservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c6000e48a05",
@@ -1503,19 +1418,17 @@
    "true_reason": "consistent",
    "wrong_candidates": 5,
    "wrong_rejected": 5,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "recommendationservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c66945cccc1",
@@ -1532,21 +1445,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 9,
    "wrong_rejected": 7,
-   "a8b": {
-    "service_ranking": [
-     "checkoutservice",
-     "emailservice",
-     "frontend"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "checkoutservice",
+    "emailservice",
+    "frontend"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c6cf75fd205",
@@ -1563,23 +1474,21 @@
    "true_reason": "consistent",
    "wrong_candidates": 9,
    "wrong_rejected": 5,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "currencyservice",
-     "checkoutservice",
-     "frontend",
-     "paymentservice"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "currencyservice",
+    "checkoutservice",
+    "frontend",
+    "paymentservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c6dbc7461fb",
@@ -1596,26 +1505,24 @@
    "true_reason": "consistent",
    "wrong_candidates": 9,
    "wrong_rejected": 2,
-   "a8b": {
-    "service_ranking": [
-     "frontend",
-     "currencyservice",
-     "recommendationservice",
-     "productcatalogservice",
-     "cartservice",
-     "adservice",
-     "shippingservice",
-     "emailservice"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     1,
-     1
-    ],
-    "rank": 4
-   }
+   "service_ranking": [
+    "frontend",
+    "currencyservice",
+    "recommendationservice",
+    "productcatalogservice",
+    "cartservice",
+    "adservice",
+    "shippingservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
   },
   {
    "case_id": "c7e0c363604",
@@ -1632,21 +1539,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 9,
    "wrong_rejected": 7,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "frontend",
-     "productcatalogservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "frontend",
+    "productcatalogservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c845ab9a532",
@@ -1663,24 +1568,22 @@
    "true_reason": "consistent",
    "wrong_candidates": 9,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "currencyservice",
-     "checkoutservice",
-     "frontend",
-     "cartservice",
-     "shippingservice"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "currencyservice",
+    "checkoutservice",
+    "frontend",
+    "cartservice",
+    "shippingservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c847453ae28",
@@ -1697,21 +1600,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 9,
    "wrong_rejected": 7,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "productcatalogservice",
-     "currencyservice"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "productcatalogservice",
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c8a116d57e2",
@@ -1728,21 +1629,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 5,
-   "a8b": {
-    "service_ranking": [
-     "emailservice",
-     "checkoutservice",
-     "frontend"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "emailservice",
+    "checkoutservice",
+    "frontend"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c8a7ed2442e",
@@ -1759,25 +1658,23 @@
    "true_reason": "consistent",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "frontend",
-     "recommendationservice",
-     "adservice",
-     "checkoutservice",
-     "productcatalogservice",
-     "cartservice",
-     "currencyservice"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     1
-    ],
-    "rank": 5
-   }
+   "service_ranking": [
+    "frontend",
+    "recommendationservice",
+    "adservice",
+    "checkoutservice",
+    "productcatalogservice",
+    "cartservice",
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
   },
   {
    "case_id": "c8bf39d9db8",
@@ -1794,23 +1691,21 @@
    "true_reason": "consistent",
    "wrong_candidates": 6,
    "wrong_rejected": 2,
-   "a8b": {
-    "service_ranking": [
-     "checkoutservice",
-     "frontend",
-     "emailservice",
-     "paymentservice",
-     "currencyservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "checkoutservice",
+    "frontend",
+    "emailservice",
+    "paymentservice",
+    "currencyservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c8f9418404a",
@@ -1827,21 +1722,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 8,
    "wrong_rejected": 6,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "frontend",
-     "emailservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "frontend",
+    "emailservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c8fca2358d7",
@@ -1858,26 +1751,24 @@
    "true_reason": "consistent",
    "wrong_candidates": 8,
    "wrong_rejected": 1,
-   "a8b": {
-    "service_ranking": [
-     "frontend",
-     "recommendationservice",
-     "productcatalogservice",
-     "adservice",
-     "cartservice",
-     "emailservice",
-     "currencyservice",
-     "checkoutservice"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "frontend",
+    "recommendationservice",
+    "productcatalogservice",
+    "adservice",
+    "cartservice",
+    "emailservice",
+    "currencyservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c916074cb7f",
@@ -1894,25 +1785,23 @@
    "true_reason": "consistent",
    "wrong_candidates": 9,
    "wrong_rejected": 3,
-   "a8b": {
-    "service_ranking": [
-     "currencyservice",
-     "cartservice",
-     "emailservice",
-     "frontend",
-     "recommendationservice",
-     "checkoutservice",
-     "productcatalogservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "currencyservice",
+    "cartservice",
+    "emailservice",
+    "frontend",
+    "recommendationservice",
+    "checkoutservice",
+    "productcatalogservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c953f284f9b",
@@ -1929,25 +1818,23 @@
    "true_reason": "consistent",
    "wrong_candidates": 9,
    "wrong_rejected": 3,
-   "a8b": {
-    "service_ranking": [
-     "frontend",
-     "cartservice",
-     "productcatalogservice",
-     "recommendationservice",
-     "currencyservice",
-     "adservice",
-     "emailservice"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "frontend",
+    "cartservice",
+    "productcatalogservice",
+    "recommendationservice",
+    "currencyservice",
+    "adservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c9853f224d3",
@@ -1964,23 +1851,21 @@
    "true_reason": "consistent",
    "wrong_candidates": 8,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "checkoutservice",
-     "productcatalogservice",
-     "frontend",
-     "cartservice"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "checkoutservice",
+    "productcatalogservice",
+    "frontend",
+    "cartservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c990601a5e1",
@@ -1997,23 +1882,21 @@
    "true_reason": "consistent",
    "wrong_candidates": 8,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "emailservice",
-     "checkoutservice",
-     "frontend",
-     "paymentservice"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "emailservice",
+    "checkoutservice",
+    "frontend",
+    "paymentservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c9f0339527e",
@@ -2030,25 +1913,23 @@
    "true_reason": "consistent",
    "wrong_candidates": 8,
    "wrong_rejected": 2,
-   "a8b": {
-    "service_ranking": [
-     "productcatalogservice",
-     "recommendationservice",
-     "cartservice",
-     "currencyservice",
-     "frontend",
-     "adservice",
-     "checkoutservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "productcatalogservice",
+    "recommendationservice",
+    "cartservice",
+    "currencyservice",
+    "frontend",
+    "adservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "ca0da064034",
@@ -2065,21 +1946,19 @@
    "true_reason": "no symptomatic entry service",
    "wrong_candidates": 5,
    "wrong_rejected": 3,
-   "a8b": {
-    "service_ranking": [
-     "emailservice",
-     "checkoutservice",
-     "paymentservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "emailservice",
+    "checkoutservice",
+    "paymentservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "ca1807d3b3f",
@@ -2096,22 +1975,20 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "checkoutservice",
-     "frontend",
-     "paymentservice",
-     "adservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "checkoutservice",
+    "frontend",
+    "paymentservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "ca4e40eb141",
@@ -2128,20 +2005,18 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 6,
-   "a8b": {
-    "service_ranking": [
-     "checkoutservice",
-     "currencyservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "checkoutservice",
+    "currencyservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "ca5e57e6d50",
@@ -2158,23 +2033,21 @@
    "true_reason": "consistent",
    "wrong_candidates": 8,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "frontend",
-     "recommendationservice",
-     "checkoutservice",
-     "productcatalogservice",
-     "emailservice"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     1,
-     1
-    ],
-    "rank": 4
-   }
+   "service_ranking": [
+    "frontend",
+    "recommendationservice",
+    "checkoutservice",
+    "productcatalogservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
   },
   {
    "case_id": "ca72629aba5",
@@ -2191,21 +2064,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 5,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "productcatalogservice",
-     "cartservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "productcatalogservice",
+    "cartservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cac5552008f",
@@ -2222,25 +2093,23 @@
    "true_reason": "consistent",
    "wrong_candidates": 9,
    "wrong_rejected": 3,
-   "a8b": {
-    "service_ranking": [
-     "cartservice",
-     "currencyservice",
-     "checkoutservice",
-     "frontend",
-     "recommendationservice",
-     "productcatalogservice",
-     "shippingservice"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "cartservice",
+    "currencyservice",
+    "checkoutservice",
+    "frontend",
+    "recommendationservice",
+    "productcatalogservice",
+    "shippingservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "cb0ea88ff7b",
@@ -2257,25 +2126,23 @@
    "true_reason": "consistent",
    "wrong_candidates": 8,
    "wrong_rejected": 2,
-   "a8b": {
-    "service_ranking": [
-     "frontend",
-     "checkoutservice",
-     "emailservice",
-     "shippingservice",
-     "currencyservice",
-     "paymentservice",
-     "adservice"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "frontend",
+    "checkoutservice",
+    "emailservice",
+    "shippingservice",
+    "currencyservice",
+    "paymentservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "cb3c90751f1",
@@ -2292,20 +2159,18 @@
    "true_reason": "no symptomatic entry service",
    "wrong_candidates": 5,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "checkoutservice",
-     "emailservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "checkoutservice",
+    "emailservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cb4c7d6019b",
@@ -2322,21 +2187,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 6,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "currencyservice",
-     "adservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "currencyservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cb4eda90406",
@@ -2353,24 +2216,22 @@
    "true_reason": "consistent",
    "wrong_candidates": 8,
    "wrong_rejected": 3,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "productcatalogservice",
-     "adservice",
-     "checkoutservice",
-     "frontend",
-     "emailservice"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "productcatalogservice",
+    "adservice",
+    "checkoutservice",
+    "frontend",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "cb7920859c2",
@@ -2387,24 +2248,22 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 2,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "checkoutservice",
-     "emailservice",
-     "frontend",
-     "productcatalogservice",
-     "adservice"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     1
-    ],
-    "rank": 5
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "checkoutservice",
+    "emailservice",
+    "frontend",
+    "productcatalogservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
   },
   {
    "case_id": "cbc0013c2e2",
@@ -2421,22 +2280,20 @@
    "true_reason": "consistent",
    "wrong_candidates": 9,
    "wrong_rejected": 6,
-   "a8b": {
-    "service_ranking": [
-     "frontend",
-     "recommendationservice",
-     "productcatalogservice",
-     "checkoutservice"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "frontend",
+    "recommendationservice",
+    "productcatalogservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "cbc144e38f0",
@@ -2453,21 +2310,19 @@
    "true_reason": "no symptomatic entry service",
    "wrong_candidates": 6,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "emailservice",
-     "recommendationservice",
-     "checkoutservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "emailservice",
+    "recommendationservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cbcde244e3d",
@@ -2484,21 +2339,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 9,
    "wrong_rejected": 7,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "cartservice",
-     "paymentservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "cartservice",
+    "paymentservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cc050cdfa1a",
@@ -2515,19 +2368,17 @@
    "true_reason": "consistent",
    "wrong_candidates": 5,
    "wrong_rejected": 5,
-   "a8b": {
-    "service_ranking": [
-     "emailservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "emailservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cc22aa11dad",
@@ -2544,21 +2395,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 8,
    "wrong_rejected": 6,
-   "a8b": {
-    "service_ranking": [
-     "checkoutservice",
-     "frontend",
-     "productcatalogservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "checkoutservice",
+    "frontend",
+    "productcatalogservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cc262c1b469",
@@ -2575,21 +2424,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 8,
    "wrong_rejected": 6,
-   "a8b": {
-    "service_ranking": [
-     "frontend",
-     "recommendationservice",
-     "productcatalogservice"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "frontend",
+    "recommendationservice",
+    "productcatalogservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "cc3faa6151c",
@@ -2606,23 +2453,21 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 3,
-   "a8b": {
-    "service_ranking": [
-     "currencyservice",
-     "frontend",
-     "cartservice",
-     "emailservice",
-     "shippingservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "currencyservice",
+    "frontend",
+    "cartservice",
+    "emailservice",
+    "shippingservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cc4932cb99c",
@@ -2639,21 +2484,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 5,
-   "a8b": {
-    "service_ranking": [
-     "emailservice",
-     "recommendationservice",
-     "paymentservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "emailservice",
+    "recommendationservice",
+    "paymentservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cc7518fba06",
@@ -2670,21 +2513,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 8,
    "wrong_rejected": 6,
-   "a8b": {
-    "service_ranking": [
-     "currencyservice",
-     "frontend",
-     "adservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "currencyservice",
+    "frontend",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "ccfaed60640",
@@ -2701,21 +2542,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 6,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "productcatalogservice",
-     "frontend"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "productcatalogservice",
+    "frontend"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cd63d390461",
@@ -2732,21 +2571,19 @@
    "true_reason": "no symptomatic entry service",
    "wrong_candidates": 4,
    "wrong_rejected": 2,
-   "a8b": {
-    "service_ranking": [
-     "emailservice",
-     "currencyservice",
-     "paymentservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "emailservice",
+    "currencyservice",
+    "paymentservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cd7d865386d",
@@ -2763,23 +2600,21 @@
    "true_reason": "consistent",
    "wrong_candidates": 5,
    "wrong_rejected": 1,
-   "a8b": {
-    "service_ranking": [
-     "paymentservice",
-     "checkoutservice",
-     "frontend",
-     "cartservice",
-     "adservice"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "paymentservice",
+    "checkoutservice",
+    "frontend",
+    "cartservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "cddf856ffea",
@@ -2796,22 +2631,20 @@
    "true_reason": "consistent",
    "wrong_candidates": 6,
    "wrong_rejected": 3,
-   "a8b": {
-    "service_ranking": [
-     "currencyservice",
-     "frontend",
-     "cartservice",
-     "checkoutservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "currencyservice",
+    "frontend",
+    "cartservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cea13652b83",
@@ -2828,20 +2661,18 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 6,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "productcatalogservice"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "productcatalogservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "cecd765c82f",
@@ -2858,24 +2689,22 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 2,
-   "a8b": {
-    "service_ranking": [
-     "recommendationservice",
-     "currencyservice",
-     "frontend",
-     "cartservice",
-     "checkoutservice",
-     "shippingservice"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "recommendationservice",
+    "currencyservice",
+    "frontend",
+    "cartservice",
+    "checkoutservice",
+    "shippingservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "ced36a0cd6a",
@@ -2892,23 +2721,21 @@
    "true_reason": "consistent",
    "wrong_candidates": 7,
    "wrong_rejected": 3,
-   "a8b": {
-    "service_ranking": [
-     "frontend",
-     "recommendationservice",
-     "productcatalogservice",
-     "adservice",
-     "checkoutservice"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "frontend",
+    "recommendationservice",
+    "productcatalogservice",
+    "adservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "cfa373d100f",
@@ -2925,24 +2752,22 @@
    "true_reason": "consistent",
    "wrong_candidates": 9,
    "wrong_rejected": 4,
-   "a8b": {
-    "service_ranking": [
-     "frontend",
-     "recommendationservice",
-     "cartservice",
-     "checkoutservice",
-     "productcatalogservice",
-     "currencyservice"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     1
-    ],
-    "rank": 5
-   }
+   "service_ranking": [
+    "frontend",
+    "recommendationservice",
+    "cartservice",
+    "checkoutservice",
+    "productcatalogservice",
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
   },
   {
    "case_id": "cfba2f76ddb",
@@ -2959,25 +2784,23 @@
    "true_reason": "consistent",
    "wrong_candidates": 9,
    "wrong_rejected": 3,
-   "a8b": {
-    "service_ranking": [
-     "currencyservice",
-     "cartservice",
-     "frontend",
-     "recommendationservice",
-     "productcatalogservice",
-     "adservice",
-     "checkoutservice"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "currencyservice",
+    "cartservice",
+    "frontend",
+    "recommendationservice",
+    "productcatalogservice",
+    "adservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cfe3b507109",
@@ -2994,25 +2817,23 @@
    "true_reason": "consistent",
    "wrong_candidates": 8,
    "wrong_rejected": 2,
-   "a8b": {
-    "service_ranking": [
-     "cartservice",
-     "currencyservice",
-     "frontend",
-     "recommendationservice",
-     "productcatalogservice",
-     "checkoutservice",
-     "adservice"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     1
-    ],
-    "rank": 5
-   }
+   "service_ranking": [
+    "cartservice",
+    "currencyservice",
+    "frontend",
+    "recommendationservice",
+    "productcatalogservice",
+    "checkoutservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
   }
  ]
 }

@@ -60,7 +60,8 @@ def test_missing_cache_counts_as_miss(tmp_path, monkeypatch):
     out = tmp_path / "out"
     assert A.main(["--cache-root", str(root), "--out-root", str(out), "--systems", "OB"]) == 0
     d = json.loads((out / "re2-ob" / "a8b.json").read_text(encoding="utf-8"))
-    assert len(d["errors"]) == 1 and d["errors"][0]["case_id"] == "c2"
+    assert d["errors"] == ["c2"] and d["error_details"][0]["case_id"] == "c2"
+    assert [c["case_id"] for c in d["per_case"]] == ["c1"] and "hits" in d["per_case"][0]
     assert d["overall"]["n"] == 1 and d["overall"]["AC@1"] == 1.0
     assert d["overall_errors_as_miss"]["n"] == 2 and d["overall_errors_as_miss"]["AC@1"] == 0.5
     assert d["by_split"]["dev"]["AC@1"] == 0.0

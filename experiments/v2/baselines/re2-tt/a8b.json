@@ -2,8 +2,8 @@
  "provenance": {
   "dataset": "re2-tt",
   "variant": "main",
-  "commit": "d545385f3df91e312223d47b7d1685cc23c43045",
-  "run_date_utc": "2026-12-17T14:32:35+00:00",
+  "commit": "7837f33fad4d54b392eb06511074c09a99f69ce0",
+  "run_date_utc": "2026-12-17T19:12:04+00:00",
   "script": "agent_v2/baselines/a8_all.py",
   "cache_root": "experiments/v2/cache_l0",
   "manifest": "experiments/v2/l0_cache/re2_main_manifest.json",
@@ -124,6 +124,7 @@
   "mean_a8_len": 42.0
  },
  "errors": [],
+ "error_details": [],
  "per_case": [
   {
    "case_id": "c01cc6254bb",
@@ -140,24 +141,22 @@
    "true_reason": "h not reachable in observed topology",
    "wrong_candidates": 26,
    "wrong_rejected": 21,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-auth-service",
-     "ts-config-service",
-     "ts-contacts-service",
-     "ts-preserve-other-service",
-     "ts-security-service"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-auth-service",
+    "ts-config-service",
+    "ts-contacts-service",
+    "ts-preserve-other-service",
+    "ts-security-service"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c04828ae352",
@@ -174,30 +173,28 @@
    "true_reason": "consistent",
    "wrong_candidates": 25,
    "wrong_rejected": 14,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-travel2-service",
-     "ts-route-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-basic-service",
-     "ts-food-service",
-     "ts-ticketinfo-service",
-     "ts-admin-travel-service",
-     "ts-order-service",
-     "ts-config-service",
-     "ts-inside-payment-service"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-travel2-service",
+    "ts-route-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-basic-service",
+    "ts-food-service",
+    "ts-ticketinfo-service",
+    "ts-admin-travel-service",
+    "ts-order-service",
+    "ts-config-service",
+    "ts-inside-payment-service"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c0696ff9850",
@@ -214,30 +211,28 @@
    "true_reason": "h not reachable in observed topology",
    "wrong_candidates": 24,
    "wrong_rejected": 13,
-   "a8b": {
-    "service_ranking": [
-     "ts-station-service",
-     "ts-travel-service",
-     "ts-food-service",
-     "ts-admin-order-service",
-     "ts-auth-service",
-     "ts-rebook-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-ui-dashboard",
-     "ts-order-service",
-     "ts-payment-service",
-     "ts-ticketinfo-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     1
-    ],
-    "rank": 5
-   }
+   "service_ranking": [
+    "ts-station-service",
+    "ts-travel-service",
+    "ts-food-service",
+    "ts-admin-order-service",
+    "ts-auth-service",
+    "ts-rebook-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-ui-dashboard",
+    "ts-order-service",
+    "ts-payment-service",
+    "ts-ticketinfo-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
   },
   {
    "case_id": "c07611c73c9",
@@ -254,27 +249,25 @@
    "true_reason": "consistent",
    "wrong_candidates": 24,
    "wrong_rejected": 16,
-   "a8b": {
-    "service_ranking": [
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-basic-service",
-     "ts-ticketinfo-service",
-     "ts-train-service",
-     "ts-travel2-service",
-     "ts-ui-dashboard",
-     "ts-admin-travel-service",
-     "ts-travel-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     1
-    ],
-    "rank": 5
-   }
+   "service_ranking": [
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-basic-service",
+    "ts-ticketinfo-service",
+    "ts-train-service",
+    "ts-travel2-service",
+    "ts-ui-dashboard",
+    "ts-admin-travel-service",
+    "ts-travel-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
   },
   {
    "case_id": "c0d94b64c86",
@@ -291,31 +284,29 @@
    "true_reason": "consistent",
    "wrong_candidates": 27,
    "wrong_rejected": 15,
-   "a8b": {
-    "service_ranking": [
-     "ts-order-service",
-     "ts-travel-service",
-     "ts-price-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-consign-price-service",
-     "ts-travel-plan-service",
-     "ts-assurance-service",
-     "ts-notification-service",
-     "ts-security-service",
-     "ts-food-service",
-     "ts-auth-service",
-     "ts-food-map-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-order-service",
+    "ts-travel-service",
+    "ts-price-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-consign-price-service",
+    "ts-travel-plan-service",
+    "ts-assurance-service",
+    "ts-notification-service",
+    "ts-security-service",
+    "ts-food-service",
+    "ts-auth-service",
+    "ts-food-map-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c0df76c4823",
@@ -332,29 +323,27 @@
    "true_reason": "consistent",
    "wrong_candidates": 26,
    "wrong_rejected": 16,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-route-service",
-     "ts-station-service",
-     "ts-basic-service",
-     "ts-seat-service",
-     "ts-travel2-service",
-     "ts-consign-service",
-     "ts-admin-travel-service",
-     "ts-ticketinfo-service",
-     "ts-payment-service",
-     "ts-consign-price-service"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-route-service",
+    "ts-station-service",
+    "ts-basic-service",
+    "ts-seat-service",
+    "ts-travel2-service",
+    "ts-consign-service",
+    "ts-admin-travel-service",
+    "ts-ticketinfo-service",
+    "ts-payment-service",
+    "ts-consign-price-service"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c102c2ff7e2",
@@ -371,27 +360,25 @@
    "true_reason": "h not reachable in observed topology",
    "wrong_candidates": 19,
    "wrong_rejected": 11,
-   "a8b": {
-    "service_ranking": [
-     "ts-auth-service",
-     "ts-travel-service",
-     "ts-security-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-payment-service",
-     "ts-inside-payment-service",
-     "ts-admin-basic-info-service",
-     "ts-ticket-office-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-auth-service",
+    "ts-travel-service",
+    "ts-security-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-payment-service",
+    "ts-inside-payment-service",
+    "ts-admin-basic-info-service",
+    "ts-ticket-office-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c14274dfb23",
@@ -408,25 +395,23 @@
    "true_reason": "consistent",
    "wrong_candidates": 20,
    "wrong_rejected": 14,
-   "a8b": {
-    "service_ranking": [
-     "ts-order-service",
-     "ts-seat-service",
-     "ts-order-other-service",
-     "ts-user-service",
-     "ts-security-service",
-     "ts-contacts-service",
-     "ts-admin-basic-info-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-order-service",
+    "ts-seat-service",
+    "ts-order-other-service",
+    "ts-user-service",
+    "ts-security-service",
+    "ts-contacts-service",
+    "ts-admin-basic-info-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c1b8a0a5b73",
@@ -443,28 +428,26 @@
    "true_reason": "h not reachable in observed topology",
    "wrong_candidates": 23,
    "wrong_rejected": 14,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel2-service",
-     "ts-ticketinfo-service",
-     "ts-travel-service",
-     "ts-basic-service",
-     "ts-preserve-other-service",
-     "ts-price-service",
-     "ts-ui-dashboard",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-auth-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 10
-   }
+   "service_ranking": [
+    "ts-travel2-service",
+    "ts-ticketinfo-service",
+    "ts-travel-service",
+    "ts-basic-service",
+    "ts-preserve-other-service",
+    "ts-price-service",
+    "ts-ui-dashboard",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-auth-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": 10
   },
   {
    "case_id": "c1c9eff92bc",
@@ -481,34 +464,32 @@
    "true_reason": "consistent",
    "wrong_candidates": 28,
    "wrong_rejected": 13,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-food-service",
-     "ts-seat-service",
-     "ts-ticketinfo-service",
-     "ts-payment-service",
-     "ts-admin-travel-service",
-     "ts-admin-basic-info-service",
-     "ts-order-other-service",
-     "ts-train-service",
-     "ts-basic-service",
-     "ts-travel2-service",
-     "ts-route-plan-service",
-     "ts-admin-user-service",
-     "ts-order-service",
-     "ts-execute-service",
-     "ts-consign-price-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-food-service",
+    "ts-seat-service",
+    "ts-ticketinfo-service",
+    "ts-payment-service",
+    "ts-admin-travel-service",
+    "ts-admin-basic-info-service",
+    "ts-order-other-service",
+    "ts-train-service",
+    "ts-basic-service",
+    "ts-travel2-service",
+    "ts-route-plan-service",
+    "ts-admin-user-service",
+    "ts-order-service",
+    "ts-execute-service",
+    "ts-consign-price-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c1d41e32bfe",
@@ -525,25 +506,23 @@
    "true_reason": "consistent",
    "wrong_candidates": 26,
    "wrong_rejected": 20,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-order-service",
-     "ts-route-service",
-     "ts-admin-travel-service",
-     "ts-consign-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-order-service",
+    "ts-route-service",
+    "ts-admin-travel-service",
+    "ts-consign-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c2066dde5b4",
@@ -560,35 +539,33 @@
    "true_reason": "h not reachable in observed topology",
    "wrong_candidates": 28,
    "wrong_rejected": 12,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-config-service",
-     "ts-station-service",
-     "ts-seat-service",
-     "ts-auth-service",
-     "ts-admin-user-service",
-     "ts-execute-service",
-     "ts-notification-service",
-     "ts-route-plan-service",
-     "ts-price-service",
-     "ts-order-other-service",
-     "ts-inside-payment-service",
-     "ts-verification-code-service",
-     "ts-order-service",
-     "ts-security-service",
-     "ts-payment-service",
-     "ts-food-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     1
-    ],
-    "rank": 5
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-config-service",
+    "ts-station-service",
+    "ts-seat-service",
+    "ts-auth-service",
+    "ts-admin-user-service",
+    "ts-execute-service",
+    "ts-notification-service",
+    "ts-route-plan-service",
+    "ts-price-service",
+    "ts-order-other-service",
+    "ts-inside-payment-service",
+    "ts-verification-code-service",
+    "ts-order-service",
+    "ts-security-service",
+    "ts-payment-service",
+    "ts-food-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
   },
   {
    "case_id": "c20a77c025a",
@@ -605,38 +582,36 @@
    "true_reason": "h not reachable in observed topology",
    "wrong_candidates": 29,
    "wrong_rejected": 10,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel2-service",
-     "ts-station-service",
-     "ts-route-service",
-     "ts-ticketinfo-service",
-     "ts-auth-service",
-     "ts-basic-service",
-     "ts-consign-price-service",
-     "ts-food-service",
-     "ts-seat-service",
-     "ts-admin-basic-info-service",
-     "ts-consign-service",
-     "ts-security-service",
-     "ts-inside-payment-service",
-     "ts-notification-service",
-     "ts-order-other-service",
-     "ts-execute-service",
-     "ts-verification-code-service",
-     "ts-order-service",
-     "ts-preserve-other-service",
-     "ts-admin-travel-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     1
-    ],
-    "rank": 5
-   }
+   "service_ranking": [
+    "ts-travel2-service",
+    "ts-station-service",
+    "ts-route-service",
+    "ts-ticketinfo-service",
+    "ts-auth-service",
+    "ts-basic-service",
+    "ts-consign-price-service",
+    "ts-food-service",
+    "ts-seat-service",
+    "ts-admin-basic-info-service",
+    "ts-consign-service",
+    "ts-security-service",
+    "ts-inside-payment-service",
+    "ts-notification-service",
+    "ts-order-other-service",
+    "ts-execute-service",
+    "ts-verification-code-service",
+    "ts-order-service",
+    "ts-preserve-other-service",
+    "ts-admin-travel-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
   },
   {
    "case_id": "c20d8bdf8a9",
@@ -653,34 +628,32 @@
    "true_reason": "consistent",
    "wrong_candidates": 27,
    "wrong_rejected": 12,
-   "a8b": {
-    "service_ranking": [
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-preserve-other-service",
-     "ts-basic-service",
-     "ts-food-service",
-     "ts-route-service",
-     "ts-ticketinfo-service",
-     "ts-travel-service",
-     "ts-travel2-service",
-     "ts-order-service",
-     "ts-preserve-service",
-     "ts-ui-dashboard",
-     "ts-auth-service",
-     "ts-station-service",
-     "ts-consign-price-service",
-     "ts-payment-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 6
-   }
+   "service_ranking": [
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-preserve-other-service",
+    "ts-basic-service",
+    "ts-food-service",
+    "ts-route-service",
+    "ts-ticketinfo-service",
+    "ts-travel-service",
+    "ts-travel2-service",
+    "ts-order-service",
+    "ts-preserve-service",
+    "ts-ui-dashboard",
+    "ts-auth-service",
+    "ts-station-service",
+    "ts-consign-price-service",
+    "ts-payment-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": 6
   },
   {
    "case_id": "c23152a4293",
@@ -697,20 +670,18 @@
    "true_reason": "earlier unexplained anomaly at ts-admin-basic-info-service",
    "wrong_candidates": 17,
    "wrong_rejected": 15,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-news-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": null
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-news-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
   },
   {
    "case_id": "c23fd47e2b7",
@@ -727,31 +698,29 @@
    "true_reason": "consistent",
    "wrong_candidates": 27,
    "wrong_rejected": 15,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-seat-service",
-     "ts-order-other-service",
-     "ts-basic-service",
-     "ts-ticketinfo-service",
-     "ts-train-service",
-     "ts-travel2-service",
-     "ts-news-service",
-     "ts-preserve-service",
-     "ts-ui-dashboard",
-     "ts-admin-travel-service",
-     "ts-order-service",
-     "ts-auth-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 6
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-seat-service",
+    "ts-order-other-service",
+    "ts-basic-service",
+    "ts-ticketinfo-service",
+    "ts-train-service",
+    "ts-travel2-service",
+    "ts-news-service",
+    "ts-preserve-service",
+    "ts-ui-dashboard",
+    "ts-admin-travel-service",
+    "ts-order-service",
+    "ts-auth-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": 6
   },
   {
    "case_id": "c2e58d496ef",
@@ -768,30 +737,28 @@
    "true_reason": "consistent",
    "wrong_candidates": 23,
    "wrong_rejected": 12,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-food-service",
-     "ts-order-service",
-     "ts-ui-dashboard",
-     "ts-admin-travel-service",
-     "ts-route-service",
-     "ts-ticketinfo-service",
-     "ts-train-service",
-     "ts-food-map-service",
-     "ts-user-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-food-service",
+    "ts-order-service",
+    "ts-ui-dashboard",
+    "ts-admin-travel-service",
+    "ts-route-service",
+    "ts-ticketinfo-service",
+    "ts-train-service",
+    "ts-food-map-service",
+    "ts-user-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c2f997609aa",
@@ -808,25 +775,23 @@
    "true_reason": "consistent",
    "wrong_candidates": 20,
    "wrong_rejected": 14,
-   "a8b": {
-    "service_ranking": [
-     "ts-route-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-station-service",
-     "ts-auth-service",
-     "ts-food-service",
-     "ts-order-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-route-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-station-service",
+    "ts-auth-service",
+    "ts-food-service",
+    "ts-order-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c30e4db01fd",
@@ -843,21 +808,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 19,
    "wrong_rejected": 17,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-consign-price-service",
-     "ts-admin-travel-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-consign-price-service",
+    "ts-admin-travel-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c3442456de4",
@@ -874,24 +837,22 @@
    "true_reason": "consistent",
    "wrong_candidates": 19,
    "wrong_rejected": 14,
-   "a8b": {
-    "service_ranking": [
-     "ts-order-service",
-     "ts-food-map-service",
-     "ts-train-service",
-     "ts-travel2-service",
-     "ts-auth-service",
-     "ts-route-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-order-service",
+    "ts-food-map-service",
+    "ts-train-service",
+    "ts-travel2-service",
+    "ts-auth-service",
+    "ts-route-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c34af1dabe9",
@@ -908,21 +869,19 @@
    "true_reason": "earlier unexplained anomaly at ts-admin-basic-info-service",
    "wrong_candidates": 17,
    "wrong_rejected": 14,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-admin-basic-info-service",
-     "ts-station-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": null
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-admin-basic-info-service",
+    "ts-station-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
   },
   {
    "case_id": "c361cda0595",
@@ -939,23 +898,21 @@
    "true_reason": "h not reachable in observed topology",
    "wrong_candidates": 22,
    "wrong_rejected": 18,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-auth-service",
-     "ts-payment-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     1,
-     1
-    ],
-    "rank": 4
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-auth-service",
+    "ts-payment-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
   },
   {
    "case_id": "c374ab77bda",
@@ -972,36 +929,34 @@
    "true_reason": "h not reachable in observed topology",
    "wrong_candidates": 30,
    "wrong_rejected": 13,
-   "a8b": {
-    "service_ranking": [
-     "ts-config-service",
-     "ts-station-service",
-     "ts-admin-basic-info-service",
-     "ts-route-service",
-     "ts-seat-service",
-     "ts-auth-service",
-     "ts-travel2-service",
-     "ts-admin-travel-service",
-     "ts-basic-service",
-     "ts-food-service",
-     "ts-ui-dashboard",
-     "ts-execute-service",
-     "ts-notification-service",
-     "ts-inside-payment-service",
-     "ts-verification-code-service",
-     "ts-security-service",
-     "ts-payment-service",
-     "ts-user-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 6
-   }
+   "service_ranking": [
+    "ts-config-service",
+    "ts-station-service",
+    "ts-admin-basic-info-service",
+    "ts-route-service",
+    "ts-seat-service",
+    "ts-auth-service",
+    "ts-travel2-service",
+    "ts-admin-travel-service",
+    "ts-basic-service",
+    "ts-food-service",
+    "ts-ui-dashboard",
+    "ts-execute-service",
+    "ts-notification-service",
+    "ts-inside-payment-service",
+    "ts-verification-code-service",
+    "ts-security-service",
+    "ts-payment-service",
+    "ts-user-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": 6
   },
   {
    "case_id": "c3a7df491f0",
@@ -1018,32 +973,30 @@
    "true_reason": "consistent",
    "wrong_candidates": 29,
    "wrong_rejected": 16,
-   "a8b": {
-    "service_ranking": [
-     "ts-route-service",
-     "ts-travel-service",
-     "ts-travel2-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-basic-service",
-     "ts-food-map-service",
-     "ts-admin-travel-service",
-     "ts-ui-dashboard",
-     "ts-ticketinfo-service",
-     "ts-food-service",
-     "ts-contacts-service",
-     "ts-price-service",
-     "ts-consign-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-route-service",
+    "ts-travel-service",
+    "ts-travel2-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-basic-service",
+    "ts-food-map-service",
+    "ts-admin-travel-service",
+    "ts-ui-dashboard",
+    "ts-ticketinfo-service",
+    "ts-food-service",
+    "ts-contacts-service",
+    "ts-price-service",
+    "ts-consign-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c3b9512eee5",
@@ -1060,33 +1013,31 @@
    "true_reason": "consistent",
    "wrong_candidates": 25,
    "wrong_rejected": 11,
-   "a8b": {
-    "service_ranking": [
-     "ts-food-service",
-     "ts-seat-service",
-     "ts-order-other-service",
-     "ts-admin-travel-service",
-     "ts-train-service",
-     "ts-travel-service",
-     "ts-ui-dashboard",
-     "ts-user-service",
-     "ts-consign-service",
-     "ts-contacts-service",
-     "ts-inside-payment-service",
-     "ts-security-service",
-     "ts-config-service",
-     "ts-payment-service",
-     "ts-auth-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 6
-   }
+   "service_ranking": [
+    "ts-food-service",
+    "ts-seat-service",
+    "ts-order-other-service",
+    "ts-admin-travel-service",
+    "ts-train-service",
+    "ts-travel-service",
+    "ts-ui-dashboard",
+    "ts-user-service",
+    "ts-consign-service",
+    "ts-contacts-service",
+    "ts-inside-payment-service",
+    "ts-security-service",
+    "ts-config-service",
+    "ts-payment-service",
+    "ts-auth-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": 6
   },
   {
    "case_id": "c3e1b33369d",
@@ -1103,23 +1054,21 @@
    "true_reason": "h not reachable in observed topology",
    "wrong_candidates": 22,
    "wrong_rejected": 18,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-auth-service",
-     "ts-config-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     1,
-     1
-    ],
-    "rank": 4
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-auth-service",
+    "ts-config-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
   },
   {
    "case_id": "c3e86d381a6",
@@ -1136,30 +1085,28 @@
    "true_reason": "consistent",
    "wrong_candidates": 23,
    "wrong_rejected": 12,
-   "a8b": {
-    "service_ranking": [
-     "ts-order-other-service",
-     "ts-station-service",
-     "ts-train-service",
-     "ts-seat-service",
-     "ts-basic-service",
-     "ts-inside-payment-service",
-     "ts-order-service",
-     "ts-ticketinfo-service",
-     "ts-consign-price-service",
-     "ts-admin-travel-service",
-     "ts-food-map-service",
-     "ts-travel2-service"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "ts-order-other-service",
+    "ts-station-service",
+    "ts-train-service",
+    "ts-seat-service",
+    "ts-basic-service",
+    "ts-inside-payment-service",
+    "ts-order-service",
+    "ts-ticketinfo-service",
+    "ts-consign-price-service",
+    "ts-admin-travel-service",
+    "ts-food-map-service",
+    "ts-travel2-service"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c3fdd32ee6f",
@@ -1176,31 +1123,29 @@
    "true_reason": "consistent",
    "wrong_candidates": 25,
    "wrong_rejected": 13,
-   "a8b": {
-    "service_ranking": [
-     "ts-train-service",
-     "ts-travel2-service",
-     "ts-seat-service",
-     "ts-travel-service",
-     "ts-security-service",
-     "ts-preserve-other-service",
-     "ts-order-other-service",
-     "ts-basic-service",
-     "ts-ticketinfo-service",
-     "ts-consign-service",
-     "ts-order-service",
-     "ts-inside-payment-service",
-     "ts-price-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-train-service",
+    "ts-travel2-service",
+    "ts-seat-service",
+    "ts-travel-service",
+    "ts-security-service",
+    "ts-preserve-other-service",
+    "ts-order-other-service",
+    "ts-basic-service",
+    "ts-ticketinfo-service",
+    "ts-consign-service",
+    "ts-order-service",
+    "ts-inside-payment-service",
+    "ts-price-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c42ca9306b9",
@@ -1217,29 +1162,27 @@
    "true_reason": "consistent",
    "wrong_candidates": 22,
    "wrong_rejected": 12,
-   "a8b": {
-    "service_ranking": [
-     "ts-station-service",
-     "ts-train-service",
-     "ts-seat-service",
-     "ts-order-other-service",
-     "ts-basic-service",
-     "ts-travel2-service",
-     "ts-admin-travel-service",
-     "ts-order-service",
-     "ts-consign-service",
-     "ts-ticketinfo-service",
-     "ts-travel-service"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "ts-station-service",
+    "ts-train-service",
+    "ts-seat-service",
+    "ts-order-other-service",
+    "ts-basic-service",
+    "ts-travel2-service",
+    "ts-admin-travel-service",
+    "ts-order-service",
+    "ts-consign-service",
+    "ts-ticketinfo-service",
+    "ts-travel-service"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c4587afda9f",
@@ -1256,24 +1199,22 @@
    "true_reason": "h not reachable in observed topology",
    "wrong_candidates": 24,
    "wrong_rejected": 19,
-   "a8b": {
-    "service_ranking": [
-     "ts-auth-service",
-     "ts-travel-service",
-     "ts-admin-basic-info-service",
-     "ts-food-service",
-     "ts-travel2-service",
-     "ts-config-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-auth-service",
+    "ts-travel-service",
+    "ts-admin-basic-info-service",
+    "ts-food-service",
+    "ts-travel2-service",
+    "ts-config-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c45c544ddc8",
@@ -1290,27 +1231,25 @@
    "true_reason": "consistent",
    "wrong_candidates": 25,
    "wrong_rejected": 17,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-admin-travel-service",
-     "ts-food-map-service",
-     "ts-seat-service",
-     "ts-order-other-service",
-     "ts-basic-service",
-     "ts-consign-service",
-     "ts-food-service",
-     "ts-order-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-admin-travel-service",
+    "ts-food-map-service",
+    "ts-seat-service",
+    "ts-order-other-service",
+    "ts-basic-service",
+    "ts-consign-service",
+    "ts-food-service",
+    "ts-order-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c4ef5d9aa91",
@@ -1327,28 +1266,26 @@
    "true_reason": "consistent",
    "wrong_candidates": 25,
    "wrong_rejected": 16,
-   "a8b": {
-    "service_ranking": [
-     "ts-auth-service",
-     "ts-seat-service",
-     "ts-order-service",
-     "ts-contacts-service",
-     "ts-security-service",
-     "ts-preserve-service",
-     "ts-order-other-service",
-     "ts-travel-service",
-     "ts-admin-travel-service",
-     "ts-ui-dashboard"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "ts-auth-service",
+    "ts-seat-service",
+    "ts-order-service",
+    "ts-contacts-service",
+    "ts-security-service",
+    "ts-preserve-service",
+    "ts-order-other-service",
+    "ts-travel-service",
+    "ts-admin-travel-service",
+    "ts-ui-dashboard"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c50ce07d951",
@@ -1365,24 +1302,22 @@
    "true_reason": "h not reachable in observed topology",
    "wrong_candidates": 25,
    "wrong_rejected": 20,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-food-map-service",
-     "ts-auth-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-order-service"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-food-map-service",
+    "ts-auth-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-order-service"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c5523a7f490",
@@ -1399,28 +1334,26 @@
    "true_reason": "consistent",
    "wrong_candidates": 23,
    "wrong_rejected": 14,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-basic-service",
-     "ts-seat-service",
-     "ts-ticketinfo-service",
-     "ts-train-service",
-     "ts-travel2-service",
-     "ts-admin-travel-service",
-     "ts-order-other-service",
-     "ts-payment-service",
-     "ts-consign-price-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     1
-    ],
-    "rank": 5
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-basic-service",
+    "ts-seat-service",
+    "ts-ticketinfo-service",
+    "ts-train-service",
+    "ts-travel2-service",
+    "ts-admin-travel-service",
+    "ts-order-other-service",
+    "ts-payment-service",
+    "ts-consign-price-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
   },
   {
    "case_id": "c5564f33227",
@@ -1437,31 +1370,29 @@
    "true_reason": "consistent",
    "wrong_candidates": 24,
    "wrong_rejected": 12,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel2-service",
-     "ts-food-map-service",
-     "ts-train-service",
-     "ts-contacts-service",
-     "ts-seat-service",
-     "ts-news-service",
-     "ts-auth-service",
-     "ts-basic-service",
-     "ts-order-other-service",
-     "ts-ticketinfo-service",
-     "ts-food-service",
-     "ts-order-service",
-     "ts-travel-service"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "ts-travel2-service",
+    "ts-food-map-service",
+    "ts-train-service",
+    "ts-contacts-service",
+    "ts-seat-service",
+    "ts-news-service",
+    "ts-auth-service",
+    "ts-basic-service",
+    "ts-order-other-service",
+    "ts-ticketinfo-service",
+    "ts-food-service",
+    "ts-order-service",
+    "ts-travel-service"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c55ebdfcde5",
@@ -1478,25 +1409,23 @@
    "true_reason": "consistent",
    "wrong_candidates": 21,
    "wrong_rejected": 15,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-config-service",
-     "ts-route-service",
-     "ts-travel2-service",
-     "ts-ui-dashboard",
-     "ts-auth-service",
-     "ts-price-service"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-config-service",
+    "ts-route-service",
+    "ts-travel2-service",
+    "ts-ui-dashboard",
+    "ts-auth-service",
+    "ts-price-service"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c5a4b18e13f",
@@ -1513,34 +1442,32 @@
    "true_reason": "consistent",
    "wrong_candidates": 30,
    "wrong_rejected": 15,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-route-service",
-     "ts-food-service",
-     "ts-notification-service",
-     "ts-execute-service",
-     "ts-admin-route-service",
-     "ts-rebook-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-admin-travel-service",
-     "ts-food-map-service",
-     "ts-security-service",
-     "ts-payment-service",
-     "ts-order-service",
-     "ts-basic-service",
-     "ts-consign-price-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-route-service",
+    "ts-food-service",
+    "ts-notification-service",
+    "ts-execute-service",
+    "ts-admin-route-service",
+    "ts-rebook-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-admin-travel-service",
+    "ts-food-map-service",
+    "ts-security-service",
+    "ts-payment-service",
+    "ts-order-service",
+    "ts-basic-service",
+    "ts-consign-price-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c5db8996fae",
@@ -1557,28 +1484,26 @@
    "true_reason": "consistent",
    "wrong_candidates": 25,
    "wrong_rejected": 16,
-   "a8b": {
-    "service_ranking": [
-     "ts-train-service",
-     "ts-travel-service",
-     "ts-admin-basic-info-service",
-     "ts-order-other-service",
-     "ts-station-service",
-     "ts-seat-service",
-     "ts-user-service",
-     "ts-order-service",
-     "ts-admin-travel-service",
-     "ts-food-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-train-service",
+    "ts-travel-service",
+    "ts-admin-basic-info-service",
+    "ts-order-other-service",
+    "ts-station-service",
+    "ts-seat-service",
+    "ts-user-service",
+    "ts-order-service",
+    "ts-admin-travel-service",
+    "ts-food-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c5ef6d2f8a4",
@@ -1595,46 +1520,44 @@
    "true_reason": "h not reachable in observed topology",
    "wrong_candidates": 27,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel2-service",
-     "ts-travel-service",
-     "ts-basic-service",
-     "ts-route-service",
-     "ts-seat-service",
-     "ts-ui-dashboard",
-     "ts-payment-service",
-     "ts-train-service",
-     "ts-admin-travel-service",
-     "ts-ticketinfo-service",
-     "ts-station-service",
-     "ts-preserve-service",
-     "ts-security-service",
-     "ts-config-service",
-     "ts-food-service",
-     "ts-consign-price-service",
-     "ts-news-service",
-     "ts-order-other-service",
-     "ts-auth-service",
-     "ts-order-service",
-     "ts-price-service",
-     "ts-preserve-other-service",
-     "ts-contacts-service",
-     "ts-food-map-service",
-     "ts-inside-payment-service",
-     "ts-admin-basic-info-service",
-     "ts-consign-service",
-     "ts-user-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 8
-   }
+   "service_ranking": [
+    "ts-travel2-service",
+    "ts-travel-service",
+    "ts-basic-service",
+    "ts-route-service",
+    "ts-seat-service",
+    "ts-ui-dashboard",
+    "ts-payment-service",
+    "ts-train-service",
+    "ts-admin-travel-service",
+    "ts-ticketinfo-service",
+    "ts-station-service",
+    "ts-preserve-service",
+    "ts-security-service",
+    "ts-config-service",
+    "ts-food-service",
+    "ts-consign-price-service",
+    "ts-news-service",
+    "ts-order-other-service",
+    "ts-auth-service",
+    "ts-order-service",
+    "ts-price-service",
+    "ts-preserve-other-service",
+    "ts-contacts-service",
+    "ts-food-map-service",
+    "ts-inside-payment-service",
+    "ts-admin-basic-info-service",
+    "ts-consign-service",
+    "ts-user-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": 8
   },
   {
    "case_id": "c5fe41d72c1",
@@ -1651,26 +1574,24 @@
    "true_reason": "h not reachable in observed topology",
    "wrong_candidates": 28,
    "wrong_rejected": 21,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-auth-service",
-     "ts-preserve-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-assurance-service",
-     "ts-order-service",
-     "ts-admin-travel-service"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-auth-service",
+    "ts-preserve-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-assurance-service",
+    "ts-order-service",
+    "ts-admin-travel-service"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c67ea72cdd5",
@@ -1687,38 +1608,36 @@
    "true_reason": "consistent",
    "wrong_candidates": 34,
    "wrong_rejected": 15,
-   "a8b": {
-    "service_ranking": [
-     "ts-seat-service",
-     "ts-station-service",
-     "ts-route-service",
-     "ts-admin-basic-info-service",
-     "ts-train-service",
-     "ts-order-other-service",
-     "ts-food-service",
-     "ts-order-service",
-     "ts-security-service",
-     "ts-execute-service",
-     "ts-route-plan-service",
-     "ts-consign-price-service",
-     "ts-admin-travel-service",
-     "ts-basic-service",
-     "ts-inside-payment-service",
-     "ts-travel2-service",
-     "ts-travel-service",
-     "ts-auth-service",
-     "ts-payment-service",
-     "ts-user-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 8
-   }
+   "service_ranking": [
+    "ts-seat-service",
+    "ts-station-service",
+    "ts-route-service",
+    "ts-admin-basic-info-service",
+    "ts-train-service",
+    "ts-order-other-service",
+    "ts-food-service",
+    "ts-order-service",
+    "ts-security-service",
+    "ts-execute-service",
+    "ts-route-plan-service",
+    "ts-consign-price-service",
+    "ts-admin-travel-service",
+    "ts-basic-service",
+    "ts-inside-payment-service",
+    "ts-travel2-service",
+    "ts-travel-service",
+    "ts-auth-service",
+    "ts-payment-service",
+    "ts-user-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": 8
   },
   {
    "case_id": "c692297017e",
@@ -1735,39 +1654,37 @@
    "true_reason": "consistent",
    "wrong_candidates": 32,
    "wrong_rejected": 12,
-   "a8b": {
-    "service_ranking": [
-     "ts-order-other-service",
-     "ts-basic-service",
-     "ts-food-service",
-     "ts-route-service",
-     "ts-station-service",
-     "ts-ticketinfo-service",
-     "ts-travel2-service",
-     "ts-seat-service",
-     "ts-assurance-service",
-     "ts-inside-payment-service",
-     "ts-preserve-service",
-     "ts-price-service",
-     "ts-contacts-service",
-     "ts-preserve-other-service",
-     "ts-travel-plan-service",
-     "ts-rebook-service",
-     "ts-admin-travel-service",
-     "ts-travel-service",
-     "ts-order-service",
-     "ts-verification-code-service",
-     "ts-config-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     1,
-     1
-    ],
-    "rank": 4
-   }
+   "service_ranking": [
+    "ts-order-other-service",
+    "ts-basic-service",
+    "ts-food-service",
+    "ts-route-service",
+    "ts-station-service",
+    "ts-ticketinfo-service",
+    "ts-travel2-service",
+    "ts-seat-service",
+    "ts-assurance-service",
+    "ts-inside-payment-service",
+    "ts-preserve-service",
+    "ts-price-service",
+    "ts-contacts-service",
+    "ts-preserve-other-service",
+    "ts-travel-plan-service",
+    "ts-rebook-service",
+    "ts-admin-travel-service",
+    "ts-travel-service",
+    "ts-order-service",
+    "ts-verification-code-service",
+    "ts-config-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
   },
   {
    "case_id": "c699fa2df4b",
@@ -1784,27 +1701,25 @@
    "true_reason": "consistent",
    "wrong_candidates": 27,
    "wrong_rejected": 19,
-   "a8b": {
-    "service_ranking": [
-     "ts-route-service",
-     "ts-seat-service",
-     "ts-order-other-service",
-     "ts-admin-basic-info-service",
-     "ts-admin-travel-service",
-     "ts-preserve-service",
-     "ts-security-service",
-     "ts-assurance-service",
-     "ts-price-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-route-service",
+    "ts-seat-service",
+    "ts-order-other-service",
+    "ts-admin-basic-info-service",
+    "ts-admin-travel-service",
+    "ts-preserve-service",
+    "ts-security-service",
+    "ts-assurance-service",
+    "ts-price-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c69b7d35530",
@@ -1821,31 +1736,29 @@
    "true_reason": "consistent",
    "wrong_candidates": 24,
    "wrong_rejected": 12,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-travel2-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-auth-service",
-     "ts-basic-service",
-     "ts-order-service",
-     "ts-route-service",
-     "ts-ticketinfo-service",
-     "ts-admin-travel-service",
-     "ts-price-service",
-     "ts-ui-dashboard",
-     "ts-station-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 8
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-travel2-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-auth-service",
+    "ts-basic-service",
+    "ts-order-service",
+    "ts-route-service",
+    "ts-ticketinfo-service",
+    "ts-admin-travel-service",
+    "ts-price-service",
+    "ts-ui-dashboard",
+    "ts-station-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": 8
   },
   {
    "case_id": "c69da5d5ed5",
@@ -1862,34 +1775,32 @@
    "true_reason": "consistent",
    "wrong_candidates": 27,
    "wrong_rejected": 12,
-   "a8b": {
-    "service_ranking": [
-     "ts-preserve-other-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-basic-service",
-     "ts-order-service",
-     "ts-ticketinfo-service",
-     "ts-train-service",
-     "ts-travel-service",
-     "ts-travel2-service",
-     "ts-preserve-service",
-     "ts-station-service",
-     "ts-config-service",
-     "ts-auth-service",
-     "ts-payment-service",
-     "ts-contacts-service",
-     "ts-security-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 7
-   }
+   "service_ranking": [
+    "ts-preserve-other-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-basic-service",
+    "ts-order-service",
+    "ts-ticketinfo-service",
+    "ts-train-service",
+    "ts-travel-service",
+    "ts-travel2-service",
+    "ts-preserve-service",
+    "ts-station-service",
+    "ts-config-service",
+    "ts-auth-service",
+    "ts-payment-service",
+    "ts-contacts-service",
+    "ts-security-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": 7
   },
   {
    "case_id": "c6b49d86f9e",
@@ -1906,40 +1817,38 @@
    "true_reason": "consistent",
    "wrong_candidates": 35,
    "wrong_rejected": 14,
-   "a8b": {
-    "service_ranking": [
-     "ts-basic-service",
-     "ts-seat-service",
-     "ts-ticketinfo-service",
-     "ts-train-service",
-     "ts-order-other-service",
-     "ts-travel2-service",
-     "ts-price-service",
-     "ts-preserve-other-service",
-     "ts-food-service",
-     "ts-travel-plan-service",
-     "ts-admin-travel-service",
-     "ts-admin-order-service",
-     "ts-admin-user-service",
-     "ts-food-map-service",
-     "ts-config-service",
-     "ts-order-service",
-     "ts-ui-dashboard",
-     "ts-travel-service",
-     "ts-auth-service",
-     "ts-user-service",
-     "ts-security-service",
-     "ts-consign-price-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     1,
-     1
-    ],
-    "rank": 4
-   }
+   "service_ranking": [
+    "ts-basic-service",
+    "ts-seat-service",
+    "ts-ticketinfo-service",
+    "ts-train-service",
+    "ts-order-other-service",
+    "ts-travel2-service",
+    "ts-price-service",
+    "ts-preserve-other-service",
+    "ts-food-service",
+    "ts-travel-plan-service",
+    "ts-admin-travel-service",
+    "ts-admin-order-service",
+    "ts-admin-user-service",
+    "ts-food-map-service",
+    "ts-config-service",
+    "ts-order-service",
+    "ts-ui-dashboard",
+    "ts-travel-service",
+    "ts-auth-service",
+    "ts-user-service",
+    "ts-security-service",
+    "ts-consign-price-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
   },
   {
    "case_id": "c6f20acbde9",
@@ -1956,25 +1865,23 @@
    "true_reason": "consistent",
    "wrong_candidates": 25,
    "wrong_rejected": 19,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-inside-payment-service",
-     "ts-seat-service",
-     "ts-food-map-service",
-     "ts-order-service",
-     "ts-order-other-service",
-     "ts-ui-dashboard"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     1
-    ],
-    "rank": 5
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-inside-payment-service",
+    "ts-seat-service",
+    "ts-food-map-service",
+    "ts-order-service",
+    "ts-order-other-service",
+    "ts-ui-dashboard"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
   },
   {
    "case_id": "c7fab3b7891",
@@ -1991,23 +1898,21 @@
    "true_reason": "consistent",
    "wrong_candidates": 16,
    "wrong_rejected": 12,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-food-service",
-     "ts-admin-travel-service",
-     "ts-order-other-service",
-     "ts-route-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-food-service",
+    "ts-admin-travel-service",
+    "ts-order-other-service",
+    "ts-route-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c81d1dddd00",
@@ -2024,32 +1929,30 @@
    "true_reason": "consistent",
    "wrong_candidates": 23,
    "wrong_rejected": 10,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-basic-service",
-     "ts-route-service",
-     "ts-ticketinfo-service",
-     "ts-travel2-service",
-     "ts-food-service",
-     "ts-preserve-other-service",
-     "ts-preserve-service",
-     "ts-food-map-service",
-     "ts-ui-dashboard",
-     "ts-payment-service",
-     "ts-consign-price-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     1
-    ],
-    "rank": 5
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-basic-service",
+    "ts-route-service",
+    "ts-ticketinfo-service",
+    "ts-travel2-service",
+    "ts-food-service",
+    "ts-preserve-other-service",
+    "ts-preserve-service",
+    "ts-food-map-service",
+    "ts-ui-dashboard",
+    "ts-payment-service",
+    "ts-consign-price-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
   },
   {
    "case_id": "c826143f041",
@@ -2066,29 +1969,27 @@
    "true_reason": "h not reachable in observed topology",
    "wrong_candidates": 19,
    "wrong_rejected": 9,
-   "a8b": {
-    "service_ranking": [
-     "ts-seat-service",
-     "ts-contacts-service",
-     "ts-preserve-other-service",
-     "ts-order-other-service",
-     "ts-price-service",
-     "ts-consign-price-service",
-     "ts-food-service",
-     "ts-consign-service",
-     "ts-auth-service",
-     "ts-config-service",
-     "ts-food-map-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 9
-   }
+   "service_ranking": [
+    "ts-seat-service",
+    "ts-contacts-service",
+    "ts-preserve-other-service",
+    "ts-order-other-service",
+    "ts-price-service",
+    "ts-consign-price-service",
+    "ts-food-service",
+    "ts-consign-service",
+    "ts-auth-service",
+    "ts-config-service",
+    "ts-food-map-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": 9
   },
   {
    "case_id": "c83f9d8e07b",
@@ -2105,25 +2006,23 @@
    "true_reason": "consistent",
    "wrong_candidates": 30,
    "wrong_rejected": 24,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-order-service",
-     "ts-travel2-service",
-     "ts-station-service",
-     "ts-route-service",
-     "ts-admin-travel-service",
-     "ts-consign-price-service"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-order-service",
+    "ts-travel2-service",
+    "ts-station-service",
+    "ts-route-service",
+    "ts-admin-travel-service",
+    "ts-consign-price-service"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c84dde8ed02",
@@ -2140,27 +2039,25 @@
    "true_reason": "consistent",
    "wrong_candidates": 27,
    "wrong_rejected": 19,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-food-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-ticketinfo-service",
-     "ts-auth-service",
-     "ts-ui-dashboard",
-     "ts-basic-service",
-     "ts-admin-basic-info-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-food-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-ticketinfo-service",
+    "ts-auth-service",
+    "ts-ui-dashboard",
+    "ts-basic-service",
+    "ts-admin-basic-info-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c89839fb031",
@@ -2177,31 +2074,29 @@
    "true_reason": "consistent",
    "wrong_candidates": 25,
    "wrong_rejected": 13,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel2-service",
-     "ts-train-service",
-     "ts-travel-service",
-     "ts-basic-service",
-     "ts-contacts-service",
-     "ts-order-other-service",
-     "ts-price-service",
-     "ts-seat-service",
-     "ts-news-service",
-     "ts-admin-travel-service",
-     "ts-preserve-other-service",
-     "ts-ticketinfo-service",
-     "ts-payment-service"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "ts-travel2-service",
+    "ts-train-service",
+    "ts-travel-service",
+    "ts-basic-service",
+    "ts-contacts-service",
+    "ts-order-other-service",
+    "ts-price-service",
+    "ts-seat-service",
+    "ts-news-service",
+    "ts-admin-travel-service",
+    "ts-preserve-other-service",
+    "ts-ticketinfo-service",
+    "ts-payment-service"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c8ea9ee7666",
@@ -2218,29 +2113,27 @@
    "true_reason": "consistent",
    "wrong_candidates": 25,
    "wrong_rejected": 15,
-   "a8b": {
-    "service_ranking": [
-     "ts-route-service",
-     "ts-station-service",
-     "ts-basic-service",
-     "ts-seat-service",
-     "ts-ticketinfo-service",
-     "ts-travel2-service",
-     "ts-admin-travel-service",
-     "ts-consign-service",
-     "ts-food-service",
-     "ts-travel-service",
-     "ts-consign-price-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-route-service",
+    "ts-station-service",
+    "ts-basic-service",
+    "ts-seat-service",
+    "ts-ticketinfo-service",
+    "ts-travel2-service",
+    "ts-admin-travel-service",
+    "ts-consign-service",
+    "ts-food-service",
+    "ts-travel-service",
+    "ts-consign-price-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c9083c129fa",
@@ -2257,25 +2150,23 @@
    "true_reason": "consistent",
    "wrong_candidates": 27,
    "wrong_rejected": 21,
-   "a8b": {
-    "service_ranking": [
-     "ts-seat-service",
-     "ts-station-service",
-     "ts-order-other-service",
-     "ts-travel-service",
-     "ts-consign-price-service",
-     "ts-inside-payment-service",
-     "ts-order-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 7
-   }
+   "service_ranking": [
+    "ts-seat-service",
+    "ts-station-service",
+    "ts-order-other-service",
+    "ts-travel-service",
+    "ts-consign-price-service",
+    "ts-inside-payment-service",
+    "ts-order-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": 7
   },
   {
    "case_id": "c995f1ab681",
@@ -2292,28 +2183,26 @@
    "true_reason": "consistent",
    "wrong_candidates": 27,
    "wrong_rejected": 18,
-   "a8b": {
-    "service_ranking": [
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-travel-service",
-     "ts-food-service",
-     "ts-station-service",
-     "ts-order-service",
-     "ts-ui-dashboard",
-     "ts-admin-travel-service",
-     "ts-ticketinfo-service",
-     "ts-consign-price-service"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-travel-service",
+    "ts-food-service",
+    "ts-station-service",
+    "ts-order-service",
+    "ts-ui-dashboard",
+    "ts-admin-travel-service",
+    "ts-ticketinfo-service",
+    "ts-consign-price-service"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c9cfc2e4434",
@@ -2330,42 +2219,40 @@
    "true_reason": "consistent",
    "wrong_candidates": 29,
    "wrong_rejected": 6,
-   "a8b": {
-    "service_ranking": [
-     "ts-train-service",
-     "ts-travel-service",
-     "ts-ticketinfo-service",
-     "ts-basic-service",
-     "ts-preserve-service",
-     "ts-seat-service",
-     "ts-notification-service",
-     "ts-travel-plan-service",
-     "ts-admin-order-service",
-     "ts-admin-user-service",
-     "ts-consign-price-service",
-     "ts-rebook-service",
-     "ts-order-other-service",
-     "ts-admin-basic-info-service",
-     "ts-food-service",
-     "ts-config-service",
-     "ts-admin-travel-service",
-     "ts-price-service",
-     "ts-user-service",
-     "ts-travel2-service",
-     "ts-order-service",
-     "ts-food-map-service",
-     "ts-security-service",
-     "ts-auth-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-train-service",
+    "ts-travel-service",
+    "ts-ticketinfo-service",
+    "ts-basic-service",
+    "ts-preserve-service",
+    "ts-seat-service",
+    "ts-notification-service",
+    "ts-travel-plan-service",
+    "ts-admin-order-service",
+    "ts-admin-user-service",
+    "ts-consign-price-service",
+    "ts-rebook-service",
+    "ts-order-other-service",
+    "ts-admin-basic-info-service",
+    "ts-food-service",
+    "ts-config-service",
+    "ts-admin-travel-service",
+    "ts-price-service",
+    "ts-user-service",
+    "ts-travel2-service",
+    "ts-order-service",
+    "ts-food-map-service",
+    "ts-security-service",
+    "ts-auth-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c9d8e49b3b2",
@@ -2382,23 +2269,21 @@
    "true_reason": "h not reachable in observed topology",
    "wrong_candidates": 17,
    "wrong_rejected": 13,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel2-service",
-     "ts-order-other-service",
-     "ts-auth-service",
-     "ts-route-service",
-     "ts-seat-service"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "ts-travel2-service",
+    "ts-order-other-service",
+    "ts-auth-service",
+    "ts-route-service",
+    "ts-seat-service"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "ca2b3eb99d1",
@@ -2415,25 +2300,23 @@
    "true_reason": "consistent",
    "wrong_candidates": 21,
    "wrong_rejected": 15,
-   "a8b": {
-    "service_ranking": [
-     "ts-food-service",
-     "ts-config-service",
-     "ts-travel-service",
-     "ts-station-service",
-     "ts-price-service",
-     "ts-consign-price-service",
-     "ts-route-service"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "ts-food-service",
+    "ts-config-service",
+    "ts-travel-service",
+    "ts-station-service",
+    "ts-price-service",
+    "ts-consign-price-service",
+    "ts-route-service"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "ca6174c494c",
@@ -2450,35 +2333,33 @@
    "true_reason": "consistent",
    "wrong_candidates": 28,
    "wrong_rejected": 12,
-   "a8b": {
-    "service_ranking": [
-     "ts-route-service",
-     "ts-price-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-food-service",
-     "ts-user-service",
-     "ts-assurance-service",
-     "ts-rebook-service",
-     "ts-cancel-service",
-     "ts-contacts-service",
-     "ts-basic-service",
-     "ts-verification-code-service",
-     "ts-ticketinfo-service",
-     "ts-station-service",
-     "ts-consign-service",
-     "ts-payment-service",
-     "ts-auth-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-route-service",
+    "ts-price-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-food-service",
+    "ts-user-service",
+    "ts-assurance-service",
+    "ts-rebook-service",
+    "ts-cancel-service",
+    "ts-contacts-service",
+    "ts-basic-service",
+    "ts-verification-code-service",
+    "ts-ticketinfo-service",
+    "ts-station-service",
+    "ts-consign-service",
+    "ts-payment-service",
+    "ts-auth-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "ca778a951d7",
@@ -2495,33 +2376,31 @@
    "true_reason": "consistent",
    "wrong_candidates": 30,
    "wrong_rejected": 16,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-route-service",
-     "ts-station-service",
-     "ts-ticketinfo-service",
-     "ts-food-service",
-     "ts-preserve-other-service",
-     "ts-travel2-service",
-     "ts-security-service",
-     "ts-admin-basic-info-service",
-     "ts-admin-travel-service",
-     "ts-assurance-service",
-     "ts-consign-price-service",
-     "ts-payment-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-route-service",
+    "ts-station-service",
+    "ts-ticketinfo-service",
+    "ts-food-service",
+    "ts-preserve-other-service",
+    "ts-travel2-service",
+    "ts-security-service",
+    "ts-admin-basic-info-service",
+    "ts-admin-travel-service",
+    "ts-assurance-service",
+    "ts-consign-price-service",
+    "ts-payment-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "ca8527a4c5d",
@@ -2538,29 +2417,27 @@
    "true_reason": "consistent",
    "wrong_candidates": 23,
    "wrong_rejected": 13,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-seat-service",
-     "ts-price-service",
-     "ts-security-service",
-     "ts-order-service",
-     "ts-preserve-service",
-     "ts-order-other-service",
-     "ts-preserve-other-service",
-     "ts-ui-dashboard",
-     "ts-contacts-service",
-     "ts-payment-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     1
-    ],
-    "rank": 5
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-seat-service",
+    "ts-price-service",
+    "ts-security-service",
+    "ts-order-service",
+    "ts-preserve-service",
+    "ts-order-other-service",
+    "ts-preserve-other-service",
+    "ts-ui-dashboard",
+    "ts-contacts-service",
+    "ts-payment-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
   },
   {
    "case_id": "ca98f4c1b3f",
@@ -2577,36 +2454,34 @@
    "true_reason": "consistent",
    "wrong_candidates": 28,
    "wrong_rejected": 11,
-   "a8b": {
-    "service_ranking": [
-     "ts-train-service",
-     "ts-travel-service",
-     "ts-basic-service",
-     "ts-preserve-other-service",
-     "ts-ticketinfo-service",
-     "ts-consign-service",
-     "ts-admin-travel-service",
-     "ts-admin-basic-info-service",
-     "ts-seat-service",
-     "ts-admin-route-service",
-     "ts-station-service",
-     "ts-rebook-service",
-     "ts-travel2-service",
-     "ts-order-service",
-     "ts-inside-payment-service",
-     "ts-auth-service",
-     "ts-route-service",
-     "ts-contacts-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-train-service",
+    "ts-travel-service",
+    "ts-basic-service",
+    "ts-preserve-other-service",
+    "ts-ticketinfo-service",
+    "ts-consign-service",
+    "ts-admin-travel-service",
+    "ts-admin-basic-info-service",
+    "ts-seat-service",
+    "ts-admin-route-service",
+    "ts-station-service",
+    "ts-rebook-service",
+    "ts-travel2-service",
+    "ts-order-service",
+    "ts-inside-payment-service",
+    "ts-auth-service",
+    "ts-route-service",
+    "ts-contacts-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cac60e6f4f5",
@@ -2623,26 +2498,24 @@
    "true_reason": "h not reachable in observed topology",
    "wrong_candidates": 24,
    "wrong_rejected": 17,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-auth-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-ticketinfo-service",
-     "ts-ui-dashboard",
-     "ts-order-service",
-     "ts-price-service"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-auth-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-ticketinfo-service",
+    "ts-ui-dashboard",
+    "ts-order-service",
+    "ts-price-service"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "cb00191b43d",
@@ -2659,24 +2532,22 @@
    "true_reason": "consistent",
    "wrong_candidates": 27,
    "wrong_rejected": 22,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-station-service",
-     "ts-auth-service",
-     "ts-consign-price-service",
-     "ts-route-service",
-     "ts-seat-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     1
-    ],
-    "rank": 5
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-station-service",
+    "ts-auth-service",
+    "ts-consign-price-service",
+    "ts-route-service",
+    "ts-seat-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
   },
   {
    "case_id": "cbfa59f7292",
@@ -2693,26 +2564,24 @@
    "true_reason": "consistent",
    "wrong_candidates": 18,
    "wrong_rejected": 11,
-   "a8b": {
-    "service_ranking": [
-     "ts-seat-service",
-     "ts-travel2-service",
-     "ts-order-other-service",
-     "ts-travel-service",
-     "ts-config-service",
-     "ts-food-service",
-     "ts-order-service",
-     "ts-user-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     1,
-     1
-    ],
-    "rank": 4
-   }
+   "service_ranking": [
+    "ts-seat-service",
+    "ts-travel2-service",
+    "ts-order-other-service",
+    "ts-travel-service",
+    "ts-config-service",
+    "ts-food-service",
+    "ts-order-service",
+    "ts-user-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
   },
   {
    "case_id": "cc28de4de3a",
@@ -2729,24 +2598,22 @@
    "true_reason": "consistent",
    "wrong_candidates": 17,
    "wrong_rejected": 12,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-order-service",
-     "ts-station-service",
-     "ts-inside-payment-service",
-     "ts-admin-travel-service",
-     "ts-food-service"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-order-service",
+    "ts-station-service",
+    "ts-inside-payment-service",
+    "ts-admin-travel-service",
+    "ts-food-service"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "cc5843296fb",
@@ -2763,26 +2630,24 @@
    "true_reason": "consistent",
    "wrong_candidates": 20,
    "wrong_rejected": 13,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-food-service",
-     "ts-preserve-other-service",
-     "ts-station-service",
-     "ts-payment-service",
-     "ts-order-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-food-service",
+    "ts-preserve-other-service",
+    "ts-station-service",
+    "ts-payment-service",
+    "ts-order-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cc66c5b2923",
@@ -2799,27 +2664,25 @@
    "true_reason": "consistent",
    "wrong_candidates": 23,
    "wrong_rejected": 15,
-   "a8b": {
-    "service_ranking": [
-     "ts-station-service",
-     "ts-order-service",
-     "ts-seat-service",
-     "ts-order-other-service",
-     "ts-travel-service",
-     "ts-security-service",
-     "ts-config-service",
-     "ts-inside-payment-service",
-     "ts-consign-price-service"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "ts-station-service",
+    "ts-order-service",
+    "ts-seat-service",
+    "ts-order-other-service",
+    "ts-travel-service",
+    "ts-security-service",
+    "ts-config-service",
+    "ts-inside-payment-service",
+    "ts-consign-price-service"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "cc710fdf18c",
@@ -2836,21 +2699,19 @@
    "true_reason": "consistent",
    "wrong_candidates": 19,
    "wrong_rejected": 17,
-   "a8b": {
-    "service_ranking": [
-     "ts-order-service",
-     "ts-admin-basic-info-service",
-     "ts-travel2-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-order-service",
+    "ts-admin-basic-info-service",
+    "ts-travel2-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cc829b40d47",
@@ -2867,28 +2728,26 @@
    "true_reason": "consistent",
    "wrong_candidates": 24,
    "wrong_rejected": 15,
-   "a8b": {
-    "service_ranking": [
-     "ts-route-service",
-     "ts-travel-service",
-     "ts-travel2-service",
-     "ts-consign-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-inside-payment-service",
-     "ts-admin-travel-service",
-     "ts-order-service",
-     "ts-payment-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-route-service",
+    "ts-travel-service",
+    "ts-travel2-service",
+    "ts-consign-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-inside-payment-service",
+    "ts-admin-travel-service",
+    "ts-order-service",
+    "ts-payment-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "ccb79fdff7e",
@@ -2905,24 +2764,22 @@
    "true_reason": "earlier unexplained anomaly at ts-order-other-service",
    "wrong_candidates": 19,
    "wrong_rejected": 13,
-   "a8b": {
-    "service_ranking": [
-     "ts-station-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-consign-price-service",
-     "ts-order-service",
-     "ts-food-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": null
-   }
+   "service_ranking": [
+    "ts-station-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-consign-price-service",
+    "ts-order-service",
+    "ts-food-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
   },
   {
    "case_id": "cce0cce1d99",
@@ -2939,26 +2796,24 @@
    "true_reason": "consistent",
    "wrong_candidates": 23,
    "wrong_rejected": 16,
-   "a8b": {
-    "service_ranking": [
-     "ts-order-other-service",
-     "ts-order-service",
-     "ts-security-service",
-     "ts-seat-service",
-     "ts-food-service",
-     "ts-admin-basic-info-service",
-     "ts-travel-service",
-     "ts-contacts-service"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "ts-order-other-service",
+    "ts-order-service",
+    "ts-security-service",
+    "ts-seat-service",
+    "ts-food-service",
+    "ts-admin-basic-info-service",
+    "ts-travel-service",
+    "ts-contacts-service"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "cd72d4e1231",
@@ -2975,23 +2830,21 @@
    "true_reason": "consistent",
    "wrong_candidates": 22,
    "wrong_rejected": 18,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-inside-payment-service",
-     "ts-order-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-inside-payment-service",
+    "ts-order-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cdbe1f34e19",
@@ -3008,29 +2861,27 @@
    "true_reason": "consistent",
    "wrong_candidates": 25,
    "wrong_rejected": 15,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-preserve-other-service",
-     "ts-basic-service",
-     "ts-seat-service",
-     "ts-ticketinfo-service",
-     "ts-train-service",
-     "ts-travel2-service",
-     "ts-user-service",
-     "ts-order-other-service",
-     "ts-station-service",
-     "ts-config-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 6
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-preserve-other-service",
+    "ts-basic-service",
+    "ts-seat-service",
+    "ts-ticketinfo-service",
+    "ts-train-service",
+    "ts-travel2-service",
+    "ts-user-service",
+    "ts-order-other-service",
+    "ts-station-service",
+    "ts-config-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": 6
   },
   {
    "case_id": "cdd98bff248",
@@ -3047,24 +2898,22 @@
    "true_reason": "h not reachable in observed topology",
    "wrong_candidates": 24,
    "wrong_rejected": 19,
-   "a8b": {
-    "service_ranking": [
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-auth-service",
-     "ts-preserve-other-service",
-     "ts-contacts-service",
-     "ts-order-service"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-auth-service",
+    "ts-preserve-other-service",
+    "ts-contacts-service",
+    "ts-order-service"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "cde595bb330",
@@ -3081,25 +2930,23 @@
    "true_reason": "earlier unexplained anomaly at ts-food-service",
    "wrong_candidates": 24,
    "wrong_rejected": 17,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-order-service",
-     "ts-preserve-service",
-     "ts-price-service",
-     "ts-food-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": null
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-order-service",
+    "ts-preserve-service",
+    "ts-price-service",
+    "ts-food-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
   },
   {
    "case_id": "ce03301c5a2",
@@ -3116,27 +2963,25 @@
    "true_reason": "consistent",
    "wrong_candidates": 25,
    "wrong_rejected": 17,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-basic-service",
-     "ts-ticketinfo-service",
-     "ts-route-service",
-     "ts-seat-service",
-     "ts-admin-travel-service",
-     "ts-travel2-service",
-     "ts-order-other-service",
-     "ts-order-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     1,
-     1
-    ],
-    "rank": 4
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-basic-service",
+    "ts-ticketinfo-service",
+    "ts-route-service",
+    "ts-seat-service",
+    "ts-admin-travel-service",
+    "ts-travel2-service",
+    "ts-order-other-service",
+    "ts-order-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
   },
   {
    "case_id": "ce397a7a9b8",
@@ -3153,30 +2998,28 @@
    "true_reason": "earlier unexplained anomaly at ts-basic-service",
    "wrong_candidates": 26,
    "wrong_rejected": 14,
-   "a8b": {
-    "service_ranking": [
-     "ts-seat-service",
-     "ts-basic-service",
-     "ts-route-service",
-     "ts-ui-dashboard",
-     "ts-news-service",
-     "ts-price-service",
-     "ts-travel2-service",
-     "ts-auth-service",
-     "ts-order-other-service",
-     "ts-admin-travel-service",
-     "ts-config-service",
-     "ts-payment-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": null
-   }
+   "service_ranking": [
+    "ts-seat-service",
+    "ts-basic-service",
+    "ts-route-service",
+    "ts-ui-dashboard",
+    "ts-news-service",
+    "ts-price-service",
+    "ts-travel2-service",
+    "ts-auth-service",
+    "ts-order-other-service",
+    "ts-admin-travel-service",
+    "ts-config-service",
+    "ts-payment-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
   },
   {
    "case_id": "ce6c20979cf",
@@ -3193,25 +3036,23 @@
    "true_reason": "consistent",
    "wrong_candidates": 21,
    "wrong_rejected": 15,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-route-service",
-     "ts-news-service",
-     "ts-admin-travel-service",
-     "ts-order-service",
-     "ts-travel2-service",
-     "ts-price-service"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-route-service",
+    "ts-news-service",
+    "ts-admin-travel-service",
+    "ts-order-service",
+    "ts-travel2-service",
+    "ts-price-service"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "ce78edeafce",
@@ -3228,28 +3069,26 @@
    "true_reason": "consistent",
    "wrong_candidates": 33,
    "wrong_rejected": 24,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-train-service",
-     "ts-basic-service",
-     "ts-preserve-other-service",
-     "ts-seat-service",
-     "ts-ticketinfo-service",
-     "ts-order-other-service",
-     "ts-travel2-service",
-     "ts-admin-user-service",
-     "ts-user-service"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-train-service",
+    "ts-basic-service",
+    "ts-preserve-other-service",
+    "ts-seat-service",
+    "ts-ticketinfo-service",
+    "ts-order-other-service",
+    "ts-travel2-service",
+    "ts-admin-user-service",
+    "ts-user-service"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "ce9bad068a5",
@@ -3266,39 +3105,37 @@
    "true_reason": "consistent",
    "wrong_candidates": 31,
    "wrong_rejected": 11,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-travel2-service",
-     "ts-basic-service",
-     "ts-food-service",
-     "ts-route-service",
-     "ts-ticketinfo-service",
-     "ts-station-service",
-     "ts-admin-travel-service",
-     "ts-preserve-other-service",
-     "ts-price-service",
-     "ts-seat-service",
-     "ts-contacts-service",
-     "ts-admin-basic-info-service",
-     "ts-execute-service",
-     "ts-train-service",
-     "ts-consign-service",
-     "ts-assurance-service",
-     "ts-order-other-service",
-     "ts-ui-dashboard",
-     "ts-admin-order-service",
-     "ts-payment-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     1
-    ],
-    "rank": 5
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-travel2-service",
+    "ts-basic-service",
+    "ts-food-service",
+    "ts-route-service",
+    "ts-ticketinfo-service",
+    "ts-station-service",
+    "ts-admin-travel-service",
+    "ts-preserve-other-service",
+    "ts-price-service",
+    "ts-seat-service",
+    "ts-contacts-service",
+    "ts-admin-basic-info-service",
+    "ts-execute-service",
+    "ts-train-service",
+    "ts-consign-service",
+    "ts-assurance-service",
+    "ts-order-other-service",
+    "ts-ui-dashboard",
+    "ts-admin-order-service",
+    "ts-payment-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
   },
   {
    "case_id": "ceb2a0bb08d",
@@ -3315,25 +3152,23 @@
    "true_reason": "consistent",
    "wrong_candidates": 26,
    "wrong_rejected": 20,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-seat-service",
-     "ts-order-other-service",
-     "ts-food-service",
-     "ts-station-service",
-     "ts-order-service",
-     "ts-ui-dashboard"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-seat-service",
+    "ts-order-other-service",
+    "ts-food-service",
+    "ts-station-service",
+    "ts-order-service",
+    "ts-ui-dashboard"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "ced03e674b2",
@@ -3350,30 +3185,28 @@
    "true_reason": "consistent",
    "wrong_candidates": 27,
    "wrong_rejected": 16,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-train-service",
-     "ts-station-service",
-     "ts-price-service",
-     "ts-route-service",
-     "ts-news-service",
-     "ts-admin-travel-service",
-     "ts-travel2-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-consign-service",
-     "ts-preserve-service"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-train-service",
+    "ts-station-service",
+    "ts-price-service",
+    "ts-route-service",
+    "ts-news-service",
+    "ts-admin-travel-service",
+    "ts-travel2-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-consign-service",
+    "ts-preserve-service"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "cf0a2d99524",
@@ -3390,34 +3223,32 @@
    "true_reason": "consistent",
    "wrong_candidates": 29,
    "wrong_rejected": 14,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-train-service",
-     "ts-route-service",
-     "ts-order-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-admin-basic-info-service",
-     "ts-payment-service",
-     "ts-admin-user-service",
-     "ts-execute-service",
-     "ts-station-service",
-     "ts-assurance-service",
-     "ts-preserve-service",
-     "ts-auth-service",
-     "ts-consign-price-service",
-     "ts-basic-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     1,
-     1
-    ],
-    "rank": 4
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-train-service",
+    "ts-route-service",
+    "ts-order-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-admin-basic-info-service",
+    "ts-payment-service",
+    "ts-admin-user-service",
+    "ts-execute-service",
+    "ts-station-service",
+    "ts-assurance-service",
+    "ts-preserve-service",
+    "ts-auth-service",
+    "ts-consign-price-service",
+    "ts-basic-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
   },
   {
    "case_id": "cf164c7ab6e",
@@ -3434,24 +3265,22 @@
    "true_reason": "consistent",
    "wrong_candidates": 21,
    "wrong_rejected": 16,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-admin-travel-service",
-     "ts-travel2-service",
-     "ts-consign-price-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-admin-travel-service",
+    "ts-travel2-service",
+    "ts-consign-price-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cf36f4e1135",
@@ -3468,22 +3297,20 @@
    "true_reason": "consistent",
    "wrong_candidates": 15,
    "wrong_rejected": 12,
-   "a8b": {
-    "service_ranking": [
-     "ts-order-service",
-     "ts-inside-payment-service",
-     "ts-ticketinfo-service",
-     "ts-consign-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-order-service",
+    "ts-inside-payment-service",
+    "ts-ticketinfo-service",
+    "ts-consign-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cf36f6ffd76",
@@ -3500,29 +3327,27 @@
    "true_reason": "consistent",
    "wrong_candidates": 24,
    "wrong_rejected": 14,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-order-other-service",
-     "ts-basic-service",
-     "ts-seat-service",
-     "ts-ticketinfo-service",
-     "ts-train-service",
-     "ts-travel2-service",
-     "ts-admin-travel-service",
-     "ts-order-service",
-     "ts-route-service",
-     "ts-consign-price-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 6
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-order-other-service",
+    "ts-basic-service",
+    "ts-seat-service",
+    "ts-ticketinfo-service",
+    "ts-train-service",
+    "ts-travel2-service",
+    "ts-admin-travel-service",
+    "ts-order-service",
+    "ts-route-service",
+    "ts-consign-price-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": 6
   },
   {
    "case_id": "cf71d00ddc6",
@@ -3539,25 +3364,23 @@
    "true_reason": "consistent",
    "wrong_candidates": 23,
    "wrong_rejected": 17,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-seat-service",
-     "ts-order-other-service",
-     "ts-user-service",
-     "ts-inside-payment-service",
-     "ts-food-service",
-     "ts-order-service"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-seat-service",
+    "ts-order-other-service",
+    "ts-user-service",
+    "ts-inside-payment-service",
+    "ts-food-service",
+    "ts-order-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cfa062433d4",
@@ -3574,32 +3397,30 @@
    "true_reason": "consistent",
    "wrong_candidates": 25,
    "wrong_rejected": 12,
-   "a8b": {
-    "service_ranking": [
-     "ts-travel-service",
-     "ts-order-other-service",
-     "ts-seat-service",
-     "ts-basic-service",
-     "ts-food-service",
-     "ts-route-service",
-     "ts-ticketinfo-service",
-     "ts-travel2-service",
-     "ts-news-service",
-     "ts-security-service",
-     "ts-admin-travel-service",
-     "ts-order-service",
-     "ts-ui-dashboard",
-     "ts-admin-basic-info-service"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 6
-   }
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-basic-service",
+    "ts-food-service",
+    "ts-route-service",
+    "ts-ticketinfo-service",
+    "ts-travel2-service",
+    "ts-news-service",
+    "ts-security-service",
+    "ts-admin-travel-service",
+    "ts-order-service",
+    "ts-ui-dashboard",
+    "ts-admin-basic-info-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": 6
   }
  ]
 }

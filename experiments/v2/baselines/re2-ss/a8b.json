@@ -2,8 +2,8 @@
  "provenance": {
   "dataset": "re2-ss",
   "variant": "main",
-  "commit": "d545385f3df91e312223d47b7d1685cc23c43045",
-  "run_date_utc": "2026-12-17T14:32:33+00:00",
+  "commit": "7837f33fad4d54b392eb06511074c09a99f69ce0",
+  "run_date_utc": "2026-12-17T19:12:02+00:00",
   "script": "agent_v2/baselines/a8_all.py",
   "cache_root": "experiments/v2/cache_l0",
   "manifest": "experiments/v2/l0_cache/re2_main_manifest.json",
@@ -122,6 +122,7 @@
   "mean_a8_len": 8.0
  },
  "errors": [],
+ "error_details": [],
  "per_case": [
   {
    "case_id": "c051cab2320",
@@ -137,23 +138,21 @@
    "true_reason": "no topology available",
    "wrong_candidates": 4,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "orders",
-     "front-end",
-     "shipping",
-     "catalogue"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "carts",
+    "orders",
+    "front-end",
+    "shipping",
+    "catalogue"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c055c3cd481",
@@ -169,25 +168,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "user",
-     "front-end",
-     "orders",
-     "shipping",
-     "carts",
-     "payment",
-     "catalogue"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "user",
+    "front-end",
+    "orders",
+    "shipping",
+    "carts",
+    "payment",
+    "catalogue"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c086a0e88d8",
@@ -203,25 +200,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "orders",
-     "front-end",
-     "catalogue",
-     "payment",
-     "shipping",
-     "user"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "carts",
+    "orders",
+    "front-end",
+    "catalogue",
+    "payment",
+    "shipping",
+    "user"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c0fe76ca4cc",
@@ -237,25 +232,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "user",
-     "front-end",
-     "catalogue",
-     "orders",
-     "shipping",
-     "payment"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     1,
-     1
-    ],
-    "rank": 4
-   }
+   "service_ranking": [
+    "carts",
+    "user",
+    "front-end",
+    "catalogue",
+    "orders",
+    "shipping",
+    "payment"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
   },
   {
    "case_id": "c15867f6309",
@@ -271,24 +264,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "orders",
-     "payment",
-     "user",
-     "shipping",
-     "front-end"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "carts",
+    "orders",
+    "payment",
+    "user",
+    "shipping",
+    "front-end"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c19e2eacc7c",
@@ -304,26 +295,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "front-end",
-     "queue-master",
-     "catalogue",
-     "orders",
-     "user",
-     "payment",
-     "carts",
-     "shipping"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     1
-    ],
-    "rank": 5
-   }
+   "service_ranking": [
+    "front-end",
+    "queue-master",
+    "catalogue",
+    "orders",
+    "user",
+    "payment",
+    "carts",
+    "shipping"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
   },
   {
    "case_id": "c1ac581508f",
@@ -339,24 +328,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "orders",
-     "user",
-     "catalogue",
-     "shipping",
-     "payment"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "carts",
+    "orders",
+    "user",
+    "catalogue",
+    "shipping",
+    "payment"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c1d58c187b1",
@@ -372,26 +359,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "orders",
-     "user",
-     "front-end",
-     "payment",
-     "shipping",
-     "queue-master",
-     "catalogue"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "carts",
+    "orders",
+    "user",
+    "front-end",
+    "payment",
+    "shipping",
+    "queue-master",
+    "catalogue"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c1f47a961e0",
@@ -407,24 +392,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "user",
-     "catalogue",
-     "payment",
-     "shipping",
-     "front-end"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "carts",
+    "user",
+    "catalogue",
+    "payment",
+    "shipping",
+    "front-end"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c1fdaa723b9",
@@ -440,25 +423,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "orders",
-     "carts",
-     "queue-master",
-     "payment",
-     "front-end",
-     "shipping",
-     "user"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     1,
-     1
-    ],
-    "rank": 4
-   }
+   "service_ranking": [
+    "orders",
+    "carts",
+    "queue-master",
+    "payment",
+    "front-end",
+    "shipping",
+    "user"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
   },
   {
    "case_id": "c21ba3d7470",
@@ -474,24 +455,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "orders",
-     "payment",
-     "shipping",
-     "user",
-     "front-end"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "carts",
+    "orders",
+    "payment",
+    "shipping",
+    "user",
+    "front-end"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c248a7abfd0",
@@ -507,23 +486,21 @@
    "true_reason": "no topology available",
    "wrong_candidates": 4,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "orders",
-     "payment",
-     "shipping",
-     "front-end",
-     "user"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "orders",
+    "payment",
+    "shipping",
+    "front-end",
+    "user"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c257f2375b2",
@@ -539,22 +516,20 @@
    "true_reason": "no topology available",
    "wrong_candidates": 3,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "user",
-     "front-end",
-     "shipping"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "carts",
+    "user",
+    "front-end",
+    "shipping"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c2ab419efca",
@@ -570,25 +545,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "orders",
-     "front-end",
-     "shipping",
-     "payment",
-     "catalogue",
-     "user"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "carts",
+    "orders",
+    "front-end",
+    "shipping",
+    "payment",
+    "catalogue",
+    "user"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c2c8a1e017a",
@@ -604,26 +577,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "catalogue",
-     "front-end",
-     "orders",
-     "payment",
-     "shipping",
-     "user",
-     "carts",
-     "queue-master"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "catalogue",
+    "front-end",
+    "orders",
+    "payment",
+    "shipping",
+    "user",
+    "carts",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c36a75c47a7",
@@ -639,24 +610,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "catalogue",
-     "user",
-     "orders",
-     "front-end",
-     "carts",
-     "shipping"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "catalogue",
+    "user",
+    "orders",
+    "front-end",
+    "carts",
+    "shipping"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c37f1544f12",
@@ -672,24 +641,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "user",
-     "orders",
-     "payment",
-     "shipping",
-     "carts",
-     "front-end"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "user",
+    "orders",
+    "payment",
+    "shipping",
+    "carts",
+    "front-end"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c398b1210f6",
@@ -705,25 +672,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "front-end",
-     "orders",
-     "catalogue",
-     "payment",
-     "user",
-     "shipping"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "carts",
+    "front-end",
+    "orders",
+    "catalogue",
+    "payment",
+    "user",
+    "shipping"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c3a7ee3ce1f",
@@ -739,23 +704,21 @@
    "true_reason": "no topology available",
    "wrong_candidates": 4,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "shipping",
-     "catalogue",
-     "orders",
-     "front-end"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "carts",
+    "shipping",
+    "catalogue",
+    "orders",
+    "front-end"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c3aab6ccd93",
@@ -771,23 +734,21 @@
    "true_reason": "no topology available",
    "wrong_candidates": 4,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "orders",
-     "payment",
-     "catalogue",
-     "shipping"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "carts",
+    "orders",
+    "payment",
+    "catalogue",
+    "shipping"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c3bbcb6e552",
@@ -803,25 +764,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "orders",
-     "payment",
-     "user",
-     "front-end",
-     "shipping",
-     "catalogue"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     1,
-     1
-    ],
-    "rank": 4
-   }
+   "service_ranking": [
+    "carts",
+    "orders",
+    "payment",
+    "user",
+    "front-end",
+    "shipping",
+    "catalogue"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
   },
   {
    "case_id": "c3c249484aa",
@@ -837,25 +796,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "front-end",
-     "orders",
-     "payment",
-     "queue-master",
-     "shipping",
-     "catalogue"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "carts",
+    "front-end",
+    "orders",
+    "payment",
+    "queue-master",
+    "shipping",
+    "catalogue"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c3f36228c8c",
@@ -871,24 +828,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "front-end",
-     "payment",
-     "carts",
-     "shipping",
-     "catalogue",
-     "orders"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "front-end",
+    "payment",
+    "carts",
+    "shipping",
+    "catalogue",
+    "orders"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c42354b82b0",
@@ -904,25 +859,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "user",
-     "catalogue",
-     "front-end",
-     "shipping",
-     "payment",
-     "orders",
-     "carts"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "user",
+    "catalogue",
+    "front-end",
+    "shipping",
+    "payment",
+    "orders",
+    "carts"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c47a9f4a72c",
@@ -938,25 +891,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "catalogue",
-     "payment",
-     "user",
-     "front-end",
-     "shipping",
-     "orders"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "carts",
+    "catalogue",
+    "payment",
+    "user",
+    "front-end",
+    "shipping",
+    "orders"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c4df958d7b6",
@@ -972,26 +923,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "orders",
-     "shipping",
-     "front-end",
-     "payment",
-     "user",
-     "queue-master",
-     "catalogue"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "carts",
+    "orders",
+    "shipping",
+    "front-end",
+    "payment",
+    "user",
+    "queue-master",
+    "catalogue"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c58be42b2b5",
@@ -1007,26 +956,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "front-end",
-     "orders",
-     "carts",
-     "payment",
-     "queue-master",
-     "shipping",
-     "catalogue",
-     "user"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "front-end",
+    "orders",
+    "carts",
+    "payment",
+    "queue-master",
+    "shipping",
+    "catalogue",
+    "user"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c5ed0d5fb10",
@@ -1042,25 +989,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "user",
-     "orders",
-     "front-end",
-     "catalogue",
-     "payment",
-     "shipping"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "carts",
+    "user",
+    "orders",
+    "front-end",
+    "catalogue",
+    "payment",
+    "shipping"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c5f0d657158",
@@ -1076,26 +1021,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "queue-master",
-     "user",
-     "catalogue",
-     "orders",
-     "front-end",
-     "shipping",
-     "payment"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "carts",
+    "queue-master",
+    "user",
+    "catalogue",
+    "orders",
+    "front-end",
+    "shipping",
+    "payment"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c65c52355b1",
@@ -1111,25 +1054,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "user",
-     "catalogue",
-     "carts",
-     "front-end",
-     "orders",
-     "shipping",
-     "payment"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "user",
+    "catalogue",
+    "carts",
+    "front-end",
+    "orders",
+    "shipping",
+    "payment"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c68dacf6f1d",
@@ -1145,25 +1086,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "payment",
-     "orders",
-     "front-end",
-     "shipping",
-     "queue-master",
-     "catalogue",
-     "carts"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "payment",
+    "orders",
+    "front-end",
+    "shipping",
+    "queue-master",
+    "catalogue",
+    "carts"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c6a2c360128",
@@ -1179,23 +1118,21 @@
    "true_reason": "no topology available",
    "wrong_candidates": 4,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "user",
-     "catalogue",
-     "front-end",
-     "carts",
-     "shipping"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "user",
+    "catalogue",
+    "front-end",
+    "carts",
+    "shipping"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c6f72361331",
@@ -1211,26 +1148,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "front-end",
-     "catalogue",
-     "user",
-     "carts",
-     "payment",
-     "shipping",
-     "orders",
-     "queue-master"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "front-end",
+    "catalogue",
+    "user",
+    "carts",
+    "payment",
+    "shipping",
+    "orders",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c6fa9bf8da4",
@@ -1246,24 +1181,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "catalogue",
-     "payment",
-     "front-end",
-     "orders",
-     "user"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "carts",
+    "catalogue",
+    "payment",
+    "front-end",
+    "orders",
+    "user"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c718355087b",
@@ -1279,24 +1212,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "orders",
-     "user",
-     "payment",
-     "front-end",
-     "shipping"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "carts",
+    "orders",
+    "user",
+    "payment",
+    "front-end",
+    "shipping"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c71d7ad313d",
@@ -1312,25 +1243,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "catalogue",
-     "orders",
-     "user",
-     "payment",
-     "shipping",
-     "front-end"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "carts",
+    "catalogue",
+    "orders",
+    "user",
+    "payment",
+    "shipping",
+    "front-end"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c723c250ccb",
@@ -1346,23 +1275,21 @@
    "true_reason": "no topology available",
    "wrong_candidates": 4,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "payment",
-     "shipping",
-     "user",
-     "catalogue"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "carts",
+    "payment",
+    "shipping",
+    "user",
+    "catalogue"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c79fe172ae2",
@@ -1378,26 +1305,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "user",
-     "catalogue",
-     "shipping",
-     "payment",
-     "front-end",
-     "orders",
-     "queue-master",
-     "carts"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "user",
+    "catalogue",
+    "shipping",
+    "payment",
+    "front-end",
+    "orders",
+    "queue-master",
+    "carts"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c7b2476d4bb",
@@ -1413,26 +1338,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "orders",
-     "front-end",
-     "queue-master",
-     "payment",
-     "shipping",
-     "catalogue",
-     "user"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "carts",
+    "orders",
+    "front-end",
+    "queue-master",
+    "payment",
+    "shipping",
+    "catalogue",
+    "user"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c8250c7254d",
@@ -1448,26 +1371,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "front-end",
-     "user",
-     "orders",
-     "payment",
-     "catalogue",
-     "queue-master",
-     "shipping"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "carts",
+    "front-end",
+    "user",
+    "orders",
+    "payment",
+    "catalogue",
+    "queue-master",
+    "shipping"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c8293c488e3",
@@ -1483,25 +1404,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "front-end",
-     "orders",
-     "shipping",
-     "user",
-     "payment",
-     "catalogue"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "carts",
+    "front-end",
+    "orders",
+    "shipping",
+    "user",
+    "payment",
+    "catalogue"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c84cc0c9e0c",
@@ -1517,26 +1436,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "queue-master",
-     "front-end",
-     "carts",
-     "user",
-     "orders",
-     "payment",
-     "shipping",
-     "catalogue"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     1
-    ],
-    "rank": 5
-   }
+   "service_ranking": [
+    "queue-master",
+    "front-end",
+    "carts",
+    "user",
+    "orders",
+    "payment",
+    "shipping",
+    "catalogue"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
   },
   {
    "case_id": "c8652a9945d",
@@ -1552,23 +1469,21 @@
    "true_reason": "no topology available",
    "wrong_candidates": 4,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "catalogue",
-     "user",
-     "orders",
-     "carts",
-     "shipping"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "catalogue",
+    "user",
+    "orders",
+    "carts",
+    "shipping"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c86abbdedab",
@@ -1584,24 +1499,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "user",
-     "shipping",
-     "front-end",
-     "payment",
-     "orders",
-     "queue-master"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "user",
+    "shipping",
+    "front-end",
+    "payment",
+    "orders",
+    "queue-master"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c87c36eec5d",
@@ -1617,25 +1530,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "orders",
-     "payment",
-     "user",
-     "shipping",
-     "catalogue",
-     "front-end"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     1,
-     1
-    ],
-    "rank": 4
-   }
+   "service_ranking": [
+    "carts",
+    "orders",
+    "payment",
+    "user",
+    "shipping",
+    "catalogue",
+    "front-end"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
   },
   {
    "case_id": "c8a7370d8ec",
@@ -1651,24 +1562,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "user",
-     "orders",
-     "payment",
-     "front-end",
-     "carts",
-     "shipping"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "user",
+    "orders",
+    "payment",
+    "front-end",
+    "carts",
+    "shipping"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c8aa9f3ebb7",
@@ -1684,24 +1593,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "payment",
-     "orders",
-     "queue-master",
-     "front-end",
-     "shipping"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "carts",
+    "payment",
+    "orders",
+    "queue-master",
+    "front-end",
+    "shipping"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "c8baed45318",
@@ -1717,26 +1624,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "orders",
-     "front-end",
-     "catalogue",
-     "payment",
-     "shipping",
-     "user",
-     "queue-master"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "carts",
+    "orders",
+    "front-end",
+    "catalogue",
+    "payment",
+    "shipping",
+    "user",
+    "queue-master"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c8bdcb2e863",
@@ -1752,24 +1657,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "user",
-     "orders",
-     "catalogue",
-     "front-end",
-     "shipping"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "carts",
+    "user",
+    "orders",
+    "catalogue",
+    "front-end",
+    "shipping"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c8d261be251",
@@ -1785,25 +1688,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "user",
-     "front-end",
-     "orders",
-     "payment",
-     "queue-master",
-     "carts",
-     "shipping"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "user",
+    "front-end",
+    "orders",
+    "payment",
+    "queue-master",
+    "carts",
+    "shipping"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c8d5cb1418c",
@@ -1819,26 +1720,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "queue-master",
-     "orders",
-     "payment",
-     "front-end",
-     "shipping",
-     "user",
-     "catalogue"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "carts",
+    "queue-master",
+    "orders",
+    "payment",
+    "front-end",
+    "shipping",
+    "user",
+    "catalogue"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c8ed7fdb245",
@@ -1854,23 +1753,21 @@
    "true_reason": "no topology available",
    "wrong_candidates": 4,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "user",
-     "orders",
-     "catalogue",
-     "front-end",
-     "carts"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "user",
+    "orders",
+    "catalogue",
+    "front-end",
+    "carts"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "c906bfea603",
@@ -1886,25 +1783,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "orders",
-     "front-end",
-     "payment",
-     "shipping",
-     "carts",
-     "queue-master",
-     "user"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "orders",
+    "front-end",
+    "payment",
+    "shipping",
+    "carts",
+    "queue-master",
+    "user"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c938c65fddc",
@@ -1920,24 +1815,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "orders",
-     "payment",
-     "shipping",
-     "front-end",
-     "catalogue"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "carts",
+    "orders",
+    "payment",
+    "shipping",
+    "front-end",
+    "catalogue"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "c999697750c",
@@ -1953,24 +1846,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "user",
-     "shipping",
-     "catalogue",
-     "orders",
-     "front-end"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "carts",
+    "user",
+    "shipping",
+    "catalogue",
+    "orders",
+    "front-end"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "ca015c8ed2a",
@@ -1986,22 +1877,20 @@
    "true_reason": "no topology available",
    "wrong_candidates": 3,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "catalogue",
-     "carts",
-     "shipping",
-     "user"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "catalogue",
+    "carts",
+    "shipping",
+    "user"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "ca1d94ecf6c",
@@ -2017,25 +1906,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "user",
-     "orders",
-     "front-end",
-     "payment",
-     "shipping",
-     "catalogue"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "carts",
+    "user",
+    "orders",
+    "front-end",
+    "payment",
+    "shipping",
+    "catalogue"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "ca41657abe3",
@@ -2051,25 +1938,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "front-end",
-     "queue-master",
-     "orders",
-     "payment",
-     "shipping",
-     "user"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     1,
-     1
-    ],
-    "rank": 4
-   }
+   "service_ranking": [
+    "carts",
+    "front-end",
+    "queue-master",
+    "orders",
+    "payment",
+    "shipping",
+    "user"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
   },
   {
    "case_id": "ca51e11072c",
@@ -2085,23 +1970,21 @@
    "true_reason": "no topology available",
    "wrong_candidates": 4,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "front-end",
-     "catalogue",
-     "orders",
-     "payment"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "carts",
+    "front-end",
+    "catalogue",
+    "orders",
+    "payment"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "ca6cc3cef56",
@@ -2117,25 +2000,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "payment",
-     "front-end",
-     "user",
-     "orders",
-     "catalogue",
-     "shipping"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "carts",
+    "payment",
+    "front-end",
+    "user",
+    "orders",
+    "catalogue",
+    "shipping"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "ca871de33c4",
@@ -2151,23 +2032,21 @@
    "true_reason": "no topology available",
    "wrong_candidates": 4,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "user",
-     "catalogue",
-     "front-end",
-     "carts",
-     "shipping"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "user",
+    "catalogue",
+    "front-end",
+    "carts",
+    "shipping"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "ca8a50e3fe0",
@@ -2183,26 +2062,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "user",
-     "carts",
-     "payment",
-     "catalogue",
-     "orders",
-     "front-end",
-     "shipping",
-     "queue-master"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "user",
+    "carts",
+    "payment",
+    "catalogue",
+    "orders",
+    "front-end",
+    "shipping",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "cac98507fc0",
@@ -2218,25 +2095,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "user",
-     "orders",
-     "catalogue",
-     "front-end",
-     "shipping",
-     "carts",
-     "payment"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "user",
+    "orders",
+    "catalogue",
+    "front-end",
+    "shipping",
+    "carts",
+    "payment"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cad3bb45736",
@@ -2252,25 +2127,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "queue-master",
-     "catalogue",
-     "user",
-     "payment",
-     "front-end",
-     "shipping"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "carts",
+    "queue-master",
+    "catalogue",
+    "user",
+    "payment",
+    "front-end",
+    "shipping"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "cae54bdb3a5",
@@ -2286,23 +2159,21 @@
    "true_reason": "no topology available",
    "wrong_candidates": 4,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "orders",
-     "front-end",
-     "payment",
-     "carts",
-     "user"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "orders",
+    "front-end",
+    "payment",
+    "carts",
+    "user"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "cb51b22c92a",
@@ -2318,26 +2189,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "orders",
-     "user",
-     "front-end",
-     "catalogue",
-     "payment",
-     "queue-master",
-     "shipping"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "carts",
+    "orders",
+    "user",
+    "front-end",
+    "catalogue",
+    "payment",
+    "queue-master",
+    "shipping"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "cb97e40dd45",
@@ -2353,25 +2222,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "user",
-     "catalogue",
-     "front-end",
-     "shipping",
-     "orders",
-     "payment"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "carts",
+    "user",
+    "catalogue",
+    "front-end",
+    "shipping",
+    "orders",
+    "payment"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "cbb282b3a34",
@@ -2387,26 +2254,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "front-end",
-     "catalogue",
-     "user",
-     "shipping",
-     "carts",
-     "queue-master",
-     "orders",
-     "payment"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "front-end",
+    "catalogue",
+    "user",
+    "shipping",
+    "carts",
+    "queue-master",
+    "orders",
+    "payment"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "cbe6e94a4ca",
@@ -2422,24 +2287,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "orders",
-     "front-end",
-     "payment",
-     "user",
-     "shipping",
-     "carts"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "orders",
+    "front-end",
+    "payment",
+    "user",
+    "shipping",
+    "carts"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cc0aa4421b1",
@@ -2455,26 +2318,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "payment",
-     "catalogue",
-     "queue-master",
-     "front-end",
-     "user",
-     "orders",
-     "shipping"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "carts",
+    "payment",
+    "catalogue",
+    "queue-master",
+    "front-end",
+    "user",
+    "orders",
+    "shipping"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cc450d1408a",
@@ -2490,26 +2351,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "front-end",
-     "shipping",
-     "catalogue",
-     "orders",
-     "queue-master",
-     "payment",
-     "user"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     1,
-     1
-    ],
-    "rank": 4
-   }
+   "service_ranking": [
+    "carts",
+    "front-end",
+    "shipping",
+    "catalogue",
+    "orders",
+    "queue-master",
+    "payment",
+    "user"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
   },
   {
    "case_id": "cc549269521",
@@ -2525,24 +2384,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "payment",
-     "user",
-     "orders",
-     "front-end",
-     "shipping"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "carts",
+    "payment",
+    "user",
+    "orders",
+    "front-end",
+    "shipping"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "cc5e870b063",
@@ -2558,25 +2415,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "user",
-     "orders",
-     "front-end",
-     "shipping",
-     "catalogue",
-     "queue-master"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "carts",
+    "user",
+    "orders",
+    "front-end",
+    "shipping",
+    "catalogue",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "cc9967e4c7d",
@@ -2592,23 +2447,21 @@
    "true_reason": "no topology available",
    "wrong_candidates": 4,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "payment",
-     "orders",
-     "shipping",
-     "user"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "carts",
+    "payment",
+    "orders",
+    "shipping",
+    "user"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "cd757f5e143",
@@ -2624,24 +2477,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "orders",
-     "carts",
-     "front-end",
-     "payment",
-     "catalogue",
-     "shipping"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "orders",
+    "carts",
+    "front-end",
+    "payment",
+    "catalogue",
+    "shipping"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cdc1ad38239",
@@ -2657,25 +2508,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "front-end",
-     "catalogue",
-     "shipping",
-     "user",
-     "payment",
-     "carts",
-     "orders"
-    ],
-    "hits": [
-     0,
-     0,
-     0,
-     0,
-     0
-    ],
-    "rank": 7
-   }
+   "service_ranking": [
+    "front-end",
+    "catalogue",
+    "shipping",
+    "user",
+    "payment",
+    "carts",
+    "orders"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": 7
   },
   {
    "case_id": "cdd9a9e2a6f",
@@ -2691,25 +2540,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "user",
-     "orders",
-     "front-end",
-     "shipping",
-     "catalogue",
-     "payment"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "carts",
+    "user",
+    "orders",
+    "front-end",
+    "shipping",
+    "catalogue",
+    "payment"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "cdda08f47f6",
@@ -2725,24 +2572,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "front-end",
-     "orders",
-     "user",
-     "shipping",
-     "payment"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "carts",
+    "front-end",
+    "orders",
+    "user",
+    "shipping",
+    "payment"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cddf94d1a8d",
@@ -2758,26 +2603,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "orders",
-     "front-end",
-     "user",
-     "carts",
-     "shipping",
-     "catalogue",
-     "payment",
-     "queue-master"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "orders",
+    "front-end",
+    "user",
+    "carts",
+    "shipping",
+    "catalogue",
+    "payment",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "cde2e7d9f4a",
@@ -2793,25 +2636,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "orders",
-     "payment",
-     "front-end",
-     "user",
-     "shipping",
-     "catalogue"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "carts",
+    "orders",
+    "payment",
+    "front-end",
+    "user",
+    "shipping",
+    "catalogue"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "ce18272031f",
@@ -2827,25 +2668,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "orders",
-     "shipping",
-     "user",
-     "payment",
-     "catalogue",
-     "front-end"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "carts",
+    "orders",
+    "shipping",
+    "user",
+    "payment",
+    "catalogue",
+    "front-end"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "ce4e0fa7d9e",
@@ -2861,23 +2700,21 @@
    "true_reason": "no topology available",
    "wrong_candidates": 4,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "catalogue",
-     "carts",
-     "front-end",
-     "shipping",
-     "user"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "catalogue",
+    "carts",
+    "front-end",
+    "shipping",
+    "user"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "ceccf70c421",
@@ -2893,26 +2730,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "front-end",
-     "catalogue",
-     "user",
-     "carts",
-     "shipping",
-     "orders",
-     "payment",
-     "queue-master"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "front-end",
+    "catalogue",
+    "user",
+    "carts",
+    "shipping",
+    "orders",
+    "payment",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "cef2ea1f502",
@@ -2928,26 +2763,24 @@
    "true_reason": "no topology available",
    "wrong_candidates": 7,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "queue-master",
-     "orders",
-     "payment",
-     "user",
-     "carts",
-     "shipping",
-     "front-end",
-     "catalogue"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "queue-master",
+    "orders",
+    "payment",
+    "user",
+    "carts",
+    "shipping",
+    "front-end",
+    "catalogue"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "cf24f1894b0",
@@ -2963,24 +2796,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "user",
-     "carts",
-     "payment",
-     "orders",
-     "front-end",
-     "shipping"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "user",
+    "carts",
+    "payment",
+    "orders",
+    "front-end",
+    "shipping"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   },
   {
    "case_id": "cf6e82ce62a",
@@ -2996,24 +2827,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "orders",
-     "front-end",
-     "payment",
-     "shipping",
-     "queue-master",
-     "user"
-    ],
-    "hits": [
-     0,
-     0,
-     1,
-     1,
-     1
-    ],
-    "rank": 3
-   }
+   "service_ranking": [
+    "orders",
+    "front-end",
+    "payment",
+    "shipping",
+    "queue-master",
+    "user"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
   },
   {
    "case_id": "cf81983bc06",
@@ -3029,25 +2858,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "user",
-     "catalogue",
-     "shipping",
-     "payment",
-     "orders",
-     "front-end"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "carts",
+    "user",
+    "catalogue",
+    "shipping",
+    "payment",
+    "orders",
+    "front-end"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cf9b0495af7",
@@ -3063,24 +2890,22 @@
    "true_reason": "no topology available",
    "wrong_candidates": 5,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "orders",
-     "carts",
-     "shipping",
-     "front-end",
-     "user",
-     "payment"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "orders",
+    "carts",
+    "shipping",
+    "front-end",
+    "user",
+    "payment"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cfd03526eb4",
@@ -3096,25 +2921,23 @@
    "true_reason": "no topology available",
    "wrong_candidates": 6,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "shipping",
-     "payment",
-     "user",
-     "catalogue",
-     "orders",
-     "front-end"
-    ],
-    "hits": [
-     1,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 1
-   }
+   "service_ranking": [
+    "carts",
+    "shipping",
+    "payment",
+    "user",
+    "catalogue",
+    "orders",
+    "front-end"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
   },
   {
    "case_id": "cffb53c93b1",
@@ -3130,22 +2953,20 @@
    "true_reason": "no topology available",
    "wrong_candidates": 3,
    "wrong_rejected": 0,
-   "a8b": {
-    "service_ranking": [
-     "carts",
-     "payment",
-     "shipping",
-     "user"
-    ],
-    "hits": [
-     0,
-     1,
-     1,
-     1,
-     1
-    ],
-    "rank": 2
-   }
+   "service_ranking": [
+    "carts",
+    "payment",
+    "shipping",
+    "user"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
   }
  ]
 }
