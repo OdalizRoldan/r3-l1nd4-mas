@@ -9,7 +9,7 @@
 
 ## E0 — Data and non-LLM baselines → CE1, CE2, CE3
 
-- [~] **RCE-001** Download RE2-OB first, then RE2-SS, RE2-TT, RE3, RE1 into
+- [x] **RCE-001** Download RE2-OB first, then RE2-SS, RE2-TT, RE3, RE1 into
   `data/rcaeval/`; `data_manifest.json` with URLs, sizes, sha256.
   **Progress (2026-11-27):** RE2-OB downloaded and recorded in
   `experiments/v2/data_manifest.json` (md5 matches Zenodo); the rest pending.
@@ -19,6 +19,18 @@
   API (record 14590730): all match. RE3 and RE1 still pending.
   **Status (2026-12-11):** RE2-OB/SS/TT recorded in `experiments/v2/data_manifest.json`;
   RE3 and RE1 not downloaded.
+  **Progress (2026-12-04):** RE3 (OB/SS/TT, 30 cases each, code-level faults f1-f5)
+  and RE1 (OB/SS/TT, 125 cases each) downloaded and extracted to `data/rcaeval/full/`;
+  md5 of all six zips matches the Zenodo API, sha256 recorded in `data_manifest.json`.
+  RE3-TT has two `ts-route-service` fault-3 folders (`_f3` and `_f3_1`) with different
+  data. Case registration (`cases.csv`) for RE1/RE3 is pending; whether RE3 enters the
+  confirmatory sets is open point 1 of the preregistration draft.
+  **Status (2026-12-17):** RE1, RE2 and RE3 (all three systems each) are on disk; the six
+  RE1/RE3 zips were re-hashed on 2026-12-17 and size, md5 and sha256 match
+  `data_manifest.json` (and the Zenodo md5). The 2026-12-11 status line above
+  predates the merge of this branch, and preregistration OPEN-1 was resolved on
+  2026-12-09 (RE3 secondary, RE3-TT engineering pilot). Done; registration of RE1/RE3
+  cases is RCE-003.
 - [x] **RCE-002** Schema inspection report `data_schema.md` (columns, units,
   datastore spans present or not, naming per system).
   **Done:** answers which dependencies are untraced per system.
