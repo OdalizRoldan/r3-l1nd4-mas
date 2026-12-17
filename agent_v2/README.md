@@ -10,9 +10,71 @@ v1 lives in `agent/` and is frozen at tag `v1.0-online-boutique`; nothing here i
 | `data/quality.py` | Data-quality flag per case (`ok` / `truncated` / `reduced_workload`), rule in spec 008 plan 2.1 |
 | `scoring/sensitivity.py` | Sensitivity analysis: metrics of a result JSON on all cases vs `quality_flag == ok` |
 | `reporting/macros.py` | Run directories -> LaTeX macros and booktabs table with provenance (RDS-070) |
+| `reporting/cost.py` | Cost per case of run directories from the token counters and `config/v2/pricing.yaml` |
 | `stats/compare.py`, `stats/methods.py` | Paired statistics of run directories -> results JSON + markdown summary (spec 008 RCE-050) |
 | `perturbation/leak_test.py` | Blocking leak test: no case label (and, for perturbed runs, no original name) in model inputs |
 | `kg/` | Multi-source KG per system (S1 manifests, S2 code via tree-sitter, S3 protos, S4 dev-split traces, S5 curated) with provenance, Memgraph loader and validator (P/R/F1, constraints, inter-annotator kappa); see `kg/README.md` |
+
+## Prompt caching (Anthropic, optional, off by default)
+
+Anthropic prompt caching can be turned on per model to lower the bill of the Sonnet 4.6
+runs. It changes billing and latency only: the model receives the same system prompt,
+tools, messages and sampling parameters, so its answers are unaffected.
+
+- **Off by default.** No model in `config/v2/models.yaml` sets it; with the key absent (or
+  `off`/`false`) `ChatAnthropic` is built exactly as before and every request is
+  byte-identical to the pre-caching one (`tests/v2/test_prompt_caching.py` checks this on
+  the real request payload of a single-agent and a hierarchical case).
+- **Turning it on:** add `prompt_caching: 5m` (or `1h`) under `sonnet-4.6` in
+  `config/v2/models.yaml`. Only the `anthropic` provider accepts it; an `openai_compat`
+  model with the key is refused at load time. Editing `models.yaml` changes the
+  `models_yaml` config hash, so a run directory made with caching off cannot be resumed
+  with caching on (use a new `--run-id`). `run.json` records `provider.prompt_caching`
+  (only when on).
+- **Mechanism:** Anthropic automatic caching. One top-level `cache_control`
+  (`{"type": "ephemeral"}`, plus `"ttl": "1h"` for 1h) is sent with every request of that
+  model (`ChatAnthropic(model_kwargs=...)`), for the orchestrator, the evidence agents and
+  the forced last call alike. The API places the breakpoint on the last cacheable block and
+  moves it forward as the ReAct conversation grows, so each call reads the previous call's
+  prefix (tools + system + earlier turns) and writes only the new turns. No block-level
+  markers are added and no message is rewritten.
+- **Limits (Anthropic docs, checked 2026-12-17):** prefixes under 1,024 tokens are not
+  cached for Sonnet 4.6 (silently; both cache counters stay 0), so the first call of a short
+  evidence agent may run uncached. The lookback window is 20 blocks per breakpoint; one
+  ReAct turn adds two or three positions, well inside it. A call whose tool list differs
+  (the forced last call without tools, a different evidence agent) does not share the
+  prefix and writes a new entry. Writes cost 1.25x the input price (5m) or 2x (1h); reads
+  0.1x; reads refresh the 5m TTL, which covers the seconds between calls of one case.
+
+### Token counters with caching
+
+`counters` of a case record (single, hierarchical and B2):
+
+| Counter | Meaning |
+|---|---|
+| `input_tokens` | Every prompt token of every LLM call of the case: uncached + cache writes + cache reads. This is LangChain's `usage_metadata.input_tokens` (Anthropic's raw `input_tokens` field holds only the uncached part; LangChain adds the cache fields back). Same quantity with caching on or off and across providers; the budget `max_input_tokens` checks it, so caching cannot change when a case stops. |
+| `cache_creation_input_tokens` | Part of `input_tokens` written to the cache (sum of the 5m and 1h writes). |
+| `cache_read_input_tokens` | Part of `input_tokens` read from the cache. |
+| `output_tokens` | Generated tokens. |
+
+The two cache counters appear only when the provider reports them (Anthropic always does,
+with 0 when caching is off; an OpenAI-compatible server may report `cache_read` for its own
+prefix cache). Token comparisons across arms (constitution section 3, item 5) use
+`input_tokens` and `output_tokens`, which do not depend on caching; the cache counters only
+feed the cost.
+
+### Cost per case
+
+Prices live in `config/v2/pricing.yaml` (Sonnet 4.6: 3 USD/MTok input, 15 USD/MTok output,
+cache write 1.25x (5m) or 2x (1h), cache read 0.1x). `reporting/cost.py` prices a run:
+
+```bash
+uv run python -m agent_v2.reporting.cost experiments/v2/runs/<run_id> [--json]
+```
+
+cost = (input - writes - reads) x p_in + writes x p_in x m_write + reads x p_in x 0.1 +
+output x p_out; `usd_no_cache` prices the same tokens with no caching (the cost of the same
+run with caching off).
 
 ## Reporting (RDS-070)
 

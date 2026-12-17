@@ -44,7 +44,7 @@ from typing import Any
 
 from agent_v2.agents import prompts as P
 from agent_v2.agents.evidence_tools import EVIDENCE_SPECS
-from agent_v2.agents.single import SingleAgent, State, _openai_tool, _text, _usage
+from agent_v2.agents.single import SingleAgent, State, _add_usage, _openai_tool, _text
 
 MODALITY_TOOLS = {"metrics": ("get_metric_evidence",),
                   "logs": ("get_log_evidence",),
@@ -156,9 +156,7 @@ class HierarchicalAgent(SingleAgent):
                 reply = self.model.invoke(msgs)
             else:
                 reply = self._sub_bound[modality].invoke(msgs)
-            i, o = _usage(reply)
-            c.update(llm_calls=c["llm_calls"] + 1, input_tokens=c["input_tokens"] + i,
-                     output_tokens=c["output_tokens"] + o)
+            _add_usage(c, reply)
             rec["llm_calls"] += 1
             calls = [] if last else (getattr(reply, "tool_calls", None) or [])
             if not calls:
