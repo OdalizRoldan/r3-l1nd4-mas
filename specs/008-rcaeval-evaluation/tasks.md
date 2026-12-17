@@ -384,6 +384,20 @@
   strict majority used), bootstrap scheme (OPEN-13), TOST margin (OPEN-15), Holm on
   sensitivity blocks (OPEN-2/4); the cross-model logistic regression / GEE (OPEN-16) is not
   implemented.
+  **Note (2026-12-17): analysis options of the decision sheet, code ready, defaults
+  unchanged.** `experiments/v2/prereg_open_points.md` recommendations are implemented as
+  selectable options of `agent_v2/stats/compare.py` / `methods.py`, recorded in
+  `parameters.analysis_options` (schema `rce050-stats/2` when any is non-default):
+  OPEN-12 `--signflip` (cluster sign-flip on per-case AC@1 differences, exact up to 20
+  clusters, else seeded Monte Carlo; McNemar still reported) and `--family-test signflip`;
+  OPEN-13 `--bootstrap-strata system`; OPEN-10 `--unequal-reps rep1`; OPEN-4 `--families`
+  with a declared family (proposal `config/v2/analysis_families.yaml`, not adopted);
+  OPEN-16/H5 `--model-interaction` (difference of differences, sign-flip). Defaults await
+  the author's decision; when taken, only the defaults flip (plus preregistration text).
+  With defaults the dev files differ from the earlier code only by the added
+  `analysis_options` key. Tests in `tests/v2/test_stats.py` (type I sanity on null data,
+  exact tiny cases, option recording, defaults unchanged). Not covered: between-subset
+  contrasts (H4-size, H2/H3) and the GEE (descriptive, OPEN-16).
 - [ ] **RCE-051** Macros and tables via 007 RDS-070 into the docs repo.
 - [ ] **RCE-052** Cost-effectiveness tables (successes per 1k tokens).
 - [ ] **RCE-053** Anonymized artifact bundle ready for a DOI deposit.
