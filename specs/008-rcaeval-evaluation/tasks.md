@@ -47,6 +47,28 @@
   `tests/v2/test_quality_sensitivity.py`. H2/H3 tags still `pending`.
   **Status (2026-12-11):** `experiments/v2/cases.csv` has 270 RE2 rows and no RE3/RE1
   rows; `h2_untraced_dep` and `h3_missing_call` are `pending` in every row.
+  **Progress (2026-12-17):** RE3 and RE1 registered (branch v2/rce-003-re3-registry):
+  `cases.csv` now has 735 rows, RE2 270 (ids, labels, splits and flags byte-identical),
+  RE3 90 (OB 30, SS 30, TT 30, including the `ts-route-service_f3_1` batch as reps 4-6),
+  RE1 375 (125 per system); all RE3/RE1 cases are `test` under the unchanged split rule.
+  RE3 role per the preregistration (section 3): secondary, main arms only; RE3-TT is also
+  the E1 engineering pilot, which the `split` column does not encode (the runner refuses
+  `test` cases without `--allow-test`, so the pilot needs an author decision: a `pilot`
+  split value or a logged `--allow-test` exception). Quality flags: RE3 87 `ok`, 3
+  `reduced_workload` (RE3-TT ts-auth-service f1-f3 rep 4), 0 `truncated`; RE1 375
+  `unchecked`. `quality.py` was extended for RE3 (raw `logs.csv`/`traces.csv` when the
+  derived files are absent; header-only raw file = absent) and returns `unchecked` when no
+  file the rule reads exists (RE1); recorded in plan section 2.1 for the author to accept,
+  together with a rule for RE1's 360-2100 s windows if RE1 needs a sensitivity analysis.
+  Schema differences in `experiments/v2/data_schema.md` section 8. Tests updated
+  (`tests/v2/test_quality_sensitivity.py`: counts per dataset, RE3 flags, RE2 unchanged,
+  raw fallback). H2/H3 still `pending` in all 735 rows: no spec gives a computable rule
+  (preregistration OPEN-6: "root cause or propagation path involves a dependency without
+  spans" needs a definition of the propagation path and of the untraced-dependency set per
+  system, including SS where nothing is traced; H3 needs a per-fault definition of
+  "expected calls disappear" fixed before seeing outcomes). Not done here: `root_cause.txt`
+  (8 RE3-SS cases) contains the answer; the L0 cache does not read it today, but the leak
+  test should list it as a forbidden input before any RE3 run.
 - [~] **RCE-004** L0 cache for all RE2+RE3 cases (007 M2). Contract fixed first in
   `specs/007-redesign-v2/contracts/l0_and_interface.md`; RE2 now, RE3 after its cases are registered.
   **Status (2026-12-11):** contract `specs/007-redesign-v2/contracts/l0_and_interface.md`

@@ -11,7 +11,8 @@ import unittest
 from collections import Counter
 from pathlib import Path
 
-from agent_v2.data.quality import (OK, REDUCED, TRUNCATED, compute_quality, is_reduced,
+from agent_v2.data.quality import (OK, REDUCED, TRUNCATED, UNCHECKED, compute_quality,
+                                   is_reduced,
                                    modality_spans, reference_services, trace_services,
                                    truncation_reasons)
 from agent_v2.data.rcaeval import Case, discover_cases
@@ -102,6 +103,76 @@ class QualityRuleTest(unittest.TestCase):
             "RE2-TT/ts-a-service_mem/3": TRUNCATED})
 
 
+def write_raw_case(d: Path, logs: tuple[int, int] = (-720, 719),
+                   traces: tuple[int, int] | None = (-720, 719), services=FULL_SVCS) -> None:
+    """RE3-shaped case: metrics.csv plus raw logs.csv / traces.csv, no derived files."""
+    d.mkdir(parents=True)
+    (d / "inject_time.txt").write_text(f"{INJ}\n", encoding="utf-8")
+    rows = ["time,svc-a_cpu"] + [f"{INJ + t},1" for t in range(-720, 721)]
+    (d / "metrics.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    rows = ["time,timestamp,container_name,message"]
+    rows += [f"00:00,{(INJ + t) * 10**9},svc-a,\"line, with comma\"" for t in logs]
+    (d / "logs.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    if traces is not None:
+        rows = ["time,traceID,spanID,serviceName,startTimeMillis"]
+        for i, s in enumerate(services):
+            for t in traces:
+                rows.append(f"00:00,t{i},s{i},{s},{(INJ + t) * 1000}")
+        (d / "traces.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+
+class RawFallbackAndUncheckedTest(unittest.TestCase):
+    """RE3 ships raw logs/traces only; RE1 ships none of the files the rule reads."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_raw_files_give_spans_and_services(self):
+        write_raw_case(self.root / "c")
+        spans = modality_spans(self.root / "c")
+        self.assertEqual(spans, {"metrics": (-720.0, 720.0), "logs": (-720.0, 719.0),
+                                 "traces": (-720.0, 719.0)})
+        self.assertEqual(trace_services(self.root / "c"), frozenset(FULL_SVCS))
+
+    def test_derived_file_wins_over_raw(self):
+        write_case(self.root / "c", logs=(-720, 705))
+        rows = ["time,timestamp,container_name,message", f"00:00,{(INJ + 100) * 10**9},a,m"]
+        (self.root / "c" / "logs.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+        self.assertEqual(modality_spans(self.root / "c")["logs"], (-720.0, 705.0))
+
+    def test_re3_shaped_end_to_end(self):
+        ds = self.root / "RE3-TT"
+        for rep in ("1", "2", "3"):
+            write_raw_case(ds / "ts-a-service_f1" / rep)
+        write_raw_case(ds / "ts-a-service_f2" / "1", services=FULL_SVCS[:7])
+        write_raw_case(ds / "ts-a-service_f2" / "2", traces=(-720, 425))
+        write_raw_case(ds / "ts-a-service_f2" / "3", traces=None)   # no traces: not a modality
+        q = compute_quality(discover_cases(self.root))
+        self.assertEqual({k: v["flag"] for k, v in q.items()}, {
+            "RE3-TT/ts-a-service_f1/1": OK, "RE3-TT/ts-a-service_f1/2": OK,
+            "RE3-TT/ts-a-service_f1/3": OK, "RE3-TT/ts-a-service_f2/1": REDUCED,
+            "RE3-TT/ts-a-service_f2/2": TRUNCATED, "RE3-TT/ts-a-service_f2/3": OK})
+
+    def test_header_only_raw_traces_are_absent(self):
+        write_raw_case(self.root / "c", traces=None)
+        (self.root / "c" / "traces.csv").write_text(
+            "time,traceID,spanID,serviceName,startTimeMillis\n", encoding="utf-8")
+        self.assertNotIn("traces", modality_spans(self.root / "c"))
+        self.assertIsNone(trace_services(self.root / "c"))
+
+    def test_re1_shaped_case_is_unchecked(self):
+        d = self.root / "RE1-OB" / "adservice_cpu" / "1"
+        d.mkdir(parents=True)
+        (d / "inject_time.txt").write_text(f"{INJ}\n", encoding="utf-8")
+        (d / "data.csv").write_text(f"time,adservice_cpu\n{INJ},1\n", encoding="utf-8")
+        q = compute_quality(discover_cases(self.root))
+        self.assertEqual(q["RE1-OB/adservice_cpu/1"]["flag"], UNCHECKED)
+
+
 class CommittedRegistryTest(unittest.TestCase):
     """Pins experiments/v2/cases.csv: ids, split and quality flags (no data needed)."""
 
@@ -123,9 +194,13 @@ class CommittedRegistryTest(unittest.TestCase):
         self.assertEqual(len({r["case_id"] for r in self.rows}), len(self.rows))
 
     def test_split_counts_and_rule(self):
-        counts = Counter((r["system"], r["split"]) for r in self.rows)
-        self.assertEqual(counts, Counter({("OB", "dev"): 30, ("OB", "test"): 60,
-                                          ("SS", "test"): 90, ("TT", "test"): 90}))
+        counts = Counter((r["dataset"], r["system"], r["split"]) for r in self.rows)
+        self.assertEqual(counts, Counter({
+            ("RE2", "OB", "dev"): 30, ("RE2", "OB", "test"): 60,
+            ("RE2", "SS", "test"): 90, ("RE2", "TT", "test"): 90,
+            ("RE3", "OB", "test"): 30, ("RE3", "SS", "test"): 30, ("RE3", "TT", "test"): 30,
+            ("RE1", "OB", "test"): 125, ("RE1", "SS", "test"): 125,
+            ("RE1", "TT", "test"): 125}))
         for r in self.rows:
             self.assertEqual(r["split"], split_of(self.case(r)))
         dev_cells = Counter((r["service"], r["fault"])
@@ -134,7 +209,8 @@ class CommittedRegistryTest(unittest.TestCase):
         self.assertEqual(set(dev_cells.values()), {1})  # one dev case per (service, fault)
 
     def test_quality_flags_match_data_schema(self):
-        flagged = {self.key(r): r["quality_flag"] for r in self.rows if r["quality_flag"] != "ok"}
+        flagged = {self.key(r): r["quality_flag"] for r in self.rows
+                   if r["quality_flag"] != "ok" and r["dataset"] != "RE1"}
         truncated = {k for k, f in flagged.items() if f == "truncated"}
         reduced = {k for k, f in flagged.items() if f == "reduced_workload"}
         self.assertEqual(set(flagged.values()) - {"truncated", "reduced_workload"}, set())
@@ -151,7 +227,21 @@ class CommittedRegistryTest(unittest.TestCase):
             "RE2-TT/ts-order-service_loss/2", "RE2-TT/ts-order-service_loss/3",
             "RE2-TT/ts-order-service_socket/2", "RE2-TT/ts-route-service_cpu/2",
             "RE2-TT/ts-route-service_cpu/3", "RE2-TT/ts-travel-service_disk/2",
-            "RE2-TT/ts-travel-service_disk/3", "RE2-TT/ts-travel-service_socket/1"})
+            "RE2-TT/ts-travel-service_disk/3", "RE2-TT/ts-travel-service_socket/1",
+            # data_schema.md section 8.3: the three RE3-TT ts-auth-service rep-4 cases.
+            "RE3-TT/ts-auth-service_f1/4", "RE3-TT/ts-auth-service_f2/4",
+            "RE3-TT/ts-auth-service_f3/4"})
+        # RE1 ships none of the files the rule reads (data_schema.md section 8.5).
+        self.assertEqual({r["quality_flag"] for r in self.rows if r["dataset"] == "RE1"},
+                         {"unchecked"})
+
+    def test_re2_rows_unchanged_by_re1_re3(self):
+        # RE2 opaque ids and labels are referenced by every RE2 result JSON.
+        re2 = [r for r in self.rows if r["dataset"] == "RE2"]
+        self.assertEqual(len(re2), 270)
+        self.assertEqual(Counter(r["quality_flag"] for r in re2),
+                         Counter({"ok": 253, "reduced_workload": 12, "truncated": 5}))
+        self.assertEqual({r["dataset"] for r in self.rows}, {"RE1", "RE2", "RE3"})
 
     def test_h2_h3_tags_still_pending(self):
         self.assertEqual({r["h2_untraced_dep"] for r in self.rows}, {"pending"})

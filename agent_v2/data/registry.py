@@ -14,9 +14,14 @@ construction); everything else, including all of RE2-SS and RE2-TT, is test. The
 is deterministic, so there is no split seed; the only seeded element of the registry
 is the opaque-id salt (``DEFAULT_SALT``).
 
-``quality_flag`` (``ok`` | ``truncated`` | ``reduced_workload``) comes from
-``agent_v2/data/quality.py``; it needs the full case files, so it is computed by the
-CLI and is ``unchecked`` when ``build_rows`` gets no flags (synthetic tests).
+``quality_flag`` (``ok`` | ``truncated`` | ``reduced_workload`` | ``unchecked``) comes
+from ``agent_v2/data/quality.py``; it needs the full case files, so it is computed by
+the CLI and is ``unchecked`` when ``build_rows`` gets no flags (synthetic tests) or when
+the case has none of the files the rule reads (RE1, metrics in ``data.csv`` only).
+
+RE1 and RE3 (RCE-003, 2026-12-17) follow the same split rule, so all their cases are
+``test``; RE3-TT is also the E1 engineering pilot (preregistration section 3), which the
+split column does not encode.
 
 Usage::
 
