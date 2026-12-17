@@ -2,11 +2,11 @@
  "provenance": {
   "dataset": "re2-tt",
   "variant": "main",
-  "commit": "2f30859c9008c259dba61c3d7da7ccfa9050f538",
-  "run_date_utc": "2026-12-17T14:30:00+00:00",
+  "commit": "d545385f3df91e312223d47b7d1685cc23c43045",
+  "run_date_utc": "2026-12-17T14:32:35+00:00",
   "script": "agent_v2/baselines/a8_all.py",
-  "cache_root": "C:\\Users\\rolda\\source\\Projects\\r3-l1nd4-mas\\.worktrees\\l0full\\experiments\\v2\\cache_l0",
-  "manifest": "C:\\Users\\rolda\\AppData\\Local\\Temp\\claude\\s\\694802854051\\scratchpad\\re2_main_manifest.json",
+  "cache_root": "experiments/v2/cache_l0",
+  "manifest": "experiments/v2/l0_cache/re2_main_manifest.json",
   "manifest_sha256": "f9f3179ff817b99a0e8e08d848dfb15aa000b0851eb07765000109be01f4f6f2",
   "manifest_checked": true,
   "params_sha256": [

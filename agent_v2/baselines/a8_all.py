@@ -55,6 +55,17 @@ def _git_head() -> str | None:
         return None
 
 
+def _portable(p: Path | None) -> str | None:
+    """Path as recorded in committed JSON: repo-relative from ``experiments/`` on, or the
+    bare file name; never a machine-specific absolute path (the sha256 identifies it)."""
+    if p is None:
+        return None
+    parts = Path(p).resolve().parts
+    if "experiments" in parts:
+        return "/".join(parts[parts.index("experiments"):])
+    return Path(p).name
+
+
 def run_case(row: dict, cache: dict, l3_cfg: dict, declared) -> dict:
     """A8 and A8b on one case, plus the L3 verdict on the true service (diagnostics)."""
     true, g = row["service"], l3_cfg["g_variant"]
@@ -133,8 +144,8 @@ def main(argv: list[str] | None = None) -> int:
         }
         prov = {"dataset": DATASETS[system], "variant": a.variant, "commit": _git_head(),
                 "run_date_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-                "script": "agent_v2/baselines/a8_all.py", "cache_root": str(a.cache_root),
-                "manifest": str(a.manifest) if a.manifest else None,
+                "script": "agent_v2/baselines/a8_all.py", "cache_root": _portable(a.cache_root),
+                "manifest": _portable(a.manifest),
                 "manifest_sha256": file_sha256(a.manifest) if a.manifest else None,
                 "manifest_checked": bool(expected), "params_sha256": sorted(params),
                 "l3_config": l3_cfg, "declared_topology_edges": None if declared is None else len(declared),
