@@ -1,0 +1,1548 @@
+{
+ "allow_test": false,
+ "arms": [
+  {
+   "arm": "A1",
+   "condition": "",
+   "model": "gpt-oss-120b",
+   "n_cases": 30,
+   "per_case_primary": {
+    "c06c37ec801": [
+     0.0,
+     0.0,
+     0.0,
+     0.5,
+     0.5
+    ],
+    "c0c13d7e162": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c1742fae04c": [
+     0.0,
+     0.0,
+     0.5,
+     1.0,
+     1.0
+    ],
+    "c18fcfce9c5": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c19f8550540": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c1a44aa6bcc": [
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c1f3e165830": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c28909f450e": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c331c1cee10": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c34f9239e83": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c3e772b9b18": [
+     0.0,
+     0.0,
+     0.0,
+     0.5,
+     0.5
+    ],
+    "c410a89dc06": [
+     0.5,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c4d5d06efc4": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c51bc6d3f75": [
+     0.5,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c55f6c6aa70": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c58ff4277b7": [
+     0.0,
+     0.0,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "c5ff0f6f5de": [
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c6cf75fd205": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "c6dbc7461fb": [
+     0.0,
+     0.0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    "c847453ae28": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c8f9418404a": [
+     0.5,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c8fca2358d7": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "ca0da064034": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "cc22aa11dad": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "cc262c1b469": [
+     0.0,
+     0.5,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "cc7518fba06": [
+     0.0,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "ccfaed60640": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "cd63d390461": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "cfa373d100f": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.5
+    ],
+    "cfba2f76ddb": [
+     0.5,
+     0.5,
+     0.5,
+     1.0,
+     1.0
+    ]
+   },
+   "reps": 2,
+   "results": {
+    "answered": {
+     "all": {
+      "RE2-OB": {
+       "metrics": {
+        "AC@1": {
+         "ci": [
+          0.283333,
+          0.6
+         ],
+         "estimate": 0.433333
+        },
+        "AC@3": {
+         "ci": [
+          0.633333,
+          0.866667
+         ],
+         "estimate": 0.75
+        },
+        "Avg@5": {
+         "ci": [
+          0.583333,
+          0.8
+         ],
+         "estimate": 0.693333
+        }
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "singleton_strata": 0
+      },
+      "pooled": {
+       "metrics": {
+        "AC@1": {
+         "ci": [
+          0.283333,
+          0.6
+         ],
+         "estimate": 0.433333
+        },
+        "AC@3": {
+         "ci": [
+          0.633333,
+          0.866667
+         ],
+         "estimate": 0.75
+        },
+        "Avg@5": {
+         "ci": [
+          0.583333,
+          0.8
+         ],
+         "estimate": 0.693333
+        }
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "singleton_strata": 0
+      }
+     },
+     "quality_ok": {
+      "RE2-OB": {
+       "metrics": {
+        "AC@1": {
+         "ci": [
+          0.283333,
+          0.6
+         ],
+         "estimate": 0.433333
+        },
+        "AC@3": {
+         "ci": [
+          0.633333,
+          0.866667
+         ],
+         "estimate": 0.75
+        },
+        "Avg@5": {
+         "ci": [
+          0.583333,
+          0.8
+         ],
+         "estimate": 0.693333
+        }
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "singleton_strata": 0
+      },
+      "pooled": {
+       "metrics": {
+        "AC@1": {
+         "ci": [
+          0.283333,
+          0.6
+         ],
+         "estimate": 0.433333
+        },
+        "AC@3": {
+         "ci": [
+          0.633333,
+          0.866667
+         ],
+         "estimate": 0.75
+        },
+        "Avg@5": {
+         "ci": [
+          0.583333,
+          0.8
+         ],
+         "estimate": 0.693333
+        }
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "singleton_strata": 0
+      }
+     }
+    },
+    "primary": {
+     "all": {
+      "RE2-OB": {
+       "metrics": {
+        "AC@1": {
+         "ci": [
+          0.283333,
+          0.6
+         ],
+         "estimate": 0.433333
+        },
+        "AC@3": {
+         "ci": [
+          0.633333,
+          0.866667
+         ],
+         "estimate": 0.75
+        },
+        "Avg@5": {
+         "ci": [
+          0.583333,
+          0.8
+         ],
+         "estimate": 0.693333
+        }
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "singleton_strata": 0
+      },
+      "pooled": {
+       "metrics": {
+        "AC@1": {
+         "ci": [
+          0.283333,
+          0.6
+         ],
+         "estimate": 0.433333
+        },
+        "AC@3": {
+         "ci": [
+          0.633333,
+          0.866667
+         ],
+         "estimate": 0.75
+        },
+        "Avg@5": {
+         "ci": [
+          0.583333,
+          0.8
+         ],
+         "estimate": 0.693333
+        }
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "singleton_strata": 0
+      }
+     },
+     "quality_ok": {
+      "RE2-OB": {
+       "metrics": {
+        "AC@1": {
+         "ci": [
+          0.283333,
+          0.6
+         ],
+         "estimate": 0.433333
+        },
+        "AC@3": {
+         "ci": [
+          0.633333,
+          0.866667
+         ],
+         "estimate": 0.75
+        },
+        "Avg@5": {
+         "ci": [
+          0.583333,
+          0.8
+         ],
+         "estimate": 0.693333
+        }
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "singleton_strata": 0
+      },
+      "pooled": {
+       "metrics": {
+        "AC@1": {
+         "ci": [
+          0.283333,
+          0.6
+         ],
+         "estimate": 0.433333
+        },
+        "AC@3": {
+         "ci": [
+          0.633333,
+          0.866667
+         ],
+         "estimate": 0.75
+        },
+        "Avg@5": {
+         "ci": [
+          0.583333,
+          0.8
+         ],
+         "estimate": 0.693333
+        }
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "singleton_strata": 0
+      }
+     }
+    }
+   },
+   "runs": [
+    "experiments/v2/runs/tune-4-A1-gptoss",
+    "experiments/v2/runs/tune-4b-A1-gptoss"
+   ]
+  },
+  {
+   "arm": "A2",
+   "condition": "",
+   "model": "gpt-oss-120b",
+   "n_cases": 30,
+   "per_case_primary": {
+    "c06c37ec801": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c0c13d7e162": [
+     0.5,
+     0.5,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c1742fae04c": [
+     0.0,
+     0.0,
+     0.5,
+     0.5,
+     1.0
+    ],
+    "c18fcfce9c5": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c19f8550540": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c1a44aa6bcc": [
+     0.5,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c1f3e165830": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c28909f450e": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "c331c1cee10": [
+     0.5,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c34f9239e83": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c3e772b9b18": [
+     0.5,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c410a89dc06": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c4d5d06efc4": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c51bc6d3f75": [
+     0.5,
+     0.5,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c55f6c6aa70": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c58ff4277b7": [
+     0.0,
+     0.0,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "c5ff0f6f5de": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c6cf75fd205": [
+     0.0,
+     0.0,
+     0.0,
+     0.5,
+     0.5
+    ],
+    "c6dbc7461fb": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "c847453ae28": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "c8f9418404a": [
+     0.0,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "c8fca2358d7": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0.5
+    ],
+    "ca0da064034": [
+     0.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "cc22aa11dad": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "cc262c1b469": [
+     0.5,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "cc7518fba06": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "ccfaed60640": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "cd63d390461": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "cfa373d100f": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cfba2f76ddb": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "reps": 2,
+   "results": {
+    "answered": {
+     "all": {
+      "RE2-OB": {
+       "metrics": {
+        "AC@1": {
+         "ci": [
+          0.383333,
+          0.666667
+         ],
+         "estimate": 0.533333
+        },
+        "AC@3": {
+         "ci": [
+          0.7,
+          0.916667
+         ],
+         "estimate": 0.816667
+        },
+        "Avg@5": {
+         "ci": [
+          0.656667,
+          0.85
+         ],
+         "estimate": 0.753333
+        }
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "singleton_strata": 0
+      },
+      "pooled": {
+       "metrics": {
+        "AC@1": {
+         "ci": [
+          0.383333,
+          0.666667
+         ],
+         "estimate": 0.533333
+        },
+        "AC@3": {
+         "ci": [
+          0.7,
+          0.916667
+         ],
+         "estimate": 0.816667
+        },
+        "Avg@5": {
+         "ci": [
+          0.656667,
+          0.85
+         ],
+         "estimate": 0.753333
+        }
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "singleton_strata": 0
+      }
+     },
+     "quality_ok": {
+      "RE2-OB": {
+       "metrics": {
+        "AC@1": {
+         "ci": [
+          0.383333,
+          0.666667
+         ],
+         "estimate": 0.533333
+        },
+        "AC@3": {
+         "ci": [
+          0.7,
+          0.916667
+         ],
+         "estimate": 0.816667
+        },
+        "Avg@5": {
+         "ci": [
+          0.656667,
+          0.85
+         ],
+         "estimate": 0.753333
+        }
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "singleton_strata": 0
+      },
+      "pooled": {
+       "metrics": {
+        "AC@1": {
+         "ci": [
+          0.383333,
+          0.666667
+         ],
+         "estimate": 0.533333
+        },
+        "AC@3": {
+         "ci": [
+          0.7,
+          0.916667
+         ],
+         "estimate": 0.816667
+        },
+        "Avg@5": {
+         "ci": [
+          0.656667,
+          0.85
+         ],
+         "estimate": 0.753333
+        }
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "singleton_strata": 0
+      }
+     }
+    },
+    "primary": {
+     "all": {
+      "RE2-OB": {
+       "metrics": {
+        "AC@1": {
+         "ci": [
+          0.383333,
+          0.666667
+         ],
+         "estimate": 0.533333
+        },
+        "AC@3": {
+         "ci": [
+          0.666667,
+          0.9
+         ],
+         "estimate": 0.783333
+        },
+        "Avg@5": {
+         "ci": [
+          0.623333,
+          0.833333
+         ],
+         "estimate": 0.73
+        }
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "singleton_strata": 0
+      },
+      "pooled": {
+       "metrics": {
+        "AC@1": {
+         "ci": [
+          0.383333,
+          0.666667
+         ],
+         "estimate": 0.533333
+        },
+        "AC@3": {
+         "ci": [
+          0.666667,
+          0.9
+         ],
+         "estimate": 0.783333
+        },
+        "Avg@5": {
+         "ci": [
+          0.623333,
+          0.833333
+         ],
+         "estimate": 0.73
+        }
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "singleton_strata": 0
+      }
+     },
+     "quality_ok": {
+      "RE2-OB": {
+       "metrics": {
+        "AC@1": {
+         "ci": [
+          0.383333,
+          0.666667
+         ],
+         "estimate": 0.533333
+        },
+        "AC@3": {
+         "ci": [
+          0.666667,
+          0.9
+         ],
+         "estimate": 0.783333
+        },
+        "Avg@5": {
+         "ci": [
+          0.623333,
+          0.833333
+         ],
+         "estimate": 0.73
+        }
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "singleton_strata": 0
+      },
+      "pooled": {
+       "metrics": {
+        "AC@1": {
+         "ci": [
+          0.383333,
+          0.666667
+         ],
+         "estimate": 0.533333
+        },
+        "AC@3": {
+         "ci": [
+          0.666667,
+          0.9
+         ],
+         "estimate": 0.783333
+        },
+        "Avg@5": {
+         "ci": [
+          0.623333,
+          0.833333
+         ],
+         "estimate": 0.73
+        }
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "singleton_strata": 0
+      }
+     }
+    }
+   },
+   "runs": [
+    "experiments/v2/runs/tune-4-A2-gptoss",
+    "experiments/v2/runs/tune-4b-A2-gptoss"
+   ]
+  }
+ ],
+ "commit": "0c69523",
+ "comparisons": [
+  {
+   "first": "A2",
+   "model": "gpt-oss-120b",
+   "n_cases": 30,
+   "reps": 2,
+   "results": {
+    "answered": {
+     "all": {
+      "RE2-OB": {
+       "difference": {
+        "AC@1": {
+         "ci": [
+          -0.033333,
+          0.25
+         ],
+         "estimate": 0.1
+        },
+        "AC@3": {
+         "ci": [
+          -0.033333,
+          0.166667
+         ],
+         "estimate": 0.066667
+        },
+        "Avg@5": {
+         "ci": [
+          -0.03,
+          0.153333
+         ],
+         "estimate": 0.06
+        }
+       },
+       "first": {
+        "AC@1": 0.533333,
+        "AC@3": 0.816667,
+        "Avg@5": 0.753333
+       },
+       "mcnemar_ac1": {
+        "b": 4,
+        "binarize": "rank-1 hit = mean over repetitions > 0.5",
+        "c": 3,
+        "n_discordant": 7,
+        "p_greater": 0.5,
+        "p_less": 0.773438,
+        "p_two_sided": 1.0,
+        "ties_at_threshold": 12
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "second": {
+        "AC@1": 0.433333,
+        "AC@3": 0.75,
+        "Avg@5": 0.693333
+       },
+       "singleton_strata": 0,
+       "within_run_noise_ac1": false
+      },
+      "pooled": {
+       "difference": {
+        "AC@1": {
+         "ci": [
+          -0.033333,
+          0.25
+         ],
+         "estimate": 0.1
+        },
+        "AC@3": {
+         "ci": [
+          -0.033333,
+          0.166667
+         ],
+         "estimate": 0.066667
+        },
+        "Avg@5": {
+         "ci": [
+          -0.03,
+          0.153333
+         ],
+         "estimate": 0.06
+        }
+       },
+       "first": {
+        "AC@1": 0.533333,
+        "AC@3": 0.816667,
+        "Avg@5": 0.753333
+       },
+       "mcnemar_ac1": {
+        "b": 4,
+        "binarize": "rank-1 hit = mean over repetitions > 0.5",
+        "c": 3,
+        "n_discordant": 7,
+        "p_greater": 0.5,
+        "p_less": 0.773438,
+        "p_two_sided": 1.0,
+        "ties_at_threshold": 12
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "second": {
+        "AC@1": 0.433333,
+        "AC@3": 0.75,
+        "Avg@5": 0.693333
+       },
+       "singleton_strata": 0,
+       "within_run_noise_ac1": false
+      }
+     },
+     "quality_ok": {
+      "RE2-OB": {
+       "difference": {
+        "AC@1": {
+         "ci": [
+          -0.033333,
+          0.25
+         ],
+         "estimate": 0.1
+        },
+        "AC@3": {
+         "ci": [
+          -0.033333,
+          0.166667
+         ],
+         "estimate": 0.066667
+        },
+        "Avg@5": {
+         "ci": [
+          -0.03,
+          0.153333
+         ],
+         "estimate": 0.06
+        }
+       },
+       "first": {
+        "AC@1": 0.533333,
+        "AC@3": 0.816667,
+        "Avg@5": 0.753333
+       },
+       "mcnemar_ac1": {
+        "b": 4,
+        "binarize": "rank-1 hit = mean over repetitions > 0.5",
+        "c": 3,
+        "n_discordant": 7,
+        "p_greater": 0.5,
+        "p_less": 0.773438,
+        "p_two_sided": 1.0,
+        "ties_at_threshold": 12
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "second": {
+        "AC@1": 0.433333,
+        "AC@3": 0.75,
+        "Avg@5": 0.693333
+       },
+       "singleton_strata": 0,
+       "within_run_noise_ac1": false
+      },
+      "pooled": {
+       "difference": {
+        "AC@1": {
+         "ci": [
+          -0.033333,
+          0.25
+         ],
+         "estimate": 0.1
+        },
+        "AC@3": {
+         "ci": [
+          -0.033333,
+          0.166667
+         ],
+         "estimate": 0.066667
+        },
+        "Avg@5": {
+         "ci": [
+          -0.03,
+          0.153333
+         ],
+         "estimate": 0.06
+        }
+       },
+       "first": {
+        "AC@1": 0.533333,
+        "AC@3": 0.816667,
+        "Avg@5": 0.753333
+       },
+       "mcnemar_ac1": {
+        "b": 4,
+        "binarize": "rank-1 hit = mean over repetitions > 0.5",
+        "c": 3,
+        "n_discordant": 7,
+        "p_greater": 0.5,
+        "p_less": 0.773438,
+        "p_two_sided": 1.0,
+        "ties_at_threshold": 12
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "second": {
+        "AC@1": 0.433333,
+        "AC@3": 0.75,
+        "Avg@5": 0.693333
+       },
+       "singleton_strata": 0,
+       "within_run_noise_ac1": false
+      }
+     }
+    },
+    "primary": {
+     "all": {
+      "RE2-OB": {
+       "difference": {
+        "AC@1": {
+         "ci": [
+          -0.033333,
+          0.25
+         ],
+         "estimate": 0.1
+        },
+        "AC@3": {
+         "ci": [
+          -0.066667,
+          0.133333
+         ],
+         "estimate": 0.033333
+        },
+        "Avg@5": {
+         "ci": [
+          -0.056667,
+          0.133333
+         ],
+         "estimate": 0.036667
+        }
+       },
+       "first": {
+        "AC@1": 0.533333,
+        "AC@3": 0.783333,
+        "Avg@5": 0.73
+       },
+       "mcnemar_ac1": {
+        "b": 4,
+        "binarize": "rank-1 hit = mean over repetitions > 0.5",
+        "c": 3,
+        "n_discordant": 7,
+        "p_greater": 0.5,
+        "p_less": 0.773438,
+        "p_two_sided": 1.0,
+        "ties_at_threshold": 12
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "second": {
+        "AC@1": 0.433333,
+        "AC@3": 0.75,
+        "Avg@5": 0.693333
+       },
+       "singleton_strata": 0,
+       "within_run_noise_ac1": false
+      },
+      "pooled": {
+       "difference": {
+        "AC@1": {
+         "ci": [
+          -0.033333,
+          0.25
+         ],
+         "estimate": 0.1
+        },
+        "AC@3": {
+         "ci": [
+          -0.066667,
+          0.133333
+         ],
+         "estimate": 0.033333
+        },
+        "Avg@5": {
+         "ci": [
+          -0.056667,
+          0.133333
+         ],
+         "estimate": 0.036667
+        }
+       },
+       "first": {
+        "AC@1": 0.533333,
+        "AC@3": 0.783333,
+        "Avg@5": 0.73
+       },
+       "mcnemar_ac1": {
+        "b": 4,
+        "binarize": "rank-1 hit = mean over repetitions > 0.5",
+        "c": 3,
+        "n_discordant": 7,
+        "p_greater": 0.5,
+        "p_less": 0.773438,
+        "p_two_sided": 1.0,
+        "ties_at_threshold": 12
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "second": {
+        "AC@1": 0.433333,
+        "AC@3": 0.75,
+        "Avg@5": 0.693333
+       },
+       "singleton_strata": 0,
+       "within_run_noise_ac1": false
+      }
+     },
+     "quality_ok": {
+      "RE2-OB": {
+       "difference": {
+        "AC@1": {
+         "ci": [
+          -0.033333,
+          0.25
+         ],
+         "estimate": 0.1
+        },
+        "AC@3": {
+         "ci": [
+          -0.066667,
+          0.133333
+         ],
+         "estimate": 0.033333
+        },
+        "Avg@5": {
+         "ci": [
+          -0.056667,
+          0.133333
+         ],
+         "estimate": 0.036667
+        }
+       },
+       "first": {
+        "AC@1": 0.533333,
+        "AC@3": 0.783333,
+        "Avg@5": 0.73
+       },
+       "mcnemar_ac1": {
+        "b": 4,
+        "binarize": "rank-1 hit = mean over repetitions > 0.5",
+        "c": 3,
+        "n_discordant": 7,
+        "p_greater": 0.5,
+        "p_less": 0.773438,
+        "p_two_sided": 1.0,
+        "ties_at_threshold": 12
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "second": {
+        "AC@1": 0.433333,
+        "AC@3": 0.75,
+        "Avg@5": 0.693333
+       },
+       "singleton_strata": 0,
+       "within_run_noise_ac1": false
+      },
+      "pooled": {
+       "difference": {
+        "AC@1": {
+         "ci": [
+          -0.033333,
+          0.25
+         ],
+         "estimate": 0.1
+        },
+        "AC@3": {
+         "ci": [
+          -0.066667,
+          0.133333
+         ],
+         "estimate": 0.033333
+        },
+        "Avg@5": {
+         "ci": [
+          -0.056667,
+          0.133333
+         ],
+         "estimate": 0.036667
+        }
+       },
+       "first": {
+        "AC@1": 0.533333,
+        "AC@3": 0.783333,
+        "Avg@5": 0.73
+       },
+       "mcnemar_ac1": {
+        "b": 4,
+        "binarize": "rank-1 hit = mean over repetitions > 0.5",
+        "c": 3,
+        "n_discordant": 7,
+        "p_greater": 0.5,
+        "p_less": 0.773438,
+        "p_two_sided": 1.0,
+        "ties_at_threshold": 12
+       },
+       "n": 30,
+       "n_clusters": 30,
+       "n_strata": 6,
+       "second": {
+        "AC@1": 0.433333,
+        "AC@3": 0.75,
+        "Avg@5": 0.693333
+       },
+       "singleton_strata": 0,
+       "within_run_noise_ac1": false
+      }
+     }
+    }
+   },
+   "role": "secondary",
+   "second": "A1"
+  }
+ ],
+ "generator": "agent_v2.stats.compare",
+ "inputs": {
+  "code_sha256": {
+   "agent_v2/reporting/macros.py": "5de187b8da813a4e7150a0879e79250017ed5d71a4ad83a5bd71c03397c1351e",
+   "agent_v2/scoring/rcaeval_metrics.py": "46d5e0887547df4e93ba9ed44f396b7d5f40006392bcd31b805b3517b5028b5b",
+   "agent_v2/stats/compare.py": "df2517e1e2dd7ea40b6b8fb937645c76b043bdf4da19efc83f74d62e16911148",
+   "agent_v2/stats/methods.py": "37e6d1014c07f324d997f1cd7ed0e5843b2e495493a9bb7532aeb62cca310bda"
+  },
+  "registry": {
+   "path": "experiments/v2/cases.csv",
+   "sha256": "f99da3b3d1463c844e71e84d082c4b0516d8ed7bb3bacf81a647544d193a999e"
+  },
+  "runs": [
+   {
+    "arm": "A1",
+    "cases_jsonl_sha256": "da5f4077711a9540eace864643687334e1e4e24db8550825a84a719108628e35",
+    "condition": "",
+    "model": "gpt-oss-120b",
+    "path": "experiments/v2/runs/tune-4-A1-gptoss",
+    "records": 30,
+    "run_json_sha256": "bb5ea1b2f7ae08b5a2b53a4eb9bbd551f755060cd71d7f41b1d611ee50ca4b16",
+    "split": "dev"
+   },
+   {
+    "arm": "A2",
+    "cases_jsonl_sha256": "5d06ccb78244e34c9779fb8d011890c9199f5e72e39b35050a2cda2ee88a062e",
+    "condition": "",
+    "model": "gpt-oss-120b",
+    "path": "experiments/v2/runs/tune-4-A2-gptoss",
+    "records": 30,
+    "run_json_sha256": "dc056d1fbbc933d9c7a09fabe4c13dead8b43993560a7584f34612cba39b6585",
+    "split": "dev"
+   },
+   {
+    "arm": "A1",
+    "cases_jsonl_sha256": "d010d9439569d94795c82b106d3f74710b0a32b1bdbcdcd9adc92937035a5b45",
+    "condition": "",
+    "model": "gpt-oss-120b",
+    "path": "experiments/v2/runs/tune-4b-A1-gptoss",
+    "records": 30,
+    "run_json_sha256": "06081a83106fd557dfb2499bcc0e3f16b5e702b77867485cdf726225410cc85d",
+    "split": "dev"
+   },
+   {
+    "arm": "A2",
+    "cases_jsonl_sha256": "8b1c93a1624a9d1d6b839391be797cbbc5f7c8caa6dd9c81532a178f818b1ac4",
+    "condition": "",
+    "model": "gpt-oss-120b",
+    "path": "experiments/v2/runs/tune-4b-A2-gptoss",
+    "records": 30,
+    "run_json_sha256": "703a2b9239f5ad53bdb4a77888a78b6c167a12f1a278dee8e132cf9dd6e65076",
+    "split": "dev"
+   }
+  ]
+ },
+ "multiplicity": {
+  "block": "view=primary, subset=all, scope=pooled, metric=AC@1, test=exact McNemar",
+  "confirmatory": {
+   "alpha": 0.05,
+   "alternative": "two-sided",
+   "method": "holm",
+   "tests": []
+  },
+  "secondary": {
+   "alpha": 0.05,
+   "alternative": "two-sided",
+   "method": "holm",
+   "tests": [
+    {
+     "p": 1.0,
+     "p_holm": 1.0,
+     "reject_at_alpha": false,
+     "test": "A2-A1|gpt-oss-120b"
+    }
+   ]
+  }
+ },
+ "nondeterminism": [
+  {
+   "all_agree": 21,
+   "arm": "A1",
+   "mean_pairwise_agreement": 0.7,
+   "modal_share_counts": {
+    "1/2": 9,
+    "2/2": 21
+   },
+   "model": "gpt-oss-120b",
+   "n_cases": 30,
+   "pairwise": [
+    {
+     "n": 30,
+     "reps": [
+      1,
+      2
+     ],
+     "same_rank1": 21
+    }
+   ],
+   "reps": 2,
+   "runs": [
+    "experiments/v2/runs/tune-4-A1-gptoss",
+    "experiments/v2/runs/tune-4b-A1-gptoss"
+   ]
+  },
+  {
+   "all_agree": 17,
+   "arm": "A2",
+   "mean_pairwise_agreement": 0.566667,
+   "modal_share_counts": {
+    "1/2": 13,
+    "2/2": 17
+   },
+   "model": "gpt-oss-120b",
+   "n_cases": 30,
+   "pairwise": [
+    {
+     "n": 30,
+     "reps": [
+      1,
+      2
+     ],
+     "same_rank1": 17
+    }
+   ],
+   "reps": 2,
+   "runs": [
+    "experiments/v2/runs/tune-4-A2-gptoss",
+    "experiments/v2/runs/tune-4b-A2-gptoss"
+   ]
+  }
+ ],
+ "open_points": {
+  "OPEN-12": "McNemar on averaged repetitions: rank-1 hit binarized by strict majority (mean > 0.5; ties counted as miss and reported); McNemar ignores the (system, service, fault) clustering.",
+  "OPEN-13": "bootstrap scheme: clusters resampled with replacement inside (dataset, system, fault) strata, percentile intervals.",
+  "OPEN-15": "TOST margin not pre-registered; TOST is computed only when --tost-margin is given, on the AC@1 difference.",
+  "OPEN-16": "cross-model logistic regression / GEE (hit ~ arm * model + system + fault) is not implemented here.",
+  "OPEN-2/OPEN-4": "Holm is applied to the main block only; secondary family = every non-primary pair present in this file.",
+  "OPEN-3": "H1 direction: --alternative selects the p-value of the primary pair (default two-sided); one-sided superiority or non-inferiority not decided.",
+  "OPEN-7": "alpha and seeds are not fixed in the preregistration; the values used are parameters recorded in 'parameters'."
+ },
+ "parameters": {
+  "alpha": 0.05,
+  "bootstrap": {
+   "ci_level": 0.95,
+   "ci_method": "percentile",
+   "cluster": [
+    "dataset",
+    "system",
+    "service",
+    "fault"
+   ],
+   "resamples": 10000,
+   "rng": "numpy PCG64",
+   "seed": 20261216,
+   "strata": [
+    "dataset",
+    "system",
+    "fault"
+   ]
+  },
+  "mcnemar_binarize_threshold": 0.5,
+  "model": "factor; arms paired within one model only",
+  "noise_rule_ac1": 0.1,
+  "primary_alternative": "two-sided",
+  "primary_pair": "A2:A4",
+  "subsets": {
+   "all": "every case",
+   "quality_ok": "registry quality_flag == ok"
+  },
+  "tost_margin_ac1": null,
+  "unit": "case; repetitions averaged per case before any statistic",
+  "views": {
+   "answered": "scored records only; paired on cases answered by both",
+   "primary": "non-scored outcomes (format_failure, error, abstain, no_incident) count as misses"
+  }
+ },
+ "schema": "rce050-stats/1",
+ "split": "dev",
+ "status": "development: dev split (RE2-OB rep 1), tuning runs; NOT evaluation results",
+ "warnings": []
+}

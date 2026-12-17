@@ -282,7 +282,26 @@
 
 ## Analysis and artifact → CE9, CE10, CE11
 
-- [ ] **RCE-050** Statistics per plan §4; results JSON.
+- [~] **RCE-050** Statistics per plan §4; results JSON.
+  **Status (2026-12-16):** tool built, not yet run on test data. `agent_v2/stats/compare.py`
+  (CLI) and `agent_v2/stats/methods.py` (exact McNemar, Holm, stratified cluster bootstrap,
+  TOST, rank-1 agreement); loading, split guard, configuration check and per-case averaging
+  reused from RDS-070 `agent_v2/reporting/macros.py` (new shared `case_hit_table`). Output:
+  results JSON schema `rce050-stats/1` (documented in `agent_v2/README.md`) plus a markdown
+  summary under `experiments/v2/results/`, with run, registry and code sha256 and the
+  commit; deterministic. Per arm AC@1/AC@3/Avg@5 with cluster bootstrap CI95 (clusters
+  (dataset, system, service, fault), strata (dataset, system, fault), 10 000 resamples,
+  seed 20261216); paired differences with the same bootstrap; exact McNemar on the rank-1
+  hit; Holm on the confirmatory family (A2-A4 per model) and on the secondary family; TOST
+  only with `--tost-margin`; every block on primary/answered views, all/`quality_ok`
+  cases, pooled and per system; rank-1 agreement across repetitions (RCE-026). Tests
+  `tests/v2/test_stats.py`. Development check only (dev split, labelled as such):
+  `experiments/v2/results/dev/` (tune-5 A2 vs A4, tune-4 A2 vs A1, tune-4+4b with two
+  repetitions). Open for the author (parameters until decided): alpha and seed (OPEN-7),
+  H1 one-sided or two-sided (OPEN-3), how averaged repetitions enter McNemar (OPEN-12,
+  strict majority used), bootstrap scheme (OPEN-13), TOST margin (OPEN-15), Holm on
+  sensitivity blocks (OPEN-2/4); the cross-model logistic regression / GEE (OPEN-16) is not
+  implemented.
 - [ ] **RCE-051** Macros and tables via 007 RDS-070 into the docs repo.
 - [ ] **RCE-052** Cost-effectiveness tables (successes per 1k tokens).
 - [ ] **RCE-053** Anonymized artifact bundle ready for a DOI deposit.

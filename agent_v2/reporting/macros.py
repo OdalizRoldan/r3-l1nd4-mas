@@ -240,9 +240,14 @@ def _mean(xs: Iterable[float]) -> float:
     return sum(xs) / len(xs)
 
 
-def case_hits(g: Group, answers: dict[str, str], view: str) -> list[list[float]]:
-    """Per-case hit flags averaged over repetitions (case = unit of analysis)."""
-    rows = []
+def case_hit_table(g: Group, answers: dict[str, str], view: str) -> dict[str, list[float]]:
+    """case_id -> hit@1..hit@5 averaged over the case's repetitions (case = unit of analysis).
+
+    ``view == "primary"``: a non-scored record counts as a miss; otherwise (answered view)
+    only scored records count and a case with none is left out. Also used by
+    ``agent_v2.stats`` (RCE-050) so that macros and statistics share one definition.
+    """
+    table: dict[str, list[float]] = {}
     for cid in sorted(g.cases):
         reps = []
         for _, rec in g.cases[cid]:
@@ -251,8 +256,13 @@ def case_hits(g: Group, answers: dict[str, str], view: str) -> list[list[float]]
             elif view == "primary":
                 reps.append([0] * MAX_K)
         if reps:
-            rows.append([_mean(h[k] for h in reps) for k in range(MAX_K)])
-    return rows
+            table[cid] = [_mean(h[k] for h in reps) for k in range(MAX_K)]
+    return table
+
+
+def case_hits(g: Group, answers: dict[str, str], view: str) -> list[list[float]]:
+    """Per-case hit flags averaged over repetitions, in case_id order."""
+    return list(case_hit_table(g, answers, view).values())
 
 
 def ac_summary(rows: list[list[float]]) -> dict[str, float]:
