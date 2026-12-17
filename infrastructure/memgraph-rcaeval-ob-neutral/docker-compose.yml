@@ -1,0 +1,62 @@
+# Memgraph stack for the RENAMED (neutral) RE2-OB KG (spec 007 RDS-063/064, spec 008 RCE-025).
+# ---------------------------------------------------------------------------
+# Holds the RE2-OB v2 KG after the neutral rename map
+# (experiments/v2/perturbation/ob_neutral.json) has been applied: services are
+# svc-NN, datastores store-NN, methods op-NNNN. Perturbed `kg` arms bind to it
+# with `runner --perturbation neutral --perturbed-kg-uri bolt://localhost:7692`.
+#
+# It is a SEPARATE instance: the unperturbed RE2-OB graph lives on Bolt 7689
+# (../memgraph-rcaeval-ob/) and must never receive the renamed Cypher, because
+# both graphs carry system = RE2-OB and a load clears the graph first.
+#
+#            RCAEval OB     RCAEval TT     OB neutral (this)   TT neutral
+#   Bolt     7689           7691           7692                7693
+#   Monitor  7446           7448           7449                7450
+#   Lab UI   3002           3004           3005                3006
+#
+# Load ONLY with the perturbed loader, which refuses 7687/7688, the ports of
+# every unperturbed v2 profile (7689, 7691) and 7690 (reserved for RE2-SS):
+#   uv run python -I agent_v2/kg/cli.py load --profile config/v2/profiles/ob_upstream.yaml \
+#       --kg experiments/v2/kg/ob/kg.json --perturbation neutral \
+#       --bolt-uri bolt://localhost:7692 --execute
+# See experiments/v2/perturbation/README.md.
+#
+# Usage (from this folder):
+#   docker compose up -d        # start DB + Lab
+#   docker compose down         # stop (snapshot persists in the volume)
+#   docker compose down -v      # stop AND wipe THIS graph only (rebuildable)
+# The graph is tiny (27 nodes / 37 edges); a 1 GB memory cap is plenty.
+# ---------------------------------------------------------------------------
+
+services:
+  memgraph:
+    image: memgraph/memgraph-mage:latest
+    container_name: memgraph-rcaeval-ob-neutral
+    ports:
+      - "7692:7687"   # Bolt -- host 7692, container 7687
+      - "7449:7444"   # monitoring / log stream
+    command:
+      - "--storage-snapshot-on-exit=true"
+      - "--storage-snapshot-interval-sec=300"
+      - "--data-recovery-on-startup=true"
+      - "--memory-limit=1024"
+    mem_limit: 1g
+    volumes:
+      - memgraph_rcaeval_ob_neutral_data:/var/lib/memgraph
+    restart: unless-stopped
+
+  lab:
+    image: memgraph/lab:latest
+    container_name: memgraph-lab-rcaeval-ob-neutral
+    ports:
+      - "3005:3000"   # Memgraph Lab web UI
+    depends_on:
+      - memgraph
+    environment:
+      - QUICK_CONNECT_MG_HOST=memgraph
+      - QUICK_CONNECT_MG_PORT=7687
+    mem_limit: 512m
+    restart: unless-stopped
+
+volumes:
+  memgraph_rcaeval_ob_neutral_data:
