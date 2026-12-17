@@ -39,6 +39,13 @@ def summarise(files: list[Path]) -> dict:
     runs = []
     for i, f in enumerate(files, start=1):
         d = json.loads(f.read_text(encoding="utf-8"))
+        if "overall_errors_as_miss" not in d:
+            # Files written before 2026-12-09 lack the errors-as-miss view; with no failed
+            # case it equals ``overall``. With failed cases it cannot be rebuilt: refuse.
+            if d.get("errors"):
+                raise SystemExit(f"{f}: no overall_errors_as_miss view and "
+                                 f"{len(d['errors'])} failed cases; re-score it first")
+            d["overall_errors_as_miss"] = d["overall"]
         runs.append({"rep": i, "path": f.relative_to(ROOT).as_posix(),
                      "sha256": hashlib.sha256(f.read_bytes()).hexdigest(),
                      "run_date_utc": d["provenance"].get("run_date_utc"),
