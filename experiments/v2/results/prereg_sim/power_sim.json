@@ -1,0 +1,1558 @@
+{
+ "b1_icc": {
+  "median": 0.4141,
+  "per_method": {
+   "re2-ob/baro": 0.8734,
+   "re2-ob/circa": 0.1553,
+   "re2-ob/mmbaro": 0.6754,
+   "re2-ob/mmcirca": 0.2815,
+   "re2-ob/rcd": 0.4141,
+   "re2-ob/tracerca": 0.7883,
+   "re2-tt/baro": 0.5112,
+   "re2-tt/mmbaro": 0.424,
+   "re2-tt/mmcirca": 0.0257,
+   "re2-tt/rcd": 0.3395,
+   "re2-tt/tracerca": 0.1566
+  }
+ },
+ "bootstrap_resamples": 2000,
+ "calibration": {
+  "check_cross": 0.2167,
+  "check_within": 0.1917,
+  "icc_used": 0.41,
+  "model": "p = Phi(mu_arm + s (sqrt(rho) Z + sqrt(1-rho) W)), Z = sqrt(icc) C_cluster + sqrt(1-icc) E_case",
+  "mu": 0.3559,
+  "rho": 0.9414,
+  "s": 2.1349
+ },
+ "cells": [
+  {
+   "cell": "primary delta=0 reps=3",
+   "delta": 0.0,
+   "icc": 0.41,
+   "mean_estimate": 0.0001,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.039,
+     "one_sided_0.05": 0.069,
+     "two_sided_0.025": 0.044,
+     "two_sided_0.05": 0.065
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.03,
+     "one_sided_0.05": 0.047,
+     "two_sided_0.025": 0.033,
+     "two_sided_0.05": 0.05
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.01,
+     "one_sided_0.05": 0.028,
+     "two_sided_0.025": 0.011,
+     "two_sided_0.05": 0.02
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.015,
+     "one_sided_0.05": 0.033,
+     "two_sided_0.025": 0.012,
+     "two_sided_0.05": 0.027
+    },
+    "signflip": {
+     "one_sided_0.025": 0.021,
+     "one_sided_0.05": 0.04,
+     "two_sided_0.025": 0.016,
+     "two_sided_0.05": 0.037
+    }
+   },
+   "reps": 3,
+   "rho": 0.9414,
+   "scenario": "base",
+   "sd_estimate": 0.0235,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ],
+   "tost_shown_90ci": {
+    "0.05": 0.431,
+    "0.1": 0.99,
+    "0.15": 1.0
+   }
+  },
+  {
+   "cell": "primary delta=0 reps=1",
+   "delta": 0.0,
+   "icc": 0.41,
+   "mean_estimate": -0.0002,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.034,
+     "one_sided_0.05": 0.059,
+     "two_sided_0.025": 0.045,
+     "two_sided_0.05": 0.073
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.021,
+     "one_sided_0.05": 0.043,
+     "two_sided_0.025": 0.027,
+     "two_sided_0.05": 0.049
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.012,
+     "one_sided_0.05": 0.034,
+     "two_sided_0.025": 0.01,
+     "two_sided_0.05": 0.025
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.012,
+     "one_sided_0.05": 0.034,
+     "two_sided_0.025": 0.01,
+     "two_sided_0.05": 0.025
+    },
+    "signflip": {
+     "one_sided_0.025": 0.016,
+     "one_sided_0.05": 0.031,
+     "two_sided_0.025": 0.006,
+     "two_sided_0.05": 0.028
+    }
+   },
+   "reps": 1,
+   "rho": 0.9414,
+   "scenario": "base",
+   "sd_estimate": 0.037,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ],
+   "tost_shown_90ci": {
+    "0.05": 0.024,
+    "0.1": 0.711,
+    "0.15": 0.991
+   }
+  },
+  {
+   "cell": "primary delta=0.05 reps=3",
+   "delta": 0.05,
+   "icc": 0.41,
+   "mean_estimate": 0.051,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.64,
+     "one_sided_0.05": 0.735,
+     "two_sided_0.025": 0.518,
+     "two_sided_0.05": 0.64
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.561,
+     "one_sided_0.05": 0.688,
+     "two_sided_0.025": 0.45,
+     "two_sided_0.05": 0.561
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.275,
+     "one_sided_0.05": 0.392,
+     "two_sided_0.025": 0.198,
+     "two_sided_0.05": 0.275
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.214,
+     "one_sided_0.05": 0.32,
+     "two_sided_0.025": 0.14,
+     "two_sided_0.05": 0.215
+    },
+    "signflip": {
+     "one_sided_0.025": 0.493,
+     "one_sided_0.05": 0.626,
+     "two_sided_0.025": 0.366,
+     "two_sided_0.05": 0.493
+    }
+   },
+   "reps": 3,
+   "rho": 0.9414,
+   "scenario": "base",
+   "sd_estimate": 0.0241,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ]
+  },
+  {
+   "cell": "primary delta=0.05 reps=1",
+   "delta": 0.05,
+   "icc": 0.41,
+   "mean_estimate": 0.0504,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.311,
+     "one_sided_0.05": 0.397,
+     "two_sided_0.025": 0.235,
+     "two_sided_0.05": 0.313
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.252,
+     "one_sided_0.05": 0.345,
+     "two_sided_0.025": 0.176,
+     "two_sided_0.05": 0.254
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.21,
+     "one_sided_0.05": 0.306,
+     "two_sided_0.025": 0.137,
+     "two_sided_0.05": 0.211
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.21,
+     "one_sided_0.05": 0.306,
+     "two_sided_0.025": 0.137,
+     "two_sided_0.05": 0.211
+    },
+    "signflip": {
+     "one_sided_0.025": 0.207,
+     "one_sided_0.05": 0.297,
+     "two_sided_0.025": 0.126,
+     "two_sided_0.05": 0.211
+    }
+   },
+   "reps": 1,
+   "rho": 0.9414,
+   "scenario": "base",
+   "sd_estimate": 0.0371,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ]
+  },
+  {
+   "cell": "primary delta=0.075 reps=3",
+   "delta": 0.075,
+   "icc": 0.41,
+   "mean_estimate": 0.0737,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.891,
+     "one_sided_0.05": 0.928,
+     "two_sided_0.025": 0.841,
+     "two_sided_0.05": 0.891
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.858,
+     "one_sided_0.05": 0.91,
+     "two_sided_0.025": 0.791,
+     "two_sided_0.05": 0.858
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.531,
+     "one_sided_0.05": 0.672,
+     "two_sided_0.025": 0.421,
+     "two_sided_0.05": 0.531
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.4,
+     "one_sided_0.05": 0.552,
+     "two_sided_0.025": 0.305,
+     "two_sided_0.05": 0.4
+    },
+    "signflip": {
+     "one_sided_0.025": 0.821,
+     "one_sided_0.05": 0.889,
+     "two_sided_0.025": 0.729,
+     "two_sided_0.05": 0.82
+    }
+   },
+   "reps": 3,
+   "rho": 0.9414,
+   "scenario": "base",
+   "sd_estimate": 0.0251,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ]
+  },
+  {
+   "cell": "primary delta=0.075 reps=1",
+   "delta": 0.075,
+   "icc": 0.41,
+   "mean_estimate": 0.0741,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.539,
+     "one_sided_0.05": 0.657,
+     "two_sided_0.025": 0.464,
+     "two_sided_0.05": 0.539
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.484,
+     "one_sided_0.05": 0.603,
+     "two_sided_0.025": 0.389,
+     "two_sided_0.05": 0.484
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.42,
+     "one_sided_0.05": 0.548,
+     "two_sided_0.025": 0.33,
+     "two_sided_0.05": 0.42
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.42,
+     "one_sided_0.05": 0.548,
+     "two_sided_0.025": 0.33,
+     "two_sided_0.05": 0.42
+    },
+    "signflip": {
+     "one_sided_0.025": 0.419,
+     "one_sided_0.05": 0.544,
+     "two_sided_0.025": 0.3,
+     "two_sided_0.05": 0.423
+    }
+   },
+   "reps": 1,
+   "rho": 0.9414,
+   "scenario": "base",
+   "sd_estimate": 0.0385,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ]
+  },
+  {
+   "cell": "primary delta=0.1 reps=3",
+   "delta": 0.1,
+   "icc": 0.41,
+   "mean_estimate": 0.1006,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.989,
+     "one_sided_0.05": 0.994,
+     "two_sided_0.025": 0.98,
+     "two_sided_0.05": 0.989
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.986,
+     "one_sided_0.05": 0.991,
+     "two_sided_0.025": 0.965,
+     "two_sided_0.05": 0.986
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.82,
+     "one_sided_0.05": 0.903,
+     "two_sided_0.025": 0.746,
+     "two_sided_0.05": 0.82
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.689,
+     "one_sided_0.05": 0.809,
+     "two_sided_0.025": 0.589,
+     "two_sided_0.05": 0.689
+    },
+    "signflip": {
+     "one_sided_0.025": 0.976,
+     "one_sided_0.05": 0.989,
+     "two_sided_0.025": 0.948,
+     "two_sided_0.05": 0.975
+    }
+   },
+   "reps": 3,
+   "rho": 0.9414,
+   "scenario": "base",
+   "sd_estimate": 0.0259,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ]
+  },
+  {
+   "cell": "primary delta=0.1 reps=1",
+   "delta": 0.1,
+   "icc": 0.41,
+   "mean_estimate": 0.0992,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.775,
+     "one_sided_0.05": 0.852,
+     "two_sided_0.025": 0.697,
+     "two_sided_0.05": 0.775
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.718,
+     "one_sided_0.05": 0.812,
+     "two_sided_0.025": 0.616,
+     "two_sided_0.05": 0.718
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.663,
+     "one_sided_0.05": 0.788,
+     "two_sided_0.025": 0.582,
+     "two_sided_0.05": 0.663
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.663,
+     "one_sided_0.05": 0.788,
+     "two_sided_0.025": 0.582,
+     "two_sided_0.05": 0.663
+    },
+    "signflip": {
+     "one_sided_0.025": 0.65,
+     "one_sided_0.05": 0.772,
+     "two_sided_0.025": 0.548,
+     "two_sided_0.05": 0.649
+    }
+   },
+   "reps": 1,
+   "rho": 0.9414,
+   "scenario": "base",
+   "sd_estimate": 0.0388,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ]
+  },
+  {
+   "cell": "primary delta=0.125 reps=3",
+   "delta": 0.125,
+   "icc": 0.41,
+   "mean_estimate": 0.1266,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 1.0,
+     "one_sided_0.05": 1.0,
+     "two_sided_0.025": 0.999,
+     "two_sided_0.05": 1.0
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.999,
+     "one_sided_0.05": 1.0,
+     "two_sided_0.025": 0.997,
+     "two_sided_0.05": 0.999
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.951,
+     "one_sided_0.05": 0.975,
+     "two_sided_0.025": 0.924,
+     "two_sided_0.05": 0.951
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.87,
+     "one_sided_0.05": 0.931,
+     "two_sided_0.025": 0.819,
+     "two_sided_0.05": 0.87
+    },
+    "signflip": {
+     "one_sided_0.025": 0.997,
+     "one_sided_0.05": 1.0,
+     "two_sided_0.025": 0.995,
+     "two_sided_0.05": 0.997
+    }
+   },
+   "reps": 3,
+   "rho": 0.9414,
+   "scenario": "base",
+   "sd_estimate": 0.026,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ]
+  },
+  {
+   "cell": "primary delta=0.125 reps=1",
+   "delta": 0.125,
+   "icc": 0.41,
+   "mean_estimate": 0.1241,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.918,
+     "one_sided_0.05": 0.946,
+     "two_sided_0.025": 0.868,
+     "two_sided_0.05": 0.918
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.889,
+     "one_sided_0.05": 0.926,
+     "two_sided_0.025": 0.827,
+     "two_sided_0.05": 0.889
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.854,
+     "one_sided_0.05": 0.917,
+     "two_sided_0.025": 0.794,
+     "two_sided_0.05": 0.854
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.854,
+     "one_sided_0.05": 0.917,
+     "two_sided_0.025": 0.794,
+     "two_sided_0.05": 0.854
+    },
+    "signflip": {
+     "one_sided_0.025": 0.849,
+     "one_sided_0.05": 0.911,
+     "two_sided_0.025": 0.765,
+     "two_sided_0.05": 0.851
+    }
+   },
+   "reps": 1,
+   "rho": 0.9414,
+   "scenario": "base",
+   "sd_estimate": 0.0403,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ]
+  },
+  {
+   "cell": "primary delta=0.15 reps=3",
+   "delta": 0.15,
+   "icc": 0.41,
+   "mean_estimate": 0.1507,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 1.0,
+     "one_sided_0.05": 1.0,
+     "two_sided_0.025": 1.0,
+     "two_sided_0.05": 1.0
+    },
+    "boot_sys": {
+     "one_sided_0.025": 1.0,
+     "one_sided_0.05": 1.0,
+     "two_sided_0.025": 1.0,
+     "two_sided_0.05": 1.0
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.993,
+     "one_sided_0.05": 0.998,
+     "two_sided_0.025": 0.988,
+     "two_sided_0.05": 0.993
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.971,
+     "one_sided_0.05": 0.985,
+     "two_sided_0.025": 0.945,
+     "two_sided_0.05": 0.971
+    },
+    "signflip": {
+     "one_sided_0.025": 1.0,
+     "one_sided_0.05": 1.0,
+     "two_sided_0.025": 1.0,
+     "two_sided_0.05": 1.0
+    }
+   },
+   "reps": 3,
+   "rho": 0.9414,
+   "scenario": "base",
+   "sd_estimate": 0.0258,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ]
+  },
+  {
+   "cell": "primary delta=0.15 reps=1",
+   "delta": 0.15,
+   "icc": 0.41,
+   "mean_estimate": 0.1501,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.985,
+     "one_sided_0.05": 0.991,
+     "two_sided_0.025": 0.972,
+     "two_sided_0.05": 0.985
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.979,
+     "one_sided_0.05": 0.991,
+     "two_sided_0.025": 0.952,
+     "two_sided_0.05": 0.979
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.964,
+     "one_sided_0.05": 0.986,
+     "two_sided_0.025": 0.935,
+     "two_sided_0.05": 0.964
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.964,
+     "one_sided_0.05": 0.986,
+     "two_sided_0.025": 0.935,
+     "two_sided_0.05": 0.964
+    },
+    "signflip": {
+     "one_sided_0.025": 0.96,
+     "one_sided_0.05": 0.985,
+     "two_sided_0.025": 0.931,
+     "two_sided_0.05": 0.962
+    }
+   },
+   "reps": 1,
+   "rho": 0.9414,
+   "scenario": "base",
+   "sd_estimate": 0.0389,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ]
+  },
+  {
+   "cell": "primary delta=0.2 reps=3",
+   "delta": 0.2,
+   "icc": 0.41,
+   "mean_estimate": 0.1987,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 1.0,
+     "one_sided_0.05": 1.0,
+     "two_sided_0.025": 1.0,
+     "two_sided_0.05": 1.0
+    },
+    "boot_sys": {
+     "one_sided_0.025": 1.0,
+     "one_sided_0.05": 1.0,
+     "two_sided_0.025": 1.0,
+     "two_sided_0.05": 1.0
+    },
+    "mc_major": {
+     "one_sided_0.025": 1.0,
+     "one_sided_0.05": 1.0,
+     "two_sided_0.025": 1.0,
+     "two_sided_0.05": 1.0
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.999,
+     "one_sided_0.05": 1.0,
+     "two_sided_0.025": 0.995,
+     "two_sided_0.05": 0.999
+    },
+    "signflip": {
+     "one_sided_0.025": 1.0,
+     "one_sided_0.05": 1.0,
+     "two_sided_0.025": 1.0,
+     "two_sided_0.05": 1.0
+    }
+   },
+   "reps": 3,
+   "rho": 0.9414,
+   "scenario": "base",
+   "sd_estimate": 0.0272,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ]
+  },
+  {
+   "cell": "primary delta=0.2 reps=1",
+   "delta": 0.2,
+   "icc": 0.41,
+   "mean_estimate": 0.2021,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 1.0,
+     "one_sided_0.05": 1.0,
+     "two_sided_0.025": 0.999,
+     "two_sided_0.05": 1.0
+    },
+    "boot_sys": {
+     "one_sided_0.025": 1.0,
+     "one_sided_0.05": 1.0,
+     "two_sided_0.025": 0.998,
+     "two_sided_0.05": 1.0
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.998,
+     "one_sided_0.05": 1.0,
+     "two_sided_0.025": 0.994,
+     "two_sided_0.05": 0.998
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.998,
+     "one_sided_0.05": 1.0,
+     "two_sided_0.025": 0.994,
+     "two_sided_0.05": 0.998
+    },
+    "signflip": {
+     "one_sided_0.025": 0.998,
+     "one_sided_0.05": 1.0,
+     "two_sided_0.025": 0.994,
+     "two_sided_0.05": 0.999
+    }
+   },
+   "reps": 1,
+   "rho": 0.9414,
+   "scenario": "base",
+   "sd_estimate": 0.0386,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ]
+  },
+  {
+   "cell": "icc=0 delta=0",
+   "delta": 0.0,
+   "icc": 0.0,
+   "mean_estimate": 0.0002,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.052,
+     "one_sided_0.05": 0.077,
+     "two_sided_0.025": 0.062,
+     "two_sided_0.05": 0.095
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.039,
+     "one_sided_0.05": 0.063,
+     "two_sided_0.025": 0.038,
+     "two_sided_0.05": 0.074
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.012,
+     "one_sided_0.05": 0.042,
+     "two_sided_0.025": 0.014,
+     "two_sided_0.05": 0.028
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.015,
+     "one_sided_0.05": 0.038,
+     "two_sided_0.025": 0.014,
+     "two_sided_0.05": 0.029
+    },
+    "signflip": {
+     "one_sided_0.025": 0.029,
+     "one_sided_0.05": 0.05,
+     "two_sided_0.025": 0.019,
+     "two_sided_0.05": 0.047
+    }
+   },
+   "reps": 3,
+   "rho": 0.9414,
+   "scenario": "icc 0",
+   "sd_estimate": 0.0248,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ],
+   "tost_shown_90ci": {
+    "0.05": 0.459,
+    "0.1": 0.984,
+    "0.15": 1.0
+   }
+  },
+  {
+   "cell": "icc=0.8 delta=0",
+   "delta": 0.0,
+   "icc": 0.8,
+   "mean_estimate": -0.0005,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.032,
+     "one_sided_0.05": 0.058,
+     "two_sided_0.025": 0.042,
+     "two_sided_0.05": 0.074
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.022,
+     "one_sided_0.05": 0.042,
+     "two_sided_0.025": 0.026,
+     "two_sided_0.05": 0.049
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.009,
+     "one_sided_0.05": 0.023,
+     "two_sided_0.025": 0.014,
+     "two_sided_0.05": 0.026
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.011,
+     "one_sided_0.05": 0.032,
+     "two_sided_0.025": 0.011,
+     "two_sided_0.05": 0.024
+    },
+    "signflip": {
+     "one_sided_0.025": 0.011,
+     "one_sided_0.05": 0.029,
+     "two_sided_0.025": 0.014,
+     "two_sided_0.05": 0.028
+    }
+   },
+   "reps": 3,
+   "rho": 0.9414,
+   "scenario": "icc 0.8",
+   "sd_estimate": 0.0233,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ],
+   "tost_shown_90ci": {
+    "0.05": 0.454,
+    "0.1": 0.992,
+    "0.15": 1.0
+   }
+  },
+  {
+   "cell": "rho=0.7 delta=0",
+   "delta": 0.0,
+   "icc": 0.41,
+   "mean_estimate": -0.001,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.052,
+     "one_sided_0.05": 0.082,
+     "two_sided_0.025": 0.064,
+     "two_sided_0.05": 0.103
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.031,
+     "one_sided_0.05": 0.063,
+     "two_sided_0.025": 0.036,
+     "two_sided_0.05": 0.066
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.016,
+     "one_sided_0.05": 0.04,
+     "two_sided_0.025": 0.017,
+     "two_sided_0.05": 0.034
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.014,
+     "one_sided_0.05": 0.032,
+     "two_sided_0.025": 0.023,
+     "two_sided_0.05": 0.033
+    },
+    "signflip": {
+     "one_sided_0.025": 0.024,
+     "one_sided_0.05": 0.053,
+     "two_sided_0.025": 0.022,
+     "two_sided_0.05": 0.052
+    }
+   },
+   "reps": 3,
+   "rho": 0.7,
+   "scenario": "rho 0.7",
+   "sd_estimate": 0.0352,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ],
+   "tost_shown_90ci": {
+    "0.05": 0.049,
+    "0.1": 0.829,
+    "0.15": 0.995
+   }
+  },
+  {
+   "cell": "TT base 0.35 delta=0",
+   "delta": 0.0,
+   "icc": 0.41,
+   "mean_estimate": -0.0002,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.036,
+     "one_sided_0.05": 0.072,
+     "two_sided_0.025": 0.042,
+     "two_sided_0.05": 0.075
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.025,
+     "one_sided_0.05": 0.041,
+     "two_sided_0.025": 0.031,
+     "two_sided_0.05": 0.05
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.014,
+     "one_sided_0.05": 0.035,
+     "two_sided_0.025": 0.015,
+     "two_sided_0.05": 0.028
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.018,
+     "one_sided_0.05": 0.045,
+     "two_sided_0.025": 0.017,
+     "two_sided_0.05": 0.029
+    },
+    "signflip": {
+     "one_sided_0.025": 0.015,
+     "one_sided_0.05": 0.032,
+     "two_sided_0.025": 0.014,
+     "two_sided_0.05": 0.033
+    }
+   },
+   "reps": 3,
+   "rho": 0.9414,
+   "scenario": "TT AC@1 0.35",
+   "sd_estimate": 0.0237,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ],
+   "tost_shown_90ci": {
+    "0.05": 0.434,
+    "0.1": 0.995,
+    "0.15": 1.0
+   }
+  },
+  {
+   "cell": "icc=0 delta=0.1",
+   "delta": 0.1,
+   "icc": 0.0,
+   "mean_estimate": 0.0982,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.989,
+     "one_sided_0.05": 0.994,
+     "two_sided_0.025": 0.977,
+     "two_sided_0.05": 0.989
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.979,
+     "one_sided_0.05": 0.993,
+     "two_sided_0.025": 0.964,
+     "two_sided_0.05": 0.979
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.811,
+     "one_sided_0.05": 0.896,
+     "two_sided_0.025": 0.725,
+     "two_sided_0.05": 0.811
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.652,
+     "one_sided_0.05": 0.777,
+     "two_sided_0.025": 0.564,
+     "two_sided_0.05": 0.652
+    },
+    "signflip": {
+     "one_sided_0.025": 0.967,
+     "one_sided_0.05": 0.987,
+     "two_sided_0.025": 0.947,
+     "two_sided_0.05": 0.968
+    }
+   },
+   "reps": 3,
+   "rho": 0.9414,
+   "scenario": "icc 0",
+   "sd_estimate": 0.0251,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ]
+  },
+  {
+   "cell": "icc=0.8 delta=0.1",
+   "delta": 0.1,
+   "icc": 0.8,
+   "mean_estimate": 0.0999,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.992,
+     "one_sided_0.05": 0.998,
+     "two_sided_0.025": 0.983,
+     "two_sided_0.05": 0.992
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.986,
+     "one_sided_0.05": 0.996,
+     "two_sided_0.025": 0.973,
+     "two_sided_0.05": 0.986
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.814,
+     "one_sided_0.05": 0.897,
+     "two_sided_0.025": 0.744,
+     "two_sided_0.05": 0.814
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.67,
+     "one_sided_0.05": 0.802,
+     "two_sided_0.025": 0.582,
+     "two_sided_0.05": 0.67
+    },
+    "signflip": {
+     "one_sided_0.025": 0.977,
+     "one_sided_0.05": 0.988,
+     "two_sided_0.025": 0.953,
+     "two_sided_0.05": 0.978
+    }
+   },
+   "reps": 3,
+   "rho": 0.9414,
+   "scenario": "icc 0.8",
+   "sd_estimate": 0.0262,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ]
+  },
+  {
+   "cell": "rho=0.7 delta=0.1",
+   "delta": 0.1,
+   "icc": 0.41,
+   "mean_estimate": 0.1006,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.88,
+     "one_sided_0.05": 0.934,
+     "two_sided_0.025": 0.819,
+     "two_sided_0.05": 0.88
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.834,
+     "one_sided_0.05": 0.912,
+     "two_sided_0.025": 0.751,
+     "two_sided_0.05": 0.834
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.637,
+     "one_sided_0.05": 0.735,
+     "two_sided_0.025": 0.521,
+     "two_sided_0.05": 0.637
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.547,
+     "one_sided_0.05": 0.674,
+     "two_sided_0.025": 0.425,
+     "two_sided_0.05": 0.547
+    },
+    "signflip": {
+     "one_sided_0.025": 0.802,
+     "one_sided_0.05": 0.881,
+     "two_sided_0.025": 0.713,
+     "two_sided_0.05": 0.799
+    }
+   },
+   "reps": 3,
+   "rho": 0.7,
+   "scenario": "rho 0.7",
+   "sd_estimate": 0.034,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ]
+  },
+  {
+   "cell": "TT base 0.35 delta=0.1",
+   "delta": 0.1,
+   "icc": 0.41,
+   "mean_estimate": 0.0992,
+   "n_cases": 150,
+   "n_clusters": 60,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.992,
+     "one_sided_0.05": 0.996,
+     "two_sided_0.025": 0.983,
+     "two_sided_0.05": 0.992
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.983,
+     "one_sided_0.05": 0.992,
+     "two_sided_0.025": 0.973,
+     "two_sided_0.05": 0.983
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.829,
+     "one_sided_0.05": 0.905,
+     "two_sided_0.025": 0.75,
+     "two_sided_0.05": 0.829
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.666,
+     "one_sided_0.05": 0.776,
+     "two_sided_0.025": 0.588,
+     "two_sided_0.05": 0.666
+    },
+    "signflip": {
+     "one_sided_0.025": 0.976,
+     "one_sided_0.05": 0.989,
+     "two_sided_0.025": 0.961,
+     "two_sided_0.05": 0.979
+    }
+   },
+   "reps": 3,
+   "rho": 0.9414,
+   "scenario": "TT AC@1 0.35",
+   "sd_estimate": 0.0257,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ],
+    [
+     "TT",
+     30,
+     3
+    ]
+   ]
+  },
+  {
+   "cell": "perturbation OB reps=1 same p (run noise only)",
+   "delta": 0.0,
+   "icc": 0.41,
+   "mean_estimate": -0.0014,
+   "n_cases": 60,
+   "n_clusters": 30,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.038,
+     "one_sided_0.05": 0.058,
+     "two_sided_0.025": 0.065,
+     "two_sided_0.05": 0.106
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.023,
+     "one_sided_0.05": 0.045,
+     "two_sided_0.025": 0.041,
+     "two_sided_0.05": 0.07
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.009,
+     "one_sided_0.05": 0.023,
+     "two_sided_0.025": 0.009,
+     "two_sided_0.05": 0.021
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.009,
+     "one_sided_0.05": 0.023,
+     "two_sided_0.025": 0.009,
+     "two_sided_0.05": 0.021
+    },
+    "signflip": {
+     "one_sided_0.025": 0.01,
+     "one_sided_0.05": 0.023,
+     "two_sided_0.025": 0.008,
+     "two_sided_0.05": 0.021
+    }
+   },
+   "reps": 1,
+   "rho": 1.0,
+   "scenario": "perturbation, same p (run noise only)",
+   "sd_estimate": 0.0544,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ]
+   ],
+   "tost_shown_90ci": {
+    "0.05": 0.0,
+    "0.1": 0.193,
+    "0.15": 0.71
+   }
+  },
+  {
+   "cell": "perturbation OB reps=1 rho as A2 vs A4",
+   "delta": 0.0,
+   "icc": 0.41,
+   "mean_estimate": -0.0008,
+   "n_cases": 60,
+   "n_clusters": 30,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.029,
+     "one_sided_0.05": 0.056,
+     "two_sided_0.025": 0.057,
+     "two_sided_0.05": 0.097
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.018,
+     "one_sided_0.05": 0.039,
+     "two_sided_0.025": 0.037,
+     "two_sided_0.05": 0.062
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.008,
+     "one_sided_0.05": 0.022,
+     "two_sided_0.025": 0.012,
+     "two_sided_0.05": 0.015
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.008,
+     "one_sided_0.05": 0.022,
+     "two_sided_0.025": 0.012,
+     "two_sided_0.05": 0.015
+    },
+    "signflip": {
+     "one_sided_0.025": 0.008,
+     "one_sided_0.05": 0.018,
+     "two_sided_0.025": 0.01,
+     "two_sided_0.05": 0.017
+    }
+   },
+   "reps": 1,
+   "rho": 0.9414,
+   "scenario": "perturbation, rho as A2 vs A4",
+   "sd_estimate": 0.0592,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ]
+   ],
+   "tost_shown_90ci": {
+    "0.05": 0.0,
+    "0.1": 0.128,
+    "0.15": 0.62
+   }
+  },
+  {
+   "cell": "perturbation OB reps=3 same p (run noise only)",
+   "delta": 0.0,
+   "icc": 0.41,
+   "mean_estimate": -0.0,
+   "n_cases": 60,
+   "n_clusters": 30,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.045,
+     "one_sided_0.05": 0.072,
+     "two_sided_0.025": 0.065,
+     "two_sided_0.05": 0.099
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.034,
+     "one_sided_0.05": 0.059,
+     "two_sided_0.025": 0.04,
+     "two_sided_0.05": 0.07
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.011,
+     "one_sided_0.05": 0.022,
+     "two_sided_0.025": 0.011,
+     "two_sided_0.05": 0.021
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.012,
+     "one_sided_0.05": 0.03,
+     "two_sided_0.025": 0.019,
+     "two_sided_0.05": 0.024
+    },
+    "signflip": {
+     "one_sided_0.025": 0.017,
+     "one_sided_0.05": 0.033,
+     "two_sided_0.025": 0.015,
+     "two_sided_0.05": 0.033
+    }
+   },
+   "reps": 3,
+   "rho": 1.0,
+   "scenario": "perturbation, same p (run noise only)",
+   "sd_estimate": 0.0328,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ]
+   ],
+   "tost_shown_90ci": {
+    "0.05": 0.102,
+    "0.1": 0.857,
+    "0.15": 0.998
+   }
+  },
+  {
+   "cell": "perturbation OB reps=3 rho as A2 vs A4",
+   "delta": 0.0,
+   "icc": 0.41,
+   "mean_estimate": 0.0016,
+   "n_cases": 60,
+   "n_clusters": 30,
+   "reject": {
+    "boot_strat": {
+     "one_sided_0.025": 0.05,
+     "one_sided_0.05": 0.075,
+     "two_sided_0.025": 0.064,
+     "two_sided_0.05": 0.094
+    },
+    "boot_sys": {
+     "one_sided_0.025": 0.036,
+     "one_sided_0.05": 0.063,
+     "two_sided_0.025": 0.045,
+     "two_sided_0.05": 0.072
+    },
+    "mc_major": {
+     "one_sided_0.025": 0.01,
+     "one_sided_0.05": 0.021,
+     "two_sided_0.025": 0.015,
+     "two_sided_0.05": 0.023
+    },
+    "mc_rep1": {
+     "one_sided_0.025": 0.011,
+     "one_sided_0.05": 0.028,
+     "two_sided_0.025": 0.013,
+     "two_sided_0.05": 0.026
+    },
+    "signflip": {
+     "one_sided_0.025": 0.021,
+     "one_sided_0.05": 0.036,
+     "two_sided_0.025": 0.026,
+     "two_sided_0.05": 0.042
+    }
+   },
+   "reps": 3,
+   "rho": 0.9414,
+   "scenario": "perturbation, rho as A2 vs A4",
+   "sd_estimate": 0.039,
+   "systems": [
+    [
+     "OB",
+     30,
+     2
+    ]
+   ],
+   "tost_shown_90ci": {
+    "0.05": 0.029,
+    "0.1": 0.711,
+    "0.15": 0.977
+   }
+  }
+ ],
+ "commit_at_run": "2f30859",
+ "dev": {
+  "ac1_per_run": {
+   "tune-4-A2-gptoss": 0.6,
+   "tune-4-A4-gptoss": 0.5333,
+   "tune-4b-A2-gptoss": 0.4667,
+   "tune-5-A2-gptoss": 0.5667,
+   "tune-5-A4-gptoss": 0.6333
+  },
+  "cross_arm_hit_disagreement": 0.2167,
+  "cross_arm_pairs": 6,
+  "mean_ac1": 0.56,
+  "n_cases": 30,
+  "within_arm_hit_disagreement": 0.1917,
+  "within_arm_pairs": 4
+ },
+ "generator": "experiments/v2/results/prereg_sim/power_sim.py",
+ "inputs_sha256": {
+  "agent_v2/stats/methods.py": "37e6d1014c07f324d997f1cd7ed0e5843b2e495493a9bb7532aeb62cca310bda",
+  "experiments/v2/baselines/re2-ob/baro.json": "f0176b3e957ef26a8d6f14cc71ee5a0b8cf9c7e6d84bd3f683342464820c4c77",
+  "experiments/v2/baselines/re2-ob/circa.json": "38a9283584064d2c5f4297f9ed2eaafa84db1d82a97010be77319ba3c0b76452",
+  "experiments/v2/baselines/re2-ob/mmbaro.json": "aa7b6d272f67f0e9a9e411a49c2f5006de67a3d29cab2a91ae5679a03c1dfc86",
+  "experiments/v2/baselines/re2-ob/mmcirca.json": "d5e648cd3c5122699658aa0a13fbe7d2379509962975f61ade0003f4a3d46273",
+  "experiments/v2/baselines/re2-ob/rcd.json": "b57f960d663fab5be4c07be17ebff4e89bea2e074c7cd712949cc43aa80eb624",
+  "experiments/v2/baselines/re2-ob/tracerca.json": "0aca08cf3d4988675a2ae221f70bc9bffab99265b6af188bd81eb4cc02521864",
+  "experiments/v2/baselines/re2-tt/baro.json": "f56d7c8569d62238b42e13d762aea130ecc7c605d705dc1426af684c2ee80f0e",
+  "experiments/v2/baselines/re2-tt/mmbaro.json": "4f7c247e5212e9e8b447574a9378b8b1fab895bae3ae60298d108c238faa3f77",
+  "experiments/v2/baselines/re2-tt/mmcirca.json": "4e799477386ae6efa4c87834e44007c69606004a8f85a2929796e96fffa36052",
+  "experiments/v2/baselines/re2-tt/rcd.json": "e7cdbd372d8b5769f48fbe4f27dc39606fb5d253655accf7cd7d162bbc758ec2",
+  "experiments/v2/baselines/re2-tt/tracerca.json": "f5483996f8910af74ed72d732d5dbd36fcc980a5bbea3756dc3b57fba638ef63",
+  "experiments/v2/cases.csv": "f99da3b3d1463c844e71e84d082c4b0516d8ed7bb3bacf81a647544d193a999e",
+  "experiments/v2/results/prereg_sim/power_sim.py": "6ca3d1d9e1699a2c36bcb72e0956a1fa10cbac99bf47b193777783cf5487752f",
+  "experiments/v2/runs/tune-4-A2-gptoss/cases.jsonl": "5d06ccb78244e34c9779fb8d011890c9199f5e72e39b35050a2cda2ee88a062e",
+  "experiments/v2/runs/tune-4-A4-gptoss/cases.jsonl": "63ad6c058601e11343a72258e37062cac91133451ba6129f5d1dbb9de9907371",
+  "experiments/v2/runs/tune-4b-A2-gptoss/cases.jsonl": "8b1c93a1624a9d1d6b839391be797cbbc5f7c8caa6dd9c81532a178f818b1ac4",
+  "experiments/v2/runs/tune-5-A2-gptoss/cases.jsonl": "feafd482d129627b64da0593e03ecf4fd8809de9fc9f3b220bec6a0f7f900747",
+  "experiments/v2/runs/tune-5-A4-gptoss/cases.jsonl": "b929ad312e54a522330659d0fe325ffbe4747a33a88743a1cd762a8f66bcfbdf"
+ },
+ "n_sim": 1000,
+ "seed": 20261217,
+ "signflip_flips": 2000,
+ "status": "development-derived simulation (dev split RE2-OB rep 1 and B1); NOT evaluation results"
+}
