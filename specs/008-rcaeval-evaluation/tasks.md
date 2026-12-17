@@ -137,6 +137,13 @@
   Tune thresholds on dev only, then build the full RE2 cache (variants main,
   case360, control360). The quality flag on the normal window only is computed
   from the cache.
+  **Progress (2026-12-17):** the three RE2 variants are built, 270 cases each, one
+  parameter hash; manifests `experiments/v2/l0_cache/re2_{main,case360,control360}_manifest.json`.
+  Finding: L0 flags anomalous entities in every `control360` window (median 6 OB, 7 SS,
+  28.5 TT; no case with zero), so the healthy controls measure whether an arm answers "no
+  incident" despite L0 anomalies (`experiments/v2/l0_cache/README.md`). Still open: the
+  quality flag on the normal window computed from the cache (today `cases.csv` takes it
+  from the raw files, `agent_v2/data/quality.py`); RE3 caches after RCE-003 (PR #60).
 - [x] **RCE-008** L3 (007 RDS-051) and A8b on dev: L3 verdict on the true
   service, strict vs extended `G_obs`, entry services and entities without
   spans. Decides how much margin the LLM arms have.
