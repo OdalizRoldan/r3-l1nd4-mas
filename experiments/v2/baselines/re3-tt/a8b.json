@@ -1,0 +1,1150 @@
+{
+ "provenance": {
+  "dataset": "re3-tt",
+  "variant": "main",
+  "commit": "61d4222f9afd88d81a3a9aa8ec08e7270ee2ec6f",
+  "run_date_utc": "2026-12-17T19:38:44+00:00",
+  "script": "agent_v2/baselines/a8_all.py",
+  "cache_root": "experiments/v2/cache_l0",
+  "manifest": "experiments/v2/l0_cache/re3_main_manifest.json",
+  "manifest_sha256": "f25fab0fc93b4983c047d7d039df055973e6a0f92e5572e9593a40ddbd9a18ba",
+  "manifest_checked": true,
+  "params_sha256": [
+   "3a7e246078becddf45eaae4cb16b344b9e7e7a43011c8785f1473415afb99213"
+  ],
+  "l3_config": {
+   "g_variant": "strict",
+   "tol_s": 15,
+   "tol_fallback_s": 30
+  },
+  "declared_topology_edges": 154,
+  "scorer": "agent_v2/scoring/rcaeval_metrics.py",
+  "llm": null,
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "method": "a8b",
+  "definition": "L0 pre-ranking minus the services L3 rejects"
+ },
+ "overall": {
+  "n": 30,
+  "AC@1": 0.23333333333333334,
+  "AC@2": 0.4,
+  "AC@3": 0.4666666666666667,
+  "AC@4": 0.4666666666666667,
+  "AC@5": 0.5,
+  "Avg@5": 0.4133333333333334
+ },
+ "overall_errors_as_miss": {
+  "n": 30,
+  "AC@1": 0.23333333333333334,
+  "AC@2": 0.4,
+  "AC@3": 0.4666666666666667,
+  "AC@4": 0.4666666666666667,
+  "AC@5": 0.5,
+  "Avg@5": 0.4133333333333334
+ },
+ "by_split": {
+  "test": {
+   "n": 30,
+   "AC@1": 0.23333333333333334,
+   "AC@2": 0.4,
+   "AC@3": 0.4666666666666667,
+   "AC@4": 0.4666666666666667,
+   "AC@5": 0.5,
+   "Avg@5": 0.4133333333333334
+  }
+ },
+ "by_fault": {
+  "f1": {
+   "n": 7,
+   "AC@1": 0.2857142857142857,
+   "AC@2": 0.2857142857142857,
+   "AC@3": 0.2857142857142857,
+   "AC@4": 0.2857142857142857,
+   "AC@5": 0.2857142857142857,
+   "Avg@5": 0.2857142857142857
+  },
+  "f2": {
+   "n": 7,
+   "AC@1": 0.2857142857142857,
+   "AC@2": 0.42857142857142855,
+   "AC@3": 0.42857142857142855,
+   "AC@4": 0.42857142857142855,
+   "AC@5": 0.5714285714285714,
+   "Avg@5": 0.42857142857142855
+  },
+  "f3": {
+   "n": 10,
+   "AC@1": 0.1,
+   "AC@2": 0.3,
+   "AC@3": 0.5,
+   "AC@4": 0.5,
+   "AC@5": 0.5,
+   "Avg@5": 0.38
+  },
+  "f4": {
+   "n": 6,
+   "AC@1": 0.3333333333333333,
+   "AC@2": 0.6666666666666666,
+   "AC@3": 0.6666666666666666,
+   "AC@4": 0.6666666666666666,
+   "AC@5": 0.6666666666666666,
+   "Avg@5": 0.6
+  }
+ },
+ "l3": {
+  "modes": {
+   "trace/observed": 30
+  },
+  "true_verdicts": {
+   "CONFIRMED": 8,
+   "REJECTED": 15,
+   "INCONCLUSIVE": 7
+  },
+  "wrong_rejected_rate": 0.7520408163265306,
+  "mean_a8b_len": 8.6,
+  "mean_a8_len": 42.0
+ },
+ "errors": [],
+ "error_details": [],
+ "per_case": [
+  {
+   "case_id": "c0a7d188ef2",
+   "fault": "f1",
+   "split": "test",
+   "cache_sha256": "fd8916918fe33fd8a929b3bb96fad67968267f3b0705f098bda95369c1d9d096",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 33,
+   "wrong_rejected": 18,
+   "service_ranking": [
+    "ts-route-service",
+    "ts-travel2-service",
+    "ts-order-other-service",
+    "ts-admin-travel-service",
+    "ts-consign-price-service",
+    "ts-consign-service",
+    "ts-contacts-service",
+    "ts-travel-plan-service",
+    "ts-admin-order-service",
+    "ts-station-service",
+    "ts-seat-service",
+    "ts-config-service",
+    "ts-auth-service",
+    "ts-admin-basic-info-service",
+    "ts-news-service",
+    "ts-food-map-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c196944493b",
+   "fault": "f1",
+   "split": "test",
+   "cache_sha256": "77c866fee72d4a818c2a15f7b1f2fabd29ed2a90d2187c03c3bbe3e7a6f2b58f",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at ts-admin-basic-info-service",
+   "wrong_candidates": 36,
+   "wrong_rejected": 28,
+   "service_ranking": [
+    "ts-admin-user-service",
+    "ts-travel-service",
+    "ts-station-service",
+    "ts-travel2-service",
+    "ts-food-map-service",
+    "ts-payment-service",
+    "ts-admin-basic-info-service",
+    "ts-inside-payment-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c34995c9d9f",
+   "fault": "f4",
+   "split": "test",
+   "cache_sha256": "4e2bf7afdf921e9d2827225d21a4ffe65aeb6c108a284477f1e1acf3a8d61c7f",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at ts-admin-basic-info-service",
+   "wrong_candidates": 33,
+   "wrong_rejected": 27,
+   "service_ranking": [
+    "ts-food-service",
+    "ts-inside-payment-service",
+    "ts-order-other-service",
+    "ts-payment-service",
+    "ts-seat-service",
+    "ts-admin-basic-info-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c34c6629084",
+   "fault": "f3",
+   "split": "test",
+   "cache_sha256": "cdbe3045d75bf64a1f980e9a28998147add8a5f7b74c4b4be3ca0d335759f9c1",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 35,
+   "wrong_rejected": 28,
+   "service_ranking": [
+    "ts-route-service",
+    "ts-preserve-other-service",
+    "ts-assurance-service",
+    "ts-seat-service",
+    "ts-auth-service",
+    "ts-food-map-service",
+    "ts-config-service",
+    "ts-admin-basic-info-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c3b50c5a97b",
+   "fault": "f2",
+   "split": "test",
+   "cache_sha256": "b7053ff1455b516886320c7a63dcbe662c3fc78c7d31a099a017799d0bf39095",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at ts-admin-basic-info-service",
+   "wrong_candidates": 32,
+   "wrong_rejected": 25,
+   "service_ranking": [
+    "ts-admin-travel-service",
+    "ts-cancel-service",
+    "ts-travel-service",
+    "ts-config-service",
+    "ts-train-service",
+    "ts-admin-basic-info-service",
+    "ts-security-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c4315590bd2",
+   "fault": "f1",
+   "split": "test",
+   "cache_sha256": "d123904f74eaf0e5111614f0665ddbf1ec762b396dbff5c694718241b2eebc41",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at ts-admin-basic-info-service",
+   "wrong_candidates": 29,
+   "wrong_rejected": 20,
+   "service_ranking": [
+    "ts-travel2-service",
+    "ts-admin-user-service",
+    "ts-consign-price-service",
+    "ts-preserve-service",
+    "ts-contacts-service",
+    "ts-admin-basic-info-service",
+    "ts-admin-travel-service",
+    "ts-food-map-service",
+    "ts-consign-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c54519f9fc8",
+   "fault": "f4",
+   "split": "test",
+   "cache_sha256": "0fc09a345b0060d5320643810368ee3ad92b79d4b09bdb5cd4e8f0938b22bf4d",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "h not reachable in observed topology",
+   "wrong_candidates": 32,
+   "wrong_rejected": 21,
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-auth-service",
+    "ts-consign-service",
+    "ts-admin-order-service",
+    "ts-inside-payment-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-station-service",
+    "ts-admin-travel-service",
+    "ts-admin-basic-info-service",
+    "ts-food-service",
+    "ts-payment-service"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c5fc3d540f2",
+   "fault": "f3",
+   "split": "test",
+   "cache_sha256": "de7196b621778f5a9bae54a310b6929053ad451bd68bb8a0e5c58feaa3b2cb46",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at ts-admin-basic-info-service",
+   "wrong_candidates": 36,
+   "wrong_rejected": 29,
+   "service_ranking": [
+    "ts-station-service",
+    "ts-security-service",
+    "ts-notification-service",
+    "ts-seat-service",
+    "ts-travel2-service",
+    "ts-admin-basic-info-service",
+    "ts-news-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c7656bbbce3",
+   "fault": "f3",
+   "split": "test",
+   "cache_sha256": "c13d82ecd2fea3387f11ca17afc8c941fe69a413c92ee68664fbec2d1b193549",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at ts-config-service",
+   "wrong_candidates": 30,
+   "wrong_rejected": 21,
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-order-service",
+    "ts-config-service",
+    "ts-execute-service",
+    "ts-food-service",
+    "ts-admin-travel-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-food-map-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c773fc672e3",
+   "fault": "f2",
+   "split": "test",
+   "cache_sha256": "a808cca607561260359ac3cdbdcee299a1e9ac73e347bac2a0a162889f98bed0",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "h not reachable in observed topology",
+   "wrong_candidates": 29,
+   "wrong_rejected": 22,
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-auth-service",
+    "ts-admin-route-service",
+    "ts-admin-user-service",
+    "ts-admin-travel-service",
+    "ts-admin-basic-info-service",
+    "ts-order-service",
+    "ts-preserve-service"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c8da3727acb",
+   "fault": "f2",
+   "split": "test",
+   "cache_sha256": "00a633de2650b38f4e71332112dd86ee1a0b54962a8c2c3349e09501112e7da0",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at ts-admin-travel-service",
+   "wrong_candidates": 28,
+   "wrong_rejected": 22,
+   "service_ranking": [
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-admin-travel-service",
+    "ts-preserve-service",
+    "ts-travel-plan-service",
+    "ts-station-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "ca06ae83cd7",
+   "fault": "f4",
+   "split": "test",
+   "cache_sha256": "48af6b825cb3617538e86c0f841579288c4391b1a1b2c70c411ada2d1174eba4",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 35,
+   "wrong_rejected": 30,
+   "service_ranking": [
+    "ts-route-service",
+    "ts-travel2-service",
+    "ts-admin-travel-service",
+    "ts-travel-service",
+    "ts-order-other-service",
+    "ts-auth-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "ca594579276",
+   "fault": "f4",
+   "split": "test",
+   "cache_sha256": "b13786ddff2858d57a6d6deb37ca5dad56a89e31c8eaaf1fd43f808bed70e519",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 35,
+   "wrong_rejected": 25,
+   "service_ranking": [
+    "ts-route-service",
+    "ts-travel2-service",
+    "ts-travel-service",
+    "ts-payment-service",
+    "ts-rebook-service",
+    "ts-train-service",
+    "ts-ticketinfo-service",
+    "ts-admin-travel-service",
+    "ts-preserve-service",
+    "ts-basic-service",
+    "ts-admin-basic-info-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "ca9299698cb",
+   "fault": "f1",
+   "split": "test",
+   "cache_sha256": "84b3f58613ddf7eed5f98fe0afe2adb94db65fef52993e5bd0b0a7cdce7f696e",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "h not reachable in observed topology",
+   "wrong_candidates": 34,
+   "wrong_rejected": 27,
+   "service_ranking": [
+    "ts-auth-service",
+    "ts-travel-service",
+    "ts-admin-user-service",
+    "ts-admin-basic-info-service",
+    "ts-security-service",
+    "ts-order-other-service",
+    "ts-price-service",
+    "ts-consign-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cab02fea963",
+   "fault": "f4",
+   "split": "test",
+   "cache_sha256": "f2349b1b4a2bcbba2eeeecdacfeaa05c3ee88c71b50a631560af78d86ba9dd98",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "h not reachable in observed topology",
+   "wrong_candidates": 33,
+   "wrong_rejected": 21,
+   "service_ranking": [
+    "ts-travel2-service",
+    "ts-auth-service",
+    "ts-travel-service",
+    "ts-preserve-service",
+    "ts-contacts-service",
+    "ts-admin-route-service",
+    "ts-order-service",
+    "ts-food-service",
+    "ts-order-other-service",
+    "ts-seat-service",
+    "ts-admin-basic-info-service",
+    "ts-consign-price-service",
+    "ts-inside-payment-service"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "cadee27ad87",
+   "fault": "f2",
+   "split": "test",
+   "cache_sha256": "2c10c6884019e9a70a88f6fc980c7479aa48c0ae1f3aa4011cf63b75964b27d3",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 33,
+   "wrong_rejected": 26,
+   "service_ranking": [
+    "ts-route-service",
+    "ts-admin-travel-service",
+    "ts-assurance-service",
+    "ts-consign-service",
+    "ts-preserve-other-service",
+    "ts-rebook-service",
+    "ts-admin-basic-info-service",
+    "ts-security-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cb2e879962a",
+   "fault": "f1",
+   "split": "test",
+   "cache_sha256": "f61915ab4e48bc53e7d92a35476749aef7881a090363a1545cad51a56689d0d1",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at ts-admin-basic-info-service",
+   "wrong_candidates": 34,
+   "wrong_rejected": 24,
+   "service_ranking": [
+    "ts-travel2-service",
+    "ts-travel-service",
+    "ts-consign-service",
+    "ts-execute-service",
+    "ts-payment-service",
+    "ts-order-service",
+    "ts-price-service",
+    "ts-station-service",
+    "ts-inside-payment-service",
+    "ts-admin-basic-info-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cbc33400493",
+   "fault": "f4",
+   "split": "test",
+   "cache_sha256": "6610f2bce2cdbd04c4c49d1b5de472ee625742a127e2e45f2ce8c63d5e1baecf",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at ts-price-service",
+   "wrong_candidates": 31,
+   "wrong_rejected": 28,
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-route-service",
+    "ts-price-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cbd1bce84a7",
+   "fault": "f3",
+   "split": "test",
+   "cache_sha256": "ae974bb6a040c21ba7bf8ed4b76fd334c3c2e9b27f7055bfb52e559f77839016",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at ts-admin-basic-info-service",
+   "wrong_candidates": 31,
+   "wrong_rejected": 24,
+   "service_ranking": [
+    "ts-admin-basic-info-service",
+    "ts-execute-service",
+    "ts-travel-plan-service",
+    "ts-avatar-service",
+    "ts-admin-user-service",
+    "ts-food-service",
+    "ts-payment-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cc5622e9d42",
+   "fault": "f3",
+   "split": "test",
+   "cache_sha256": "d1be844d20efdec5126f236d52ca980c2f0b1b873507dbcf30a957674142c95d",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at ts-admin-basic-info-service",
+   "wrong_candidates": 33,
+   "wrong_rejected": 24,
+   "service_ranking": [
+    "ts-travel2-service",
+    "ts-admin-basic-info-service",
+    "ts-admin-travel-service",
+    "ts-food-service",
+    "ts-config-service",
+    "ts-travel-service",
+    "ts-consign-service",
+    "ts-contacts-service",
+    "ts-preserve-other-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cc56f561b48",
+   "fault": "f3",
+   "split": "test",
+   "cache_sha256": "3c5c43baa329eba283dc83f6e39b820ee9b4d5a19ceb0b0af08ddf7b09103034",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "h not reachable in observed topology",
+   "wrong_candidates": 35,
+   "wrong_rejected": 28,
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-admin-basic-info-service",
+    "ts-auth-service",
+    "ts-contacts-service",
+    "ts-travel-plan-service",
+    "ts-admin-route-service",
+    "ts-food-service",
+    "ts-payment-service"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "cc66c12ab05",
+   "fault": "f2",
+   "split": "test",
+   "cache_sha256": "9556002c518517d76321d2bad03b487b058719c6f65e45ffdad1499af797ff46",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "h not reachable in observed topology",
+   "wrong_candidates": 26,
+   "wrong_rejected": 15,
+   "service_ranking": [
+    "ts-order-other-service",
+    "ts-travel-service",
+    "ts-seat-service",
+    "ts-inside-payment-service",
+    "ts-auth-service",
+    "ts-basic-service",
+    "ts-order-service",
+    "ts-admin-travel-service",
+    "ts-price-service",
+    "ts-ticketinfo-service",
+    "ts-admin-basic-info-service",
+    "ts-contacts-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
+  },
+  {
+   "case_id": "cccbf8d6b29",
+   "fault": "f3",
+   "split": "test",
+   "cache_sha256": "4e03c91c4d9f4132ab82108fc315475fd9b1c2ecabc6c2f69a52d5aea18a5afe",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at ts-admin-basic-info-service",
+   "wrong_candidates": 35,
+   "wrong_rejected": 29,
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-cancel-service",
+    "ts-ticket-office-service",
+    "ts-consign-price-service",
+    "ts-seat-service",
+    "ts-admin-basic-info-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cd2d8763950",
+   "fault": "f1",
+   "split": "test",
+   "cache_sha256": "90c2777cdf84d0b39684b6ae03e26bb45e1da73d988bd42f6cfcad2e8c3256c8",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at ts-admin-basic-info-service",
+   "wrong_candidates": 34,
+   "wrong_rejected": 28,
+   "service_ranking": [
+    "ts-price-service",
+    "ts-travel-plan-service",
+    "ts-admin-basic-info-service",
+    "ts-food-service",
+    "ts-order-other-service",
+    "ts-seat-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cd3c2880c59",
+   "fault": "f2",
+   "split": "test",
+   "cache_sha256": "e6719a4db4ae584754514073116ae9e178db1d9633553b071fc01ea6723a34d3",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at ts-consign-service",
+   "wrong_candidates": 29,
+   "wrong_rejected": 23,
+   "service_ranking": [
+    "ts-notification-service",
+    "ts-security-service",
+    "ts-food-service",
+    "ts-consign-service",
+    "ts-food-map-service",
+    "ts-consign-price-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cd52c6f7832",
+   "fault": "f3",
+   "split": "test",
+   "cache_sha256": "b17d911c0f7b5ba0eb77dfe88ef07b8f17bf2a2241b977ee9f67a07173f66ff8",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 36,
+   "wrong_rejected": 27,
+   "service_ranking": [
+    "ts-travel2-service",
+    "ts-route-service",
+    "ts-order-service",
+    "ts-food-service",
+    "ts-inside-payment-service",
+    "ts-ui-dashboard",
+    "ts-route-plan-service",
+    "ts-admin-travel-service",
+    "ts-ticketinfo-service",
+    "ts-payment-service"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "cd7bd3a44af",
+   "fault": "f1",
+   "split": "test",
+   "cache_sha256": "e1acda0937017e729344972fc732cec7a0371d02ccd62097d47d7b4c1d7bb1ec",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at ts-admin-basic-info-service",
+   "wrong_candidates": 32,
+   "wrong_rejected": 24,
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-travel2-service",
+    "ts-cancel-service",
+    "ts-notification-service",
+    "ts-rebook-service",
+    "ts-admin-route-service",
+    "ts-auth-service",
+    "ts-admin-basic-info-service"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cf2cbb991db",
+   "fault": "f2",
+   "split": "test",
+   "cache_sha256": "85e87d6a40dca7e9c51ef4d319dc85128be7dfeb6db3499696171f6500df034a",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 35,
+   "wrong_rejected": 25,
+   "service_ranking": [
+    "ts-route-service",
+    "ts-travel2-service",
+    "ts-station-service",
+    "ts-consign-price-service",
+    "ts-admin-travel-service",
+    "ts-travel-service",
+    "ts-order-service",
+    "ts-seat-service",
+    "ts-preserve-service",
+    "ts-user-service",
+    "ts-admin-basic-info-service"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cf4a2277c0d",
+   "fault": "f3",
+   "split": "test",
+   "cache_sha256": "ccd6c522fcba4845f676acaf52f8250a99ca51cfae86dec2505c94a22f6d2ed2",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 33,
+   "wrong_rejected": 23,
+   "service_ranking": [
+    "ts-order-other-service",
+    "ts-station-service",
+    "ts-route-service",
+    "ts-admin-travel-service",
+    "ts-payment-service",
+    "ts-admin-order-service",
+    "ts-order-service",
+    "ts-contacts-service",
+    "ts-food-service",
+    "ts-admin-basic-info-service",
+    "ts-config-service"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "cf80849eda3",
+   "fault": "f3",
+   "split": "test",
+   "cache_sha256": "4e892fae6180da8bddb24628ba29c1e00c5b2ce1384526dcbabac6963e158ce2",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "h not reachable in observed topology",
+   "wrong_candidates": 33,
+   "wrong_rejected": 25,
+   "service_ranking": [
+    "ts-travel-service",
+    "ts-auth-service",
+    "ts-admin-basic-info-service",
+    "ts-inside-payment-service",
+    "ts-route-plan-service",
+    "ts-security-service",
+    "ts-contacts-service",
+    "ts-ticketinfo-service",
+    "ts-basic-service"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  }
+ ]
+}

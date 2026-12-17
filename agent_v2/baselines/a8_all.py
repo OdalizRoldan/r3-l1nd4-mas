@@ -1,4 +1,4 @@
-"""Arms A8 and A8b on every RE2 case, no LLM (spec 008 RCE-007, E0b).
+"""Arms A8 and A8b on every case of a dataset (RE2 by default, RE3), no LLM (spec 008 RCE-007, E0b).
 
 A8 is the L0 pre-ranking of the case's cache (``prerank``); A8b is the same ranking with
 the services L3 rejects removed (``agent_v2.validation.consistency.a8b_ranking``). Both
@@ -18,10 +18,14 @@ the frozen L3 configuration of ``config/v2/arms.yaml``:
 The L3 check reads ``G_obs`` and onsets from the cache only; no Memgraph connection is
 used. Output, one file per arm and dataset, in the layout of the other baselines:
 ``experiments/v2/baselines/<dataset>/{a8,a8b}.json`` (overall, per split, per fault,
-per case). With ``--manifest`` every cache file is checked against its sha256 first.
+per case), with ``<dataset>`` = ``re2-ob`` etc. or ``re3-ob`` etc. for ``--dataset RE3``;
+the summary is ``a8_summary.json`` for RE2 (unchanged) and ``a8_summary_re3.json`` for
+RE3. With ``--manifest`` every cache file is checked against its sha256 first.
 
   uv run python -m agent_v2.baselines.a8_all --cache-root <root> --variant main \
       --manifest <re2_main_manifest.json>
+  uv run python -m agent_v2.baselines.a8_all --dataset RE3 --variant main \
+      --manifest experiments/v2/l0_cache/re3_main_manifest.json
 """
 from __future__ import annotations
 
@@ -43,8 +47,16 @@ from agent_v2.validation.consistency import (REJECTED, a8b_ranking, check_cached
                                              declared_edges_for, select_mode)
 
 OUT_ROOT = REPO / "experiments" / "v2" / "baselines"
-DATASETS = {"OB": "re2-ob", "SS": "re2-ss", "TT": "re2-tt"}
 MISS = [0, 0, 0, 0, 0]
+
+
+def dataset_dir(dataset: str, system: str) -> str:
+    """Output folder of a (dataset, system): ``re2-ob``, ``re3-tt``..."""
+    return f"{dataset.lower()}-{system.lower()}"
+
+
+def summary_name(dataset: str) -> str:
+    return "a8_summary.json" if dataset == "RE2" else f"a8_summary_{dataset.lower()}.json"
 
 
 def _git_head() -> str | None:
@@ -105,6 +117,7 @@ def main(argv: list[str] | None = None) -> int:
                     help="cache manifest (RCE-004b); every file is checked against its sha256")
     ap.add_argument("--out-root", type=Path, default=OUT_ROOT)
     ap.add_argument("--systems", default="OB,SS,TT")
+    ap.add_argument("--dataset", choices=["RE2", "RE3"], default="RE2")
     a = ap.parse_args(argv)
     t0 = time.time()
     l3_cfg = yaml.safe_load(ARMS_YAML.read_text(encoding="utf-8"))["l3"]
@@ -115,7 +128,7 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit(f"manifest variant {m.get('variant')} != {a.variant}")
         expected = {c["case_id"]: c["sha256"] for c in m["cases"]}
     rows = [r for r in csv.DictReader(open(REPO / "experiments" / "v2" / "cases.csv", encoding="utf-8"))
-            if r["dataset"] == "RE2" and r["system"] in a.systems.split(",")]
+            if r["dataset"] == a.dataset and r["system"] in a.systems.split(",")]
     for system in sorted({r["system"] for r in rows}):
         declared = declared_edges_for(system)
         per, params, modes = [], set(), Counter()
@@ -142,7 +155,7 @@ def main(argv: list[str] | None = None) -> int:
             "mean_a8b_len": sum(len(p["a8b"]["service_ranking"]) for p in ok) / max(1, len(ok)),
             "mean_a8_len": sum(len(p["a8"]["service_ranking"]) for p in ok) / max(1, len(ok)),
         }
-        prov = {"dataset": DATASETS[system], "variant": a.variant, "commit": _git_head(),
+        prov = {"dataset": dataset_dir(a.dataset, system), "variant": a.variant, "commit": _git_head(),
                 "run_date_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                 "script": "agent_v2/baselines/a8_all.py", "cache_root": _portable(a.cache_root),
                 "manifest": _portable(a.manifest),
@@ -161,7 +174,7 @@ def main(argv: list[str] | None = None) -> int:
                    "errors": [e["case_id"] for e in errors], "error_details": errors,
                    "per_case": [{**{k: v for k, v in p.items() if k not in ("a8", "a8b")},
                                  **p[arm]} for p in per if "error" not in p]}
-            out = a.out_root / DATASETS[system] / f"{arm}.json"
+            out = a.out_root / dataset_dir(a.dataset, system) / f"{arm}.json"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8", newline="\n")
         f = lambda s: "/".join(f"{s[k]:.3f}" for k in ("AC@1", "AC@3", "Avg@5"))  # noqa: E731
@@ -170,8 +183,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{system} {arm:4} all {f(v['overall_errors_as_miss'])}  "
                   + "  ".join(f"{s} {f(x)}" for s, x in v["by_split"].items()))
         print(f"{system} L3 {l3_summary} errors {len(errors)}")
-    summary = compare(a.out_root, rows)
-    (a.out_root / "a8_summary.json").write_text(json.dumps(summary, indent=1) + "\n",
+    summary = compare(a.out_root, rows, a.dataset)
+    (a.out_root / summary_name(a.dataset)).write_text(json.dumps(summary, indent=1) + "\n",
                                                 encoding="utf-8", newline="\n")
     print(f"wall {time.time() - t0:.1f}s")
     return 0
@@ -180,7 +193,7 @@ def main(argv: list[str] | None = None) -> int:
 REFERENCES = ("b0_chance", "baro", "a8", "a8b")
 
 
-def compare(out_root: Path, rows: list[dict]) -> dict:
+def compare(out_root: Path, rows: list[dict], dataset: str = "RE2") -> dict:
     """AC@1/AC@3/Avg@5 by system and split (test, dev, all) for A8, A8b and the B0 and
     BARO files already in ``out_root``, errors and cases missing from a file as misses.
     B0 per case holds expected hits; the other methods 0/1 hits (``hits`` or a ranking)."""
@@ -191,7 +204,7 @@ def compare(out_root: Path, rows: list[dict]) -> dict:
         ids = sorted(r["case_id"] for r in rows if r["system"] == system)
         out[system] = {}
         for m in REFERENCES:
-            p = out_root / DATASETS[system] / f"{m}.json"
+            p = out_root / dataset_dir(dataset, system) / f"{m}.json"
             if not p.exists():
                 continue
             hits = {}
