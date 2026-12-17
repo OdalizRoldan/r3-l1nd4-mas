@@ -177,6 +177,10 @@ Caveats for any later claim:
   `re2ss_carts_cpu_1`, `re2ss_orders_delay_1`, `re2ss_user_mem_2` contain only
   `inject_time.txt`, `logs.parquet`, `metrics.parquet`.
 - RE3 follows the same pattern (OB and TT have traces, SS does not), per the README.
+  Confirmed on the Zenodo zips on 2026-12-17 (RE3-SS ships header-only
+  `traces.csv` files in 13 cases and none in the other 17). RE3 and RE1 differ
+  from RE2 in files, log columns, windows and front-end span naming; see
+  `data_schema.md` section 8, which is the reference for both.
 
 ## 8. Reproduction
 

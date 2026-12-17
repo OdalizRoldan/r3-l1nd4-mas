@@ -9,7 +9,7 @@
 
 ## E0 — Data and non-LLM baselines → CE1, CE2, CE3
 
-- [~] **RCE-001** Download RE2-OB first, then RE2-SS, RE2-TT, RE3, RE1 into
+- [x] **RCE-001** Download RE2-OB first, then RE2-SS, RE2-TT, RE3, RE1 into
   `data/rcaeval/`; `data_manifest.json` with URLs, sizes, sha256.
   **Progress (2026-11-27):** RE2-OB downloaded and recorded in
   `experiments/v2/data_manifest.json` (md5 matches Zenodo); the rest pending.
@@ -19,6 +19,18 @@
   API (record 14590730): all match. RE3 and RE1 still pending.
   **Status (2026-12-11):** RE2-OB/SS/TT recorded in `experiments/v2/data_manifest.json`;
   RE3 and RE1 not downloaded.
+  **Progress (2026-12-04):** RE3 (OB/SS/TT, 30 cases each, code-level faults f1-f5)
+  and RE1 (OB/SS/TT, 125 cases each) downloaded and extracted to `data/rcaeval/full/`;
+  md5 of all six zips matches the Zenodo API, sha256 recorded in `data_manifest.json`.
+  RE3-TT has two `ts-route-service` fault-3 folders (`_f3` and `_f3_1`) with different
+  data. Case registration (`cases.csv`) for RE1/RE3 is pending; whether RE3 enters the
+  confirmatory sets is open point 1 of the preregistration draft.
+  **Status (2026-12-17):** RE1, RE2 and RE3 (all three systems each) are on disk; the six
+  RE1/RE3 zips were re-hashed on 2026-12-17 and size, md5 and sha256 match
+  `data_manifest.json` (and the Zenodo md5). The 2026-12-11 status line above
+  predates the merge of this branch, and preregistration OPEN-1 was resolved on
+  2026-12-09 (RE3 secondary, RE3-TT engineering pilot). Done; registration of RE1/RE3
+  cases is RCE-003.
 - [x] **RCE-002** Schema inspection report `data_schema.md` (columns, units,
   datastore spans present or not, naming per system).
   **Done:** answers which dependencies are untraced per system.
@@ -47,6 +59,28 @@
   `tests/v2/test_quality_sensitivity.py`. H2/H3 tags still `pending`.
   **Status (2026-12-11):** `experiments/v2/cases.csv` has 270 RE2 rows and no RE3/RE1
   rows; `h2_untraced_dep` and `h3_missing_call` are `pending` in every row.
+  **Progress (2026-12-17):** RE3 and RE1 registered (branch v2/rce-003-re3-registry):
+  `cases.csv` now has 735 rows, RE2 270 (ids, labels, splits and flags byte-identical),
+  RE3 90 (OB 30, SS 30, TT 30, including the `ts-route-service_f3_1` batch as reps 4-6),
+  RE1 375 (125 per system); all RE3/RE1 cases are `test` under the unchanged split rule.
+  RE3 role per the preregistration (section 3): secondary, main arms only; RE3-TT is also
+  the E1 engineering pilot, which the `split` column does not encode (the runner refuses
+  `test` cases without `--allow-test`, so the pilot needs an author decision: a `pilot`
+  split value or a logged `--allow-test` exception). Quality flags: RE3 87 `ok`, 3
+  `reduced_workload` (RE3-TT ts-auth-service f1-f3 rep 4), 0 `truncated`; RE1 375
+  `unchecked`. `quality.py` was extended for RE3 (raw `logs.csv`/`traces.csv` when the
+  derived files are absent; header-only raw file = absent) and returns `unchecked` when no
+  file the rule reads exists (RE1); recorded in plan section 2.1 for the author to accept,
+  together with a rule for RE1's 360-2100 s windows if RE1 needs a sensitivity analysis.
+  Schema differences in `experiments/v2/data_schema.md` section 8. Tests updated
+  (`tests/v2/test_quality_sensitivity.py`: counts per dataset, RE3 flags, RE2 unchanged,
+  raw fallback). H2/H3 still `pending` in all 735 rows: no spec gives a computable rule
+  (preregistration OPEN-6: "root cause or propagation path involves a dependency without
+  spans" needs a definition of the propagation path and of the untraced-dependency set per
+  system, including SS where nothing is traced; H3 needs a per-fault definition of
+  "expected calls disappear" fixed before seeing outcomes). Not done here: `root_cause.txt`
+  (8 RE3-SS cases) contains the answer; the L0 cache does not read it today, but the leak
+  test should list it as a forbidden input before any RE3 run.
 - [~] **RCE-004** L0 cache for all RE2+RE3 cases (007 M2). Contract fixed first in
   `specs/007-redesign-v2/contracts/l0_and_interface.md`; RE2 now, RE3 after its cases are registered.
   **Status (2026-12-11):** contract `specs/007-redesign-v2/contracts/l0_and_interface.md`
@@ -129,6 +163,18 @@
   **Status (2026-12-11):** B0 files in `experiments/v2/baselines/re2-{ob,ss,tt}/b0_chance.json`;
   A8 measured on the 30 dev cases only (`experiments/v2/l0_dev/tuning.md`,
   `experiments/v2/l0_dev/l3_a8b_dev.json`), not yet on all cases.
+  **Progress (2026-12-17):** A8 and A8b on all 270 RE2 cases, variant `main` (cache of
+  RCE-004b, checked against its manifest), by `agent_v2/baselines/a8_all.py` ->
+  `experiments/v2/baselines/<dataset>/{a8,a8b}.json` and `a8_summary.json`; table and notes
+  in `experiments/v2/baselines/README.md`. No errors. L3 mode: trace (strict, tol 15 s) on
+  OB and TT; fallback with no topology on SS (no traces, no KG until RCE-040), where A8b
+  only drops quiet services and equals A8. Test split, AC@1 / AC@3 / Avg@5: OB A8
+  0.450/0.850/0.777, A8b 0.550/0.883/0.820; SS A8 = A8b 0.311/0.900/0.762; TT A8
+  0.322/0.556/0.533, A8b 0.344/0.600/0.580 (BARO 0.667/0.822/0.800). False rejections of
+  the true service on test: 1/60 OB, 5/90 TT (0 on dev). Dev rows reproduce RCE-008.
+  Pending: A8/A8b on the case360/control360 caches (built 2026-12-17, PR #57) as part of
+  the healthy controls (RCE-024); A8 has no "no incident" output, so on controls only the
+  L0 anomaly counts and the A8b rejections are informative.
 
 ## E0b — L0 and the deterministic layers, no LLM (spec revision 2026-12-09)
 
@@ -209,6 +255,14 @@
   27k, single none about 25k (`experiments/v2/tuning/rce011_log.md`). TT and Sonnet pending.
   **Progress (2026-12-16):** with the reduced case input (option C): A1 about 46k, A3 about
   89k, A2 about 46k, A4 about 53k, B2 about 15k (`rce011_log.md`, iteration 4).
+  **Note (2026-12-17):** optional Anthropic prompt caching is implemented and OFF by default
+  (`prompt_caching: 5m|1h` per model in `config/v2/models.yaml`; automatic top-level
+  `cache_control`; billing only, requests byte-identical when off). Records gain
+  `cache_read_input_tokens` / `cache_creation_input_tokens`; `input_tokens` keeps meaning
+  every prompt token (uncached + writes + reads); cost per case from
+  `config/v2/pricing.yaml` via `agent_v2/reporting/cost.py` (`agent_v2/README.md`, "Prompt
+  caching"). Turning it on for the Sonnet runs before the freeze is the author's decision;
+  if turned on, it must be declared in the preregistration.
 - [~] **RCE-013** Write `preregistration.md` (single primary endpoint per spec §3-4, power
   simulation, fallback rule; H1-H7, metrics, Holm family, TOST
   margins, budgets, models, arms); user commits and tags
@@ -241,6 +295,14 @@
   option enters `config_sha256`, so existing dev runs resume unchanged. Pending: the seed
   value and the retry policy (classification, max attempts, wait) are to be declared in
   `preregistration.md` (§4.3/§6.7/§10) by the author.
+  **Note (2026-12-17):** decision sheet for every point still open, with options,
+  recommendation, consequence and code change per point (nothing decided):
+  `experiments/v2/prereg_open_points.md`. Its power / type I / TOST figures come from a
+  seed-fixed simulation calibrated on dev runs and B1
+  (`experiments/v2/results/prereg_sim/power_sim.{py,json}`). To decide first: OPEN-12/13
+  (the bootstrap as implemented is anti-conservative, type I 0.065-0.10), OPEN-10 (which
+  arms get 3 reps; `compare.py` refuses unequal reps) and OPEN-23 (PR #14 targets `main`
+  and its §7 contradicts the 3-rep decision).
 
 ## E2 — Online Boutique test → CE5, CE6, CE7
 

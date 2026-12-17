@@ -91,6 +91,23 @@ def _usage(msg: Any) -> tuple[int, int]:
     return int(um.get("input_tokens", 0)), int(um.get("output_tokens", 0))
 
 
+def _add_usage(c: dict, msg: Any) -> None:
+    """Count one LLM call in the case counters (shared by the orchestrator and sub-agents).
+
+    ``input_tokens`` is LangChain's ``usage_metadata.input_tokens``: every prompt token of the
+    call, i.e. uncached + cache writes + cache reads for Anthropic (Anthropic's raw
+    ``input_tokens`` field is only the uncached part). It is the same quantity with prompt
+    caching on or off and across providers, and it is what the budget checks.
+    ``cache_read_input_tokens`` and ``cache_creation_input_tokens`` (subsets of
+    ``input_tokens``) are accumulated only when the provider reports them."""
+    from agent_v2.providers.base import cache_usage
+    i, o = _usage(msg)
+    c.update(llm_calls=c["llm_calls"] + 1, input_tokens=c["input_tokens"] + i,
+             output_tokens=c["output_tokens"] + o)
+    for k, v in cache_usage(msg).items():
+        c[k] = c.get(k, 0) + v
+
+
 def _text(content: Any) -> str:
     if isinstance(content, str):
         return content
@@ -164,9 +181,7 @@ class SingleAgent:
             reply = self.model.invoke(msgs)
         else:
             reply = self._bound.invoke(msgs)
-        i, o = _usage(reply)
-        c.update(llm_calls=c["llm_calls"] + 1, input_tokens=c["input_tokens"] + i,
-                 output_tokens=c["output_tokens"] + o)
+        _add_usage(c, reply)
         if last_call and getattr(reply, "tool_calls", None):
             reply = reply.model_copy(update={"tool_calls": [], "invalid_tool_calls": []})
         return {"messages": msgs + [reply], "counters": c, "force_answer": False}
@@ -302,5 +317,7 @@ def _dump(m: Any) -> dict:
         d["name"] = m.name
     um = getattr(m, "usage_metadata", None)
     if um:
-        d["usage"] = {k: um[k] for k in ("input_tokens", "output_tokens") if k in um}
+        from agent_v2.providers.base import cache_usage
+        d["usage"] = {**{k: um[k] for k in ("input_tokens", "output_tokens") if k in um},
+                      **cache_usage(m)}
     return d
