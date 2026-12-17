@@ -138,7 +138,9 @@
   0.450/0.850/0.777, A8b 0.550/0.883/0.820; SS A8 = A8b 0.311/0.900/0.762; TT A8
   0.322/0.556/0.533, A8b 0.344/0.600/0.580 (BARO 0.667/0.822/0.800). False rejections of
   the true service on test: 1/60 OB, 5/90 TT (0 on dev). Dev rows reproduce RCE-008.
-  Pending: the case360/control360 variants once their caches exist.
+  Pending: A8/A8b on the case360/control360 caches (built 2026-12-17, PR #57) as part of
+  the healthy controls (RCE-024); A8 has no "no incident" output, so on controls only the
+  L0 anomaly counts and the A8b rejections are informative.
 
 ## E0b — L0 and the deterministic layers, no LLM (spec revision 2026-12-09)
 
