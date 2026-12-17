@@ -1,0 +1,3151 @@
+{
+ "provenance": {
+  "dataset": "re2-ss",
+  "variant": "main",
+  "commit": "2f30859c9008c259dba61c3d7da7ccfa9050f538",
+  "run_date_utc": "2026-12-17T14:29:58+00:00",
+  "script": "agent_v2/baselines/a8_all.py",
+  "cache_root": "C:\\Users\\rolda\\source\\Projects\\r3-l1nd4-mas\\.worktrees\\l0full\\experiments\\v2\\cache_l0",
+  "manifest": "C:\\Users\\rolda\\AppData\\Local\\Temp\\claude\\s\\694802854051\\scratchpad\\re2_main_manifest.json",
+  "manifest_sha256": "f9f3179ff817b99a0e8e08d848dfb15aa000b0851eb07765000109be01f4f6f2",
+  "manifest_checked": true,
+  "params_sha256": [
+   "3a7e246078becddf45eaae4cb16b344b9e7e7a43011c8785f1473415afb99213"
+  ],
+  "l3_config": {
+   "g_variant": "strict",
+   "tol_s": 15,
+   "tol_fallback_s": 30
+  },
+  "declared_topology_edges": null,
+  "scorer": "agent_v2/scoring/rcaeval_metrics.py",
+  "llm": null,
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "method": "a8b",
+  "definition": "L0 pre-ranking minus the services L3 rejects"
+ },
+ "overall": {
+  "n": 90,
+  "AC@1": 0.3111111111111111,
+  "AC@2": 0.6444444444444445,
+  "AC@3": 0.9,
+  "AC@4": 0.9666666666666667,
+  "AC@5": 0.9888888888888889,
+  "Avg@5": 0.7622222222222222
+ },
+ "overall_errors_as_miss": {
+  "n": 90,
+  "AC@1": 0.3111111111111111,
+  "AC@2": 0.6444444444444445,
+  "AC@3": 0.9,
+  "AC@4": 0.9666666666666667,
+  "AC@5": 0.9888888888888889,
+  "Avg@5": 0.7622222222222222
+ },
+ "by_split": {
+  "test": {
+   "n": 90,
+   "AC@1": 0.3111111111111111,
+   "AC@2": 0.6444444444444445,
+   "AC@3": 0.9,
+   "AC@4": 0.9666666666666667,
+   "AC@5": 0.9888888888888889,
+   "Avg@5": 0.7622222222222222
+  }
+ },
+ "by_fault": {
+  "cpu": {
+   "n": 15,
+   "AC@1": 0.26666666666666666,
+   "AC@2": 0.5333333333333333,
+   "AC@3": 0.8666666666666667,
+   "AC@4": 1.0,
+   "AC@5": 1.0,
+   "Avg@5": 0.7333333333333333
+  },
+  "delay": {
+   "n": 15,
+   "AC@1": 0.26666666666666666,
+   "AC@2": 0.6666666666666666,
+   "AC@3": 0.8666666666666667,
+   "AC@4": 0.9333333333333333,
+   "AC@5": 0.9333333333333333,
+   "Avg@5": 0.7333333333333333
+  },
+  "disk": {
+   "n": 15,
+   "AC@1": 0.3333333333333333,
+   "AC@2": 0.8666666666666667,
+   "AC@3": 0.9333333333333333,
+   "AC@4": 0.9333333333333333,
+   "AC@5": 1.0,
+   "Avg@5": 0.8133333333333332
+  },
+  "loss": {
+   "n": 15,
+   "AC@1": 0.3333333333333333,
+   "AC@2": 0.6,
+   "AC@3": 0.9333333333333333,
+   "AC@4": 1.0,
+   "AC@5": 1.0,
+   "Avg@5": 0.7733333333333333
+  },
+  "mem": {
+   "n": 15,
+   "AC@1": 0.26666666666666666,
+   "AC@2": 0.5333333333333333,
+   "AC@3": 0.8666666666666667,
+   "AC@4": 0.9333333333333333,
+   "AC@5": 1.0,
+   "Avg@5": 0.72
+  },
+  "socket": {
+   "n": 15,
+   "AC@1": 0.4,
+   "AC@2": 0.6666666666666666,
+   "AC@3": 0.9333333333333333,
+   "AC@4": 1.0,
+   "AC@5": 1.0,
+   "Avg@5": 0.8
+  }
+ },
+ "l3": {
+  "modes": {
+   "fallback/none": 90
+  },
+  "true_verdicts": {
+   "INCONCLUSIVE": 90
+  },
+  "wrong_rejected_rate": 0.0,
+  "mean_a8b_len": 6.6,
+  "mean_a8_len": 8.0
+ },
+ "errors": [],
+ "per_case": [
+  {
+   "case_id": "c051cab2320",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "824653cfa953629414b4ae383ef6871a193c1bed2d02558a02a0a4bbf93389f9",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 4,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "orders",
+     "front-end",
+     "shipping",
+     "catalogue"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "c055c3cd481",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "46bcb5e8445ae7301112eb9a28641d3113d19f95af961175585e124a8792036b",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "user",
+     "front-end",
+     "orders",
+     "shipping",
+     "carts",
+     "payment",
+     "catalogue"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "c086a0e88d8",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "8ea81599ce9c12de45fed268b327840792f16c75c10805e6d2eefca7fc12995b",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "orders",
+     "front-end",
+     "catalogue",
+     "payment",
+     "shipping",
+     "user"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "c0fe76ca4cc",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "2d075ce0bad92a15b4e1ca7b393bf2c6fe5ba3a90fc21c4cd1fe7cc93bf20161",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "user",
+     "front-end",
+     "catalogue",
+     "orders",
+     "shipping",
+     "payment"
+    ],
+    "hits": [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    "rank": 4
+   }
+  },
+  {
+   "case_id": "c15867f6309",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "b17274e7045efdffab4631af8d3283d7683a659628cd60c7cbb82d38c6de2467",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "orders",
+     "payment",
+     "user",
+     "shipping",
+     "front-end"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "c19e2eacc7c",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "8c09c3c1d5903f94e850938dff8d1045302e2aedb1ad35d2e67cd9e6b35a2e34",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "front-end",
+     "queue-master",
+     "catalogue",
+     "orders",
+     "user",
+     "payment",
+     "carts",
+     "shipping"
+    ],
+    "hits": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "rank": 5
+   }
+  },
+  {
+   "case_id": "c1ac581508f",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "1c79c3980353b8ac4b5d38d805f78263e5a1e409b4cbca54bb0b8c6b71f31003",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "orders",
+     "user",
+     "catalogue",
+     "shipping",
+     "payment"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "c1d58c187b1",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "4e9b7e6d8b4f3d73e5a29953140540d850ebe4840afa18aed5e26e7b5cb9d39a",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "orders",
+     "user",
+     "front-end",
+     "payment",
+     "shipping",
+     "queue-master",
+     "catalogue"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "c1f47a961e0",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "6420d4726d0b09b9b4e506f34c858b76576faabae3977693d1af030d87a5eff1",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "user",
+     "catalogue",
+     "payment",
+     "shipping",
+     "front-end"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "c1fdaa723b9",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "824a46570d2a6da2c04e904089efb0ffade919ee0f50faf4fcadbfb14807d4bb",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "orders",
+     "carts",
+     "queue-master",
+     "payment",
+     "front-end",
+     "shipping",
+     "user"
+    ],
+    "hits": [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    "rank": 4
+   }
+  },
+  {
+   "case_id": "c21ba3d7470",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "c53e68a7cdcecb43f446768838c542b7c5f811f9c41db0ed16602e617190ecf7",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "orders",
+     "payment",
+     "shipping",
+     "user",
+     "front-end"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "c248a7abfd0",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "f066c2284ec5c672f22a1999612f346588e92966b9681aa9db6ba4c08c7e4a8b",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 4,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "orders",
+     "payment",
+     "shipping",
+     "front-end",
+     "user"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "c257f2375b2",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "716d3d502714d344757a208a1e8cbb1363c0408cda2e04891c0921192cef3ffe",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 3,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "user",
+     "front-end",
+     "shipping"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "c2ab419efca",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "a054b7500d872c301530e77341b19fa4d05d0d94b145a61b2eee813f9b6b1286",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "orders",
+     "front-end",
+     "shipping",
+     "payment",
+     "catalogue",
+     "user"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "c2c8a1e017a",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "2d5951ba7da2b7e76819f1d653c66295aec7445de328ca60ab394d0ae60056a6",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "catalogue",
+     "front-end",
+     "orders",
+     "payment",
+     "shipping",
+     "user",
+     "carts",
+     "queue-master"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "c36a75c47a7",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "652a674075225460b61ee6bedf8d9716991d7decc7ebd860cf246993cde20417",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "catalogue",
+     "user",
+     "orders",
+     "front-end",
+     "carts",
+     "shipping"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "c37f1544f12",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "415e79ccea6aa333aa3584243766101cc36564d1af84b1f58e29f14527f1a129",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "user",
+     "orders",
+     "payment",
+     "shipping",
+     "carts",
+     "front-end"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "c398b1210f6",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "ccea3e4ed6f9e70ab1da9d9007bcaf2849f3f04a9e6a44448e23b63a45159f36",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "front-end",
+     "orders",
+     "catalogue",
+     "payment",
+     "user",
+     "shipping"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "c3a7ee3ce1f",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "c29d48c0f9b211338991a018d88e171e464a60447414657998821d1a01e6b4f1",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 4,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "shipping",
+     "catalogue",
+     "orders",
+     "front-end"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "c3aab6ccd93",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "ad838a0971bee2faa6760dffd3b92cdd12594826e70028f720bd41130fbd2b85",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 4,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "orders",
+     "payment",
+     "catalogue",
+     "shipping"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "c3bbcb6e552",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "5a9f6a986ae4a4d3e2359f745d34eaf89707488f166a0fa3a5a93591300d6286",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "orders",
+     "payment",
+     "user",
+     "front-end",
+     "shipping",
+     "catalogue"
+    ],
+    "hits": [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    "rank": 4
+   }
+  },
+  {
+   "case_id": "c3c249484aa",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "d38b42891ebb3e03828983e497b08369438be6bf9edab66bc96e89c4a1826a6f",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "front-end",
+     "orders",
+     "payment",
+     "queue-master",
+     "shipping",
+     "catalogue"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "c3f36228c8c",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "99139efc3bdedb197aa44e55d1a475ef3a3f0a5c08f6bad651b20cdb40d780fa",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "front-end",
+     "payment",
+     "carts",
+     "shipping",
+     "catalogue",
+     "orders"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "c42354b82b0",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "f2bcb20b4de526e977805ec4f30f24894e0b564ad2f94624272c169ce69d4983",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "user",
+     "catalogue",
+     "front-end",
+     "shipping",
+     "payment",
+     "orders",
+     "carts"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "c47a9f4a72c",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "8e07c5e0f695bfd37e53d7ad8ec33077ad539ac49f4f121ea310ed7692978f3f",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "catalogue",
+     "payment",
+     "user",
+     "front-end",
+     "shipping",
+     "orders"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "c4df958d7b6",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "3029683eea9f0d3a7c5513f08992e39a3b33caee3ddbf1f6746b438bcc3afc50",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "orders",
+     "shipping",
+     "front-end",
+     "payment",
+     "user",
+     "queue-master",
+     "catalogue"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "c58be42b2b5",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "7a03c50b265aad491bdb80613aa99338fbbd73a41e30e2d512a9e8e6aad756a4",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "front-end",
+     "orders",
+     "carts",
+     "payment",
+     "queue-master",
+     "shipping",
+     "catalogue",
+     "user"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "c5ed0d5fb10",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "144e607783f37f3a138fc32704ec04f9be25065e1afa43eaa9778de1a5f6f92e",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "user",
+     "orders",
+     "front-end",
+     "catalogue",
+     "payment",
+     "shipping"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "c5f0d657158",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "8fd7a3b0b0bcbbc98358b152604ba6b78103017439ac237b1dd6bf449160a062",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "queue-master",
+     "user",
+     "catalogue",
+     "orders",
+     "front-end",
+     "shipping",
+     "payment"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "c65c52355b1",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "ea35f6bdb49e51e3241def1387cfd21d0a8979954c11780faab7b2780d8a549f",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "user",
+     "catalogue",
+     "carts",
+     "front-end",
+     "orders",
+     "shipping",
+     "payment"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "c68dacf6f1d",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "d99ac34d55198b1b70e000c2779be6385154721683fce178030d4a948d119291",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "payment",
+     "orders",
+     "front-end",
+     "shipping",
+     "queue-master",
+     "catalogue",
+     "carts"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "c6a2c360128",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "049b01be320be6746fb365920c58202461eb8f0672b486a6b845a73d38057c25",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 4,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "user",
+     "catalogue",
+     "front-end",
+     "carts",
+     "shipping"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "c6f72361331",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "3296447c08598b118cd439fb149b679d4acd574a9cea57bfd5ebcbfe894ad9f5",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "front-end",
+     "catalogue",
+     "user",
+     "carts",
+     "payment",
+     "shipping",
+     "orders",
+     "queue-master"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "c6fa9bf8da4",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "c4aa3ddaca2a8a96a0ead8c1686f21c5119a7d55b45b054021d924e9148473dd",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "catalogue",
+     "payment",
+     "front-end",
+     "orders",
+     "user"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "c718355087b",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "8ed63ba65affb169b3e8349dd6b2c4cfc6ef287a6048908482cfe478e35be8d8",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "orders",
+     "user",
+     "payment",
+     "front-end",
+     "shipping"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "c71d7ad313d",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "f22b61a8da3415e6733d94b97ea94988e6a92c4a51c62d832e1c88982340fa83",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "catalogue",
+     "orders",
+     "user",
+     "payment",
+     "shipping",
+     "front-end"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "c723c250ccb",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "86d3d69c1917bb5e588aa0ddc0e067f444489354426722277488c5cadbff07ba",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 4,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "payment",
+     "shipping",
+     "user",
+     "catalogue"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "c79fe172ae2",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "45098482d3a975dca8580e4bec6c1830ad70fedcc93ed0a28a15359480e5d3dd",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "user",
+     "catalogue",
+     "shipping",
+     "payment",
+     "front-end",
+     "orders",
+     "queue-master",
+     "carts"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "c7b2476d4bb",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "42395cfeb28c3dcabf2f7d9e73352e0204d60b6d169800e4cf38594dfaf77c32",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "orders",
+     "front-end",
+     "queue-master",
+     "payment",
+     "shipping",
+     "catalogue",
+     "user"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "c8250c7254d",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "0514a32c6e6d06b20d9e281578f2fe77fd82994498f410a2b889017bd8508577",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "front-end",
+     "user",
+     "orders",
+     "payment",
+     "catalogue",
+     "queue-master",
+     "shipping"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "c8293c488e3",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "4ddce1edb1470fb596dd90e2accbcdea676390d4c69bf8e6911fa7945bf9fe2c",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "front-end",
+     "orders",
+     "shipping",
+     "user",
+     "payment",
+     "catalogue"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "c84cc0c9e0c",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "82668b9afbb0e74a3b74922e3af30be9325cd893b1e57fc5b21270ce973d350b",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "queue-master",
+     "front-end",
+     "carts",
+     "user",
+     "orders",
+     "payment",
+     "shipping",
+     "catalogue"
+    ],
+    "hits": [
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "rank": 5
+   }
+  },
+  {
+   "case_id": "c8652a9945d",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "347b23d8ae4ef55933335f47b0e5f1457419c12a11fb4dbaa19f1335965833ed",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 4,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "catalogue",
+     "user",
+     "orders",
+     "carts",
+     "shipping"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "c86abbdedab",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "33c64612c6f01e4948fcd77d89897137aebb7e63068fe768ba7ed3d3adca5640",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "user",
+     "shipping",
+     "front-end",
+     "payment",
+     "orders",
+     "queue-master"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "c87c36eec5d",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "c9ffe4561f26884474a05544f868d2d250536cc3c8673bd28bb146db1b0775e2",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "orders",
+     "payment",
+     "user",
+     "shipping",
+     "catalogue",
+     "front-end"
+    ],
+    "hits": [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    "rank": 4
+   }
+  },
+  {
+   "case_id": "c8a7370d8ec",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "da9964892b3e47c51fd97f145c7563d81f67976d736627ad42564282712107fb",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "user",
+     "orders",
+     "payment",
+     "front-end",
+     "carts",
+     "shipping"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "c8aa9f3ebb7",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "7b760c9c5b61a182b3c664471fd19d8c8394a75482816b3dc0aa6f7c0f93b5f4",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "payment",
+     "orders",
+     "queue-master",
+     "front-end",
+     "shipping"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "c8baed45318",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "9c8502ac79b4887a01f0cb5399ce6c5653faae260318d66b423f687ede475055",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "orders",
+     "front-end",
+     "catalogue",
+     "payment",
+     "shipping",
+     "user",
+     "queue-master"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "c8bdcb2e863",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "3e45cb4a5a658e40c44e7ac9316589b339e1ab808965ff870519acdda94b3104",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "user",
+     "orders",
+     "catalogue",
+     "front-end",
+     "shipping"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "c8d261be251",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "2757415bce1984d32c1c19bed26dc0f373b0cc3790ef4021f62721a9f3948453",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "user",
+     "front-end",
+     "orders",
+     "payment",
+     "queue-master",
+     "carts",
+     "shipping"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "c8d5cb1418c",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "a74ab202c73f55089348ec19b2b9ec0570f926e8f0bdb12ecc5a641c8797ab63",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "queue-master",
+     "orders",
+     "payment",
+     "front-end",
+     "shipping",
+     "user",
+     "catalogue"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "c8ed7fdb245",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "5b102491d1972cabc14ad3d5b9a7d8842428c64537d82933be20368be104bc1e",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 4,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "user",
+     "orders",
+     "catalogue",
+     "front-end",
+     "carts"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "c906bfea603",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "28a72fba73c463088eb7f50a6b7d324f2951ad9ed49126c91cd81fd626804875",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "orders",
+     "front-end",
+     "payment",
+     "shipping",
+     "carts",
+     "queue-master",
+     "user"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "c938c65fddc",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "5c2aec536aee96456916eedd5129ab965b47d965af4734a30dac72ec809acfd6",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "orders",
+     "payment",
+     "shipping",
+     "front-end",
+     "catalogue"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "c999697750c",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "ad429b1adcdb6f875b917f8664b48fb8709630f4efd707a38b3ad921ef017b25",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "user",
+     "shipping",
+     "catalogue",
+     "orders",
+     "front-end"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "ca015c8ed2a",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "98eadbf4e15dc070db0a67e000b45e4dca2428e266f956aa93f1db08c419d5c4",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 3,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "catalogue",
+     "carts",
+     "shipping",
+     "user"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "ca1d94ecf6c",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "3974c50fbffde46511b2312138fef63d0b43acab56fef74aa425608c6b5162ef",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "user",
+     "orders",
+     "front-end",
+     "payment",
+     "shipping",
+     "catalogue"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "ca41657abe3",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "f5934667731171f9d379e9e2adcd0748811a6c86d61abf5ef75cf9c966dbf7c3",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "front-end",
+     "queue-master",
+     "orders",
+     "payment",
+     "shipping",
+     "user"
+    ],
+    "hits": [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    "rank": 4
+   }
+  },
+  {
+   "case_id": "ca51e11072c",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "3d5d2a4eef3dae0fec486cec2ce517a577f3dc091b18098ca74782204399a63e",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 4,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "front-end",
+     "catalogue",
+     "orders",
+     "payment"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "ca6cc3cef56",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "6c6544057aea3126bca51fecd5ca36bba853c46ecdb6ef83d9ca1e224458532b",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "payment",
+     "front-end",
+     "user",
+     "orders",
+     "catalogue",
+     "shipping"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "ca871de33c4",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "4f700e503dc2ac5d92644fd360d968a4a648d02dab34fb3292388fc44993e7b1",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 4,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "user",
+     "catalogue",
+     "front-end",
+     "carts",
+     "shipping"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "ca8a50e3fe0",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "45a72f3f797d1cbecf9b4166125d1abf8d9a44a17f77f49d1b03df3b325264e9",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "user",
+     "carts",
+     "payment",
+     "catalogue",
+     "orders",
+     "front-end",
+     "shipping",
+     "queue-master"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "cac98507fc0",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "beccf1d32d504e2914196e0490768c9ab7c87e4376d136ed39a1cc593a1e44d0",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "user",
+     "orders",
+     "catalogue",
+     "front-end",
+     "shipping",
+     "carts",
+     "payment"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "cad3bb45736",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "00c23f117e018059fb788526b3a395a41458a159d5d54b9d01cd9ccfc9ffd549",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "queue-master",
+     "catalogue",
+     "user",
+     "payment",
+     "front-end",
+     "shipping"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "cae54bdb3a5",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "bce3dac969bb1f5d480b1d614ca3df6fec78a9f3f54c11a43e7ffe144bcde75f",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 4,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "orders",
+     "front-end",
+     "payment",
+     "carts",
+     "user"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "cb51b22c92a",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "d0c07f445eca5be642376fabaebba343b6adcd19b8a9ddbed2f3992e5f665fed",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "orders",
+     "user",
+     "front-end",
+     "catalogue",
+     "payment",
+     "queue-master",
+     "shipping"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "cb97e40dd45",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "c15cfca446cfe0688f7c3f75bfa8b2e31c66e145dfd7999a42a8b79ec542becc",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "user",
+     "catalogue",
+     "front-end",
+     "shipping",
+     "orders",
+     "payment"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "cbb282b3a34",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "ed592fd0a626904001ff7f6a8846955df478fef8669e85b5a7311575eaff9c6e",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "front-end",
+     "catalogue",
+     "user",
+     "shipping",
+     "carts",
+     "queue-master",
+     "orders",
+     "payment"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "cbe6e94a4ca",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "f5c909b2022e5f72f2271e48f4c5f9f926aa62abbec6c6b6fe1137f71ad7aeb8",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "orders",
+     "front-end",
+     "payment",
+     "user",
+     "shipping",
+     "carts"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "cc0aa4421b1",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "1328b9c1e5ec8d7fb97ecd85c53157b1379ff80faf7cc2f312b62a9c4a71dab4",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "payment",
+     "catalogue",
+     "queue-master",
+     "front-end",
+     "user",
+     "orders",
+     "shipping"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "cc450d1408a",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "e7bafea5254335880e8a259c92f77de7b9f06acb372961558edba03fd5c75b8e",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "front-end",
+     "shipping",
+     "catalogue",
+     "orders",
+     "queue-master",
+     "payment",
+     "user"
+    ],
+    "hits": [
+     0,
+     0,
+     0,
+     1,
+     1
+    ],
+    "rank": 4
+   }
+  },
+  {
+   "case_id": "cc549269521",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "5eb19d639935f08f1dc334455fb21c95688100105e6f010369f7c289f9687ff9",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "payment",
+     "user",
+     "orders",
+     "front-end",
+     "shipping"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "cc5e870b063",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "d9cae9ef45bccd3d34d689205de77e8e1ec63fc9a417c89c894547530ee50ccf",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "user",
+     "orders",
+     "front-end",
+     "shipping",
+     "catalogue",
+     "queue-master"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "cc9967e4c7d",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "5c61a84556f187210e545cda84f90d28ce7b66abe145ec80cf284e26a5974a94",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 4,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "payment",
+     "orders",
+     "shipping",
+     "user"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "cd757f5e143",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "6e9d9ce5a84f275868770c06488789ce481cb63f5d9453875d52553549fc48c0",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "orders",
+     "carts",
+     "front-end",
+     "payment",
+     "catalogue",
+     "shipping"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "cdc1ad38239",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "515035571bb76eb2bcfffd95a825dc1c6b430763b87f22e6a1910e339f90f923",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "front-end",
+     "catalogue",
+     "shipping",
+     "user",
+     "payment",
+     "carts",
+     "orders"
+    ],
+    "hits": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "rank": 7
+   }
+  },
+  {
+   "case_id": "cdd9a9e2a6f",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "03c831350db64c64b1083ffbae4294850064e7664a2d2eee5770b3443a5734d5",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "user",
+     "orders",
+     "front-end",
+     "shipping",
+     "catalogue",
+     "payment"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "cdda08f47f6",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "23718b5b74ba5f1cf38742277bbbbf6df3c099eb0a2d376ea9b1d4a547013e35",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "front-end",
+     "orders",
+     "user",
+     "shipping",
+     "payment"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "cddf94d1a8d",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "4c2418d9b018d9cd24beaea1c651f7e380dc62d59445bfb41c0412247610ea9d",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "orders",
+     "front-end",
+     "user",
+     "carts",
+     "shipping",
+     "catalogue",
+     "payment",
+     "queue-master"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "cde2e7d9f4a",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "077d7dc7536415d272797adda31eb5eac5e9790dc7fab3e6e83b7173ffdb4bc1",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "orders",
+     "payment",
+     "front-end",
+     "user",
+     "shipping",
+     "catalogue"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "ce18272031f",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "5c2355b7d6ad632478edb088f0710063aaa6ba575b2f2c4586e7e3d978401802",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "orders",
+     "shipping",
+     "user",
+     "payment",
+     "catalogue",
+     "front-end"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "ce4e0fa7d9e",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "935c888ca83af862db60fffb980a93c69af578178e8ef74129626184812843ca",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 4,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "catalogue",
+     "carts",
+     "front-end",
+     "shipping",
+     "user"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "ceccf70c421",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "859dc9d345aefb37f63a5812c679de9ccb916f1fa2974613b35779141f481c7d",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "front-end",
+     "catalogue",
+     "user",
+     "carts",
+     "shipping",
+     "orders",
+     "payment",
+     "queue-master"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "cef2ea1f502",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "c9adc83adc314ed9ba16312500c5e87f6061945282928d12739428a5177d0195",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "queue-master",
+     "orders",
+     "payment",
+     "user",
+     "carts",
+     "shipping",
+     "front-end",
+     "catalogue"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "cf24f1894b0",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "c16d3bc20d95a38a98fe9a160fc61a9d9c1ecebee4b075ff417d64879b876b08",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "user",
+     "carts",
+     "payment",
+     "orders",
+     "front-end",
+     "shipping"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  },
+  {
+   "case_id": "cf6e82ce62a",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "b2404cf763522c45684b5d5b65a4cb268ad4a3a2c6022f752b066ddbfca4a5a5",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "orders",
+     "front-end",
+     "payment",
+     "shipping",
+     "queue-master",
+     "user"
+    ],
+    "hits": [
+     0,
+     0,
+     1,
+     1,
+     1
+    ],
+    "rank": 3
+   }
+  },
+  {
+   "case_id": "cf81983bc06",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "b8134aa81b9442fa4e816e751a8cadcfcd786137f55577c6aeca2cb4708f84c7",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "user",
+     "catalogue",
+     "shipping",
+     "payment",
+     "orders",
+     "front-end"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "cf9b0495af7",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "72024074869031c0c9c344e01166a6f37a24328e2ea637a833427f4326475069",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "orders",
+     "carts",
+     "shipping",
+     "front-end",
+     "user",
+     "payment"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "cfd03526eb4",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "a3685e0428b1d8fd71ab8d0d7b5a401db7e215b666115d395966db1d4df2e3a4",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "shipping",
+     "payment",
+     "user",
+     "catalogue",
+     "orders",
+     "front-end"
+    ],
+    "hits": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 1
+   }
+  },
+  {
+   "case_id": "cffb53c93b1",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "13b63fea23b0f0d8df95949f01038ffda3509c32b7a231df94baa0987706bc21",
+   "l3": {
+    "mode": "fallback",
+    "topology": "none",
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no topology available",
+   "wrong_candidates": 3,
+   "wrong_rejected": 0,
+   "a8b": {
+    "service_ranking": [
+     "carts",
+     "payment",
+     "shipping",
+     "user"
+    ],
+    "hits": [
+     0,
+     1,
+     1,
+     1,
+     1
+    ],
+    "rank": 2
+   }
+  }
+ ]
+}

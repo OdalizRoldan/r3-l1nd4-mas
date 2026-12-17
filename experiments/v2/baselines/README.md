@@ -145,6 +145,70 @@ for every fault (per-fault values in the JSON).
   it, `by_fault`, empty `errors`, `per_case` with `case_id`, `fault`, `n_candidates` and
   the expected `hits`), so it pairs with any arm by case id.
 
+## A8 and A8b, no LLM (RCE-007, E0b)
+
+A8 is the L0 pre-ranking of each case's cache (`prerank`); A8b is the same ranking without
+the services L3 rejects (`agent_v2.validation.consistency.a8b_ranking`). Both were measured
+on the 30 RE2-OB dev cases before (`experiments/v2/l0_dev/l3_a8b.md`); here they run on all
+270 RE2 cases with the frozen L3 configuration of `config/v2/arms.yaml`, by
+`agent_v2/baselines/a8_all.py` into `<dataset>/{a8,a8b}.json` (same layout as the other
+methods, plus `by_split`, the per-case L3 mode and the verdict on the true service) and
+`a8_summary.json` (the table below, with B0 and BARO re-scored on the same splits).
+
+- Cache: variant `main` (600/600 s), params sha256 `3a7e246078be...`, built for RCE-004b;
+  every file checked against `experiments/v2/l0_cache/re2_main_manifest.json` (PR #57,
+  `manifest_sha256` in the provenance) before use. No LLM, no tokens, no Memgraph (L3 reads
+  `G_obs` and onsets from the cache; the declared topology would come from the versioned KG
+  export). Wall time about 3 s.
+- L3 mode, chosen per case from the cache (`select_mode`) and recorded: RE2-OB and RE2-TT
+  trace mode, strict `G_obs`, tol 15 s (90/90 each). RE2-SS fallback mode with no topology
+  (90/90): SS has no traces and no KG yet (RCE-040), so L3 can only reject a service with no
+  L0 anomaly and returns INCONCLUSIVE for every anomalous one (tol_fallback_s 30 is recorded
+  but has no effect). On SS, A8b is therefore A8 minus the quiet services, not a
+  topology check.
+- Errors count as misses. There were none (270/270 scored).
+
+Test split is the primary row (RE2-OB 60 cases, RE2-SS and RE2-TT all 90); dev is RE2-OB
+rep 1 only and was used to tune L0 and L3.
+
+| System | Split | n | Method | AC@1 | AC@3 | Avg@5 |
+|---|---|---|---|---|---|---|
+| RE2-OB | test | 60 | B0 chance | 0.0833 | 0.2498 | 0.2498 |
+| RE2-OB | test | 60 | BARO | 0.1500 | 0.8833 | 0.7333 |
+| RE2-OB | test | 60 | A8 | 0.4500 | 0.8500 | 0.7767 |
+| RE2-OB | test | 60 | A8b | 0.5500 | 0.8833 | 0.8200 |
+| RE2-SS | test | 90 | B0 chance | 0.0907 | 0.2722 | 0.2722 |
+| RE2-SS | test | 90 | BARO | 0.0667 | 0.9556 | 0.7644 |
+| RE2-SS | test | 90 | A8 | 0.3111 | 0.9000 | 0.7622 |
+| RE2-SS | test | 90 | A8b (fallback, no topology) | 0.3111 | 0.9000 | 0.7622 |
+| RE2-TT | test | 90 | B0 chance | 0.0147 | 0.0441 | 0.0441 |
+| RE2-TT | test | 90 | BARO | 0.6667 | 0.8222 | 0.8000 |
+| RE2-TT | test | 90 | A8 | 0.3222 | 0.5556 | 0.5333 |
+| RE2-TT | test | 90 | A8b | 0.3444 | 0.6000 | 0.5800 |
+| RE2-OB | dev | 30 | B0 chance | 0.0831 | 0.2494 | 0.2494 |
+| RE2-OB | dev | 30 | BARO | 0.1333 | 0.8667 | 0.7600 |
+| RE2-OB | dev | 30 | A8 | 0.3667 | 0.9333 | 0.7667 |
+| RE2-OB | dev | 30 | A8b | 0.5000 | 0.9333 | 0.8267 |
+
+The dev rows reproduce `l0_dev/l3_a8b.md` (A8 0.37 / 0.93, A8b 0.50 / 0.93).
+
+L3 on the true service and its filter power (all cases of the system):
+
+| System | CONFIRMED | INCONCLUSIVE | REJECTED (false) | Wrong candidates rejected | Mean list length A8 -> A8b |
+|---|---|---|---|---|---|
+| RE2-OB | 79 | 10 | 1 | 57.1 % | 10.0 -> 4.0 |
+| RE2-SS | 0 | 90 | 0 | 0 % | 8.0 -> 6.6 |
+| RE2-TT | 68 | 17 | 5 | 60.5 % | 42.0 -> 10.6 |
+
+- False rejections of the true service on test: 1/60 on RE2-OB (currencyservice `delay`,
+  rejected by an earlier unexplained anomaly at recommendationservice) and 5/90 on RE2-TT (two `loss` cases rejected by an
+  earlier anomaly at `ts-admin-basic-info-service`, three `delay` cases). Dev had none, so
+  the 0 % false-rejection rate of RCE-008 does not carry over exactly. Three of them cost a
+  hit A8 had: OB `c399b3cd9db` (A8 hit at 5), TT `c23152a4293` and `c34af1dabe9` (A8 hit
+  at 2). A8b still beats A8 on every metric of every system with traces.
+- On RE2-TT A8 is well below BARO (AC@1 0.32 vs 0.67), unlike on RE2-OB and RE2-SS where it
+  is above BARO at AC@1. The L0 pre-ranking is the weak part on TT, not L3.
+
 ## Notes on the comparison
 
 - **BARO on RE2-OB reproduces GALA+ exactly**, so data, case set and scoring agree with

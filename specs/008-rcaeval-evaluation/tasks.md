@@ -127,6 +127,16 @@
   **Status (2026-12-11):** B0 files in `experiments/v2/baselines/re2-{ob,ss,tt}/b0_chance.json`;
   A8 measured on the 30 dev cases only (`experiments/v2/l0_dev/tuning.md`,
   `experiments/v2/l0_dev/l3_a8b_dev.json`), not yet on all cases.
+  **Progress (2026-12-17):** A8 and A8b on all 270 RE2 cases, variant `main` (cache of
+  RCE-004b, checked against its manifest), by `agent_v2/baselines/a8_all.py` ->
+  `experiments/v2/baselines/<dataset>/{a8,a8b}.json` and `a8_summary.json`; table and notes
+  in `experiments/v2/baselines/README.md`. No errors. L3 mode: trace (strict, tol 15 s) on
+  OB and TT; fallback with no topology on SS (no traces, no KG until RCE-040), where A8b
+  only drops quiet services and equals A8. Test split, AC@1 / AC@3 / Avg@5: OB A8
+  0.450/0.850/0.777, A8b 0.550/0.883/0.820; SS A8 = A8b 0.311/0.900/0.762; TT A8
+  0.322/0.556/0.533, A8b 0.344/0.600/0.580 (BARO 0.667/0.822/0.800). False rejections of
+  the true service on test: 1/60 OB, 5/90 TT (0 on dev). Dev rows reproduce RCE-008.
+  Pending: the case360/control360 variants once their caches exist.
 
 ## E0b — L0 and the deterministic layers, no LLM (spec revision 2026-12-09)
 
