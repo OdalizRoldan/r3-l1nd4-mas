@@ -71,6 +71,18 @@ ts-order-service_cpu/3 (+624 s). It was fixed before any LLM run and is not
 tuned further. (The 90 % span-service share of the reduced-workload rule is
 not binding: flagged cases have 20-21 of 27 services, all others 27.)
 
+**RE3 and RE1 (RCE-003, 2026-12-17; extension for the author to accept).**
+RE3 ships raw `logs.csv` / `traces.csv` without the derived `logts.csv` /
+`tracets_lat.csv`; `quality.py` now applies the same rule to the raw file when
+the derived one is absent (log `timestamp`, span `startTimeMillis` and
+`serviceName`), and treats a header-only raw file as absent (RE3-SS traces).
+A case with none of the files the rule reads gets a fourth value, `unchecked`
+(all 375 RE1 cases: metrics only, in `data.csv`, with 360-2100 s windows for
+which the 600 s margin was not designed); the sensitivity tool refuses
+`unchecked` cases. RE2 flags are unchanged. Result on RE3: 87 `ok`, 3
+`reduced_workload` (RE3-TT ts-auth-service rep 4 of f1-f3), 0 `truncated`
+(`data_schema.md` section 8.6).
+
 `agent_v2/scoring/sensitivity.py` recomputes AC@1..5 / Avg@5 of any result
 JSON with `per_case[].hits` on all cases and on `ok` cases only (completed
 cases and failures-as-misses), optionally per split. It is post-processing

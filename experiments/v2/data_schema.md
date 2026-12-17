@@ -3,7 +3,7 @@
 Date: 2026-11-30. Scope: RE2-OB (Online Boutique), RE2-SS (Sock Shop), RE2-TT
 (Train Ticket), as extracted from the Zenodo archives listed in
 `experiments/v2/data_manifest.json` into `data/rcaeval/full/<dataset>/`.
-RE3 and RE1 are not downloaded yet and are not covered here.
+RE3 and RE1 were added on 2026-12-17 in section 8 (differences from RE2 only).
 This report extends `experiments/v2/rcaeval_data_notes.md` (first look at
 RE2-OB, 2026-11-25); where the two overlap, this one is the reference.
 
@@ -353,3 +353,136 @@ MongoDB) to recover half-traced edges.
 - The "idle, not hidden" reading of the 14 TT services without spans is
   backed by the client-span check on two cases (one reduced, one full
   workload), not all 90.
+
+## 8. RE3 and RE1 (added 2026-12-17, RCE-003)
+
+Scope: RE3-OB/SS/TT and RE1-OB/SS/TT, extracted from the zips of
+`data_manifest.json` (re-hashed on 2026-12-17, all match). Same method as
+section 1: a throwaway `python -I` script outside the repository read, for
+**every** case, the headers, the `time` range of the metrics file, the
+`timestamp` range of `logs.csv`, and the `startTimeMillis` range, distinct
+`serviceName` and `statusCode` values of `traces.csv` (full reads, csv module).
+Trace content (parent links, operations) was not analysed.
+
+### 8.1 Layout
+
+| | RE3-OB | RE3-SS | RE3-TT | RE1-OB | RE1-SS | RE1-TT |
+|---|---|---|---|---|---|---|
+| cases | 30 | 30 | 30 | 125 | 125 | 125 |
+| case folders x reps | 10 x 3 | 6 x 3, 3 x 4 | 5 x 3, 3 x 4, plus `ts-route-service_f3_1` x 3 | 25 x 5 | 25 x 5 | 25 x 5 |
+| root-cause services | adservice, cartservice, currencyservice, emailservice | carts, front-end, orders | ts-auth-service, ts-route-service | adservice, cartservice, checkoutservice, currencyservice, productcatalogservice | carts, catalogue, orders, payment, user | ts-auth, ts-order, ts-route, ts-train, ts-travel (`-service`) |
+| faults | f1-f5 (not every service has every fault) | f1-f4 | f1-f4 | cpu, mem, disk, delay, loss | same | same |
+| extracted | 1.4 GB | 0.9 GB | 2.1 GB | 0.17 GB | 0.49 GB | 1.8 GB |
+
+RE3 fault labels are opaque (`f1`..`f5`, code-level faults per the RCAEval
+paper); the archives do not say which code change each label is. RE3 cells are
+unbalanced: RE3-OB has 5 faults on emailservice and 1 on cartservice and
+currencyservice; RE3-SS carts has faults f1, f3, f4 with 4 reps each.
+`ts-route-service_f3_1` is a second batch of `ts-route-service_f3` with its own
+injection times; `agent_v2/data/rcaeval.py` numbers its reps 4-6
+(`REPS_PER_BATCH = 3`). The two `ts-route-service_f3` batches therefore give 6
+cases of one (service, fault) cell.
+
+### 8.2 Files per case
+
+| file | RE3-OB | RE3-SS | RE3-TT | RE1-OB | RE1-SS | RE1-TT |
+|---|---|---|---|---|---|---|
+| `inject_time.txt` | 30 | 30 | 30 | 125 | 125 | 125 |
+| `metrics.csv`, `simple_metrics.csv`, `metrics_postprocess.log` | 30 | 30 | 30 | 0 | 0 | 0 |
+| `logs.csv` | 30 | 30 | 30 | 0 | 0 | 0 |
+| `traces.csv` | 30 | 13, **header only** | 30 | 0 | 0 | 0 |
+| `metrics.png` | 30 | 30 | 0 | 0 | 0 | 0 |
+| `root_cause.txt` | 0 | 8 | 0 | 0 | 0 | 0 |
+| `data.csv` | 0 | 0 | 0 | 125 | 125 | 125 |
+| `simple_data.csv` | 0 | 0 | 0 | 0 | 125 | 125 |
+
+Differences from RE2:
+
+- **No derived files in RE3**: no `logts.csv`, `tracets_lat.csv`,
+  `tracets_err.csv`, `cluster_info.json`, `pod-node-*.csv`. Anything built on
+  them (the RE2 quality rule; RCAEval methods that read `logts`/`tracets`)
+  must derive them from the raw files first.
+- **RE3-SS has no spans**: 13 cases ship a `traces.csv` with the RE2 header and
+  zero rows; the other 17 ship none. Like RE2-SS, Sock Shop has no traces.
+- **RE1 is metrics only**: `data.csv` (time + `<entity>_<metric>`) and, for SS
+  and TT, `simple_data.csv`. No logs, no traces, no `metrics.csv`.
+- `root_cause.txt` (RE3-SS, 8 cases: carts f1/f3 reps 1-2, front-end f1/f2
+  reps 1-2) holds one log line of the faulty service (`time, timestamp,
+  container, message, ...`): the only fine-grained (code-level) indicator in
+  the archives. RE3-OB and RE3-TT have none. In front-end_f2 rep 2 the file
+  is a copy of rep 1 (its timestamp falls in rep 1's window, not rep 2's).
+  It contains the answer: it must never reach a model (same rule as the
+  directory names, CE2).
+
+### 8.3 Columns and windows
+
+- `metrics.csv` (RE3): same `<entity>_<metric>` scheme as RE2; OB 389-522
+  columns, SS 438-551, TT 1301-1377. Windows: OB and SS 1441 rows (720 s before
+  and after `inject_time`, as RE2); **TT 1801 rows, 900 s before and after**.
+- `logs.csv` (RE3, all systems): `time, timestamp, container_name, message,
+  pod_name, node_name`. RE2's `level`, `req_path`, `error` (and the OB
+  `cluster_id`, `log_template`) are gone; `pod_name` and `node_name` are new.
+  `timestamp` is unix ns as in RE2.
+- `traces.csv` (RE3-OB/TT): same 11 columns as RE2.
+  - RE3-OB: 7 services emit spans in all 30 cases, the same set as RE2-OB,
+    but **the front end is `frontend`, not `frontendservice`** (RE2). L0's
+    alias `frontendservice -> frontend` (`agent_v2/evidence/entities.py`) is a
+    no-op here. `statusCode` values `0`, empty, `2`, `4`, `9`, `12`, `13`,
+    `14`: RE3-OB carries more gRPC error codes than RE2-OB. `methodName` empty
+    in 4.8 % of spans.
+  - RE3-TT: `statusCode` and `methodName` empty in every span (as RE2-TT).
+    27 services emit spans in 27 cases; the three ts-auth-service rep-4 cases
+    (f1, f2, f3) have 20-21 services (ts-seat, ts-preserve, ts-preserve-other,
+    ts-security, ts-contacts, ts-user and in two cases ts-payment missing) and
+    about half the spans and log lines: the same reduced-workload pattern as
+    the 12 RE2-TT cases of section 5.
+- RE1 `data.csv`: windows are per (system, fault), not 720/720 s, at a 1 s
+  step. RE1-OB: cpu and mem 2100 s before and after `inject_time` (50 cases),
+  delay, disk and loss 360/360 s (75); RE1-SS: 360/360 s (125); RE1-TT:
+  480/480 s (99) and 360/360 s (25 disk cases). Six cases end early relative to
+  their own window: RE1-OB checkoutservice_cpu/4 (+464 s of 2100),
+  adservice_cpu/5 (+2092), productcatalogservice_cpu/4 (+2086); RE1-SS
+  user_mem/1 (+246 of 360), catalogue_disk/3 (+286); RE1-TT
+  ts-order-service_mem/3 (+367 of 480). RE1-OB `data.csv` has 51-60 columns
+  and a few SS-looking entity prefixes (`carts`, `catalogue`, `front-end`,
+  `orders`, `main`) next to the OB services; not investigated further (RE1 is
+  classical baselines only).
+- RE3 log and trace coverage: first and last line within 3 s of the window
+  ends in every RE3 case.
+
+### 8.4 Untraced dependencies (RCE-002 question) for RE3
+
+The span-emitting service sets equal RE2's (OB: the same 7; TT: the same 27 in
+full-workload cases), so section 6 applies to RE3-OB and RE3-TT for the
+service sets; parent-child pairs were not recomputed on RE3. RE3-SS, like
+RE2-SS, has no traces: every dependency is untraced. RE1 has no traces nor
+logs.
+
+### 8.5 Data-quality flag on RE3 and RE1
+
+`agent_v2/data/quality.py` was extended (RCE-003, 2026-12-17) without changing
+any RE2 result: when a derived file is absent the same rule reads the raw file
+(`logs.csv` `timestamp`, `traces.csv` `startTimeMillis` and `serviceName`); a
+raw file with a header and no rows counts as absent (RE3-SS traces); a case
+with none of the files the rule reads is `unchecked` (all of RE1). Results are
+in section 8.6 and in `cases.csv`.
+
+### 8.6 Registry result (`cases.csv`, 2026-12-17)
+
+735 cases: RE2 270 (rows, ids, splits and flags unchanged), RE3 90, RE1 375.
+All RE3 and RE1 cases are `test` (split rule of plan section 2).
+
+| | ok | truncated | reduced_workload | unchecked |
+|---|---|---|---|---|
+| RE3-OB | 30 | 0 | 0 | 0 |
+| RE3-SS | 30 | 0 | 0 | 0 |
+| RE3-TT | 27 | 0 | 3 | 0 |
+| RE1-OB/SS/TT | 0 | 0 | 0 | 125 each |
+
+The three reduced RE3-TT cases are ts-auth-service_f1/4, f2/4, f3/4 (20-21 of
+the 27 usual span services). No RE3 case is truncated: every modality covers
+at least 897 s (TT) or 719 s (OB, SS) on each side. RE3-SS can only be checked
+on metrics and logs (no spans). RE1 is `unchecked`: the rule's 600 s margin
+assumes RE2's 720 s half-window, and RE1 windows are 360-2100 s per (system,
+fault), so a rule for RE1 needs an author decision (six RE1 cases end early
+relative to their own window, section 8.3).
