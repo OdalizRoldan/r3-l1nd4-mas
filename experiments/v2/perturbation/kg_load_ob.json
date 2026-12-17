@@ -1,0 +1,64 @@
+{
+  "bolt_uri": "bolt://localhost:7692",
+  "system": "RE2-OB",
+  "perturbation": {
+    "level": "neutral",
+    "system": "OB",
+    "kg_sha256": "536ecd21ec04eeec4619b51a41b8eb822b233e15c570743f8691e4ffbd4a17f6",
+    "n_tokens": 41
+  },
+  "renamed_kg_sha256": "3a425fdaf7e9b55b819d54ed1cb84d90ebb421000c3f0e6849ef06e1c2f6a419",
+  "original": {
+    "nodes": 27,
+    "edges": 37
+  },
+  "loaded": {
+    "nodes": 27,
+    "edges": 37
+  },
+  "checks": [
+    {
+      "id": "K1",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K2",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K4",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K5b",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K6",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K9",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K5n",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "rename_leak_dump",
+      "passed": true,
+      "dumped_nodes": 27,
+      "dumped_edges": 37,
+      "n_tokens": 41,
+      "violations": []
+    }
+  ]
+}

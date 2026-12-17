@@ -230,6 +230,17 @@
 - [ ] **RCE-024** Healthy controls for all arms run on OB.
 - [ ] **RCE-025** Perturbation (neutral level only since 2026-12-09) for A2/A4 x 2 models;
   leak gate; TOST.
+  **Progress (2026-12-16):** infrastructure ready (branch v2/rce-025-perturb-infra). Renamed
+  KG stacks `infrastructure/memgraph-rcaeval-{ob,tt}-neutral/` (Bolt 7692/7693, Lab
+  3005/3006), loaded by `agent_v2/kg/cli.py load --perturbation neutral --bolt-uri ...`
+  (refuses 7687-7691, refuses to clear an unperturbed graph): OB 27/37, TT 305/454, equal
+  to the exports; Cypher assertions pass and the Memgraph dump has 0 rename tokens
+  (`experiments/v2/perturbation/kg_load_{ob,tt}.json`). Renamed RAG indexes with
+  qwen3-embedding-8b in `experiments/v2/rag/cache/neutral/` (OB 146, TT 909 chunks; records
+  in `experiments/v2/rag/neutral/`). Without an LLM, the runner's preflight passes for
+  A1-A4 on three RE2-OB dev cases and the TT knowledge surface passes; a kg backend bound
+  to 7689 and the unperturbed indexes are caught. How-to:
+  `experiments/v2/perturbation/README.md`. Pending: the runs and TOST.
 - [ ] **RCE-026** Non-determinism subset (20 cases x 3).
 - [ ] **RCE-027** Gate: A2 above chance and compared with BARO; report.
 

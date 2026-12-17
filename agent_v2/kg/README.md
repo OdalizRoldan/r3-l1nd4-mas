@@ -16,7 +16,7 @@ Rules table: [`RULES.md`](RULES.md).
 | `sources/s5_curated.py` | S5: curated YAML with mandatory justification |
 | `fusion.py` | rules R-CALL-M, R-DEP, R-USES, R-EXP, R-CUR (OWNS_DB dropped 2026-12-10); confidence |
 | `build.py`, `cypher.py` | KG document (`kg.json`) and Cypher (`kg.cypher`) |
-| `load.py` | guarded loader into the system's own Memgraph stack + Cypher assertions |
+| `load.py` | guarded loader into the system's own Memgraph stack + Cypher assertions; `--perturbation neutral --bolt-uri` loads the renamed KG into its separate stack (7692 OB, 7693 TT; see `experiments/v2/perturbation/README.md`) |
 | `validator/validate.py` | P/R/F1 per source, fused and fused without S4, at three levels; constraints; drift |
 | `validator/constraints.py` | K1-K10 checks (Python and Cypher) |
 | `validator/reference/<system>.yaml` | manual reference annotation + adjudication log |
