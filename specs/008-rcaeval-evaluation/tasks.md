@@ -282,6 +282,14 @@
   definition; (4) the L3 upstream-caller bias is declared a limitation, L3 is not reopened;
   (5) option C: reduced case input for every LLM arm, the evidence-only pre-ranking only in
   A8/A8b.
+  **Note (2026-12-17):** decision sheet for every point still open, with options,
+  recommendation, consequence and code change per point (nothing decided):
+  `experiments/v2/prereg_open_points.md`. Its power / type I / TOST figures come from a
+  seed-fixed simulation calibrated on dev runs and B1
+  (`experiments/v2/results/prereg_sim/power_sim.{py,json}`). To decide first: OPEN-12/13
+  (the bootstrap as implemented is anti-conservative, type I 0.065-0.10), OPEN-10 (which
+  arms get 3 reps; `compare.py` refuses unequal reps) and OPEN-23 (PR #14 targets `main`
+  and its §7 contradicts the 3-rep decision).
 
 ## E2 — Online Boutique test → CE5, CE6, CE7
 
