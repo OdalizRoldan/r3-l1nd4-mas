@@ -221,6 +221,14 @@
   27k, single none about 25k (`experiments/v2/tuning/rce011_log.md`). TT and Sonnet pending.
   **Progress (2026-12-16):** with the reduced case input (option C): A1 about 46k, A3 about
   89k, A2 about 46k, A4 about 53k, B2 about 15k (`rce011_log.md`, iteration 4).
+  **Note (2026-12-17):** optional Anthropic prompt caching is implemented and OFF by default
+  (`prompt_caching: 5m|1h` per model in `config/v2/models.yaml`; automatic top-level
+  `cache_control`; billing only, requests byte-identical when off). Records gain
+  `cache_read_input_tokens` / `cache_creation_input_tokens`; `input_tokens` keeps meaning
+  every prompt token (uncached + writes + reads); cost per case from
+  `config/v2/pricing.yaml` via `agent_v2/reporting/cost.py` (`agent_v2/README.md`, "Prompt
+  caching"). Turning it on for the Sonnet runs before the freeze is the author's decision;
+  if turned on, it must be declared in the preregistration.
 - [~] **RCE-013** Write `preregistration.md` (single primary endpoint per spec §3-4, power
   simulation, fallback rule; H1-H7, metrics, Holm family, TOST
   margins, budgets, models, arms); user commits and tags
