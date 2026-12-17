@@ -1,0 +1,987 @@
+{
+  "provenance": {
+    "method": "mmbaro",
+    "dataset": "re3-tt",
+    "length": 20,
+    "rcaeval_revision": "1.12.3",
+    "rcaeval_venv": ".venv",
+    "command": "python main.py --method mmbaro --dataset re3-tt --length 20",
+    "run_date_utc": "2026-12-17T22:09:28+00:00",
+    "wall_seconds": 30.2,
+    "segments": 1,
+    "case_timeout_min": 60,
+    "scorer": "agent_v2/scoring/rcaeval_metrics.py",
+    "registry": "experiments/v2/cases.csv"
+  },
+  "cross_check_vs_rcaeval_output": {
+    "printed_avg5": {
+      "f1": 0.97,
+      "f2": 1.0,
+      "f3": 0.9,
+      "f4": 0.93
+    },
+    "matches": true,
+    "mismatches": {},
+    "source": "RCAEval 1.12.3 service_ranks + Evaluator.average_service(5) over the same result files (main.py prints no per-fault Avg@5 for these fault labels)"
+  },
+  "overall": {
+    "n": 30,
+    "AC@1": 0.7666666666666667,
+    "AC@2": 0.9666666666666667,
+    "AC@3": 1.0,
+    "AC@4": 1.0,
+    "AC@5": 1.0,
+    "Avg@5": 0.9466666666666667
+  },
+  "overall_errors_as_miss": {
+    "n": 30,
+    "AC@1": 0.7666666666666667,
+    "AC@2": 0.9666666666666667,
+    "AC@3": 1.0,
+    "AC@4": 1.0,
+    "AC@5": 1.0,
+    "Avg@5": 0.9466666666666667
+  },
+  "by_fault": {
+    "f1": {
+      "n": 7,
+      "AC@1": 0.8571428571428571,
+      "AC@2": 1.0,
+      "AC@3": 1.0,
+      "AC@4": 1.0,
+      "AC@5": 1.0,
+      "Avg@5": 0.9714285714285713
+    },
+    "f2": {
+      "n": 7,
+      "AC@1": 1.0,
+      "AC@2": 1.0,
+      "AC@3": 1.0,
+      "AC@4": 1.0,
+      "AC@5": 1.0,
+      "Avg@5": 1.0
+    },
+    "f3": {
+      "n": 10,
+      "AC@1": 0.6,
+      "AC@2": 0.9,
+      "AC@3": 1.0,
+      "AC@4": 1.0,
+      "AC@5": 1.0,
+      "Avg@5": 0.9
+    },
+    "f4": {
+      "n": 6,
+      "AC@1": 0.6666666666666666,
+      "AC@2": 1.0,
+      "AC@3": 1.0,
+      "AC@4": 1.0,
+      "AC@5": 1.0,
+      "Avg@5": 0.9333333333333333
+    }
+  },
+  "errors": [],
+  "error_messages": {},
+  "per_case": [
+    {
+      "case_id": "c4315590bd2",
+      "fault": "f1",
+      "top_candidates": [
+        "ts-auth-service_cpu",
+        "ts-auth-service_mem",
+        "ts-contacts-service_latency",
+        "ts-auth-service_socket",
+        "ts-ui-dashboard_mem",
+        "ts-auth-service_184",
+        "ts-auth-service_189",
+        "ts-preserve-mongo_mem",
+        "ts-auth-service_187",
+        "ts-route-plan-service_cpu"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-contacts-service",
+        "ts-ui-dashboard",
+        "ts-preserve-mongo",
+        "ts-route-plan-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cd2d8763950",
+      "fault": "f1",
+      "top_candidates": [
+        "ts-auth-service_mem",
+        "ts-auth-service_cpu",
+        "ts-avatar-service_mem",
+        "ts-assurance-service_cpu",
+        "ts-auth-service_167",
+        "ts-cancel-service_mem",
+        "ts-auth-service_socket",
+        "ts-assurance-service_mem",
+        "ts-auth-service_172",
+        "ts-ui-dashboard_mem"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-avatar-service",
+        "ts-assurance-service",
+        "ts-cancel-service",
+        "ts-ui-dashboard"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ca9299698cb",
+      "fault": "f1",
+      "top_candidates": [
+        "ts-auth-service_mem",
+        "ts-auth-service_cpu",
+        "ts-security-service_latency",
+        "ts-auth-service_latency",
+        "ts-security-service_cpu",
+        "ts-travel-service_latency",
+        "ts-auth-service_173",
+        "ts-ui-dashboard_mem",
+        "ts-auth-service_socket",
+        "ts-news-service_mem"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-security-service",
+        "ts-travel-service",
+        "ts-ui-dashboard",
+        "ts-news-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c196944493b",
+      "fault": "f1",
+      "top_candidates": [
+        "ts-order-other-service_latency",
+        "ts-auth-service_cpu",
+        "ts-auth-service_mem",
+        "ts-auth-service_latency",
+        "ts-ui-dashboard_mem",
+        "ts-auth-service_59",
+        "ts-order-service_workload",
+        "ts-rebook-service_mem",
+        "ts-execute-service_mem",
+        "ts-auth-service_socket"
+      ],
+      "service_ranking": [
+        "ts-order-other-service",
+        "ts-auth-service",
+        "ts-ui-dashboard",
+        "ts-order-service",
+        "ts-rebook-service"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cc66c12ab05",
+      "fault": "f2",
+      "top_candidates": [
+        "ts-auth-service_cpu",
+        "ts-auth-service_mem",
+        "ts-admin-order-service_mem",
+        "ts-food-map-service_latency",
+        "ts-ui-dashboard_mem",
+        "ts-auth-service_latency",
+        "ts-auth-service_195",
+        "ts-station-service_mem",
+        "ts-cancel-service_mem",
+        "ts-auth-service_socket"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-admin-order-service",
+        "ts-food-map-service",
+        "ts-ui-dashboard",
+        "ts-station-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c773fc672e3",
+      "fault": "f2",
+      "top_candidates": [
+        "ts-auth-service_cpu",
+        "ts-auth-service_mem",
+        "ts-execute-service_mem",
+        "ts-ui-dashboard_mem",
+        "ts-auth-service_latency",
+        "ts-auth-service_186",
+        "ts-rebook-service_cpu",
+        "ts-auth-service_socket",
+        "ts-route-plan-service_cpu",
+        "ts-auth-service_191"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-execute-service",
+        "ts-ui-dashboard",
+        "ts-rebook-service",
+        "ts-route-plan-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c8da3727acb",
+      "fault": "f2",
+      "top_candidates": [
+        "ts-auth-service_cpu",
+        "ts-auth-service_mem",
+        "ts-ui-dashboard_mem",
+        "ts-auth-service_160",
+        "ts-admin-order-service_mem",
+        "ts-auth-service_latency",
+        "ts-auth-service_workload",
+        "ts-auth-service_socket",
+        "ts-auth-service_169",
+        "ts-auth-service_167"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-ui-dashboard",
+        "ts-admin-order-service",
+        "ts-admin-user-service",
+        "ts-route-plan-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cd3c2880c59",
+      "fault": "f2",
+      "top_candidates": [
+        "ts-auth-service_cpu",
+        "ts-auth-service_mem",
+        "ts-news-service_mem",
+        "ts-order-mongo_mem",
+        "ts-assurance-service_mem",
+        "ts-travel2-mongo_mem",
+        "ts-ui-dashboard_mem",
+        "ts-auth-service_latency",
+        "ts-auth-service_53",
+        "ts-auth-service_workload"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-news-service",
+        "ts-order-mongo",
+        "ts-assurance-service",
+        "ts-travel2-mongo"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cbd1bce84a7",
+      "fault": "f3",
+      "top_candidates": [
+        "ts-auth-service_mem",
+        "ts-auth-service_cpu",
+        "ts-contacts-service_latency",
+        "ts-auth-service_latency",
+        "ts-verification-code-service_mem",
+        "ts-auth-service_198",
+        "ts-ui-dashboard_mem",
+        "ts-station-mongo_mem",
+        "ts-cancel-service_cpu",
+        "ts-train-mongo_mem"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-contacts-service",
+        "ts-verification-code-service",
+        "ts-ui-dashboard",
+        "ts-station-mongo"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cc5622e9d42",
+      "fault": "f3",
+      "top_candidates": [
+        "ts-auth-service_cpu",
+        "ts-auth-service_mem",
+        "ts-food-service_latency",
+        "ts-ui-dashboard_mem",
+        "ts-auth-service_latency",
+        "ts-train-mongo_mem",
+        "ts-auth-service_201",
+        "ts-order-other-service_latency",
+        "ts-auth-service_socket",
+        "ts-notification-mongo_mem"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-food-service",
+        "ts-ui-dashboard",
+        "ts-train-mongo",
+        "ts-order-other-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cc56f561b48",
+      "fault": "f3",
+      "top_candidates": [
+        "ts-travel2-service_latency",
+        "ts-avatar-service_mem",
+        "ts-auth-service_cpu",
+        "ts-auth-service_mem",
+        "ts-news-service_mem",
+        "ts-auth-service_latency",
+        "ts-verification-code-service_mem",
+        "ts-auth-service_193",
+        "ts-contacts-service_latency",
+        "ts-auth-service_UserRepository.findByUsername"
+      ],
+      "service_ranking": [
+        "ts-travel2-service",
+        "ts-avatar-service",
+        "ts-auth-service",
+        "ts-news-service",
+        "ts-verification-code-service"
+      ],
+      "hits": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cf80849eda3",
+      "fault": "f3",
+      "top_candidates": [
+        "ts-auth-service_mem",
+        "ts-auth-service_cpu",
+        "ts-security-service_mem",
+        "ts-user-service_mem",
+        "ts-ui-dashboard_mem",
+        "ts-auth-service_latency",
+        "ts-auth-service_54",
+        "ts-execute-service_mem",
+        "ts-consign-service_workload",
+        "ts-admin-route-service_mem"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-security-service",
+        "ts-user-service",
+        "ts-ui-dashboard",
+        "ts-execute-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cbc33400493",
+      "fault": "f4",
+      "top_candidates": [
+        "ts-contacts-service_latency",
+        "ts-auth-service_mem",
+        "ts-auth-service_cpu",
+        "ts-travel-service_latency",
+        "ts-ui-dashboard_mem",
+        "ts-order-other-service_latency",
+        "ts-auth-service_199",
+        "ts-news-service_mem",
+        "ts-auth-service_204",
+        "ts-verification-code-service_mem"
+      ],
+      "service_ranking": [
+        "ts-contacts-service",
+        "ts-auth-service",
+        "ts-travel-service",
+        "ts-ui-dashboard",
+        "ts-order-other-service"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c54519f9fc8",
+      "fault": "f4",
+      "top_candidates": [
+        "ts-auth-service_mem",
+        "ts-auth-service_cpu",
+        "ts-avatar-service_mem",
+        "ts-execute-service_cpu",
+        "ts-ui-dashboard_mem",
+        "ts-auth-service_192",
+        "ts-auth-service_socket",
+        "ts-security-mongo_mem",
+        "ts-auth-service_197",
+        "ts-travel-mongo_mem"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-avatar-service",
+        "ts-execute-service",
+        "ts-ui-dashboard",
+        "ts-security-mongo"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cab02fea963",
+      "fault": "f4",
+      "top_candidates": [
+        "ts-auth-service_cpu",
+        "ts-auth-service_mem",
+        "ts-ui-dashboard_mem",
+        "ts-travel-service_latency",
+        "ts-preserve-other-mongo_mem",
+        "ts-auth-service_latency",
+        "ts-order-other-mongo_mem",
+        "ts-preserve-service_cpu",
+        "ts-auth-service_191",
+        "ts-auth-service_socket"
+      ],
+      "service_ranking": [
+        "ts-auth-service",
+        "ts-ui-dashboard",
+        "ts-travel-service",
+        "ts-preserve-other-mongo",
+        "ts-order-other-mongo"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c0a7d188ef2",
+      "fault": "f1",
+      "top_candidates": [
+        "ts-route-service_latency",
+        "ts-route-service_mem",
+        "ts-station-service_latency",
+        "ts-route-service_cpu",
+        "ts-route-service_180",
+        "ts-order-other-service_latency",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-consign-service_latency",
+        "ts-config-mongo_mem",
+        "ts-cancel-service_mem"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-station-service",
+        "ts-order-other-service",
+        "ts-consign-service",
+        "ts-config-mongo"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cb2e879962a",
+      "fault": "f1",
+      "top_candidates": [
+        "ts-route-service_latency",
+        "ts-route-service_mem",
+        "ts-travel2-service_latency",
+        "ts-payment-service_cpu",
+        "ts-order-other-service_latency",
+        "ts-route-service_cpu",
+        "ts-route-service_208",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-route-service_find ts.routes",
+        "ts-route-service_223"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-travel2-service",
+        "ts-payment-service",
+        "ts-order-other-service",
+        "ts-travel-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cd7bd3a44af",
+      "fault": "f1",
+      "top_candidates": [
+        "ts-route-service_latency",
+        "ts-route-service_mem",
+        "ts-route-service_cpu",
+        "ts-seat-service_GET",
+        "ts-ui-dashboard_mem",
+        "ts-route-service_184",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-price-mongo_mem",
+        "ts-verification-code-service_mem",
+        "ts-route-service_198"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-seat-service",
+        "ts-ui-dashboard",
+        "ts-price-mongo",
+        "ts-verification-code-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cf2cbb991db",
+      "fault": "f2",
+      "top_candidates": [
+        "ts-route-service_latency",
+        "ts-route-service_mem",
+        "ts-contacts-service_latency",
+        "ts-order-other-service_latency",
+        "ts-admin-travel-service_latency",
+        "ts-route-service_cpu",
+        "ts-config-service_latency",
+        "ts-route-service_179",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-order-service_latency"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-contacts-service",
+        "ts-order-other-service",
+        "ts-admin-travel-service",
+        "ts-config-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c3b50c5a97b",
+      "fault": "f2",
+      "top_candidates": [
+        "ts-route-service_latency",
+        "ts-route-service_mem",
+        "ts-consign-service_latency",
+        "ts-order-other-service_latency",
+        "ts-route-service_cpu",
+        "ts-config-service_latency",
+        "ts-preserve-other-service_cpu",
+        "ts-route-service_177",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-admin-travel-service_latency"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-consign-service",
+        "ts-order-other-service",
+        "ts-config-service",
+        "ts-preserve-other-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cadee27ad87",
+      "fault": "f2",
+      "top_candidates": [
+        "ts-route-service_latency",
+        "ts-route-service_mem",
+        "ts-avatar-service_mem",
+        "ts-preserve-other-service_cpu",
+        "ts-route-service_RouteRepository.findById",
+        "ts-route-service_cpu",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-route-service_171",
+        "ts-food-service_latency",
+        "ts-admin-travel-service_latency"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-avatar-service",
+        "ts-preserve-other-service",
+        "ts-food-service",
+        "ts-admin-travel-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c5fc3d540f2",
+      "fault": "f3",
+      "top_candidates": [
+        "ts-contacts-service_latency",
+        "ts-route-service_latency",
+        "ts-station-service_latency",
+        "ts-route-service_mem",
+        "ts-order-service_latency",
+        "ts-order-other-service_latency",
+        "ts-route-service_cpu",
+        "ts-train-service_latency",
+        "ts-admin-order-service_mem",
+        "ts-route-service_184"
+      ],
+      "service_ranking": [
+        "ts-contacts-service",
+        "ts-route-service",
+        "ts-station-service",
+        "ts-order-service",
+        "ts-order-other-service"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cf4a2277c0d",
+      "fault": "f3",
+      "top_candidates": [
+        "ts-route-service_latency",
+        "ts-station-service_latency",
+        "ts-order-other-service_latency",
+        "ts-route-service_mem",
+        "ts-order-service_latency",
+        "ts-ui-dashboard_mem",
+        "ts-route-service_cpu",
+        "ts-avatar-service_mem",
+        "ts-admin-basic-info-service_latency",
+        "ts-route-service_205"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-station-service",
+        "ts-order-other-service",
+        "ts-order-service",
+        "ts-ui-dashboard"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c7656bbbce3",
+      "fault": "f3",
+      "top_candidates": [
+        "ts-order-other-service_latency",
+        "ts-route-service_latency",
+        "ts-route-service_mem",
+        "ts-preserve-service_cpu",
+        "ts-preserve-other-service_cpu",
+        "ts-ui-dashboard_mem",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-route-service_171",
+        "ts-route-service_cpu",
+        "ts-order-service_latency"
+      ],
+      "service_ranking": [
+        "ts-order-other-service",
+        "ts-route-service",
+        "ts-preserve-service",
+        "ts-preserve-other-service",
+        "ts-ui-dashboard"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cccbf8d6b29",
+      "fault": "f3",
+      "top_candidates": [
+        "ts-route-service_latency",
+        "ts-route-service_mem",
+        "ts-order-other-service_latency",
+        "ts-order-service_latency",
+        "ts-admin-basic-info-service_latency",
+        "ts-route-service_cpu",
+        "ts-route-service_177",
+        "ts-ui-dashboard_mem",
+        "ts-ticketinfo-service_GET",
+        "ts-route-service_192"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-order-other-service",
+        "ts-order-service",
+        "ts-admin-basic-info-service",
+        "ts-ui-dashboard"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cd52c6f7832",
+      "fault": "f3",
+      "top_candidates": [
+        "ts-order-other-service_latency",
+        "ts-route-service_mem",
+        "ts-route-service_latency",
+        "ts-order-service_latency",
+        "ts-avatar-service_mem",
+        "ts-route-service_cpu",
+        "ts-route-service_197",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-ui-dashboard_mem",
+        "ts-station-service_latency"
+      ],
+      "service_ranking": [
+        "ts-order-other-service",
+        "ts-route-service",
+        "ts-order-service",
+        "ts-avatar-service",
+        "ts-ui-dashboard"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c34c6629084",
+      "fault": "f3",
+      "top_candidates": [
+        "ts-route-service_mem",
+        "ts-route-service_latency",
+        "ts-route-service_177",
+        "ts-route-service_cpu",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-order-service_latency",
+        "ts-verification-code-service_mem",
+        "ts-ui-dashboard_mem",
+        "ts-route-service_192",
+        "ts-ticketinfo-service_GET"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-order-service",
+        "ts-verification-code-service",
+        "ts-ui-dashboard",
+        "ts-ticketinfo-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ca06ae83cd7",
+      "fault": "f4",
+      "top_candidates": [
+        "ts-route-service_latency",
+        "ts-route-service_mem",
+        "ts-order-service_latency",
+        "ts-route-service_cpu",
+        "ts-route-service_175",
+        "ts-ui-dashboard_mem",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-basic-service_GET /api/v1/basicservice/basic/{stationName}",
+        "ts-payment-mongo_mem",
+        "ts-train-service_GET /api/v1/trainservice/trains/{id}"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-order-service",
+        "ts-ui-dashboard",
+        "ts-basic-service",
+        "ts-payment-mongo"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c34995c9d9f",
+      "fault": "f4",
+      "top_candidates": [
+        "ts-order-other-service_latency",
+        "ts-route-service_mem",
+        "ts-route-service_latency",
+        "ts-order-service_latency",
+        "ts-route-service_cpu",
+        "ts-route-service_187",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-seat-service_GET",
+        "ts-inside-payment-service_mem",
+        "ts-preserve-service_22"
+      ],
+      "service_ranking": [
+        "ts-order-other-service",
+        "ts-route-service",
+        "ts-order-service",
+        "ts-seat-service",
+        "ts-inside-payment-service"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ca594579276",
+      "fault": "f4",
+      "top_candidates": [
+        "ts-route-service_latency",
+        "ts-order-other-service_latency",
+        "ts-route-service_mem",
+        "ts-route-service_cpu",
+        "ts-food-service_latency",
+        "ts-route-service_182",
+        "ts-route-service_GET /api/v1/routeservice/routes/{routeId}",
+        "ts-preserve-other-service_mem",
+        "ts-preserve-service_75",
+        "ts-route-service_201"
+      ],
+      "service_ranking": [
+        "ts-route-service",
+        "ts-order-other-service",
+        "ts-food-service",
+        "ts-preserve-other-service",
+        "ts-preserve-service"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

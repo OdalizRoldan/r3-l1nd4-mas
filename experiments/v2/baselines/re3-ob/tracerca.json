@@ -1,0 +1,943 @@
+{
+  "provenance": {
+    "method": "tracerca",
+    "dataset": "re3-ob",
+    "length": 20,
+    "rcaeval_revision": "1.12.3",
+    "rcaeval_venv": ".venv",
+    "command": "python agent_v2/baselines/rcaeval_trace_adapter.py --method tracerca",
+    "run_date_utc": "2026-12-17T22:34:05+00:00",
+    "wall_seconds": 31.5,
+    "segments": 1,
+    "case_timeout_min": 60,
+    "scorer": "agent_v2/scoring/rcaeval_metrics.py",
+    "registry": "experiments/v2/cases.csv"
+  },
+  "cross_check_vs_rcaeval_output": {
+    "printed_avg5": {
+      "f3": 0.0,
+      "f4": 0.07,
+      "f5": 0.0,
+      "f1": 0.14,
+      "f2": 0.0
+    },
+    "matches": true,
+    "mismatches": {},
+    "source": "RCAEval 1.12.3 service_ranks + Evaluator.average_service(5) over the adapter's result files (main.py cannot run trace methods on RE3)"
+  },
+  "overall": {
+    "n": 28,
+    "AC@1": 0.03571428571428571,
+    "AC@2": 0.03571428571428571,
+    "AC@3": 0.03571428571428571,
+    "AC@4": 0.07142857142857142,
+    "AC@5": 0.07142857142857142,
+    "Avg@5": 0.05
+  },
+  "overall_errors_as_miss": {
+    "n": 30,
+    "AC@1": 0.03333333333333333,
+    "AC@2": 0.03333333333333333,
+    "AC@3": 0.03333333333333333,
+    "AC@4": 0.06666666666666667,
+    "AC@5": 0.06666666666666667,
+    "Avg@5": 0.04666666666666667
+  },
+  "by_fault": {
+    "f1": {
+      "n": 7,
+      "AC@1": 0.14285714285714285,
+      "AC@2": 0.14285714285714285,
+      "AC@3": 0.14285714285714285,
+      "AC@4": 0.14285714285714285,
+      "AC@5": 0.14285714285714285,
+      "Avg@5": 0.14285714285714285
+    },
+    "f2": {
+      "n": 3,
+      "AC@1": 0.0,
+      "AC@2": 0.0,
+      "AC@3": 0.0,
+      "AC@4": 0.0,
+      "AC@5": 0.0,
+      "Avg@5": 0.0
+    },
+    "f3": {
+      "n": 6,
+      "AC@1": 0.0,
+      "AC@2": 0.0,
+      "AC@3": 0.0,
+      "AC@4": 0.0,
+      "AC@5": 0.0,
+      "Avg@5": 0.0
+    },
+    "f4": {
+      "n": 6,
+      "AC@1": 0.0,
+      "AC@2": 0.0,
+      "AC@3": 0.0,
+      "AC@4": 0.16666666666666666,
+      "AC@5": 0.16666666666666666,
+      "Avg@5": 0.06666666666666667
+    },
+    "f5": {
+      "n": 6,
+      "AC@1": 0.0,
+      "AC@2": 0.0,
+      "AC@3": 0.0,
+      "AC@4": 0.0,
+      "AC@5": 0.0,
+      "Avg@5": 0.0
+    }
+  },
+  "errors": [
+    "ceee5722d8f",
+    "c1c446ba1f8"
+  ],
+  "error_messages": {
+    "ceee5722d8f": "KeyError: 'currencyservice_Export'",
+    "c1c446ba1f8": "KeyError: 'currencyservice_Export'"
+  },
+  "per_case": [
+    {
+      "case_id": "ce55276bf4e",
+      "fault": "f3",
+      "top_candidates": [
+        "frontend_GetAds",
+        "recommendationservice_ListProducts",
+        "recommendationservice_ListRecommendations",
+        "frontend_frontend",
+        "frontend_ListRecommendations",
+        "frontend_Convert",
+        "frontend_ListProducts",
+        "frontend_GetSupportedCurrencies",
+        "checkoutservice_GetProduct",
+        "emailservice_SendOrderConfirmation"
+      ],
+      "service_ranking": [
+        "frontend",
+        "recommendationservice",
+        "checkoutservice",
+        "emailservice",
+        "currencyservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c495df7cbc1",
+      "fault": "f3",
+      "top_candidates": [
+        "frontend_GetQuote",
+        "frontend_GetAds",
+        "recommendationservice_ListRecommendations",
+        "frontend_GetCart",
+        "checkoutservice_GetCart",
+        "checkoutservice_GetQuote",
+        "frontend_Export",
+        "checkoutservice_GetProduct",
+        "emailservice_SendOrderConfirmation",
+        "recommendationservice_ListProducts"
+      ],
+      "service_ranking": [
+        "frontend",
+        "recommendationservice",
+        "checkoutservice",
+        "emailservice",
+        "productcatalogservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c0391b7e7ca",
+      "fault": "f3",
+      "top_candidates": [
+        "currencyservice_GetSupportedCurrencies",
+        "frontend_GetAds",
+        "recommendationservice_ListRecommendations",
+        "recommendationservice_ListProducts",
+        "frontend_AddItem",
+        "frontend_ListRecommendations",
+        "checkoutservice_Convert",
+        "productcatalogservice_GetProduct",
+        "frontend_GetCart",
+        "checkoutservice_Export"
+      ],
+      "service_ranking": [
+        "currencyservice",
+        "frontend",
+        "recommendationservice",
+        "checkoutservice",
+        "productcatalogservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c95620bca91",
+      "fault": "f4",
+      "top_candidates": [
+        "frontend_frontend",
+        "frontend_Convert",
+        "paymentservice_Charge",
+        "frontend_GetSupportedCurrencies",
+        "checkoutservice_ShipOrder",
+        "emailservice_SendOrderConfirmation",
+        "checkoutservice_Convert",
+        "recommendationservice_ListRecommendations",
+        "checkoutservice_Charge",
+        "frontend_GetQuote"
+      ],
+      "service_ranking": [
+        "frontend",
+        "paymentservice",
+        "checkoutservice",
+        "emailservice",
+        "recommendationservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "cd61b8df27d",
+      "fault": "f4",
+      "top_candidates": [
+        "currencyservice_Convert",
+        "currencyservice_GetSupportedCurrencies",
+        "frontend_frontend",
+        "frontend_GetAds",
+        "frontend_GetCart",
+        "frontend_ListRecommendations",
+        "productcatalogservice_ListProducts",
+        "recommendationservice_ListRecommendations",
+        "recommendationservice_ListProducts",
+        "productcatalogservice_GetProduct"
+      ],
+      "service_ranking": [
+        "currencyservice",
+        "frontend",
+        "productcatalogservice",
+        "recommendationservice",
+        "checkoutservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "cff1f91cf89",
+      "fault": "f4",
+      "top_candidates": [
+        "currencyservice_GetSupportedCurrencies",
+        "frontend_frontend",
+        "frontend_GetAds",
+        "frontend_ListRecommendations",
+        "checkoutservice_Charge",
+        "paymentservice_Charge",
+        "frontend_Convert",
+        "recommendationservice_ListRecommendations",
+        "recommendationservice_ListProducts",
+        "checkoutservice_GetProduct"
+      ],
+      "service_ranking": [
+        "currencyservice",
+        "frontend",
+        "checkoutservice",
+        "paymentservice",
+        "recommendationservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c92a6905c8d",
+      "fault": "f5",
+      "top_candidates": [
+        "frontend_GetAds",
+        "frontend_frontend",
+        "frontend_GetCart",
+        "currencyservice_Convert",
+        "frontend_Convert",
+        "frontend_GetQuote",
+        "recommendationservice_ListProducts",
+        "recommendationservice_ListRecommendations",
+        "checkoutservice_Charge",
+        "frontend_AddItem"
+      ],
+      "service_ranking": [
+        "frontend",
+        "currencyservice",
+        "recommendationservice",
+        "checkoutservice",
+        "productcatalogservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c1a22b90b62",
+      "fault": "f5",
+      "top_candidates": [
+        "frontend_GetAds",
+        "frontend_frontend",
+        "currencyservice_GetSupportedCurrencies",
+        "frontend_ListRecommendations",
+        "frontend_GetCart",
+        "recommendationservice_ListProducts",
+        "recommendationservice_ListRecommendations",
+        "frontend_GetQuote",
+        "productcatalogservice_GetProduct",
+        "productcatalogservice_ListProducts"
+      ],
+      "service_ranking": [
+        "frontend",
+        "currencyservice",
+        "recommendationservice",
+        "productcatalogservice",
+        "checkoutservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c444b2bee75",
+      "fault": "f5",
+      "top_candidates": [
+        "frontend_GetAds",
+        "frontend_frontend",
+        "currencyservice_GetSupportedCurrencies",
+        "frontend_ListRecommendations",
+        "frontend_Convert",
+        "productcatalogservice_Export",
+        "frontend_GetQuote",
+        "recommendationservice_ListProducts",
+        "recommendationservice_ListRecommendations",
+        "frontend_PlaceOrder"
+      ],
+      "service_ranking": [
+        "frontend",
+        "currencyservice",
+        "productcatalogservice",
+        "recommendationservice",
+        "checkoutservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c1609edca61",
+      "fault": "f1",
+      "top_candidates": [
+        "frontend_GetCart",
+        "frontend_frontend",
+        "checkoutservice_GetProduct",
+        "frontend_AddItem",
+        "frontend_Convert",
+        "checkoutservice_PlaceOrder",
+        "checkoutservice_GetCart",
+        "checkoutservice_Convert",
+        "paymentservice_Charge",
+        "frontend_GetAds"
+      ],
+      "service_ranking": [
+        "frontend",
+        "checkoutservice",
+        "paymentservice",
+        "recommendationservice",
+        "emailservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c9592ee3c8f",
+      "fault": "f1",
+      "top_candidates": [
+        "frontend_GetCart",
+        "currencyservice_Convert",
+        "currencyservice_GetSupportedCurrencies",
+        "frontend_AddItem",
+        "frontend_ListRecommendations",
+        "productcatalogservice_ListProducts",
+        "recommendationservice_ListProducts",
+        "frontend_frontend",
+        "recommendationservice_ListRecommendations",
+        "frontend_Convert"
+      ],
+      "service_ranking": [
+        "frontend",
+        "currencyservice",
+        "productcatalogservice",
+        "recommendationservice",
+        "checkoutservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "cfdb6738570",
+      "fault": "f1",
+      "top_candidates": [
+        "currencyservice_GetSupportedCurrencies",
+        "frontend_GetCart",
+        "recommendationservice_ListProducts",
+        "recommendationservice_ListRecommendations",
+        "frontend_ListRecommendations",
+        "frontend_AddItem",
+        "productcatalogservice_ListProducts",
+        "frontend_Convert",
+        "checkoutservice_EmptyCart",
+        "frontend_frontend"
+      ],
+      "service_ranking": [
+        "currencyservice",
+        "frontend",
+        "recommendationservice",
+        "productcatalogservice",
+        "checkoutservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "cbec7be4df0",
+      "fault": "f1",
+      "top_candidates": [
+        "currencyservice_GetSupportedCurrencies",
+        "recommendationservice_ListRecommendations",
+        "recommendationservice_ListProducts",
+        "frontend_ListRecommendations",
+        "frontend_GetSupportedCurrencies",
+        "frontend_GetCart",
+        "productcatalogservice_GetProduct",
+        "frontend_frontend",
+        "frontend_Convert",
+        "frontend_GetQuote"
+      ],
+      "service_ranking": [
+        "currencyservice",
+        "recommendationservice",
+        "frontend",
+        "productcatalogservice",
+        "checkoutservice"
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cc96eb52455",
+      "fault": "f1",
+      "top_candidates": [
+        "checkoutservice_SendOrderConfirmation",
+        "frontend_PlaceOrder",
+        "checkoutservice_PlaceOrder",
+        "checkoutservice_GetCart",
+        "frontend_GetCart",
+        "productcatalogservice_Export",
+        "frontend_GetAds",
+        "frontend_GetQuote",
+        "frontend_frontend",
+        "frontend_Export"
+      ],
+      "service_ranking": [
+        "checkoutservice",
+        "frontend",
+        "productcatalogservice",
+        "recommendationservice",
+        "paymentservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c6c725c2fec",
+      "fault": "f1",
+      "top_candidates": [
+        "frontend_GetQuote",
+        "productcatalogservice_ListProducts",
+        "frontend_ListRecommendations",
+        "frontend_GetCart",
+        "productcatalogservice_GetProduct",
+        "frontend_GetProduct",
+        "recommendationservice_ListRecommendations",
+        "recommendationservice_ListProducts",
+        "frontend_PlaceOrder",
+        "frontend_frontend"
+      ],
+      "service_ranking": [
+        "frontend",
+        "productcatalogservice",
+        "recommendationservice",
+        "checkoutservice",
+        "currencyservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c25ed72b58d",
+      "fault": "f1",
+      "top_candidates": [
+        "currencyservice_GetSupportedCurrencies",
+        "frontend_ListRecommendations",
+        "frontend_GetCart",
+        "recommendationservice_ListProducts",
+        "recommendationservice_ListRecommendations",
+        "frontend_PlaceOrder",
+        "checkoutservice_ShipOrder",
+        "checkoutservice_Charge",
+        "productcatalogservice_Export",
+        "checkoutservice_SendOrderConfirmation"
+      ],
+      "service_ranking": [
+        "currencyservice",
+        "frontend",
+        "recommendationservice",
+        "checkoutservice",
+        "productcatalogservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "ca59213ae13",
+      "fault": "f2",
+      "top_candidates": [
+        "frontend_PlaceOrder",
+        "checkoutservice_PlaceOrder",
+        "checkoutservice_SendOrderConfirmation",
+        "frontend_Convert",
+        "frontend_frontend",
+        "paymentservice_Charge",
+        "frontend_ListRecommendations",
+        "frontend_GetSupportedCurrencies",
+        "checkoutservice_GetQuote",
+        "recommendationservice_ListProducts"
+      ],
+      "service_ranking": [
+        "frontend",
+        "checkoutservice",
+        "paymentservice",
+        "recommendationservice",
+        "productcatalogservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "cbfd330bdd2",
+      "fault": "f2",
+      "top_candidates": [
+        "currencyservice_Convert",
+        "currencyservice_GetSupportedCurrencies",
+        "frontend_frontend",
+        "paymentservice_Charge",
+        "checkoutservice_PlaceOrder",
+        "frontend_ListRecommendations",
+        "checkoutservice_GetProduct",
+        "frontend_GetProduct",
+        "checkoutservice_ShipOrder",
+        "checkoutservice_SendOrderConfirmation"
+      ],
+      "service_ranking": [
+        "currencyservice",
+        "frontend",
+        "paymentservice",
+        "checkoutservice",
+        "recommendationservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "ce32641d6fd",
+      "fault": "f2",
+      "top_candidates": [
+        "currencyservice_GetSupportedCurrencies",
+        "frontend_PlaceOrder",
+        "recommendationservice_ListRecommendations",
+        "recommendationservice_ListProducts",
+        "checkoutservice_PlaceOrder",
+        "frontend_frontend",
+        "frontend_ListProducts",
+        "checkoutservice_SendOrderConfirmation",
+        "frontend_ListRecommendations",
+        "checkoutservice_GetProduct"
+      ],
+      "service_ranking": [
+        "currencyservice",
+        "frontend",
+        "recommendationservice",
+        "checkoutservice",
+        "paymentservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c8e019ef8ce",
+      "fault": "f3",
+      "top_candidates": [
+        "checkoutservice_PlaceOrder",
+        "frontend_PlaceOrder",
+        "checkoutservice_GetCart",
+        "checkoutservice_Convert",
+        "frontend_ListProducts",
+        "checkoutservice_Charge",
+        "frontend_Convert",
+        "recommendationservice_ListProducts",
+        "frontend_GetAds",
+        "recommendationservice_ListRecommendations"
+      ],
+      "service_ranking": [
+        "checkoutservice",
+        "frontend",
+        "recommendationservice",
+        "productcatalogservice",
+        "currencyservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c2daf744f62",
+      "fault": "f3",
+      "top_candidates": [
+        "currencyservice_GetSupportedCurrencies",
+        "productcatalogservice_Export",
+        "frontend_ListRecommendations",
+        "checkoutservice_Convert",
+        "frontend_GetProduct",
+        "recommendationservice_ListRecommendations",
+        "frontend_frontend",
+        "recommendationservice_ListProducts",
+        "frontend_GetCart",
+        "checkoutservice_GetQuote"
+      ],
+      "service_ranking": [
+        "currencyservice",
+        "productcatalogservice",
+        "frontend",
+        "checkoutservice",
+        "recommendationservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "cf13fd1c452",
+      "fault": "f3",
+      "top_candidates": [
+        "currencyservice_GetSupportedCurrencies",
+        "frontend_frontend",
+        "frontend_GetSupportedCurrencies",
+        "paymentservice_Charge",
+        "frontend_Convert",
+        "checkoutservice_Charge",
+        "frontend_GetAds",
+        "frontend_ListProducts",
+        "frontend_ListRecommendations",
+        "frontend_GetCart"
+      ],
+      "service_ranking": [
+        "currencyservice",
+        "frontend",
+        "paymentservice",
+        "checkoutservice",
+        "productcatalogservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c7b3779025e",
+      "fault": "f4",
+      "top_candidates": [
+        "recommendationservice_ListProducts",
+        "recommendationservice_ListRecommendations",
+        "paymentservice_Charge",
+        "frontend_GetCart",
+        "frontend_ListRecommendations",
+        "frontend_GetAds",
+        "checkoutservice_Charge",
+        "frontend_GetQuote",
+        "frontend_frontend",
+        "checkoutservice_EmptyCart"
+      ],
+      "service_ranking": [
+        "recommendationservice",
+        "paymentservice",
+        "frontend",
+        "checkoutservice",
+        "productcatalogservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "ce203cb5123",
+      "fault": "f4",
+      "top_candidates": [
+        "currencyservice_GetSupportedCurrencies",
+        "frontend_AddItem",
+        "productcatalogservice_ListProducts",
+        "checkoutservice_Convert",
+        "frontend_ListRecommendations",
+        "recommendationservice_ListRecommendations",
+        "frontend_frontend",
+        "frontend_GetCart",
+        "frontend_Convert",
+        "frontend_GetProduct"
+      ],
+      "service_ranking": [
+        "currencyservice",
+        "frontend",
+        "productcatalogservice",
+        "checkoutservice",
+        "recommendationservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c591134d606",
+      "fault": "f4",
+      "top_candidates": [
+        "frontend_Export",
+        "recommendationservice_ListProducts",
+        "productcatalogservice_Export",
+        "emailservice_SendOrderConfirmation",
+        "recommendationservice_ListRecommendations",
+        "frontend_ListRecommendations",
+        "frontend_GetCart",
+        "frontend_frontend",
+        "frontend_Convert",
+        "productcatalogservice_ListProducts"
+      ],
+      "service_ranking": [
+        "frontend",
+        "recommendationservice",
+        "productcatalogservice",
+        "emailservice",
+        "checkoutservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c9458543e76",
+      "fault": "f5",
+      "top_candidates": [
+        "frontend_PlaceOrder",
+        "checkoutservice_PlaceOrder",
+        "recommendationservice_ListProducts",
+        "recommendationservice_ListRecommendations",
+        "frontend_GetAds",
+        "checkoutservice_Convert",
+        "checkoutservice_GetProduct",
+        "frontend_GetQuote",
+        "frontend_frontend",
+        "checkoutservice_SendOrderConfirmation"
+      ],
+      "service_ranking": [
+        "frontend",
+        "checkoutservice",
+        "recommendationservice",
+        "productcatalogservice",
+        "currencyservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c0dab3f78f9",
+      "fault": "f5",
+      "top_candidates": [
+        "currencyservice_GetSupportedCurrencies",
+        "currencyservice_Convert",
+        "frontend_PlaceOrder",
+        "checkoutservice_PlaceOrder",
+        "productcatalogservice_ListProducts",
+        "checkoutservice_SendOrderConfirmation",
+        "frontend_GetAds",
+        "frontend_GetQuote",
+        "frontend_GetProduct",
+        "frontend_GetCart"
+      ],
+      "service_ranking": [
+        "currencyservice",
+        "frontend",
+        "checkoutservice",
+        "productcatalogservice",
+        "recommendationservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "c69ec341302",
+      "fault": "f5",
+      "top_candidates": [
+        "currencyservice_GetSupportedCurrencies",
+        "currencyservice_Convert",
+        "frontend_frontend",
+        "frontend_GetCart",
+        "frontend_Convert",
+        "frontend_AddItem",
+        "productcatalogservice_Export",
+        "recommendationservice_ListProducts",
+        "frontend_PlaceOrder",
+        "checkoutservice_PlaceOrder"
+      ],
+      "service_ranking": [
+        "currencyservice",
+        "frontend",
+        "productcatalogservice",
+        "recommendationservice",
+        "checkoutservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

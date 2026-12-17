@@ -151,6 +151,26 @@
   **RCD variance done (2026-12-16):** three runs on RE2-OB, RE2-SS and RE2-TT, 0 failures on
   OB/SS; failed = miss AC@1 mean (range) OB 0.667 (0.644-0.678), SS 0.496 (0.467-0.522), TT
   0.115 (0.100-0.133). Summaries in `experiments/v2/baselines/rcd_variance/summary/`.
+  **Progress (2026-12-17/18), RE3 and RE1:** runner generalised to the nine datasets
+  (`rcaeval_classical.py`, `run_queue.py`), RE2 outputs unchanged (BARO and mmBARO on RE2-SS
+  re-run into a temp folder: identical except date and wall time). RE3 inputs are a mirror
+  (`rcaeval_re3_mirror.py`): hard links to metrics/traces/inject time, no `root_cause.txt`,
+  plus `logts`/`tracets` derived with RCAEval's own converter (the RE3 archives ship none;
+  inputs hashed in `experiments/v2/baselines/re3_inputs_manifest.json`). RE3 cross-check via
+  RCAEval's Evaluator (main.py prints nothing for f1-f5); all match. Failed = miss, AC@1 /
+  AC@3 / Avg@5: RE3-OB BARO 0.000/0.967/0.767, mmBARO 0.000/0.967/0.760, CIRCA
+  0.833/1.000/0.960, mmCIRCA 0.700/1.000/0.913, TraceRCA 0.033/0.033/0.047 (2 failed);
+  RE3-SS BARO 0.000/0.967/0.740, mmBARO 0.000/0.933/0.740, CIRCA 0.667/0.967/0.893, mmCIRCA
+  0.500/0.967/0.880; RE3-TT BARO 0.767/1.000/0.953, mmBARO 0.767/1.000/0.947, TraceRCA fails
+  on all 30 (upstream KeyError on post-injection operations, as on RE2-TT); RE1-OB BARO
+  0.736/0.928/0.896, CIRCA 0.616/0.888/0.845; RE1-SS BARO 0.848/0.992/0.960, CIRCA
+  0.704/0.952/0.902; RE1-TT BARO 0.560/0.808/0.779. No published RE3/RE1 figures in the
+  RCAEval paper or GALA+; RE1 figures of the BARO/ASE'24 papers still to be checked.
+  Deferred: CIRCA and mmCIRCA on RE3-TT, CIRCA on RE1-TT (TT, ~55 min/case). Running
+  (detached queue, log `b1_re3_re1.log`): RCD on RE3 and RE1, MicroRank on RE3-OB/TT.
+  Erratum: the RE2-TT RCD reference was the multi-source RCD row of RCAEval Table 6
+  (0.10/0.64/0.54); the metric RCD row is 0.09/0.13/0.13 (GALA+ 0.10/0.19), so the "AC@3
+  discrepancy" of 2026-12-04 and 2026-12-14 is withdrawn (README, RE2-TT erratum).
 - [~] **RCE-007** B0 chance, A8 L0-only on all cases.
   **Progress (2026-11-30):** B0 done on RE2-OB, RE2-SS and RE2-TT (90 cases each) by
   `agent_v2/baselines/chance.py` -> `experiments/v2/baselines/<dataset>/b0_chance.json`.
@@ -175,6 +195,14 @@
   Pending: A8/A8b on the case360/control360 caches (built 2026-12-17, PR #57) as part of
   the healthy controls (RCE-024); A8 has no "no incident" output, so on controls only the
   L0 anomaly counts and the A8b rejections are informative.
+  **Progress (2026-12-17), B0 on RE3 and RE1:** `chance.py` takes the nine datasets (RE1
+  metrics file as RCAEval picks it, RE3-TT batch folder, header-only traces = no traces);
+  RE2 B0 re-run identical except date and wall time. AC@1 / AC@3 = Avg@5: RE3-OB
+  0.081/0.242 (N 12.8), RE3-SS 0.089/0.268 (N 11.4), RE3-TT 0.015/0.044 (N 68.2), RE1-OB
+  0.075/0.224 (N 13.4), RE1-SS 0.091/0.273 (N 11.0), RE1-TT 0.016/0.047 (N 64.0). The
+  injected service is a header candidate in all 465 cases; it is absent from the RE3-OB
+  trace services in 12 of 30 (adservice, cartservice emit no spans). A8 on RE3 needs its L0
+  cache (RCE-004, RE3 cache branch).
 
 ## E0b — L0 and the deterministic layers, no LLM (spec revision 2026-12-09)
 

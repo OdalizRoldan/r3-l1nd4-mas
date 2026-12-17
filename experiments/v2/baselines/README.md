@@ -1,7 +1,8 @@
 # RCAEval classical baselines (spec 008, RCE-006)
 
 Results of the non-LLM RCA methods shipped with RCAEval 1.12.3, run on the same RE2 cases
-as the v2 arms and scored by the project scorer (`agent_v2/scoring/rcaeval_metrics.py`).
+as the v2 arms, and on RE3 and RE1 (sections below), and scored by the project scorer
+(`agent_v2/scoring/rcaeval_metrics.py`).
 One JSON per method and dataset: `<dataset>/<method>.json`, holding provenance (RCAEval
 revision, virtualenv, command, date, wall time), the overall and per-fault AC@1..5 / Avg@5,
 the per-case service ranking keyed by opaque case id (`experiments/v2/cases.csv`), and the
@@ -45,8 +46,8 @@ Table 1 (Train Ticket, AC@1 / AC@3).
 | CIRCA | not reproduced (see note) | | | 0.32 / 0.47 / 0.46 | 0.5333 / 0.7111 | - |
 | mmCIRCA (n = 83, timed-out cases dropped) | 0.1687 | 0.3614 | 0.3325 | 0.06 / 0.11 / 0.13 | - | OK |
 | mmCIRCA (n = 90, timed out = miss) | 0.1556 | 0.3333 | 0.3067 | - | - | |
-| RCD, repetition 1 (n = 90) | 0.1333 | 0.2111 | 0.2022 | 0.10 / 0.64 / 0.54 | - | OK |
-| RCD, 3 runs, failed = miss: mean [min, max] | 0.1148 [0.1000, 0.1333] | 0.1815 [0.1556, 0.2111] | 0.1815 [0.1600, 0.2022] | 0.10 / 0.64 / 0.54 | - | OK (each run) |
+| RCD, repetition 1 (n = 90) | 0.1333 | 0.2111 | 0.2022 | 0.09 / 0.13 / 0.13 | 0.1000 / 0.1889 | OK |
+| RCD, 3 runs, failed = miss: mean [min, max] | 0.1148 [0.1000, 0.1333] | 0.1815 [0.1556, 0.2111] | 0.1815 [0.1600, 0.2022] | 0.09 / 0.13 / 0.13 | 0.1000 / 0.1889 | OK (each run) |
 | TraceRCA (n = 73, failed cases dropped) | 0.6849 | 0.7808 | 0.7781 | 0.66 / 0.79 / 0.77 | 0.6444 / 0.7556 | n/a (adapter) |
 | TraceRCA (n = 90, failed = miss) | 0.5556 | 0.6333 | 0.6311 | - | - | n/a (adapter) |
 | MicroRank (n = 73, failed cases dropped) | 0.1507 | 0.3699 | 0.3014 | 0.16 / 0.37 / 0.31 | - | n/a (adapter) |
@@ -77,9 +78,17 @@ causal-learn's Fisher-z test raises `ValueError: Data correlation matrix is sing
 after about 9 minutes. None of the 39 fallback cases has a hit in the top 5; on the 44
 cases where PC succeeded mmCIRCA reaches AC@1 0.3182, AC@3 0.6818, Avg@5 0.6273. The table
 keeps the fallback cases as scored (they are what RCAEval's own evaluation counts); why the
-paper's figures are lower is still open (probe script kept outside the repo). RCD matches at AC@1 (0.13 vs 0.10) but is far below at AC@3
-(0.21 vs 0.64). Three runs (RCD variance section) put AC@3 between 0.16 and 0.21, so the
-gap to 0.64 is not run-to-run variance.
+paper's figures are lower is still open (probe script kept outside the repo). RCD agrees with
+both papers: mean of three runs 0.11 / 0.18 / 0.18 (AC@1 / AC@3 / Avg@5) against 0.09 / 0.13 /
+0.13 in Table 6 and 0.10 / 0.19 (AC@1 / AC@3) in GALA+.
+
+Erratum (2026-12-17). Until this date the RCD rows above were compared with
+0.10 / 0.64 / 0.54, and a "reproduction discrepancy" at AC@3 was recorded here, in the RCD
+variance section and in `tasks.md` (2026-12-04, 2026-12-14). That was the **multi-source**
+RCD row of RCAEval Table 6; the metric-based RCD row, which is what `--method rcd` runs, is
+0.09 / 0.13 / 0.13, and GALA+ Table 1 gives 10.00 % / 18.89 % on Train Ticket. With the right
+row there is no RCD discrepancy on RE2-TT. Only the reference column and these notes
+change; no result file does.
 
 CIRCA on RE2-TT was not reproduced; the thesis uses the published figures. It was started
 twice and took about 55 minutes per case on this machine (7 of 90 cases in 6.5 h, 2 of them
@@ -112,6 +121,150 @@ GALA+ nor the RCAEval paper reports RE2-SS.
 | mmCIRCA | 0.6111 | 0.8778 | 0.8311 | OK |
 | RCD (unseeded, single run) | 0.5000 | 0.6889 | 0.6689 | OK |
 | B0 chance (mean N = 11.02) | 0.0907 | 0.2722 | 0.2722 | n/a (exact) |
+
+## RE3 and RE1 (2026-12-17)
+
+RE3 (30 cases per system, code-level faults f1-f5) and RE1 (125 per system, resource and
+network faults, metrics only) were added on 2026-12-17 with the same runner, scorer and
+60-minute per-case limit as RE2. Every case of `experiments/v2/cases.csv` is `test`. Neither
+the RCAEval paper (Table 6 is RE2-TT only; RE3 is only a GitHub demo) nor GALA+ (Table 1 is
+RE2-OB and RE2-TT) reports RE3 or RE1, so there is no published reference column here.
+RE1 figures were published in the earlier papers that introduced those datasets (BARO,
+FSE'24; Pham et al., ASE'24, refs. [15, 16] of the RCAEval paper); they are not in the
+local reference set and are still to be checked before they are cited.
+
+Columns: n is the number of cases with a ranking; failed cases (upstream exceptions or
+timeouts) are dropped in `overall` and counted as misses in `overall_errors_as_miss`, the
+view used for the paired comparison. Both views are given when they differ.
+
+### RE3-OB (Online Boutique), 30 cases
+
+| Method | n | Failed | AC@1 | AC@3 | Avg@5 | Cross-check |
+|---|---|---|---|---|---|---|
+| BARO | 30 | 0 | 0.0000 | 0.9667 | 0.7667 | OK (Evaluator) |
+| mmBARO | 30 | 0 | 0.0000 | 0.9667 | 0.7600 | OK (Evaluator) |
+| CIRCA | 30 | 0 | 0.8333 | 1.0000 | 0.9600 | OK (Evaluator) |
+| mmCIRCA | 30 | 0 | 0.7000 | 1.0000 | 0.9133 | OK (Evaluator) |
+| TraceRCA, failed dropped | 28 | 2 | 0.0357 | 0.0357 | 0.0500 | OK (Evaluator) |
+| TraceRCA, failed = miss | 30 | | 0.0333 | 0.0333 | 0.0467 | |
+| RCD | queued (see "Still running") | | | | | |
+| MicroRank | queued | | | | | |
+| B0 chance (mean N = 12.80) | 30 | 0 | 0.0806 | 0.2417 | 0.2417 | n/a (exact) |
+
+### RE3-SS (Sock Shop), 30 cases
+
+No spans (13 cases ship a header-only `traces.csv`), so no trace methods.
+
+| Method | n | Failed | AC@1 | AC@3 | Avg@5 | Cross-check |
+|---|---|---|---|---|---|---|
+| BARO | 30 | 0 | 0.0000 | 0.9667 | 0.7400 | OK (Evaluator) |
+| mmBARO | 30 | 0 | 0.0000 | 0.9333 | 0.7400 | OK (Evaluator) |
+| CIRCA | 30 | 0 | 0.6667 | 0.9667 | 0.8933 | OK (Evaluator) |
+| mmCIRCA | 30 | 0 | 0.5000 | 0.9667 | 0.8800 | OK (Evaluator) |
+| RCD | queued | | | | | |
+| B0 chance (mean N = 11.37) | 30 | 0 | 0.0894 | 0.2682 | 0.2682 | n/a (exact) |
+
+### RE3-TT (Train Ticket), 30 cases
+
+| Method | n | Failed | AC@1 | AC@3 | Avg@5 | Cross-check |
+|---|---|---|---|---|---|---|
+| BARO | 30 | 0 | 0.7667 | 1.0000 | 0.9533 | OK (Evaluator) |
+| mmBARO | 30 | 0 | 0.7667 | 1.0000 | 0.9467 | OK (Evaluator) |
+| CIRCA | deferred (see below) | | | | | |
+| mmCIRCA | deferred | | | | | |
+| TraceRCA, failed = miss | 0 of 30 | 30 | 0.0000 | 0.0000 | 0.0000 | n/a (no case) |
+| RCD | queued | | | | | |
+| MicroRank | queued | | | | | |
+| B0 chance (mean N = 68.23) | 30 | 0 | 0.0147 | 0.0440 | 0.0440 | n/a (exact) |
+
+### RE1-OB, RE1-SS, RE1-TT, 125 cases each
+
+| System | Method | n | Failed | AC@1 | AC@3 | Avg@5 | Cross-check |
+|---|---|---|---|---|---|---|---|
+| RE1-OB | BARO | 125 | 0 | 0.7360 | 0.9280 | 0.8960 | OK |
+| RE1-OB | CIRCA | 125 | 0 | 0.6160 | 0.8880 | 0.8448 | OK |
+| RE1-OB | RCD | queued | | | | | |
+| RE1-OB | B0 chance (mean N = 13.45) | 125 | 0 | 0.0745 | 0.2236 | 0.2236 | n/a (exact) |
+| RE1-SS | BARO | 125 | 0 | 0.8480 | 0.9920 | 0.9600 | OK |
+| RE1-SS | CIRCA | 125 | 0 | 0.7040 | 0.9520 | 0.9024 | OK |
+| RE1-SS | RCD | queued | | | | | |
+| RE1-SS | B0 chance (mean N = 11.01) | 125 | 0 | 0.0908 | 0.2725 | 0.2725 | n/a (exact) |
+| RE1-TT | BARO | 125 | 0 | 0.5600 | 0.8080 | 0.7792 | OK |
+| RE1-TT | CIRCA | deferred | | | | | |
+| RE1-TT | RCD | queued | | | | | |
+| RE1-TT | B0 chance (mean N = 64.00) | 125 | 0 | 0.0156 | 0.0469 | 0.0469 | n/a (exact) |
+
+### Notes on RE3 and RE1
+
+- **Inputs of RE3: a mirror, not a link.** RCAEval reads RE3 from
+  `<RCAEval>/data/RE3/RE3-{OB,SS,TT}`. That folder is built by
+  `agent_v2/baselines/rcaeval_re3_mirror.py`: `inject_time.txt`, `simple_metrics.csv` and
+  `traces.csv` (when it has rows) are hard links to the extracted archive; nothing else is
+  linked, in particular **not `root_cause.txt`** (RE3-SS, it holds the answer) and not
+  `logs.csv`. The sha256 of every mirrored and derived file is in
+  `re3_inputs_manifest.json`, keyed by case id.
+- **Multi-source series derived, not shipped.** The RE3 archives have no `logts.csv` /
+  `tracets_err.csv` / `tracets_lat.csv` (`data_schema.md` 8.2), which `main.py` reads for
+  mmBARO and mmCIRCA, so on the raw archive every case would fail. The mirror derives them
+  with RCAEval's own converter (`RCAEval.convert.derive.log_series` / `trace_series`, 15 s
+  bins, Drain3 0.9.11 with RCAEval's default masks; `drain3` installed into the RCAEval
+  virtualenv as its `convert` extra). These are RCAEval 1.12.3's documented generic
+  settings, not the system-specific ones behind the released RE2 files, so mmBARO and
+  mmCIRCA on RE3 depend on this derivation. RE3-SS has no spans, so only `logts.csv`.
+- **Cross-check on RE3.** `main.py` prints its per-fault Avg@5 only for cpu, mem, disk,
+  socket, delay and loss, so on f1-f5 there is nothing to compare against. On RE3 the runner
+  recomputes the per-fault Avg@5 with RCAEval's own `service_ranks` and `Evaluator` in the
+  RCAEval virtualenv over the same result files (`cross_check_vs_rcaeval_output.source`); for
+  the trace adapter outside RE2 the same check applies. Every RE3 run matches. RE1 uses the
+  printed figures as on RE2 and matches.
+- **BARO and mmBARO score AC@1 = 0 on RE3-OB and RE3-SS** but AC@3 0.93-0.97: they rank
+  `redis` first in all 30 RE3-OB cases and `session` first in all 30 RE3-SS cases, the same
+  pattern as on RE2 (`redis` first in 77 of 90 RE2-OB cases, `session` in 81 of 90 RE2-SS).
+  CIRCA does not have it (AC@1 0.83 on RE3-OB).
+- **TraceRCA fails on every RE3-TT case and 2 RE3-OB cases** with the same upstream
+  `KeyError` as on RE2-TT: `RCAEval/e2e/tracerca.py` has no pre-injection statistics for an
+  operation that appears only after the injection. The RE3 code-level faults create such
+  operations in every Train Ticket case (`*_OnCommittedResponseWrapper.sendError` in 15,
+  `ts-route-service_RouteRepository.save` in 15) and in two OB cases
+  (`currencyservice_Export`). Kept as shipped; the RE3-TT result has `overall: null` (no case
+  to average) and all 30 cases as misses in `overall_errors_as_miss`.
+- **TraceRCA on RE3-OB is near zero (AC@1 0.03).** 12 of the 30 cases are injected into
+  services that emit no spans (adservice 9, cartservice 3; B0 `trace_services` lists them in
+  `answer_missing`), so at most 18 can be hit; on the 15 emailservice cases it ranks
+  currencyservice, frontend or checkoutservice first.
+- **RE1 inputs.** RCAEval reads RE1 from `data/online-boutique`, `data/sock-shop-2` and
+  `data/train-ticket`; these are directory junctions to the extracted RE1-OB/SS/TT
+  (no `root_cause.txt` exists in RE1). The metrics file is `simple_data.csv` where the case
+  has one (SS, TT), else `data.csv` (OB), as RCAEval's `metric_files` picks it. RE1 windows
+  are 360-2100 s per side, so the 20-minute window (600 s per side) takes the whole series
+  for most faults. RE1 has no quality flag yet (`unchecked`, `data_schema.md` 8.5), so
+  `agent_v2/scoring/sensitivity.py` refuses RE1 results by design.
+- **B0 on RE3 and RE1.** Same rule as on RE2. Two RE3-OB headers carry Sock Shop entities
+  (N = 24 instead of 12); RE1-OB headers carry a few as well (`carts`, `catalogue`,
+  `front-end`, `orders`, `main`; N 13-19); RCAEval counts them, so B0 does. RCAEval's own
+  windowed count (`secondary.rcaeval_window`) gives Avg@5 0.2500 (RE3-OB), 0.2727 (RE3-SS),
+  0.0441 (RE3-TT), 0.2308 (RE1-OB), 0.2725 (RE1-SS), 0.0469 (RE1-TT). Trace candidates:
+  RE3-OB N = 7 in every case, Avg@5 0.2571 (answer missing in 12 cases, see above);
+  RE3-TT N = 20-27 (mean 26.33), Avg@5 0.1148.
+
+### Deferred and still running
+
+- **Deferred** (same reason as CIRCA on RE2-TT, about 55 min per case on this machine and
+  repeated memory-pressure stops): CIRCA and mmCIRCA on RE3-TT, CIRCA on RE1-TT. They stay
+  commented out in `run_queue.py`; to run them later, uncomment and re-run the queue.
+- **Still running when this was written (2026-12-17 18:40)**, in this order, in one
+  sequential detached process (log `b1_re3_re1.log`, outside the repo):
+  RCD RE3-OB, RCD RE3-SS, MicroRank RE3-OB, MicroRank RE3-TT, RCD RE1-OB, RCD RE1-SS,
+  RCD RE3-TT, RCD RE1-TT. The tables above get these rows when they finish. Each is one
+  unseeded run (RCD) with the 60-minute per-case limit.
+- **Resume** after a reboot or a crash (finished jobs are skipped, an interrupted job
+  resumes from its last case; check first that no run is alive, then add `--break-lock`
+  to a single `rcaeval_classical.py` call only if a killed run left its lock):
+
+      RCAEVAL_HOME=<clone> uv run python agent_v2/baselines/run_queue.py
+
+  from the repo root, logging to `b1_re3_re1.log`. The RE3 mirror must exist first; it is resumable
+  too (`rcaeval_re3_mirror.py`, command in its docstring).
 
 ## B0 chance (RCE-007)
 
@@ -331,10 +484,11 @@ min and max over runs, sha256 of every input).
   the machine was also running other jobs, and the limit is wall-clock time, so the extra
   timeouts are more likely machine load than the method. They count as misses in the
   primary view, as for every method.
-- Conclusion for CE3: RCD on RE2-TT matches RCAEval Table 6 at AC@1 (0.10) in all three
-  runs and stays far below it at AC@3 (0.16 to 0.21 vs 0.64) and Avg@5 (0.16 to 0.20 vs
-  0.54). The gap is larger than the spread between runs, so it is a reproduction
-  discrepancy, recorded as such, not noise.
+- Conclusion for CE3 (corrected 2026-12-17, see the erratum in the RE2-TT section): the
+  three RE2-TT runs (AC@1 0.10 to 0.13, AC@3 0.16 to 0.21, Avg@5 0.16 to 0.20) bracket or
+  sit a few points above the metric-based RCD of RCAEval Table 6 (0.09 / 0.13 / 0.13) and
+  GALA+ (0.10 / 0.19). The earlier "far below at AC@3 (vs 0.64)" compared with the
+  multi-source RCD row and is withdrawn.
 
 RE2-OB and RE2-SS have three runs each too (repetitions 2 and 3 ran on 2026-12-15/16 with no
 per-case limit, matching repetition 1; summaries `rcd_variance/summary/re2-{ob,ss}_rcd.json`).

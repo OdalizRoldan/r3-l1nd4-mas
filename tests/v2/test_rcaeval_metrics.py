@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -83,6 +84,66 @@ class ResultParsingTest(unittest.TestCase):
             (d / "adservice_cpu_1.json").write_text(json.dumps({"0": ["adservice_cpu"]}), encoding="utf-8")
             with self.assertRaises(KeyError):
                 score_results(d, "RE2", "OB", [])
+
+
+class Re3Re1Test(unittest.TestCase):
+    def test_all_nine_datasets_are_known(self):
+        from agent_v2.baselines.rcaeval_classical import DATASETS
+        self.assertEqual(DATASETS["re3-tt"], ("RE3", "TT"))
+        self.assertEqual(DATASETS["re1-ss"], ("RE1", "SS"))
+        self.assertEqual(len(DATASETS), 9)
+
+    def test_re3_batch_results_map_to_registry_reps(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "ts-route-service_f3_1.json").write_text(json.dumps(
+                {"0": ["ts-route-service_cpu"]}), encoding="utf-8")
+            (d / "ts-route-service_f3_1-1.json").write_text(json.dumps(
+                {"0": ["ts-auth-service_cpu", "ts-route-service_mem"]}), encoding="utf-8")
+            reg = [{"case_id": f"c{r}", "dataset": "RE3", "system": "TT",
+                    "service": "ts-route-service", "fault": "f3", "rep": str(r)} for r in (1, 4)]
+            s = score_results(d, "RE3", "TT", reg)
+            hits = {c["case_id"]: c["hits"] for c in s["per_case"]}
+            self.assertEqual(hits, {"c1": [1] * 5, "c4": [0, 1, 1, 1, 1]})
+            self.assertEqual(set(s["by_fault"]), {"f3"})
+
+    def test_all_cases_failed_keeps_the_errors_as_miss_view(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "a_f1_1.json").write_text(json.dumps({"error": "KeyError: 'x'"}), encoding="utf-8")
+            reg = [{"case_id": "c1", "dataset": "RE3", "system": "TT", "service": "a",
+                    "fault": "f1", "rep": "1"}]
+            s = score_results(d, "RE3", "TT", reg)
+            self.assertIsNone(s["overall"])
+            self.assertEqual(s["by_fault"], {})
+            self.assertEqual(s["overall_errors_as_miss"]["n"], 1)
+            self.assertEqual(s["overall_errors_as_miss"]["Avg@5"], 0)
+            with self.assertRaises(RuntimeError):
+                score_results(Path(tmp) / "missing", "RE3", "TT", reg)
+
+    def test_incomplete_dataset_is_refused(self):
+        from agent_v2.baselines.rcaeval_classical import check_complete
+        reg = [{"case_id": c, "dataset": "RE3", "system": "SS"} for c in ("c1", "c2", "c3")]
+        scored = {"per_case": [{"case_id": "c1"}], "errors": ["c2"]}
+        with self.assertRaises(SystemExit):
+            check_complete(scored, reg, "RE3", "SS")
+        check_complete({"per_case": [{"case_id": "c1"}, {"case_id": "c3"}], "errors": ["c2"]},
+                       reg, "RE3", "SS")
+
+    @unittest.skipUnless(os.environ.get("RCAEVAL_HOME"), "needs an RCAEval clone (RCAEVAL_HOME)")
+    def test_rcaeval_evaluator_agrees_with_project_scorer(self):
+        from agent_v2.baselines.rcaeval_classical import rcaeval_evaluator_avg5
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / "a_f1_1.json").write_text(json.dumps({"0": ["b_cpu", "a-db_mem"]}), encoding="utf-8")
+            (d / "a_f1_2.json").write_text(json.dumps({"0": ["a_cpu"]}), encoding="utf-8")
+            (d / "a_f2_1.json").write_text(json.dumps({"error": "x"}), encoding="utf-8")
+            reg = [{"case_id": f"c{f}{r}", "dataset": "RE3", "system": "OB", "service": "a",
+                    "fault": f"f{f}", "rep": str(r)} for f, r in ((1, 1), (1, 2), (2, 1))]
+            s = score_results(d, "RE3", "OB", reg)
+            printed = rcaeval_evaluator_avg5(Path(os.environ["RCAEVAL_HOME"]), d)
+            self.assertEqual(printed, {"f1": 0.9})
+            self.assertTrue(cross_check(s["by_fault"], printed)["matches"])
 
 
 class ResumeTest(unittest.TestCase):
