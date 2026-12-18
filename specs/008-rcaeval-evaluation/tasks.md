@@ -469,6 +469,17 @@
   `analysis_options` key. Tests in `tests/v2/test_stats.py` (type I sanity on null data,
   exact tiny cases, option recording, defaults unchanged). Not covered: between-subset
   contrasts (H4-size, H2/H3) and the GEE (descriptive, OPEN-16).
+  **Note (2026-12-18): dev files regenerated after the RE3/RE1 registry change.** The three
+  `experiments/v2/results/dev/` files recorded registry sha256 `f99da3b3d146` (commit
+  `0c69523`); after RCE-003 (RE3 and RE1 cases) the registry is `6ffb812a18ce`. Rerun with
+  the commands of `experiments/v2/results/README.md` (current defaults, no options) at
+  `b172b4d`. Only provenance changed: `commit`, `inputs.registry.sha256`,
+  `inputs.code_sha256` of `stats/compare.py` and `stats/methods.py`, plus the
+  `parameters.analysis_options` key (all defaults) added by the 2026-12-17 code; schema
+  still `rce050-stats/1`, every statistic identical (key-by-key comparison). No generated
+  macro or table reads these files (RDS-070 macros read the run directories).
+  `experiments/v2/results/prereg_sim/power_sim.json` still records the old registry hash
+  and was not regenerated here.
 - [ ] **RCE-051** Macros and tables via 007 RDS-070 into the docs repo.
 - [ ] **RCE-052** Cost-effectiveness tables (successes per 1k tokens).
 - [ ] **RCE-053** Anonymized artifact bundle ready for a DOI deposit.
