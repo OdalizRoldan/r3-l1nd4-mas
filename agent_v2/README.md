@@ -151,13 +151,18 @@ uv run python -m agent_v2.reporting.macros experiments/v2/runs/<run_a> experimen
 run directories, with no LLM, API or KG access. Loading and validation are those of
 `reporting/macros.py` (same split guard, configuration check, balanced repetitions and
 per-case averaging, `case_hit_table`); `stats/methods.py` holds the pure functions (exact
-McNemar, Holm, stratified cluster bootstrap, TOST, rank-1 agreement).
+McNemar, Holm, stratified cluster bootstrap, cluster sign-flip test, TOST, rank-1
+agreement).
 
 ```bash
 uv run python -m agent_v2.stats.compare experiments/v2/runs/<A2 run> experiments/v2/runs/<A4 run> [...] \
     --out experiments/v2/results/<name>.json --md-out experiments/v2/results/<name>.md \
     [--pair A2:A4 ...] [--primary A2:A4] [--seed 20261216] [--resamples 10000] \
-    [--alpha 0.05] [--alternative two-sided|greater] [--tost-margin M] [--allow-test]
+    [--alpha 0.05] [--alternative two-sided|greater] [--tost-margin M] [--allow-test] \
+    [--signflip] [--signflip-flips 100000] [--signflip-seed 20261216] [--signflip-exact-max 20] \
+    [--family-test mcnemar|signflip] [--bootstrap-strata system_fault|system] \
+    [--unequal-reps refuse|rep1] [--families config/v2/analysis_families.yaml] \
+    [--model-interaction A2:A4 ...]
 ```
 
 - Unit = case: repetitions of a case are averaged first; arms are paired only within one
@@ -175,6 +180,32 @@ uv run python -m agent_v2.stats.compare experiments/v2/runs/<A2 run> experiments
   on sensitivity blocks (OPEN-2/4). The cross-model logistic regression / GEE (OPEN-16) is
   not implemented.
 
+Analysis options (decision sheet `experiments/v2/prereg_open_points.md`). The code for the
+recommended options is ready; **the defaults are those of `rce050-stats/1` and stay so until
+the author decides** (then only the defaults flip). Every option is recorded in
+`parameters.analysis_options`; with all defaults the output differs from the earlier
+`rce050-stats/1` files only by that added key (checked on the three dev files: no other
+line changes, markdown byte-identical). Any non-default option sets `schema` to
+`rce050-stats/2`, a superset of `/1` (keys only added, never renamed).
+
+| Option (default) | OPEN | Effect |
+|---|---|---|
+| `--signflip` (off) | OPEN-12 | adds `signflip_ac1` to every comparison block: cluster sign-flip randomisation test of the mean per-case AC@1 difference (repetitions averaged first; clusters (dataset, system, service, fault), as the bootstrap). Exact enumeration of the 2^K sign patterns when K <= `--signflip-exact-max` (20), otherwise `--signflip-flips` (100 000) patterns from `PCG64(--signflip-seed)` (20261216), p = (1 + count) / (1 + flips). McNemar is still reported. |
+| `--family-test mcnemar` | OPEN-12 | `signflip` makes the sign-flip p (implies `--signflip`) the one entering Holm in both families; recorded as `multiplicity.{confirmatory,secondary}.test` and in `multiplicity.block`. |
+| `--bootstrap-strata system_fault` | OPEN-13 | `system` stratifies the cluster bootstrap by (dataset, system) instead of (dataset, system, fault); percentile CIs either way. `parameters.bootstrap.strata` shows the strata used. |
+| `--unequal-reps refuse` | OPEN-10 | `rep1` pairs two arms (or the terms of an interaction) with different repetition counts on repetition 1 = the first run of each case in path order, instead of refusing; the comparison gets `reps: 1` and `pairing` {`rule`, `definition`, `reps_available`, `rep1_runs`}. Arm summaries still average all repetitions; equal repetitions are still averaged. |
+| `--families` (none) | OPEN-4 | YAML (schema `rce050-families/1`, proposal in `config/v2/analysis_families.yaml`) declaring the secondary family: entries `pair` (FIRST:SECOND), `interaction` ([PAIR1, PAIR2], same model) or `model_interaction` (PAIR over two `models`), one test per (entry, model). Holm runs over exactly that list; a declared test without runs stays in the family with p = 1 (`missing`) and a warning. Non-primary pairs outside the list get role `outside_family`. Adds `inputs.families` {`path`, `sha256`} and `multiplicity.secondary` {`composition`, `families_file`, `missing_rule`}; each test row adds `contrast`, `p_source`. |
+| `--model-interaction A2:A4` (none) | OPEN-16 (H5) | difference of differences (A2 - A4 \| model i) - (A2 - A4 \| model j) for every pair of models with both arms, cluster sign-flip test; output in `interactions[]`. Not entered in Holm unless declared in the families file. |
+
+`interactions[]` (only present when requested): `id`, `kind` (`arm_interaction` /
+`model_interaction`), `source` (`cli` / `family`), `terms[]` {`arm`, `model`, `weight`},
+`pairing` (`averaged` / `rep1`), `reps`, `n_cases`, `results` ([view][subset][scope] as
+below), each block with the design counts, `contrast` {metric: {`estimate`, `ci`}} (same
+bootstrap) and `signflip_ac1`. A `signflip_ac1` record holds `estimate`, `n`,
+`n_clusters`, `method` (`exact` / `monte_carlo`), `n_patterns`, `seed` (null when exact),
+`p_two_sided`, `p_greater`, `p_less`. Between-subset contrasts (H4-size, H2/H3 tagged vs
+untagged) are not implemented.
+
 Results JSON, schema `rce050-stats/1` (sorted keys, floats rounded to 6 decimals, no
 timestamps; identical inputs and parameters give an identical file):
 
@@ -182,7 +213,7 @@ timestamps; identical inputs and parameters give an identical file):
 |---|---|
 | `schema`, `generator`, `commit` | schema id, `agent_v2.stats.compare`, short HEAD (`+dirty` / `nogit` with `--allow-dirty`) |
 | `split`, `status`, `allow_test`, `warnings` | split of the runs; `development: ... NOT evaluation results` for dev; dirty-source note |
-| `parameters` | unit and model rules, view and subset definitions, `bootstrap` {`resamples`, `seed`, `rng`, `ci_level`, `ci_method`, `cluster`, `strata`}, `alpha`, `primary_pair`, `primary_alternative`, `mcnemar_binarize_threshold`, `tost_margin_ac1`, `noise_rule_ac1` |
+| `parameters` | unit and model rules, view and subset definitions, `bootstrap` {`resamples`, `seed`, `rng`, `ci_level`, `ci_method`, `cluster`, `strata`}, `alpha`, `primary_pair`, `primary_alternative`, `mcnemar_binarize_threshold`, `tost_margin_ac1`, `noise_rule_ac1`, `analysis_options` (one record per option above: value, choices, OPEN point; `defaults` true when no option changes the output) |
 | `open_points` | OPEN-n of the preregistration that the values above stand in for |
 | `inputs` | `registry` {`path`, `sha256`}; `runs[]` {`path`, `arm`, `model`, `condition`, `split`, `records`, `run_json_sha256`, `cases_jsonl_sha256`}; `code_sha256` {path: sha256} of the analysis code (all sha256 of the LF-normalized file) |
 | `arms[]` | `arm`, `condition`, `model`, `reps`, `runs`, `n_cases`, `results`, `per_case_primary` {case_id: [hit@1..hit@5] averaged over repetitions} |

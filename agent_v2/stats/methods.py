@@ -6,6 +6,9 @@
 - ``cluster_bootstrap``: percentile bootstrap of case means, resampling clusters with
   replacement inside each stratum (clusters = (dataset, system, service, fault), strata =
   (dataset, system, fault); spec 008 §4, preregistration §6.1).
+- ``cluster_signflip``: cluster sign-flip randomisation test of a zero mean per-case
+  difference (exact enumeration for few clusters, seeded Monte Carlo otherwise; option
+  for OPEN-12 and the difference-of-differences of OPEN-16 / OPEN-4).
 - ``tost_from_bootstrap``: two one-sided tests through the (1 - 2 alpha) bootstrap
   interval of a difference.
 - ``rank1_agreement``: per-case agreement of the rank-1 answer across repetitions
@@ -131,6 +134,72 @@ def cluster_bootstrap(values: np.ndarray, clusters: Sequence[Hashable],
                      n_cases=values.shape[0], n_clusters=len(cl_keys),
                      n_strata=len(by_stratum),
                      singleton_strata=sum(1 for v in by_stratum.values() if len(v) == 1))
+
+
+# ---------------------------------------------------------------------------- sign-flip
+
+SIGNFLIP_CHUNK = 1 << 15
+
+
+def cluster_signflip(values: Sequence[float], clusters: Sequence[Hashable], *,
+                     flips: int, seed: int, exact_max: int = 20) -> dict:
+    """Cluster sign-flip (randomisation) test of a zero mean per-case difference.
+
+    ``values[i]``: per-case difference of case i (repetitions already averaged; for an
+    interaction, the per-case difference of differences); ``clusters[i]``: its cluster.
+    Under H0 the cluster sums S_k are symmetric about zero, so every sign pattern
+    s in {-1, +1}^K is equally likely; the statistic is T(s) = sum_k s_k S_k / n, the
+    mean over cases (T(1) is the observed mean difference).
+
+    With K <= ``exact_max`` clusters all 2^K patterns are enumerated and the p-values
+    are exact (the identity pattern included). Otherwise ``flips`` patterns are drawn
+    from ``Generator(PCG64(seed))`` and p = (1 + #{T* at least as extreme}) / (1 + flips)
+    (the observed pattern counted once, so p is never 0). Two-sided: |T*| >= |T|;
+    greater: T* >= T; less: T* <= T (a relative tolerance of 1e-9 absorbs rounding).
+    """
+    v = np.asarray(values, dtype=float)
+    if v.ndim != 1 or v.size == 0:
+        raise ValueError("values must be a non-empty 1-D sequence")
+    if len(clusters) != v.size:
+        raise ValueError("clusters must have one entry per case")
+    if flips < 1:
+        raise ValueError("flips must be >= 1")
+    keys = sorted(set(clusters), key=repr)
+    idx = {k: i for i, k in enumerate(keys)}
+    sums = np.zeros(len(keys))
+    for x, c in zip(v, clusters):
+        sums[idx[c]] += x
+    n, k = v.size, len(keys)
+    t_obs = float(sums.sum() / n)
+    tol = 1e-9 * max(1.0, abs(t_obs))
+    ge = le = ab = 0
+    if k <= exact_max:
+        total = 1 << k
+        bits = np.arange(k, dtype=np.int64)
+        for start in range(0, total, SIGNFLIP_CHUNK):
+            codes = np.arange(start, min(total, start + SIGNFLIP_CHUNK), dtype=np.int64)
+            signs = ((codes[:, None] >> bits) & 1) * -2 + 1
+            t = signs @ sums / n
+            ge += int(np.count_nonzero(t >= t_obs - tol))
+            le += int(np.count_nonzero(t <= t_obs + tol))
+            ab += int(np.count_nonzero(np.abs(t) >= abs(t_obs) - tol))
+        method, denom, offset, used_seed = "exact", total, 0, None
+    else:
+        rng = np.random.Generator(np.random.PCG64(seed))
+        done = 0
+        while done < flips:
+            m = min(SIGNFLIP_CHUNK, flips - done)
+            signs = rng.integers(0, 2, size=(m, k)) * -2 + 1
+            t = signs @ sums / n
+            ge += int(np.count_nonzero(t >= t_obs - tol))
+            le += int(np.count_nonzero(t <= t_obs + tol))
+            ab += int(np.count_nonzero(np.abs(t) >= abs(t_obs) - tol))
+            done += m
+        method, denom, offset, used_seed = "monte_carlo", flips + 1, 1, seed
+    return {"estimate": t_obs, "n": n, "n_clusters": k, "method": method,
+            "n_patterns": (1 << k) if method == "exact" else flips, "seed": used_seed,
+            "p_two_sided": (ab + offset) / denom, "p_greater": (ge + offset) / denom,
+            "p_less": (le + offset) / denom}
 
 
 # --------------------------------------------------------------------------------- TOST

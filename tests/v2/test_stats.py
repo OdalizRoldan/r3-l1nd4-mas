@@ -385,3 +385,285 @@ def test_stats_package_imports_no_llm_or_kg_client():
         assert not re.search(r"^\s*(from|import)\s+(langchain|langgraph|openai|anthropic|boto3|"
                              r"google|neo4j|gqlalchemy|agent_v2\.(agents|providers|kg|"
                              r"knowledge|runner))", src, re.M), f.name
+
+
+# ------------------------------------------------------- analysis options (decision sheet)
+
+def _brute_signflip(values, clusters):
+    """Reference: enumerate every sign pattern over clusters with itertools."""
+    from itertools import product
+    keys = sorted(set(clusters), key=repr)
+    sums = [sum(v for v, c in zip(values, clusters) if c == k) for k in keys]
+    n = len(values)
+    t_obs = sum(sums) / n
+    ts = [sum(s * x for s, x in zip(signs, sums)) / n
+          for signs in product((1, -1), repeat=len(keys))]
+    eps = 1e-12
+    return (sum(abs(t) >= abs(t_obs) - eps for t in ts) / len(ts),
+            sum(t >= t_obs - eps for t in ts) / len(ts),
+            sum(t <= t_obs + eps for t in ts) / len(ts))
+
+
+def test_signflip_exact_tiny_case_hand_computed():
+    # three clusters, sums 1, 1, 0.5; n = 3: only the all-plus and all-minus patterns reach
+    # |T| >= 2.5/3, so p two-sided = 2/8, greater = 1/8, less = 8/8
+    r = S.cluster_signflip([1.0, 1.0, 0.5], ["a", "b", "c"], flips=10, seed=1)
+    assert r["method"] == "exact" and r["n_patterns"] == 8 and r["seed"] is None
+    assert r["estimate"] == pytest.approx(2.5 / 3)
+    assert (r["p_two_sided"], r["p_greater"], r["p_less"]) == (0.25, 0.125, 1.0)
+    # clusters of several cases, zero-sum clusters, fractional (averaged) differences
+    vals = [1 / 3, -1 / 3, 2 / 3, 0.0, -1.0, 1.0, 1 / 3, 0.5, -0.5]
+    cls = ["k1", "k1", "k2", "k3", "k3", "k3", "k4", "k5", "k5"]
+    r = S.cluster_signflip(vals, cls, flips=10, seed=1)
+    two, gt, lt = _brute_signflip(vals, cls)
+    assert r["n_clusters"] == 5 and r["method"] == "exact"
+    assert (r["p_two_sided"], r["p_greater"], r["p_less"]) == pytest.approx((two, gt, lt))
+
+
+def test_signflip_monte_carlo_seeded_and_close_to_exact():
+    rng = np.random.default_rng(3)
+    vals = rng.normal(0.3, 1.0, size=24)
+    cls = [i // 2 for i in range(24)]                       # 12 clusters of 2 cases
+    exact = S.cluster_signflip(vals, cls, flips=1, seed=1, exact_max=20)
+    mc1 = S.cluster_signflip(vals, cls, flips=20_000, seed=5, exact_max=0)
+    mc2 = S.cluster_signflip(vals, cls, flips=20_000, seed=5, exact_max=0)
+    mc3 = S.cluster_signflip(vals, cls, flips=20_000, seed=6, exact_max=0)
+    assert exact["method"] == "exact" and mc1["method"] == "monte_carlo"
+    assert mc1 == mc2 and mc1["seed"] == 5 and mc1["p_two_sided"] > 0
+    assert mc3["p_two_sided"] != mc1["p_two_sided"]
+    assert mc1["p_two_sided"] == pytest.approx(exact["p_two_sided"], abs=0.015)
+    with pytest.raises(ValueError):
+        S.cluster_signflip([], [], flips=10, seed=1)
+    with pytest.raises(ValueError):
+        S.cluster_signflip([1.0], ["a", "b"], flips=10, seed=1)
+
+
+def _null_case_means(rng, n_clusters=30, per_cluster=1, reps=3):
+    """Per-case AC@1 means of two exchangeable arms: same per-case hit probability (with a
+    cluster random effect), independent repetitions; H0 of no arm difference holds."""
+    out_a, out_b, cls = [], [], []
+    for k in range(n_clusters):
+        base = rng.uniform(0.1, 0.9)
+        for _ in range(per_cluster):
+            p = min(0.98, max(0.02, base + rng.normal(0, 0.05)))
+            out_a.append(rng.binomial(1, p, reps).mean())
+            out_b.append(rng.binomial(1, p, reps).mean())
+            cls.append(k)
+    return np.array(out_a), np.array(out_b), cls
+
+
+def test_signflip_type_one_error_on_null_data():
+    """Fixed seed: rejection rate at 0.05 under H0 stays near the nominal level."""
+    rng = np.random.default_rng(20261217)
+    n_sim, rej, rej_dd = 400, 0, 0
+    for i in range(n_sim):
+        a, b, cls = _null_case_means(rng, n_clusters=30, per_cluster=2)
+        r = S.cluster_signflip(a - b, cls, flips=499, seed=i, exact_max=0)
+        rej += r["p_two_sided"] <= 0.05
+        # difference of differences (arm x model) under H0: two independent null models
+        c, d, _ = _null_case_means(rng, n_clusters=30, per_cluster=2)
+        r = S.cluster_signflip((a - b) - (c - d), cls, flips=499, seed=i, exact_max=0)
+        rej_dd += r["p_two_sided"] <= 0.05
+    # binomial(400, 0.05) sd ~ 0.011: accept [0.015, 0.085]
+    assert 0.015 <= rej / n_sim <= 0.085, rej / n_sim
+    assert 0.015 <= rej_dd / n_sim <= 0.085, rej_dd / n_sim
+
+
+def test_bootstrap_system_strata_null_coverage():
+    """Option OPEN-13: percentile CI95 of a null paired difference excludes 0 rarely."""
+    rng = np.random.default_rng(7)
+    miss = 0
+    n_sim = 150
+    for i in range(n_sim):
+        a, b, cls = _null_case_means(rng, n_clusters=30)
+        st = ["OB" if k < 12 else "TT" for k in cls]
+        bt = S.cluster_bootstrap((a - b)[:, None], cls, st, 500, seed=i)
+        lo, hi = bt.interval(0.95)[:, 0]
+        miss += not (lo <= 0.0 <= hi)
+    assert miss / n_sim <= 0.12, miss / n_sim
+
+
+def test_default_options_recorded_and_output_shape_unchanged(repo):
+    doc = _build(*repo)
+    assert doc["schema"] == "rce050-stats/1"
+    ao = doc["parameters"]["analysis_options"]
+    assert ao["defaults"] is True
+    assert ao["signflip"]["enabled"] is False and ao["family_test"]["value"] == "mcnemar"
+    assert ao["bootstrap_strata"]["value"] == "system_fault"
+    assert ao["unequal_reps"]["value"] == "refuse"
+    assert ao["secondary_family"] == {"value": "pairs_present", "path": None,
+                                      "open_point": "OPEN-4"}
+    assert ao["model_interactions"]["value"] == []
+    assert doc["parameters"]["bootstrap"]["strata"] == ["dataset", "system", "fault"]
+    assert doc["open_points"] == C.OPEN_POINTS
+    assert "interactions" not in doc and "families" not in doc["inputs"]
+    assert "test" not in doc["multiplicity"]["confirmatory"]
+    for c in doc["comparisons"]:
+        assert "pairing" not in c
+        assert "signflip_ac1" not in c["results"]["primary"]["all"]["pooled"]
+    # explicit default Options give the same bytes as no options
+    assert C.to_json(_build(*repo, options=C.Options())) == C.to_json(doc)
+    md = C.render_md(doc, "x.json")
+    assert "sign-flip" not in md and "Interactions" not in md
+
+
+def test_signflip_option_reported_and_family_test(repo):
+    doc = _build(*repo, options=C.Options(signflip=True))
+    assert doc["schema"] == C.SCHEMA_OPTIONS
+    assert doc["parameters"]["analysis_options"]["signflip"]["enabled"] is True
+    m1 = _cmp(doc, "m1")["results"]["primary"]["all"]["pooled"]
+    sf = m1["signflip_ac1"]
+    # per-case dAC@1 (m1) = [0, 1, 1, -1, 1, 0] on 6 singleton clusters: |sum| >= 2 in
+    # 10 of the 16 patterns of the four non-zero clusters
+    assert sf["method"] == "exact" and sf["n_clusters"] == 6
+    assert sf["p_two_sided"] == pytest.approx(10 / 16)
+    assert m1["mcnemar_ac1"]["p_two_sided"] == pytest.approx(0.625)   # still reported
+    # Holm still on McNemar unless --family-test signflip
+    assert "test" not in doc["multiplicity"]["confirmatory"]
+    doc = _build(*repo, options=C.Options(family_test="signflip"))
+    conf = doc["multiplicity"]["confirmatory"]
+    assert conf["test"] == "signflip" and "cluster sign-flip" in doc["multiplicity"]["block"]
+    tests = {t["test"]: t["p"] for t in conf["tests"]}
+    assert tests["A2-A4|m2"] == pytest.approx(2 / 64)
+    assert "OPEN-12" in doc["open_points"] and "sign-flip" in doc["open_points"]["OPEN-12"]
+
+
+def test_bootstrap_strata_option(repo):
+    d0 = _cmp(_build(*repo), "m1")["results"]["primary"]["all"]["pooled"]
+    doc = _build(*repo, options=C.Options(bootstrap_strata="system"))
+    d1 = _cmp(doc, "m1")["results"]["primary"]["all"]["pooled"]
+    assert doc["parameters"]["bootstrap"]["strata"] == ["dataset", "system"]
+    assert doc["parameters"]["analysis_options"]["bootstrap_strata"]["value"] == "system"
+    assert (d0["n_strata"], d1["n_strata"]) == (3, 1)
+    assert d1["difference"]["AC@1"]["estimate"] == d0["difference"]["AC@1"]["estimate"]
+    assert d1["difference"]["AC@1"]["ci"] != d0["difference"]["AC@1"]["ci"]
+    assert "(dataset, system) strata" in doc["open_points"]["OPEN-13"]
+
+
+def test_unequal_reps_rep1_option(tmp_path):
+    reg = _write_registry(tmp_path)
+    r2 = dict(A2_M1, c1=2, c2=2)                  # rep 2 differs: rep 1 must be used
+    runs = [_write_run(tmp_path, "a2-r1", "A2", "m1", A2_M1),
+            _write_run(tmp_path, "a2-r2", "A2", "m1", r2),
+            _write_run(tmp_path, "a4-r1", "A4", "m1", A4_M1)]
+    with pytest.raises(C.StatsError, match="unequal repetitions"):
+        C.build(runs, tmp_path, reg, COMMIT, resamples=50)
+    doc = C.build(runs, tmp_path, reg, COMMIT, resamples=50,
+                  options=C.Options(unequal_reps="rep1"))
+    c = _cmp(doc, "m1")
+    assert c["reps"] == 1
+    assert c["pairing"]["rule"] == "rep1"
+    assert c["pairing"]["reps_available"] == {"first": 2, "second": 1}
+    assert c["pairing"]["rep1_runs"] == ["experiments/v2/runs/a2-r1",
+                                         "experiments/v2/runs/a4-r1"]
+    main = c["results"]["primary"]["all"]["pooled"]
+    assert main["first"]["AC@1"] == pytest.approx(4 / 6, abs=1e-6)      # rep 1 of A2
+    assert main["within_run_noise_ac1"] is False                         # |d| = 1/3
+    # the arm summary still averages both repetitions
+    a2 = next(a for a in doc["arms"] if a["arm"] == "A2")
+    assert a2["reps"] == 2
+    assert a2["results"]["primary"]["all"]["pooled"]["metrics"]["AC@1"]["estimate"] \
+        == pytest.approx(3 / 6, abs=1e-6)
+    # equal repetitions are still averaged under the option
+    doc = C.build(runs[:1] + runs[2:], tmp_path, reg, COMMIT, resamples=50,
+                  options=C.Options(unequal_reps="rep1"))
+    assert "pairing" not in _cmp(doc, "m1")
+
+
+def _write_families(root: Path, body: str) -> Path:
+    p = root / "config/v2/analysis_families.yaml"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(body.encode())
+    return p
+
+
+FAMILIES = """schema: rce050-families/1
+models: [m1, m2]
+secondary:
+  - id: H7-kg
+    pair: "A2:A1"
+  - id: H5
+    model_interaction: "A2:A4"
+"""
+
+
+def test_declared_family_and_model_interaction(repo):
+    root, reg, runs = repo
+    a1 = _write_run(root, "a1-m1", "A1", "m1", A4_M1)          # A1 = A4 hits on m1 only
+    fam = _write_families(root, FAMILIES)
+    doc = C.build(runs + [a1], root, reg, COMMIT, resamples=200,
+                  options=C.Options(families=fam))
+    assert doc["schema"] == C.SCHEMA_OPTIONS
+    assert doc["inputs"]["families"] == {"path": "config/v2/analysis_families.yaml",
+                                         "sha256": M.sha256_lf(fam)}
+    sec = doc["multiplicity"]["secondary"]
+    assert sec["composition"] == "declared"
+    tests = {t["test"]: t for t in sec["tests"]}
+    assert sorted(tests) == ["H5|m1-vs-m2", "H7-kg|m1", "H7-kg|m2"]   # m fixed at 3
+    assert tests["H7-kg|m2"]["p"] is None and "missing" in tests["H7-kg|m2"]
+    assert tests["H7-kg|m1"]["p"] == pytest.approx(0.625)            # McNemar (3, 1)
+    # H5: dd per case = (A2-A4|m1) - (A2-A4|m2) = [-1, 0, 0, -2, 0, -1]: estimate -4/6,
+    # exact sign-flip over three non-zero clusters: p two-sided 2/8
+    assert tests["H5|m1-vs-m2"]["p"] == pytest.approx(0.25)
+    assert tests["H5|m1-vs-m2"]["p_source"] == "signflip"
+    # Holm with the missing test at p = 1: sorted 0.25, 0.625, 1 -> 0.75, 1.0, 1.0
+    assert tests["H5|m1-vs-m2"]["p_holm"] == pytest.approx(0.75)
+    assert any("without runs" in w for w in doc["warnings"])
+    it = next(i for i in doc["interactions"] if i["kind"] == "model_interaction")
+    blk = it["results"]["primary"]["all"]["pooled"]
+    assert blk["contrast"]["AC@1"]["estimate"] == pytest.approx(-4 / 6, abs=1e-6)
+    assert blk["signflip_ac1"]["p_less"] == pytest.approx(1 / 8)
+    roles = {(c["first"], c["second"], c["model"]): c["role"] for c in doc["comparisons"]}
+    assert roles[("A2", "A4", "m1")] == "primary"
+    assert roles[("A2", "A1", "m1")] == "secondary"
+    md = C.render_md(doc, "x.json")
+    assert "H7-kg|m2 missing" in md and "## Interactions" in md
+
+
+def test_model_interaction_cli_option(repo):
+    root, reg, runs = repo
+    doc = C.build(runs, root, reg, COMMIT, resamples=200,
+                  options=C.Options(model_interactions=("A2:A4",)))
+    it = doc["interactions"]
+    assert len(it) == 1 and it[0]["source"] == "cli" and it[0]["id"] == "(A2-A4|m1) - (A2-A4|m2)"
+    assert [t["weight"] for t in it[0]["terms"]] == [1.0, -1.0, -1.0, 1.0]
+    sf = it[0]["results"]["primary"]["all"]["pooled"]["signflip_ac1"]
+    assert sf["p_two_sided"] == pytest.approx(0.25)
+    # secondary family still the default (pairs present): interactions are not in Holm
+    assert doc["multiplicity"]["secondary"]["tests"] == []
+    with pytest.raises(C.StatsError, match="at least two models"):
+        C.build(runs[:2], root, reg, COMMIT, resamples=10,
+                options=C.Options(model_interactions=("A2:A4",)))
+
+
+def test_families_yaml_validation(repo, tmp_path):
+    root, reg, runs = repo
+    bad = _write_families(root, FAMILIES.replace("rce050-families/1", "x"))
+    with pytest.raises(C.StatsError, match="schema"):
+        C.build(runs, root, reg, COMMIT, resamples=10, options=C.Options(families=bad))
+    prim = _write_families(root, FAMILIES.replace('"A2:A1"', '"A2:A4"'))
+    with pytest.raises(C.StatsError, match="primary pair"):
+        C.build(runs, root, reg, COMMIT, resamples=10, options=C.Options(families=prim))
+    two = _write_families(root, FAMILIES + "  - id: H5\n    pair: \"A4:A2\"\n")
+    with pytest.raises(C.StatsError, match="duplicate id"):
+        C.build(runs, root, reg, COMMIT, resamples=10, options=C.Options(families=two))
+    with pytest.raises(C.StatsError):
+        C.build(runs, root, reg, COMMIT, resamples=10,
+                options=C.Options(bootstrap_strata="fault"))
+
+
+def test_cli_option_flags_recorded(repo):
+    root, reg, runs = repo
+    out = root / "experiments/v2/results/opt.json"
+    assert C.main([str(r) for r in runs] + [
+        "--root", str(root), "--registry", str(reg), "--out", str(out), "--resamples", "50",
+        "--allow-dirty", "--signflip", "--signflip-flips", "999", "--signflip-seed", "11",
+        "--bootstrap-strata", "system", "--unequal-reps", "rep1",
+        "--model-interaction", "A2:A4"]) == 0
+    ao = json.loads(out.read_text())["parameters"]["analysis_options"]
+    assert ao["defaults"] is False
+    assert (ao["signflip"]["enabled"], ao["signflip"]["flips"], ao["signflip"]["seed"]) \
+        == (True, 999, 11)
+    assert ao["bootstrap_strata"]["value"] == "system"
+    assert ao["unequal_reps"]["value"] == "rep1"
+    assert ao["model_interactions"]["value"] == ["A2:A4"]

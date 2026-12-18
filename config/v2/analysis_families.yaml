@@ -1,0 +1,32 @@
+# Secondary hypothesis family for agent_v2.stats.compare --families (OPEN-4).
+#
+# PROPOSAL, NOT ADOPTED. This file mirrors the recommendation of the decision sheet
+# experiments/v2/prereg_open_points.md (OPEN-4, OPEN-16). It is read only when
+# --families is passed; the default behaviour (secondary family = every non-primary
+# pair present in the input runs) is unchanged until the author decides. Once adopted,
+# the file is frozen with the preregistration tag and any later edit is a deviation.
+#
+# Holm is applied over exactly the tests listed here: one test per (entry, model), or
+# one per entry for model_interaction. A declared test whose arms have no runs is kept
+# in the family with p = 1 (the family size m does not depend on the runs given).
+# Every test is two-sided on the AC@1 difference (primary view, all cases, pooled):
+#   pair               FIRST:SECOND, p from --family-test (mcnemar | signflip)
+#   interaction        (PAIR1) - (PAIR2) within one model, cluster sign-flip
+#   model_interaction  (PAIR | models[0]) - (PAIR | models[1]), cluster sign-flip
+#
+# Not expressible here (between-subset contrasts, no paired per-case difference):
+# H4-size (A2-A4 on TT minus on OB) and H2/H3 (tagged vs untagged cases).
+schema: rce050-families/1
+models: [gpt-oss-120b, sonnet-4.6]
+secondary:
+  - id: H7-kg            # hierarchical minus single agent, KG substrate
+    pair: "A2:A1"
+  - id: H7-rag           # hierarchical minus single agent, RAG substrate
+    pair: "A4:A3"
+  - id: H6-l3            # with minus without L3 (OB only)
+    pair: "A2:A7"
+  - id: H4-traces        # (A9t-A2 - A9t-A4) - (A2 - A4), no-traces contrast
+    interaction: ["A9t-A2:A9t-A4", "A2:A4"]
+  - id: H5               # arm x model interaction of the primary contrast
+    model_interaction: "A2:A4"
+    models: [gpt-oss-120b, sonnet-4.6]
