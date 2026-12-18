@@ -79,7 +79,8 @@ def extract_all(profile: Profile, source_root: Path, s4_path: Path | None, get_p
         "system": profile.system,
         "profile": profile.path.as_posix(),
         "profile_sha256": profile.sha256(),
-        "source": {k: profile.raw["source"][k] for k in ("repo", "tag", "commit")},
+        "source": {k: profile.raw["source"][k] for k in ("repo", "tag", "commit", "service_repos")
+                   if k != "service_repos" or profile.raw["source"].get(k)},
         "tooling": _ts_versions(),
         "input_sha256": {rel: file_sha256(source_root / rel) for rel in inputs},
         "s4_input": s4_input,

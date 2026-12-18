@@ -1,0 +1,2318 @@
+{
+  "system": "RE2-SS",
+  "kg_version": "v2",
+  "profile_sha256": "c99b63b8a06f1978c080eec869f21db22da7707f2f5382614adcff0fe27f6021",
+  "source": {
+    "repo": "https://github.com/microservices-demo/microservices-demo",
+    "tag": "untagged (master head, archived)",
+    "commit": "9dff06fae4981921caec6a62393a6ebfce4b3e3f",
+    "service_repos": [
+      {
+        "dir": "front-end",
+        "repo": "https://github.com/microservices-demo/front-end",
+        "tag": "0.3.12",
+        "commit": "b2308a3ecc70b9ac97b93ce73985e57d5d0c186b"
+      },
+      {
+        "dir": "catalogue",
+        "repo": "https://github.com/microservices-demo/catalogue",
+        "tag": "0.3.5",
+        "commit": "93452255c62cac6e44f5d86376d7cb3c5409e162"
+      },
+      {
+        "dir": "user",
+        "repo": "https://github.com/microservices-demo/user",
+        "tag": "0.4.7",
+        "commit": "1968fe09635e320bb573260a27711f08f7a4a43a"
+      },
+      {
+        "dir": "payment",
+        "repo": "https://github.com/microservices-demo/payment",
+        "tag": "0.4.3",
+        "commit": "923c8b030364fd4e217c54cd1e30150b7cad4266"
+      },
+      {
+        "dir": "carts",
+        "repo": "https://github.com/microservices-demo/carts",
+        "tag": "0.4.8",
+        "commit": "d0a55c9f483269034ab9f2473c1a738b2d7d422b"
+      },
+      {
+        "dir": "orders",
+        "repo": "https://github.com/microservices-demo/orders",
+        "tag": "0.4.7",
+        "commit": "e97ec6530811c92babbcb4227cf2d77896b5c26d"
+      },
+      {
+        "dir": "shipping",
+        "repo": "https://github.com/microservices-demo/shipping",
+        "tag": "0.4.8",
+        "commit": "c3bc9015fdbfce1265370502c4fd19b45120550e"
+      },
+      {
+        "dir": "queue-master",
+        "repo": "https://github.com/microservices-demo/queue-master",
+        "tag": "0.3.1",
+        "commit": "ca72773d51ca4676306e6c5f25835990f3753748"
+      }
+    ]
+  },
+  "excluded_sources": [],
+  "n_nodes": 61,
+  "n_edges": 79,
+  "edge_counts": {
+    "CALLS": 25,
+    "EXPOSES": 47,
+    "USES_DB": 7
+  },
+  "nodes": [
+    {
+      "label": "FrontEnd",
+      "name": "FrontEnd",
+      "kind": "service",
+      "k8s_name": "front-end",
+      "language": "javascript",
+      "trace_names": [],
+      "proto_service": null
+    },
+    {
+      "label": "Catalogue",
+      "name": "Catalogue",
+      "kind": "service",
+      "k8s_name": "catalogue",
+      "language": "go",
+      "trace_names": [],
+      "proto_service": null
+    },
+    {
+      "label": "User",
+      "name": "User",
+      "kind": "service",
+      "k8s_name": "user",
+      "language": "go",
+      "trace_names": [],
+      "proto_service": null
+    },
+    {
+      "label": "Payment",
+      "name": "Payment",
+      "kind": "service",
+      "k8s_name": "payment",
+      "language": "go",
+      "trace_names": [],
+      "proto_service": null
+    },
+    {
+      "label": "Carts",
+      "name": "Carts",
+      "kind": "service",
+      "k8s_name": "carts",
+      "language": "java",
+      "trace_names": [],
+      "proto_service": null
+    },
+    {
+      "label": "Orders",
+      "name": "Orders",
+      "kind": "service",
+      "k8s_name": "orders",
+      "language": "java",
+      "trace_names": [],
+      "proto_service": null
+    },
+    {
+      "label": "Shipping",
+      "name": "Shipping",
+      "kind": "service",
+      "k8s_name": "shipping",
+      "language": "java",
+      "trace_names": [],
+      "proto_service": null
+    },
+    {
+      "label": "QueueMaster",
+      "name": "QueueMaster",
+      "kind": "service",
+      "k8s_name": "queue-master",
+      "language": "java",
+      "trace_names": [],
+      "proto_service": null
+    },
+    {
+      "label": "Database",
+      "name": "CartsDb",
+      "kind": "datastore",
+      "k8s_name": "carts-db",
+      "engine": "mongodb",
+      "metric_entity": "carts-db"
+    },
+    {
+      "label": "Database",
+      "name": "CatalogueDb",
+      "kind": "datastore",
+      "k8s_name": "catalogue-db",
+      "engine": "mysql",
+      "metric_entity": "catalogue-db"
+    },
+    {
+      "label": "Database",
+      "name": "OrdersDb",
+      "kind": "datastore",
+      "k8s_name": "orders-db",
+      "engine": "mongodb",
+      "metric_entity": "orders-db"
+    },
+    {
+      "label": "Database",
+      "name": "UserDb",
+      "kind": "datastore",
+      "k8s_name": "user-db",
+      "engine": "mongodb",
+      "metric_entity": "user-db"
+    },
+    {
+      "label": "Database",
+      "name": "SessionDb",
+      "kind": "datastore",
+      "k8s_name": "session-db",
+      "engine": "redis",
+      "metric_entity": "session-db"
+    },
+    {
+      "label": "Database",
+      "name": "Rabbitmq",
+      "kind": "datastore",
+      "k8s_name": "rabbitmq",
+      "engine": "rabbitmq",
+      "metric_entity": "rabbitmq"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Carts.DELETE /carts/{customerId}",
+      "kind": "rpc_method",
+      "service": "Carts",
+      "method": "DELETE /carts/{customerId}"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Carts.DELETE /carts/{customerId}/items/{itemId}",
+      "kind": "rpc_method",
+      "service": "Carts",
+      "method": "DELETE /carts/{customerId}/items/{itemId}"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Carts.DELETE /items/{id}",
+      "kind": "rpc_method",
+      "service": "Carts",
+      "method": "DELETE /items/{id}"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Carts.GET /carts/{customerId}",
+      "kind": "rpc_method",
+      "service": "Carts",
+      "method": "GET /carts/{customerId}"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Carts.GET /carts/{customerId}/items",
+      "kind": "rpc_method",
+      "service": "Carts",
+      "method": "GET /carts/{customerId}/items"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Carts.GET /carts/{customerId}/items/{itemId}",
+      "kind": "rpc_method",
+      "service": "Carts",
+      "method": "GET /carts/{customerId}/items/{itemId}"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Carts.GET /carts/{customerId}/merge",
+      "kind": "rpc_method",
+      "service": "Carts",
+      "method": "GET /carts/{customerId}/merge"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Carts.GET /health",
+      "kind": "rpc_method",
+      "service": "Carts",
+      "method": "GET /health"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Carts.GET /items",
+      "kind": "rpc_method",
+      "service": "Carts",
+      "method": "GET /items"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Carts.GET /items/{id}",
+      "kind": "rpc_method",
+      "service": "Carts",
+      "method": "GET /items/{id}"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Carts.PATCH /carts/{customerId}/items",
+      "kind": "rpc_method",
+      "service": "Carts",
+      "method": "PATCH /carts/{customerId}/items"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Carts.PATCH /items/{id}",
+      "kind": "rpc_method",
+      "service": "Carts",
+      "method": "PATCH /items/{id}"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Carts.POST /carts/{customerId}/items",
+      "kind": "rpc_method",
+      "service": "Carts",
+      "method": "POST /carts/{customerId}/items"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Carts.POST /items",
+      "kind": "rpc_method",
+      "service": "Carts",
+      "method": "POST /items"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Carts.PUT /items/{id}",
+      "kind": "rpc_method",
+      "service": "Carts",
+      "method": "PUT /items/{id}"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Catalogue.GET /catalogue",
+      "kind": "rpc_method",
+      "service": "Catalogue",
+      "method": "GET /catalogue"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Catalogue.GET /catalogue/images/**",
+      "kind": "rpc_method",
+      "service": "Catalogue",
+      "method": "GET /catalogue/images/**"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Catalogue.GET /catalogue/size",
+      "kind": "rpc_method",
+      "service": "Catalogue",
+      "method": "GET /catalogue/size"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Catalogue.GET /catalogue/{id}",
+      "kind": "rpc_method",
+      "service": "Catalogue",
+      "method": "GET /catalogue/{id}"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Catalogue.GET /health/**",
+      "kind": "rpc_method",
+      "service": "Catalogue",
+      "method": "GET /health/**"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Catalogue.GET /tags",
+      "kind": "rpc_method",
+      "service": "Catalogue",
+      "method": "GET /tags"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Orders.DELETE /orders/{id}",
+      "kind": "rpc_method",
+      "service": "Orders",
+      "method": "DELETE /orders/{id}"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Orders.GET /health",
+      "kind": "rpc_method",
+      "service": "Orders",
+      "method": "GET /health"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Orders.GET /orders",
+      "kind": "rpc_method",
+      "service": "Orders",
+      "method": "GET /orders"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Orders.GET /orders/search",
+      "kind": "rpc_method",
+      "service": "Orders",
+      "method": "GET /orders/search"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Orders.GET /orders/search/customerId",
+      "kind": "rpc_method",
+      "service": "Orders",
+      "method": "GET /orders/search/customerId"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Orders.GET /orders/{id}",
+      "kind": "rpc_method",
+      "service": "Orders",
+      "method": "GET /orders/{id}"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Orders.PATCH /orders/{id}",
+      "kind": "rpc_method",
+      "service": "Orders",
+      "method": "PATCH /orders/{id}"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Orders.POST /orders",
+      "kind": "rpc_method",
+      "service": "Orders",
+      "method": "POST /orders"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Orders.PUT /orders/{id}",
+      "kind": "rpc_method",
+      "service": "Orders",
+      "method": "PUT /orders/{id}"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Payment.GET /health",
+      "kind": "rpc_method",
+      "service": "Payment",
+      "method": "GET /health"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Payment.POST /paymentAuth",
+      "kind": "rpc_method",
+      "service": "Payment",
+      "method": "POST /paymentAuth"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "QueueMaster.GET /health",
+      "kind": "rpc_method",
+      "service": "QueueMaster",
+      "method": "GET /health"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Shipping.GET /health",
+      "kind": "rpc_method",
+      "service": "Shipping",
+      "method": "GET /health"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Shipping.GET /shipping",
+      "kind": "rpc_method",
+      "service": "Shipping",
+      "method": "GET /shipping"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Shipping.GET /shipping/{id}",
+      "kind": "rpc_method",
+      "service": "Shipping",
+      "method": "GET /shipping/{id}"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "Shipping.POST /shipping",
+      "kind": "rpc_method",
+      "service": "Shipping",
+      "method": "POST /shipping"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "User.DELETE /**",
+      "kind": "rpc_method",
+      "service": "User",
+      "method": "DELETE /**"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "User.GET /addresses/**",
+      "kind": "rpc_method",
+      "service": "User",
+      "method": "GET /addresses/**"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "User.GET /cards/**",
+      "kind": "rpc_method",
+      "service": "User",
+      "method": "GET /cards/**"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "User.GET /customers/**",
+      "kind": "rpc_method",
+      "service": "User",
+      "method": "GET /customers/**"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "User.GET /health/**",
+      "kind": "rpc_method",
+      "service": "User",
+      "method": "GET /health/**"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "User.GET /login",
+      "kind": "rpc_method",
+      "service": "User",
+      "method": "GET /login"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "User.POST /addresses",
+      "kind": "rpc_method",
+      "service": "User",
+      "method": "POST /addresses"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "User.POST /cards",
+      "kind": "rpc_method",
+      "service": "User",
+      "method": "POST /cards"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "User.POST /customers",
+      "kind": "rpc_method",
+      "service": "User",
+      "method": "POST /customers"
+    },
+    {
+      "label": "RpcMethod",
+      "name": "User.POST /register",
+      "kind": "rpc_method",
+      "service": "User",
+      "method": "POST /register"
+    }
+  ],
+  "edges": [
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.DELETE /carts/{customerId}",
+      "method": "DELETE /carts/{customerId}",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_mapping",
+          "ref": "carts/src/main/java/works/weave/socks/cart/controllers/CartsController.java:29",
+          "detail": "CartsController.delete -> DELETE /carts/{customerId}"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.DELETE /carts/{customerId}/items/{itemId}",
+      "method": "DELETE /carts/{customerId}/items/{itemId}",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_mapping",
+          "ref": "carts/src/main/java/works/weave/socks/cart/controllers/ItemsController.java:63",
+          "detail": "ItemsController.removeItem -> DELETE /carts/{customerId}/items/{itemId}"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.DELETE /items/{id}",
+      "method": "DELETE /items/{id}",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_repository",
+          "ref": "carts/src/main/java/works/weave/socks/cart/repositories/ItemRepository.java:7",
+          "detail": "ItemRepository (item) -> DELETE /items/{id}"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.GET /carts/{customerId}",
+      "method": "GET /carts/{customerId}",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_mapping",
+          "ref": "carts/src/main/java/works/weave/socks/cart/controllers/CartsController.java:23",
+          "detail": "CartsController.get -> GET /carts/{customerId}"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.GET /carts/{customerId}/items",
+      "method": "GET /carts/{customerId}/items",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_mapping",
+          "ref": "carts/src/main/java/works/weave/socks/cart/controllers/ItemsController.java:39",
+          "detail": "ItemsController.getItems -> GET /carts/{customerId}/items"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.GET /carts/{customerId}/items/{itemId}",
+      "method": "GET /carts/{customerId}/items/{itemId}",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_mapping",
+          "ref": "carts/src/main/java/works/weave/socks/cart/controllers/ItemsController.java:33",
+          "detail": "ItemsController.get -> GET /carts/{customerId}/items/{itemId}"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.GET /carts/{customerId}/merge",
+      "method": "GET /carts/{customerId}/merge",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_mapping",
+          "ref": "carts/src/main/java/works/weave/socks/cart/controllers/CartsController.java:35",
+          "detail": "CartsController.mergeCarts -> GET /carts/{customerId}/merge"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.GET /health",
+      "method": "GET /health",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_mapping",
+          "ref": "carts/src/main/java/works/weave/socks/cart/controllers/HealthCheckController.java:23",
+          "detail": "HealthCheckController.getHealth -> GET /health"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.GET /items",
+      "method": "GET /items",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_repository",
+          "ref": "carts/src/main/java/works/weave/socks/cart/repositories/ItemRepository.java:7",
+          "detail": "ItemRepository (collection) -> GET /items"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.GET /items/{id}",
+      "method": "GET /items/{id}",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_repository",
+          "ref": "carts/src/main/java/works/weave/socks/cart/repositories/ItemRepository.java:7",
+          "detail": "ItemRepository (item) -> GET /items/{id}"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.PATCH /carts/{customerId}/items",
+      "method": "PATCH /carts/{customerId}/items",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_mapping",
+          "ref": "carts/src/main/java/works/weave/socks/cart/controllers/ItemsController.java:76",
+          "detail": "ItemsController.updateItem -> PATCH /carts/{customerId}/items"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.PATCH /items/{id}",
+      "method": "PATCH /items/{id}",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_repository",
+          "ref": "carts/src/main/java/works/weave/socks/cart/repositories/ItemRepository.java:7",
+          "detail": "ItemRepository (item) -> PATCH /items/{id}"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.POST /carts/{customerId}/items",
+      "method": "POST /carts/{customerId}/items",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_mapping",
+          "ref": "carts/src/main/java/works/weave/socks/cart/controllers/ItemsController.java:45",
+          "detail": "ItemsController.addToCart -> POST /carts/{customerId}/items"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.POST /items",
+      "method": "POST /items",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_repository",
+          "ref": "carts/src/main/java/works/weave/socks/cart/repositories/ItemRepository.java:7",
+          "detail": "ItemRepository (collection) -> POST /items"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.PUT /items/{id}",
+      "method": "PUT /items/{id}",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_repository",
+          "ref": "carts/src/main/java/works/weave/socks/cart/repositories/ItemRepository.java:7",
+          "detail": "ItemRepository (item) -> PUT /items/{id}"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Catalogue",
+      "dst": "Catalogue.GET /catalogue",
+      "method": "GET /catalogue",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_route",
+          "ref": "catalogue/transport.go:38",
+          "detail": "Path(/catalogue) -> GET /catalogue"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Catalogue",
+      "dst": "Catalogue.GET /catalogue/images/**",
+      "method": "GET /catalogue/images/**",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_route",
+          "ref": "catalogue/transport.go:78",
+          "detail": "PathPrefix(/catalogue/images/) -> GET /catalogue/images/**"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Catalogue",
+      "dst": "Catalogue.GET /catalogue/size",
+      "method": "GET /catalogue/size",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_route",
+          "ref": "catalogue/transport.go:48",
+          "detail": "Path(/catalogue/size) -> GET /catalogue/size"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Catalogue",
+      "dst": "Catalogue.GET /catalogue/{id}",
+      "method": "GET /catalogue/{id}",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_route",
+          "ref": "catalogue/transport.go:58",
+          "detail": "Path(/catalogue/{id}) -> GET /catalogue/{id}"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Catalogue",
+      "dst": "Catalogue.GET /health/**",
+      "method": "GET /health/**",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_route",
+          "ref": "catalogue/transport.go:82",
+          "detail": "PathPrefix(/health) -> GET /health/**"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Catalogue",
+      "dst": "Catalogue.GET /tags",
+      "method": "GET /tags",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_route",
+          "ref": "catalogue/transport.go:68",
+          "detail": "Path(/tags) -> GET /tags"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Orders",
+      "dst": "Orders.DELETE /orders/{id}",
+      "method": "DELETE /orders/{id}",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_repository",
+          "ref": "orders/src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java:11",
+          "detail": "CustomerOrderRepository (item) -> DELETE /orders/{id}"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Orders",
+      "dst": "Orders.GET /health",
+      "method": "GET /health",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_mapping",
+          "ref": "orders/src/main/java/works/weave/socks/orders/controllers/HealthCheckController.java:23",
+          "detail": "HealthCheckController.getHealth -> GET /health"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Orders",
+      "dst": "Orders.GET /orders",
+      "method": "GET /orders",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_repository",
+          "ref": "orders/src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java:11",
+          "detail": "CustomerOrderRepository (collection) -> GET /orders"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Orders",
+      "dst": "Orders.GET /orders/search",
+      "method": "GET /orders/search",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_repository",
+          "ref": "orders/src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java:11",
+          "detail": "CustomerOrderRepository (search index) -> GET /orders/search"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Orders",
+      "dst": "Orders.GET /orders/search/customerId",
+      "method": "GET /orders/search/customerId",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_repository",
+          "ref": "orders/src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java:13",
+          "detail": "CustomerOrderRepository.findByCustomerId -> GET /orders/search/customerId"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Orders",
+      "dst": "Orders.GET /orders/{id}",
+      "method": "GET /orders/{id}",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_repository",
+          "ref": "orders/src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java:11",
+          "detail": "CustomerOrderRepository (item) -> GET /orders/{id}"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Orders",
+      "dst": "Orders.PATCH /orders/{id}",
+      "method": "PATCH /orders/{id}",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_repository",
+          "ref": "orders/src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java:11",
+          "detail": "CustomerOrderRepository (item) -> PATCH /orders/{id}"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Orders",
+      "dst": "Orders.POST /orders",
+      "method": "POST /orders",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_repository",
+          "ref": "orders/src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java:11",
+          "detail": "CustomerOrderRepository (collection) -> POST /orders"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Orders",
+      "dst": "Orders.PUT /orders/{id}",
+      "method": "PUT /orders/{id}",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_repository",
+          "ref": "orders/src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java:11",
+          "detail": "CustomerOrderRepository (item) -> PUT /orders/{id}"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Payment",
+      "dst": "Payment.GET /health",
+      "method": "GET /health",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_route",
+          "ref": "payment/transport.go:36",
+          "detail": "Path(/health) -> GET /health"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Payment",
+      "dst": "Payment.POST /paymentAuth",
+      "method": "POST /paymentAuth",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_route",
+          "ref": "payment/transport.go:29",
+          "detail": "Path(/paymentAuth) -> POST /paymentAuth"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "QueueMaster",
+      "dst": "QueueMaster.GET /health",
+      "method": "GET /health",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_mapping",
+          "ref": "queue-master/src/main/java/works/weave/socks/queuemaster/controllers/HealthCheckController.java:27",
+          "detail": "HealthCheckController.getHealth -> GET /health"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Shipping",
+      "dst": "Shipping.GET /health",
+      "method": "GET /health",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_mapping",
+          "ref": "shipping/src/main/java/works/weave/socks/shipping/controllers/ShippingController.java:52",
+          "detail": "ShippingController.getHealth -> GET /health"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Shipping",
+      "dst": "Shipping.GET /shipping",
+      "method": "GET /shipping",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_mapping",
+          "ref": "shipping/src/main/java/works/weave/socks/shipping/controllers/ShippingController.java:26",
+          "detail": "ShippingController.getShipping -> GET /shipping"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Shipping",
+      "dst": "Shipping.GET /shipping/{id}",
+      "method": "GET /shipping/{id}",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_mapping",
+          "ref": "shipping/src/main/java/works/weave/socks/shipping/controllers/ShippingController.java:31",
+          "detail": "ShippingController.getShippingById -> GET /shipping/{id}"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Shipping",
+      "dst": "Shipping.POST /shipping",
+      "method": "POST /shipping",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_mapping",
+          "ref": "shipping/src/main/java/works/weave/socks/shipping/controllers/ShippingController.java:37",
+          "detail": "ShippingController.postShipping -> POST /shipping"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.DELETE /**",
+      "method": "DELETE /**",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_route",
+          "ref": "user/api/transport.go:86",
+          "detail": "PathPrefix(/) -> DELETE /**"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.GET /addresses/**",
+      "method": "GET /addresses/**",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_route",
+          "ref": "user/api/transport.go:62",
+          "detail": "PathPrefix(/addresses) -> GET /addresses/**"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.GET /cards/**",
+      "method": "GET /cards/**",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_route",
+          "ref": "user/api/transport.go:56",
+          "detail": "PathPrefix(/cards) -> GET /cards/**"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.GET /customers/**",
+      "method": "GET /customers/**",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_route",
+          "ref": "user/api/transport.go:50",
+          "detail": "PathPrefix(/customers) -> GET /customers/**"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.GET /health/**",
+      "method": "GET /health/**",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_route",
+          "ref": "user/api/transport.go:92",
+          "detail": "PathPrefix(/health) -> GET /health/**"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.GET /login",
+      "method": "GET /login",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_route",
+          "ref": "user/api/transport.go:38",
+          "detail": "Path(/login) -> GET /login"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.POST /addresses",
+      "method": "POST /addresses",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_route",
+          "ref": "user/api/transport.go:74",
+          "detail": "Path(/addresses) -> POST /addresses"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.POST /cards",
+      "method": "POST /cards",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_route",
+          "ref": "user/api/transport.go:80",
+          "detail": "Path(/cards) -> POST /cards"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.POST /customers",
+      "method": "POST /customers",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_route",
+          "ref": "user/api/transport.go:68",
+          "detail": "Path(/customers) -> POST /customers"
+        }
+      ]
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.POST /register",
+      "method": "POST /register",
+      "rule": "R-EXP",
+      "sources": [
+        "S3"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S3",
+          "kind": "rest_route",
+          "ref": "user/api/transport.go:44",
+          "detail": "Path(/register) -> POST /register"
+        }
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Carts",
+      "method": "DELETE /carts/{customerId}",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/cart/index.js:32",
+          "detail": "request DELETE http://carts/carts/{}"
+        }
+      ],
+      "pair_sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Carts",
+      "method": "DELETE /carts/{customerId}/items/{itemId}",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/cart/index.js:55",
+          "detail": "request DELETE http://carts/carts/{}/items/{}"
+        }
+      ],
+      "pair_sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Carts",
+      "method": "GET /carts/{customerId}/items",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/cart/index.js:16",
+          "detail": "request GET http://carts/carts/{}/items"
+        }
+      ],
+      "pair_sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Carts",
+      "method": "GET /carts/{customerId}/merge",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/user/index.js:192",
+          "detail": "request GET http://carts/carts/{}/merge?sessionId={}"
+        },
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/user/index.js:221",
+          "detail": "request GET http://carts/carts/{}/merge?sessionId={}"
+        },
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/user/index.js:286",
+          "detail": "request GET http://carts/carts/{}/merge?sessionId={}"
+        }
+      ],
+      "pair_sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Carts",
+      "method": "PATCH /carts/{customerId}/items",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/cart/index.js:138",
+          "detail": "request PATCH http://carts/carts/{}/items"
+        }
+      ],
+      "pair_sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Carts",
+      "method": "POST /carts/{customerId}/items",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/cart/index.js:90",
+          "detail": "request POST http://carts/carts/{}/items"
+        }
+      ],
+      "pair_sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Catalogue",
+      "method": "GET /catalogue/{id}",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/cart/index.js:125",
+          "detail": "request GET http://catalogue/catalogue/{}"
+        },
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/cart/index.js:77",
+          "detail": "request GET http://catalogue/catalogue/{}"
+        }
+      ],
+      "pair_sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Catalogue",
+      "method": "GET /tags",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/catalogue/index.js:22",
+          "detail": "helpers.simpleHttpRequest GET http://catalogue/tags"
+        }
+      ],
+      "pair_sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Orders",
+      "method": "GET /orders/search/customerId",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/orders/index.js:22",
+          "detail": "request GET http://orders/orders/search/customerId?sort=date&custId={}"
+        }
+      ],
+      "pair_sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Orders",
+      "method": "POST /orders",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/orders/index.js:128",
+          "detail": "request POST http://orders/orders"
+        }
+      ],
+      "pair_sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "DELETE /**",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/user/index.js:136",
+          "detail": "request DELETE http://user/customers/{}"
+        },
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/user/index.js:153",
+          "detail": "request DELETE http://user/addresses/{}"
+        },
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/user/index.js:170",
+          "detail": "request DELETE http://user/cards/{}"
+        }
+      ],
+      "pair_sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "GET /addresses/**",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/user/index.js:18",
+          "detail": "helpers.simpleHttpRequest GET http://user/addresses"
+        }
+      ],
+      "pair_sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "GET /cards/**",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/user/index.js:11",
+          "detail": "helpers.simpleHttpRequest GET http://user/cards/{}"
+        },
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/user/index.js:21",
+          "detail": "helpers.simpleHttpRequest GET http://user/cards"
+        }
+      ],
+      "pair_sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "GET /customers/**",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/orders/index.js:60",
+          "detail": "request GET http://user/customers/{}"
+        },
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/user/index.js:15",
+          "detail": "helpers.simpleHttpRequest GET http://user/customers"
+        },
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/user/index.js:71",
+          "detail": "request GET http://user/customers/{}/cards"
+        },
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/user/index.js:8",
+          "detail": "helpers.simpleHttpRequest GET http://user/customers/{}"
+        },
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/user/index.js:94",
+          "detail": "request GET http://user/customers/{}/addresses"
+        }
+      ],
+      "pair_sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "GET /login",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/user/index.js:261",
+          "detail": "request GET http://user/login"
+        }
+      ],
+      "pair_sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "POST /addresses",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/user/index.js:55",
+          "detail": "request POST http://user/addresses"
+        }
+      ],
+      "pair_sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "POST /cards",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/user/index.js:119",
+          "detail": "request POST http://user/cards"
+        }
+      ],
+      "pair_sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "POST /customers",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/user/index.js:35",
+          "detail": "request POST http://user/customers"
+        }
+      ],
+      "pair_sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "POST /register",
+      "rule": "R-CALL-M",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "rest_call",
+          "ref": "front-end/api/user/index.js:192",
+          "detail": "request POST http://user/register"
+        }
+      ],
+      "pair_sources": [
+        "S2"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "Orders",
+      "dst": "Carts",
+      "method": "GET /carts/{customerId}/items",
+      "rule": "R-CUR",
+      "sources": [
+        "S5"
+      ],
+      "confidence": "curated",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S5",
+          "kind": "curated",
+          "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:71; front-end/api/orders/index.js:74; front-end/api/endpoints.js:20",
+          "detail": "asyncGetService.getDataList(item.items, ...): item.items is set by the front-end to endpoints.cartsUrl + \"/\" + custId + \"/items\" (http://carts/carts/<custId>/items). (by KG build 2026-12-18, pending author approval)"
+        }
+      ],
+      "pair_sources": [
+        "S5"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "Orders",
+      "dst": "Payment",
+      "method": "POST /paymentAuth",
+      "rule": "R-CUR",
+      "sources": [
+        "S5"
+      ],
+      "confidence": "curated",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S5",
+          "kind": "curated",
+          "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:85; orders/src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java:11",
+          "detail": "asyncGetService.postResource(config.getPaymentUri(), ...): the URI is built by OrdersConfigurationProperties as new ServiceUri(new Hostname(\"payment\"), new Domain(domain), \"/paymentAuth\") with domain empty by default; S2 cannot evaluate the helper class. (by KG build 2026-12-18, pending author approval)"
+        }
+      ],
+      "pair_sources": [
+        "S5"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "Orders",
+      "dst": "Shipping",
+      "method": "POST /shipping",
+      "rule": "R-CUR",
+      "sources": [
+        "S5"
+      ],
+      "confidence": "curated",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S5",
+          "kind": "curated",
+          "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:101; orders/src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java:15",
+          "detail": "asyncGetService.postResource(config.getShippingUri(), ...): the URI is built by OrdersConfigurationProperties as new ServiceUri(new Hostname(\"shipping\"), new Domain(domain), \"/shipping\"); S2 cannot evaluate the helper class. (by KG build 2026-12-18, pending author approval)"
+        }
+      ],
+      "pair_sources": [
+        "S5"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "Orders",
+      "dst": "User",
+      "method": "GET /addresses/**",
+      "rule": "R-CUR",
+      "sources": [
+        "S5"
+      ],
+      "confidence": "curated",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S5",
+          "kind": "curated",
+          "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:62; front-end/api/orders/index.js:91; user/users/links.go:26",
+          "detail": "asyncGetService.getResource(item.address, ...): item.address is the self link of the first address returned by user (http://user/addresses/<id>), set by the front-end before POST /orders. (by KG build 2026-12-18, pending author approval)"
+        }
+      ],
+      "pair_sources": [
+        "S5"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "Orders",
+      "dst": "User",
+      "method": "GET /cards/**",
+      "rule": "R-CUR",
+      "sources": [
+        "S5"
+      ],
+      "confidence": "curated",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S5",
+          "kind": "curated",
+          "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:68; front-end/api/orders/index.js:106; user/users/links.go:26",
+          "detail": "asyncGetService.getResource(item.card, ...): item.card is the self link of the first card returned by user (http://user/cards/<id>), set by the front-end before POST /orders. (by KG build 2026-12-18, pending author approval)"
+        }
+      ],
+      "pair_sources": [
+        "S5"
+      ]
+    },
+    {
+      "type": "CALLS",
+      "src": "Orders",
+      "dst": "User",
+      "method": "GET /customers/**",
+      "rule": "R-CUR",
+      "sources": [
+        "S5"
+      ],
+      "confidence": "curated",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S5",
+          "kind": "curated",
+          "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:65; front-end/api/orders/index.js:67; user/users/links.go:26; user/docker/user/Dockerfile-release:22",
+          "detail": "asyncGetService.getResource(item.customer, ...): item.customer is the hypermedia link the front-end copies from user's GET /customers/{id} response (_links.customer.href); user builds its links as http://<HATEAOS>/customers/<id> and its release image sets HATEAOS=user. (by KG build 2026-12-18, pending author approval)"
+        }
+      ],
+      "pair_sources": [
+        "S5"
+      ]
+    },
+    {
+      "type": "USES_DB",
+      "src": "Carts",
+      "dst": "CartsDb",
+      "method": null,
+      "rule": "R-USES",
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "config_file",
+          "ref": "carts/src/main/resources/application.properties:2",
+          "detail": "spring.data.mongodb.uri=mongodb://carts-db:27017/data"
+        },
+        {
+          "source": "S2",
+          "kind": "driver",
+          "ref": "carts/src/main/java/works/weave/socks/cart/controllers/HealthCheckController.java:20",
+          "detail": "type MongoTemplate (mongodb); identity from a host literal in the same file"
+        },
+        {
+          "source": "S2",
+          "kind": "driver",
+          "ref": "carts/src/main/java/works/weave/socks/cart/repositories/CartRepository.java:11",
+          "detail": "type MongoRepository (mongodb); identity from the service's own configuration (S1)"
+        },
+        {
+          "source": "S2",
+          "kind": "driver",
+          "ref": "carts/src/main/java/works/weave/socks/cart/repositories/ItemRepository.java:8",
+          "detail": "type MongoRepository (mongodb); identity from the service's own configuration (S1)"
+        }
+      ]
+    },
+    {
+      "type": "USES_DB",
+      "src": "Catalogue",
+      "dst": "CatalogueDb",
+      "method": null,
+      "rule": "R-USES",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "driver",
+          "ref": "catalogue/cmd/cataloguesvc/main.go:98",
+          "detail": "invocation sqlx.Open (mysql)"
+        }
+      ]
+    },
+    {
+      "type": "USES_DB",
+      "src": "FrontEnd",
+      "dst": "SessionDb",
+      "method": null,
+      "rule": "R-USES",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "driver",
+          "ref": "front-end/config.js:16",
+          "detail": "type RedisStore (redis)"
+        }
+      ]
+    },
+    {
+      "type": "USES_DB",
+      "src": "Orders",
+      "dst": "OrdersDb",
+      "method": null,
+      "rule": "R-USES",
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "config_file",
+          "ref": "orders/src/main/resources/application.properties:2",
+          "detail": "spring.data.mongodb.uri=mongodb://orders-db:27017/data"
+        },
+        {
+          "source": "S2",
+          "kind": "driver",
+          "ref": "orders/src/main/java/works/weave/socks/orders/controllers/HealthCheckController.java:20",
+          "detail": "type MongoTemplate (mongodb); identity from a host literal in the same file"
+        },
+        {
+          "source": "S2",
+          "kind": "driver",
+          "ref": "orders/src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java:12",
+          "detail": "type MongoRepository (mongodb); identity from the service's own configuration (S1)"
+        }
+      ]
+    },
+    {
+      "type": "USES_DB",
+      "src": "QueueMaster",
+      "dst": "Rabbitmq",
+      "method": null,
+      "rule": "R-USES",
+      "sources": [
+        "S2"
+      ],
+      "confidence": "medium",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S2",
+          "kind": "driver",
+          "ref": "queue-master/src/main/java/works/weave/socks/queuemaster/configuration/RabbitMqConfiguration.java:22",
+          "detail": "type CachingConnectionFactory (rabbitmq)"
+        },
+        {
+          "source": "S2",
+          "kind": "driver",
+          "ref": "queue-master/src/main/java/works/weave/socks/queuemaster/configuration/ShippingConsumerConfiguration.java:21",
+          "detail": "type RabbitTemplate (rabbitmq)"
+        },
+        {
+          "source": "S2",
+          "kind": "driver",
+          "ref": "queue-master/src/main/java/works/weave/socks/queuemaster/configuration/ShippingConsumerConfiguration.java:22",
+          "detail": "type RabbitTemplate (rabbitmq)"
+        },
+        {
+          "source": "S2",
+          "kind": "driver",
+          "ref": "queue-master/src/main/java/works/weave/socks/queuemaster/controllers/HealthCheckController.java:24",
+          "detail": "type RabbitTemplate (rabbitmq)"
+        }
+      ]
+    },
+    {
+      "type": "USES_DB",
+      "src": "Shipping",
+      "dst": "Rabbitmq",
+      "method": null,
+      "rule": "R-USES",
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "config_file",
+          "ref": "shipping/src/main/resources/application.properties:2",
+          "detail": "spring.rabbitmq.host=rabbitmq"
+        },
+        {
+          "source": "S2",
+          "kind": "driver",
+          "ref": "shipping/src/main/java/works/weave/socks/shipping/configuration/RabbitMqConfiguration.java:25",
+          "detail": "type CachingConnectionFactory (rabbitmq)"
+        },
+        {
+          "source": "S2",
+          "kind": "driver",
+          "ref": "shipping/src/main/java/works/weave/socks/shipping/configuration/RabbitMqConfiguration.java:44",
+          "detail": "type RabbitTemplate (rabbitmq)"
+        },
+        {
+          "source": "S2",
+          "kind": "driver",
+          "ref": "shipping/src/main/java/works/weave/socks/shipping/configuration/RabbitMqConfiguration.java:45",
+          "detail": "type RabbitTemplate (rabbitmq)"
+        },
+        {
+          "source": "S2",
+          "kind": "driver",
+          "ref": "shipping/src/main/java/works/weave/socks/shipping/controllers/ShippingController.java:24",
+          "detail": "type RabbitTemplate (rabbitmq)"
+        }
+      ]
+    },
+    {
+      "type": "USES_DB",
+      "src": "User",
+      "dst": "UserDb",
+      "method": null,
+      "rule": "R-USES",
+      "sources": [
+        "S1",
+        "S2"
+      ],
+      "confidence": "high",
+      "flags": [],
+      "evidence": [
+        {
+          "source": "S1",
+          "kind": "env_var",
+          "ref": "microservices-demo/deploy/kubernetes/manifests/25-user-dep.yaml#user/user/env/mongo",
+          "detail": "mongo=user-db:27017"
+        },
+        {
+          "source": "S2",
+          "kind": "driver",
+          "ref": "user/db/mongodb/mongodb.go:42",
+          "detail": "invocation mgo.DialWithTimeout (mongodb); identity from the service's own configuration (S1)"
+        }
+      ]
+    }
+  ]
+}

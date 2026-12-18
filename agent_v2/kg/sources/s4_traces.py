@@ -31,8 +31,10 @@ from agent_v2.kg.model import Candidate, Evidence, Profile
 USECOLS = ["traceID", "spanID", "parentSpanID", "serviceName", "operationName", "startTimeMillis"]
 
 
-def iter_case_dirs(dataset_root: Path, reps: Iterable[int] | None = None) -> list[Path]:
-    """`<root>/<service>_<fault>/<rep>/` with a numeric rep and an inject_time.txt.
+def iter_case_dirs(dataset_root: Path, reps: Iterable[int] | None = None,
+                   require_traces: bool = True) -> list[Path]:
+    """`<root>/<service>_<fault>/<rep>/` with a numeric rep and an inject_time.txt
+    (and a traces.csv unless `require_traces` is False: RE2-SS has none).
 
     Non-case content (multi-source-data, zips, .DS_Store) is skipped.
     """
@@ -42,7 +44,7 @@ def iter_case_dirs(dataset_root: Path, reps: Iterable[int] | None = None) -> lis
         for rep in sorted(p for p in case.iterdir() if p.is_dir() and p.name.isdigit()):
             if wanted is not None and rep.name not in wanted:
                 continue
-            if (rep / "inject_time.txt").exists() and (rep / "traces.csv").exists():
+            if (rep / "inject_time.txt").exists() and (not require_traces or (rep / "traces.csv").exists()):
                 out.append(rep)
     return out
 

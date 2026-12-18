@@ -161,3 +161,58 @@ of the evaluation reads ownership, so it produced no result cell. Effects:
 - the datastore level is `USES_DB` only. Annotation files are not edited:
   their `OWNS_DB` items are ignored when they are read. TT datastore F1 goes
   from 0.687 to 1.000 because the level no longer mixes the two definitions.
+
+## Refinements made while building RE2-SS (2026-12-18), pending author review
+
+Sock Shop (`config/v2/profiles/ss_upstream.yaml`, spec 008 RCE-040) is poly-repo,
+mixes Node.js, Go and Java, talks REST plus one message queue, and has no traces in
+RE2-SS. The OB and TT KGs regenerate byte for byte with every change below (checked by
+rebuilding both from their pinned checkouts).
+
+12. **Poly-repo source pin.** `source.repo/commit` is the deployment repository;
+    `source.service_repos` pins one repository per service (dir, repo, tag, full
+    commit), checked out side by side under one source root. Each service is pinned at
+    the image tag its manifests deploy, which is also the last tag of its repository.
+13. **More REST route parsers (S3).** Contract kind `rest` runs the parsers listed in
+    the profile: Spring MVC (as TT), Spring Data REST (an exported
+    `@RepositoryRestResource` interface gets the framework's default collection, item
+    and search resources) and gorilla/mux in Go (`Methods(V).Path(p)`; a
+    `PathPrefix(p)` route is written `"V p/**"` and matches any client path under
+    `p`; at equal literal count an exact route wins). Path variables with a regex are
+    written by name (`{id:.*}` -> `{id}`).
+14. **Node.js REST clients (S2).** `request(url|options, cb)`, `request.get(...)` and
+    profile-declared wrappers (`helpers.simpleHttpRequest`). The URL is evaluated on
+    the AST across `require`d relative modules (`module.exports = {...}`) and
+    `util.format`; an alternative with an optional domain suffix
+    (`http://carts.<unknown>/...` next to `http://carts/...`) is the same host and is
+    dropped. A host followed directly by an unknown part (`"http://catalogue" +
+    req.url`) is not resolved (the unknown part could change the host) and is logged.
+15. **Spring `.properties` files are S1** (`config_files` kind `spring_properties`),
+    as `application.yml` is for TT; a placeholder with a default
+    (`${db:carts-db}`) takes the default, since the manifests define no override.
+16. **k8s selector label from the profile** (`k8s.selector_label`, default `app`):
+    Sock Shop Services select by `name`.
+17. **Message broker as a datastore.** RabbitMQ is a separately deployed stateful
+    workload reached through a client library, so it is a `:Database` node (engine
+    `rabbitmq`) with `USES_DB` from the services that publish to it or consume from it
+    (`RabbitTemplate`, `CachingConnectionFactory`, `spring.rabbitmq.host`). The
+    asynchronous producer -> consumer link through the queue is not a service edge.
+    This matches L0, which already classifies the `rabbitmq` metric entity as a
+    datastore. Alternative if rejected: a `:MessageBroker` label, or service-level
+    `DEPENDS_ON` producer -> consumer.
+18. **Load generator outside the KG.** RCAEval runs its own `loadgenerator` pod, which
+    is in no pinned repository; with no source and no configuration it would be a
+    dangling node (K4). It is declared in the profile (`deployment_extra_workloads`)
+    and the deployment-conformance check reports it separately.
+19. **Curated hypermedia and helper-built calls (S5, proposed).** `orders` calls
+    `payment` and `shipping` through URIs built by a helper class
+    (`OrdersConfigurationProperties.ServiceUri`) and calls `user` and `carts` through
+    links received in the request body. S2 records the six call sites as unresolved;
+    six S5 edges with file:line justifications are proposed in
+    `ss_upstream.curated.yaml`, marked "pending author approval". Without them the KG
+    has 73 edges and L3 fallback on RE2-SS has no caller of `payment`, `shipping` or
+    the `orders` -> `user`/`carts` links.
+20. **No S4 and no trace part of the reference** (as RE2-TT): RE2-SS ships no traces.
+    Until the author's `ss_human.yaml` exists, `validate` runs without `--reference`
+    (structural checks only: K1-K10, deployment conformance, extractor logs and the
+    text-sweep recall bound, `experiments/v2/kg_validation/ss_structural.{json,md}`).

@@ -22,6 +22,10 @@ one), `--observed-all` is omitted: the reference is the manual annotation
 alone, there is no manual-vs-trace adjudication (K11 passes vacuously), and the
 drift and observed-calls sections are reported as not applicable.
 
+Without `--reference` (RE2-SS until the author's annotation exists, spec 008 RCE-040)
+only the checks that need no reference run (`structural`): counts, per-source edge
+sets, constraints, deployment conformance, extractor logs, Cypher assertions.
+
 Inter-annotator agreement (FR9.1): every annotation file next to the reference
 (`<stem>*.yaml` with `annotator` and `calls`, TEMPLATE skipped; or --annotators)
 is compared pairwise with Cohen's kappa per level, disagreements are listed with
@@ -327,7 +331,7 @@ def deployment_conformance(data_root: Path, profile: Profile, workloads: list[st
     from agent_v2.kg.sources.s4_traces import iter_case_dirs
     root = data_root / profile.raw["rcaeval"]["dataset_dir"]
     seen: list[frozenset] = []
-    for case in iter_case_dirs(root):
+    for case in iter_case_dirs(root, require_traces=False):
         pods = set()
         for f in sorted(case.glob("pod-node-*.csv")):
             for line in f.read_text(encoding="utf-8").splitlines()[1:]:
@@ -337,10 +341,17 @@ def deployment_conformance(data_root: Path, profile: Profile, workloads: list[st
                     pods.add(m.group("wl") if m else pod)
         seen.append(frozenset(pods))
     union = set().union(*seen) if seen else set()
-    return {"n_cases": len(seen), "distinct_pod_sets": len(set(seen)),
-            "rcaeval_workloads": sorted(union), "manifest_workloads": sorted(workloads),
-            "only_rcaeval": sorted(union - set(workloads)), "only_manifests": sorted(set(workloads) - union),
-            "match": union == set(workloads)}
+    out = {"n_cases": len(seen), "distinct_pod_sets": len(set(seen)),
+           "rcaeval_workloads": sorted(union), "manifest_workloads": sorted(workloads),
+           "only_rcaeval": sorted(union - set(workloads)), "only_manifests": sorted(set(workloads) - union),
+           "match": union == set(workloads)}
+    # Workloads RCAEval added on its own (Sock Shop: its load generator), declared with a
+    # reason in the profile; reported separately, the strict `match` is unchanged.
+    extra = {x["k8s"]: x["reason"] for x in profile.raw.get("deployment_extra_workloads") or []}
+    if extra:
+        out["declared_extra_workloads"] = extra
+        out["match_with_declared_extras"] = union == set(workloads) | set(extra)
+    return out
 
 
 # --- driver -----------------------------------------------------------------------
@@ -436,6 +447,69 @@ def validate(profile: Profile, kg_dir: Path, ref_path: Path, observed_all_path: 
     return out
 
 
+def sweep_bound(kg: dict[str, Any], sweep: dict[str, Any]) -> dict[str, Any]:
+    """KG service pairs and datastore edges vs the plain-text host-name sweep
+    (agent_v2/kg/audit/text_sweep.py), an extractor-independent recall bound: a KG pair
+    the sweep does not find names no host in the caller's code or config; a sweep pair
+    the KG lacks is either noise (a workload name used as an ordinary word, a shared
+    library package) or a missed edge, to be decided by a person."""
+    names = {n["name"]: n.get("k8s_name") for n in kg["nodes"]}
+    kg_pairs = {(names[e["src"]], names[e["dst"]]) for e in kg["edges"]
+                if e["type"] in ("CALLS", "DEPENDS_ON", "USES_DB")}
+    sw = {(p["src"], p["dst"]): p for p in sweep["pairs"]}
+    active = {k for k, p in sw.items() if p["active_hits"]}
+    return {"rule": sweep["rule"], "files_scanned": sweep["files_scanned"],
+            "kg_pairs": len(kg_pairs), "kg_pairs_in_sweep": len(kg_pairs & active),
+            "kg_pairs_not_in_sweep": [list(x) for x in sorted(kg_pairs - active)],
+            "sweep_pairs_not_in_kg": [{"src": a, "dst": b, "active_hits": sw[(a, b)]["active_hits"],
+                                       "url_hits": sw[(a, b)]["url_hits"], "refs": sw[(a, b)]["refs"]}
+                                      for a, b in sorted(active - kg_pairs)]}
+
+
+def structural(profile: Profile, kg_dir: Path, data_root: Path | None = None,
+               cypher_assertions: Path | None = None, text_sweep: Path | None = None) -> dict[str, Any]:
+    """Checks that need no reference annotation (RE2-SS before the author's annotation,
+    spec 008 RCE-040): KG counts with and without S5, edge sets per source through the
+    same fusion rules, constraints K1-K10, deployment conformance, S1/S2/S3 logs and the
+    Cypher assertions of the loaded graph. No P/R/F1: that needs the reference."""
+    cand_doc = json.loads((kg_dir / "candidates.json").read_text(encoding="utf-8"))
+    kg = kg_document(profile, cand_doc)
+    kg_no_s5 = kg_document(profile, cand_doc, exclude=["S5"])
+    var = variants(profile, cand_doc)
+    var["fused_without_S5"] = fusion.projections(fusion.fuse(candidates_from_json(cand_doc), profile,
+                                                             exclude=["S5"])["edges"])
+    universe = annotation_universe(profile, cand_doc["s3"]["contract"])
+    out = {
+        "system": profile.system, "mode": "structural (no reference yet)",
+        "profile": profile.path.as_posix(), "profile_sha256": profile.sha256(),
+        "source": cand_doc["source"], "tooling": cand_doc["tooling"],
+        "kg": {"n_nodes": kg["n_nodes"], "n_edges": kg["n_edges"], "edge_counts": kg["edge_counts"],
+               "confidence": _count(kg["edges"], "confidence"), "rules": _count(kg["edges"], "rule"),
+               "without_S5": {"n_nodes": kg_no_s5["n_nodes"], "n_edges": kg_no_s5["n_edges"],
+                              "edge_counts": kg_no_s5["edge_counts"]}},
+        "edge_sets": {name: {lvl: sorted(list(e) for e in proj[lvl]) for lvl in LEVELS}
+                      for name, proj in var.items()},
+        "edge_set_sizes": {name: {lvl: len(proj[lvl]) for lvl in LEVELS} for name, proj in var.items()},
+        "annotation_universe_sizes": {lvl: len(universe[lvl]) for lvl in LEVELS},
+        "constraints": run_python_checks(kg),
+        "s1_unresolved": cand_doc["s1"]["unresolved_env"],
+        "s2_dropped": cand_doc["s2"]["dropped"],
+        "s2_unresolved": cand_doc["s2"]["unresolved"],
+        "s3_unresolved": cand_doc["s3"].get("unresolved_mappings", []),
+        "curated": [{"type": e["type"], "src": e["src"], "dst": e["dst"], "method": e["method"],
+                     "ref": x["ref"], "detail": x["detail"]}
+                    for e in kg["edges"] for x in e["evidence"] if x["source"] == "S5"],
+        "deployment_notes": profile.raw.get("deployment_notes", []),
+    }
+    if data_root is not None:
+        out["deployment_conformance"] = deployment_conformance(data_root, profile, cand_doc["s1"]["workloads"])
+    if cypher_assertions is not None and cypher_assertions.exists():
+        out["memgraph"] = json.loads(cypher_assertions.read_text(encoding="utf-8"))
+    if text_sweep is not None:
+        out["text_sweep"] = sweep_bound(kg, json.loads(text_sweep.read_text(encoding="utf-8")))
+    return out
+
+
 def _count(edges, key):
     c: dict[str, int] = {}
     for e in edges:
@@ -447,7 +521,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Validate a v2 KG against its reference (spec 007 FR9)")
     ap.add_argument("--profile", required=True)
     ap.add_argument("--kg-dir", required=True)
-    ap.add_argument("--reference", required=True)
+    ap.add_argument("--reference", default=None,
+                    help="reference annotation; without it only the structural checks run "
+                         "(no P/R/F1; RE2-SS until the author's annotation exists)")
     ap.add_argument("--observed-all", default=None,
                     help="S4 aggregate over all cases (trace part of the reference); omit when the system "
                          "has no trace source (the manual annotation is then the whole reference)")
@@ -458,12 +534,28 @@ def main(argv: list[str] | None = None) -> int:
                          "<stem>*.yaml next to it with annotator+calls keys (TEMPLATE files skipped)")
     ap.add_argument("--annotator-adjudication", default=None,
                     help="adjudication of inter-annotator disagreements; default <stem>_annotator_adjudication.yaml")
+    ap.add_argument("--text-sweep", default=None,
+                    help="structural mode only: text sweep JSON (audit/text_sweep.py) as a recall bound")
     ap.add_argument("--out", required=True, help="output path without extension (.json and .md)")
     a = ap.parse_args(argv)
 
-    from agent_v2.kg.validator.report import render_markdown
+    from agent_v2.kg.validator.report import render_markdown, render_structural
 
     prof = load_profile(a.profile)
+    if a.reference is None:
+        if a.observed_all or a.annotators or a.annotator_adjudication:
+            ap.error("--observed-all/--annotators/--annotator-adjudication need --reference")
+        res = structural(prof, Path(a.kg_dir), Path(a.data_root) if a.data_root else None,
+                         Path(a.cypher_assertions) if a.cypher_assertions else None,
+                         Path(a.text_sweep) if a.text_sweep else None)
+        out = Path(a.out)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.with_suffix(".json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+        out.with_suffix(".md").write_text(render_structural(res), encoding="utf-8")
+        failed = [c["id"] for c in res["constraints"] if not c["passed"]]
+        print(f"[validate] structural only (no reference): KG {res['kg']['n_nodes']} nodes / "
+              f"{res['kg']['n_edges']} edges; constraints failed: {failed or 'none'}", file=sys.stderr)
+        return 0 if not failed else 1
     res = validate(prof, Path(a.kg_dir), Path(a.reference), Path(a.observed_all) if a.observed_all else None,
                    Path(a.data_root) if a.data_root else None,
                    Path(a.cypher_assertions) if a.cypher_assertions else None,

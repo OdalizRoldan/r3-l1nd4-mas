@@ -1,0 +1,58 @@
+# S5 curated edges for RE2-SS (rule R-CUR, spec 007 plan section 3; spec 008 RCE-040).
+#
+# Every entry needs type, src, dst, justification, reference and author; the loader
+# (agent_v2/kg/sources/s5_curated.py) rejects incomplete ones.
+#
+# STATUS: proposed by the KG build (2026-12-18), PENDING AUTHOR APPROVAL. Each entry
+# is a call site that S2 records but cannot resolve on the AST (candidates.json
+# s2.unresolved, caller Orders): the target URI is either built by a helper class
+# (OrdersConfigurationProperties.ServiceUri) or received in the request body as a
+# hypermedia link. To build the KG without them, empty `edges` and rebuild with
+# `cli.py build --from-candidates` after `build --source-root` (see the README).
+#
+# Methods are the callee's endpoints as S3 extracts them (K6: every CALLS method is
+# exposed by the callee).
+
+edges:
+  - type: CALLS
+    src: Orders
+    dst: Payment
+    method: "POST /paymentAuth"
+    justification: "asyncGetService.postResource(config.getPaymentUri(), ...): the URI is built by OrdersConfigurationProperties as new ServiceUri(new Hostname(\"payment\"), new Domain(domain), \"/paymentAuth\") with domain empty by default; S2 cannot evaluate the helper class."
+    reference: "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:85; orders/src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java:11"
+    author: "KG build 2026-12-18, pending author approval"
+  - type: CALLS
+    src: Orders
+    dst: Shipping
+    method: "POST /shipping"
+    justification: "asyncGetService.postResource(config.getShippingUri(), ...): the URI is built by OrdersConfigurationProperties as new ServiceUri(new Hostname(\"shipping\"), new Domain(domain), \"/shipping\"); S2 cannot evaluate the helper class."
+    reference: "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:101; orders/src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java:15"
+    author: "KG build 2026-12-18, pending author approval"
+  - type: CALLS
+    src: Orders
+    dst: User
+    method: "GET /customers/**"
+    justification: "asyncGetService.getResource(item.customer, ...): item.customer is the hypermedia link the front-end copies from user's GET /customers/{id} response (_links.customer.href); user builds its links as http://<HATEAOS>/customers/<id> and its release image sets HATEAOS=user."
+    reference: "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:65; front-end/api/orders/index.js:67; user/users/links.go:26; user/docker/user/Dockerfile-release:22"
+    author: "KG build 2026-12-18, pending author approval"
+  - type: CALLS
+    src: Orders
+    dst: User
+    method: "GET /addresses/**"
+    justification: "asyncGetService.getResource(item.address, ...): item.address is the self link of the first address returned by user (http://user/addresses/<id>), set by the front-end before POST /orders."
+    reference: "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:62; front-end/api/orders/index.js:91; user/users/links.go:26"
+    author: "KG build 2026-12-18, pending author approval"
+  - type: CALLS
+    src: Orders
+    dst: User
+    method: "GET /cards/**"
+    justification: "asyncGetService.getResource(item.card, ...): item.card is the self link of the first card returned by user (http://user/cards/<id>), set by the front-end before POST /orders."
+    reference: "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:68; front-end/api/orders/index.js:106; user/users/links.go:26"
+    author: "KG build 2026-12-18, pending author approval"
+  - type: CALLS
+    src: Orders
+    dst: Carts
+    method: "GET /carts/{customerId}/items"
+    justification: "asyncGetService.getDataList(item.items, ...): item.items is set by the front-end to endpoints.cartsUrl + \"/\" + custId + \"/items\" (http://carts/carts/<custId>/items)."
+    reference: "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:71; front-end/api/orders/index.js:74; front-end/api/endpoints.js:20"
+    author: "KG build 2026-12-18, pending author approval"

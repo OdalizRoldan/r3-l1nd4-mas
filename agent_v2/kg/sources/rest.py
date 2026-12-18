@@ -25,9 +25,21 @@ MAX_DEPTH = 6        # cap on identifier indirections
 
 
 # --- templates ---------------------------------------------------------------
+_REGEX_VAR = re.compile(r"\{(\w+):[^{}]*\}")
+PREFIX = "**"        # last segment of a prefix route (gorilla/mux PathPrefix): any rest
+
+
 def join_path(prefix: str, path: str) -> str:
+    """Normalised route template. A path variable with a regex (`{id:.*}`, Spring and
+    gorilla/mux) is written by its name only (`{id}`): the regex restricts what the
+    variable accepts, not which endpoint it is."""
     p = "/" + "/".join(s for s in (prefix + "/" + path).split("/") if s)
-    return p
+    return _REGEX_VAR.sub(r"{\1}", p)
+
+
+def prefix_path(prefix: str) -> str:
+    """Template of a prefix route: `/customers` -> `/customers/**`, `/` -> `/**`."""
+    return join_path(prefix, PREFIX)
 
 
 def method_id(verb: str, path: str) -> str:
@@ -50,15 +62,24 @@ def match_endpoint(verb: str, client_path: str, endpoints: Iterable[str]) -> lis
     literal server segment or fills a path variable; a client segment with a
     hole fills a path variable only. Among the matches, the most specific ones
     (most literal-to-literal segments) win, as in Spring's own ordering.
+
+    A prefix route (template ending in `/**`, gorilla/mux `PathPrefix`) matches a
+    client path that starts with its segments and may continue; at equal
+    literal count an exact-length template wins over a prefix route.
     """
     cs = _segments(client_path)
-    scored: list[tuple[int, str]] = []
+    scored: list[tuple[tuple[int, int], str]] = []
     for mid in endpoints:
         v, tpl = split_method_id(mid)
         if v != verb:
             continue
         ts = _segments(tpl)
-        if len(ts) != len(cs):
+        exact = 1
+        if ts and ts[-1] == PREFIX:      # prefix route: the client path may continue
+            ts, exact = ts[:-1], 0
+            if len(cs) < len(ts):
+                continue
+        elif len(ts) != len(cs):
             continue
         score, ok = 0, True
         for c, t in zip(cs, ts):
@@ -69,7 +90,7 @@ def match_endpoint(verb: str, client_path: str, endpoints: Iterable[str]) -> lis
                 break
             score += 1
         if ok:
-            scored.append((score, mid))
+            scored.append(((score, exact), mid))
     if not scored:
         return []
     best = max(s for s, _ in scored)
@@ -378,4 +399,131 @@ def spring_endpoints(root) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
                         for v in verbs:
                             eps.append({"verb": v, "path": join_path(pre, p), "line": a.start_point[0] + 1,
                                         "handler": f"{cname}.{_txt(m.child_by_field_name('name'))}"})
+    return eps, unresolved
+
+
+# --- Spring Data REST repositories (S3, spec 008 RCE-040) ---------------------------------
+# A repository interface annotated @RepositoryRestResource is served by Spring Data REST
+# itself: there is no controller to parse. Its endpoints follow the framework defaults:
+# collection and item resources plus one search resource per query method. Base path =
+# the annotation's `path`, else the domain type uncapitalised and pluralised with "s"
+# (Spring uses the Evo Inflector; "s" is exact for the type names met so far and the
+# profile is the place to check a new system). `exported = false` exports nothing.
+SDR_COLLECTION = ("GET", "POST")
+SDR_ITEM = ("GET", "PUT", "PATCH", "DELETE")
+
+
+def _ann_value(a, key: str) -> str | None:
+    args = a.child_by_field_name("arguments")
+    for c in (args.named_children if args is not None else []):
+        if c.type == "element_value_pair" and _txt(c.child_by_field_name("key")) == key:
+            v = c.child_by_field_name("value")
+            return _string_value(v, "java") if v is not None and v.type == "string_literal" else _txt(v)
+    return None
+
+
+def _domain_type(iface) -> str | None:
+    for c in iface.children:
+        if c.type == "extends_interfaces":
+            for n in _walk(c):
+                if n.type == "type_arguments":
+                    first = next((x for x in n.named_children), None)
+                    return _txt(first).split("<", 1)[0] if first is not None else None
+    return None
+
+
+def spring_data_rest_endpoints(root) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    eps, unresolved = [], []
+    for iface in _walk(root):
+        if iface.type != "interface_declaration":
+            continue
+        ann = next((a for a in _annotations(iface) if _ann_name(a) == "RepositoryRestResource"), None)
+        if ann is None or (_ann_value(ann, "exported") or "").strip() == "false":
+            continue
+        iname = _txt(iface.child_by_field_name("name"))
+        base = _ann_value(ann, "path")
+        if not base:
+            dom = _domain_type(iface)
+            if not dom:
+                unresolved.append({"handler": iname, "line": iface.start_point[0] + 1,
+                                   "reason": "repository without path and without a domain type"})
+                continue
+            base = dom[0].lower() + dom[1:] + "s"
+        line = ann.start_point[0] + 1
+        for v in SDR_COLLECTION:
+            eps.append({"verb": v, "path": join_path(base, ""), "line": line, "handler": f"{iname} (collection)"})
+        for v in SDR_ITEM:
+            eps.append({"verb": v, "path": join_path(base, "{id}"), "line": line, "handler": f"{iname} (item)"})
+        body = iface.child_by_field_name("body")
+        searches = []
+        for m in (body.children if body is not None else []):
+            if m.type != "method_declaration":
+                continue
+            rr = next((a for a in _annotations(m) if _ann_name(a) == "RestResource"), None)
+            if rr is not None and (_ann_value(rr, "exported") or "").strip() == "false":
+                continue
+            mname = _txt(m.child_by_field_name("name"))
+            sp = (_ann_value(rr, "path") if rr is not None else None) or mname
+            searches.append((sp, m.start_point[0] + 1, mname))
+        if searches:
+            eps.append({"verb": "GET", "path": join_path(base, "search"), "line": line,
+                        "handler": f"{iname} (search index)"})
+        for sp, ln, mname in searches:
+            eps.append({"verb": "GET", "path": join_path(base, "search/" + sp), "line": ln,
+                        "handler": f"{iname}.{mname}"})
+    return eps, unresolved
+
+
+# --- gorilla/mux routes in Go (S3, spec 008 RCE-040) -----------------------------------------
+# `r.Methods("GET").Path("/catalogue")` and `r.Methods("GET").PathPrefix("/customers")`.
+# A PathPrefix route is written with a trailing `/**` (PREFIX). A route without `Methods`
+# (`r.Handle("/metrics", ...)`) has no verb and is logged as unresolved.
+def _go_string(n) -> str | None:
+    if n is None:
+        return None
+    if n.type == "interpreted_string_literal":
+        return _txt(n)[1:-1]
+    if n.type == "raw_string_literal":
+        return _txt(n)[1:-1]
+    return None
+
+
+def _go_selector_call(n):
+    """(field name, operand, argument nodes) of `operand.field(args)`, else None."""
+    if n is None or n.type != "call_expression":
+        return None
+    fn = n.child_by_field_name("function")
+    if fn is None or fn.type != "selector_expression":
+        return None
+    args = n.child_by_field_name("arguments")
+    return (_txt(fn.child_by_field_name("field")), fn.child_by_field_name("operand"),
+            [a for a in (args.named_children if args is not None else [])])
+
+
+def gorilla_mux_endpoints(root) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    eps, unresolved = [], []
+    for n in _walk(root):
+        sc = _go_selector_call(n)
+        if sc is None:
+            continue
+        field, operand, args = sc
+        if field not in ("Path", "PathPrefix", "Handle", "HandleFunc"):
+            continue
+        path = _go_string(args[0]) if args else None
+        line = n.start_point[0] + 1
+        if field in ("Handle", "HandleFunc"):
+            inner = _go_selector_call(operand)
+            if inner is None or inner[0] not in ("Methods",):
+                unresolved.append({"handler": f"{field}({path!r})", "line": line,
+                                   "reason": "route without Methods: no verb"})
+            continue
+        inner = _go_selector_call(operand)
+        verbs = [_go_string(a) for a in inner[2]] if inner is not None and inner[0] == "Methods" else []
+        if path is None or not verbs or None in verbs:
+            unresolved.append({"handler": f"{field}({path!r})", "line": line,
+                               "reason": "route path or verb is not a literal"})
+            continue
+        tpl = prefix_path(path) if field == "PathPrefix" else join_path(path, "")
+        for v in verbs:
+            eps.append({"verb": v.upper(), "path": tpl, "line": line, "handler": f"{field}({path})"})
     return eps, unresolved
