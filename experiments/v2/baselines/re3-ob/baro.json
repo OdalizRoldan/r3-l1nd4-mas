@@ -1,0 +1,997 @@
+{
+  "provenance": {
+    "method": "baro",
+    "dataset": "re3-ob",
+    "length": 20,
+    "rcaeval_revision": "1.12.3",
+    "rcaeval_venv": ".venv",
+    "command": "python main.py --method baro --dataset re3-ob --length 20",
+    "run_date_utc": "2026-12-17T22:06:38+00:00",
+    "wall_seconds": 15.2,
+    "segments": 1,
+    "case_timeout_min": 60,
+    "scorer": "agent_v2/scoring/rcaeval_metrics.py",
+    "registry": "experiments/v2/cases.csv"
+  },
+  "cross_check_vs_rcaeval_output": {
+    "printed_avg5": {
+      "f3": 0.8,
+      "f4": 0.8,
+      "f5": 0.67,
+      "f1": 0.8,
+      "f2": 0.73
+    },
+    "matches": true,
+    "mismatches": {},
+    "source": "RCAEval 1.12.3 service_ranks + Evaluator.average_service(5) over the same result files (main.py prints no per-fault Avg@5 for these fault labels)"
+  },
+  "overall": {
+    "n": 30,
+    "AC@1": 0.0,
+    "AC@2": 0.9333333333333333,
+    "AC@3": 0.9666666666666667,
+    "AC@4": 0.9666666666666667,
+    "AC@5": 0.9666666666666667,
+    "Avg@5": 0.7666666666666667
+  },
+  "overall_errors_as_miss": {
+    "n": 30,
+    "AC@1": 0.0,
+    "AC@2": 0.9333333333333333,
+    "AC@3": 0.9666666666666667,
+    "AC@4": 0.9666666666666667,
+    "AC@5": 0.9666666666666667,
+    "Avg@5": 0.7666666666666667
+  },
+  "by_fault": {
+    "f1": {
+      "n": 9,
+      "AC@1": 0.0,
+      "AC@2": 1.0,
+      "AC@3": 1.0,
+      "AC@4": 1.0,
+      "AC@5": 1.0,
+      "Avg@5": 0.8
+    },
+    "f2": {
+      "n": 3,
+      "AC@1": 0.0,
+      "AC@2": 0.6666666666666666,
+      "AC@3": 1.0,
+      "AC@4": 1.0,
+      "AC@5": 1.0,
+      "Avg@5": 0.7333333333333333
+    },
+    "f3": {
+      "n": 6,
+      "AC@1": 0.0,
+      "AC@2": 1.0,
+      "AC@3": 1.0,
+      "AC@4": 1.0,
+      "AC@5": 1.0,
+      "Avg@5": 0.8
+    },
+    "f4": {
+      "n": 6,
+      "AC@1": 0.0,
+      "AC@2": 1.0,
+      "AC@3": 1.0,
+      "AC@4": 1.0,
+      "AC@5": 1.0,
+      "Avg@5": 0.8
+    },
+    "f5": {
+      "n": 6,
+      "AC@1": 0.0,
+      "AC@2": 0.8333333333333334,
+      "AC@3": 0.8333333333333334,
+      "AC@4": 0.8333333333333334,
+      "AC@5": 0.8333333333333334,
+      "Avg@5": 0.6666666666666667
+    }
+  },
+  "errors": [],
+  "error_messages": {},
+  "per_case": [
+    {
+      "case_id": "ce55276bf4e",
+      "fault": "f3",
+      "top_candidates": [
+        "redis_diskio",
+        "adservice_mem",
+        "adservice_latency",
+        "adservice_cpu",
+        "recommendationservice_latency",
+        "frontend_latency",
+        "emailservice_mem",
+        "paymentservice_cpu",
+        "currencyservice_latency",
+        "currencyservice_cpu"
+      ],
+      "service_ranking": [
+        "redis",
+        "adservice",
+        "recommendationservice",
+        "frontend",
+        "emailservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c495df7cbc1",
+      "fault": "f3",
+      "top_candidates": [
+        "redis_diskio",
+        "adservice_latency",
+        "adservice_mem",
+        "adservice_cpu",
+        "emailservice_latency",
+        "paymentservice_latency",
+        "adservice_workload",
+        "frontend_latency",
+        "redis_cpu",
+        "productcatalogservice_mem"
+      ],
+      "service_ranking": [
+        "redis",
+        "adservice",
+        "emailservice",
+        "paymentservice",
+        "frontend"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c0391b7e7ca",
+      "fault": "f3",
+      "top_candidates": [
+        "redis_diskio",
+        "adservice_latency",
+        "adservice_mem",
+        "productcatalogservice_mem",
+        "paymentservice_workload",
+        "paymentservice_latency",
+        "checkoutservice_workload",
+        "shippingservice_workload",
+        "shippingservice_latency",
+        "emailservice_workload"
+      ],
+      "service_ranking": [
+        "redis",
+        "adservice",
+        "productcatalogservice",
+        "paymentservice",
+        "checkoutservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c95620bca91",
+      "fault": "f4",
+      "top_candidates": [
+        "redis_diskio",
+        "adservice_latency",
+        "adservice_mem",
+        "adservice_cpu",
+        "paymentservice_cpu",
+        "frontend_latency",
+        "cartservice_mem",
+        "currencyservice_latency",
+        "productcatalogservice_mem",
+        "currencyservice_cpu"
+      ],
+      "service_ranking": [
+        "redis",
+        "adservice",
+        "paymentservice",
+        "frontend",
+        "cartservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cd61b8df27d",
+      "fault": "f4",
+      "top_candidates": [
+        "redis_diskio",
+        "adservice_latency",
+        "adservice_mem",
+        "adservice_cpu",
+        "cartservice_mem",
+        "frontend_latency",
+        "emailservice_latency",
+        "productcatalogservice_mem",
+        "paymentservice_cpu",
+        "emailservice_mem"
+      ],
+      "service_ranking": [
+        "redis",
+        "adservice",
+        "cartservice",
+        "frontend",
+        "emailservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cff1f91cf89",
+      "fault": "f4",
+      "top_candidates": [
+        "redis_diskio",
+        "adservice_latency",
+        "adservice_mem",
+        "frontend_latency",
+        "adservice_cpu",
+        "checkoutservice_latency",
+        "emailservice_mem",
+        "cartservice_mem",
+        "frontend_mem",
+        "paymentservice_latency"
+      ],
+      "service_ranking": [
+        "redis",
+        "adservice",
+        "frontend",
+        "checkoutservice",
+        "emailservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c92a6905c8d",
+      "fault": "f5",
+      "top_candidates": [
+        "redis_diskio",
+        "adservice_latency",
+        "frontend_latency",
+        "adservice_mem",
+        "productcatalogservice_latency",
+        "currencyservice_mem",
+        "currencyservice_workload",
+        "shippingservice_latency",
+        "cartservice_mem",
+        "currencyservice_latency"
+      ],
+      "service_ranking": [
+        "redis",
+        "adservice",
+        "frontend",
+        "productcatalogservice",
+        "currencyservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c1a22b90b62",
+      "fault": "f5",
+      "top_candidates": [
+        "redis_diskio",
+        "adservice_latency",
+        "frontend_latency",
+        "recommendationservice_mem",
+        "checkoutservice_latency",
+        "adservice_mem",
+        "checkoutservice_mem",
+        "paymentservice_mem",
+        "productcatalogservice_latency",
+        "emailservice_workload"
+      ],
+      "service_ranking": [
+        "redis",
+        "adservice",
+        "frontend",
+        "recommendationservice",
+        "checkoutservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c444b2bee75",
+      "fault": "f5",
+      "top_candidates": [
+        "redis_diskio",
+        "adservice_latency",
+        "frontend_latency",
+        "checkoutservice_latency",
+        "recommendationservice_mem",
+        "adservice_workload",
+        "paymentservice_cpu",
+        "emailservice_mem",
+        "checkoutservice_workload",
+        "emailservice_workload"
+      ],
+      "service_ranking": [
+        "redis",
+        "adservice",
+        "frontend",
+        "checkoutservice",
+        "recommendationservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c1609edca61",
+      "fault": "f1",
+      "top_candidates": [
+        "redis_diskio",
+        "cartservice_latency",
+        "cartservice_mem",
+        "cartservice_cpu",
+        "recommendationservice_mem",
+        "emailservice_mem",
+        "recommendationservice_latency",
+        "currencyservice_latency",
+        "frontend_latency",
+        "checkoutservice_mem"
+      ],
+      "service_ranking": [
+        "redis",
+        "cartservice",
+        "recommendationservice",
+        "emailservice",
+        "currencyservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c9592ee3c8f",
+      "fault": "f1",
+      "top_candidates": [
+        "redis_diskio",
+        "cartservice_mem",
+        "cartservice_latency",
+        "cartservice_cpu",
+        "emailservice_latency",
+        "checkoutservice_mem",
+        "emailservice_mem",
+        "recommendationservice_latency",
+        "recommendationservice_mem",
+        "frontend_latency"
+      ],
+      "service_ranking": [
+        "redis",
+        "cartservice",
+        "emailservice",
+        "checkoutservice",
+        "recommendationservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cfdb6738570",
+      "fault": "f1",
+      "top_candidates": [
+        "redis_diskio",
+        "cartservice_mem",
+        "cartservice_latency",
+        "frontend_latency",
+        "cartservice_cpu",
+        "recommendationservice_mem",
+        "shippingservice_mem",
+        "productcatalogservice_mem",
+        "paymentservice_mem",
+        "cartservice_workload"
+      ],
+      "service_ranking": [
+        "redis",
+        "cartservice",
+        "frontend",
+        "recommendationservice",
+        "shippingservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ceee5722d8f",
+      "fault": "f1",
+      "top_candidates": [
+        "redis_diskio",
+        "currencyservice_latency",
+        "currencyservice_mem",
+        "currencyservice_cpu",
+        "productcatalogservice_latency",
+        "frontend_error",
+        "frontend-external_error",
+        "frontend_latency",
+        "checkoutservice_workload",
+        "adservice_latency"
+      ],
+      "service_ranking": [
+        "redis",
+        "currencyservice",
+        "productcatalogservice",
+        "frontend",
+        "frontend-external"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c1c446ba1f8",
+      "fault": "f1",
+      "top_candidates": [
+        "redis_diskio",
+        "currencyservice_latency",
+        "currencyservice_mem",
+        "checkoutservice_latency",
+        "frontend_latency",
+        "currencyservice_cpu",
+        "productcatalogservice_latency",
+        "frontend_error",
+        "frontend-external_error",
+        "checkoutservice_mem"
+      ],
+      "service_ranking": [
+        "redis",
+        "currencyservice",
+        "checkoutservice",
+        "frontend",
+        "productcatalogservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cbec7be4df0",
+      "fault": "f1",
+      "top_candidates": [
+        "redis_diskio",
+        "currencyservice_mem",
+        "checkoutservice_latency",
+        "currencyservice_latency",
+        "frontend-external_error",
+        "frontend_error",
+        "productcatalogservice_latency",
+        "frontend_latency",
+        "cartservice_mem",
+        "checkoutservice_workload"
+      ],
+      "service_ranking": [
+        "redis",
+        "currencyservice",
+        "checkoutservice",
+        "frontend-external",
+        "frontend"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cc96eb52455",
+      "fault": "f1",
+      "top_candidates": [
+        "redis_diskio",
+        "emailservice_mem",
+        "adservice_cpu",
+        "adservice_mem",
+        "productcatalogservice_mem",
+        "frontend_mem",
+        "shippingservice_latency",
+        "cartservice_mem",
+        "checkoutservice_latency",
+        "cartservice_cpu"
+      ],
+      "service_ranking": [
+        "redis",
+        "emailservice",
+        "adservice",
+        "productcatalogservice",
+        "frontend"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c6c725c2fec",
+      "fault": "f1",
+      "top_candidates": [
+        "redis_diskio",
+        "emailservice_latency",
+        "emailservice_mem",
+        "adservice_cpu",
+        "recommendationservice_mem",
+        "cartservice_mem",
+        "paymentservice_latency",
+        "cartservice_latency",
+        "adservice_mem",
+        "checkoutservice_latency"
+      ],
+      "service_ranking": [
+        "redis",
+        "emailservice",
+        "adservice",
+        "recommendationservice",
+        "cartservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c25ed72b58d",
+      "fault": "f1",
+      "top_candidates": [
+        "redis_diskio",
+        "emailservice_mem",
+        "adservice_cpu",
+        "recommendationservice_mem",
+        "paymentservice_cpu",
+        "adservice_mem",
+        "checkoutservice_latency",
+        "frontend_mem",
+        "paymentservice_mem",
+        "paymentservice_workload"
+      ],
+      "service_ranking": [
+        "redis",
+        "emailservice",
+        "adservice",
+        "recommendationservice",
+        "paymentservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ca59213ae13",
+      "fault": "f2",
+      "top_candidates": [
+        "redis_diskio",
+        "emailservice_mem",
+        "shippingservice_mem",
+        "checkoutservice_latency",
+        "recommendationservice_mem",
+        "shippingservice_latency",
+        "adservice_cpu",
+        "paymentservice_latency",
+        "checkoutservice_mem",
+        "redis_cpu"
+      ],
+      "service_ranking": [
+        "redis",
+        "emailservice",
+        "shippingservice",
+        "checkoutservice",
+        "recommendationservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cbfd330bdd2",
+      "fault": "f2",
+      "top_candidates": [
+        "redis_diskio",
+        "emailservice_latency",
+        "emailservice_mem",
+        "paymentservice_latency",
+        "checkoutservice_latency",
+        "adservice_cpu",
+        "cartservice_mem",
+        "productcatalogservice_mem",
+        "cartservice_workload",
+        "shippingservice_latency"
+      ],
+      "service_ranking": [
+        "redis",
+        "emailservice",
+        "paymentservice",
+        "checkoutservice",
+        "adservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ce32641d6fd",
+      "fault": "f2",
+      "top_candidates": [
+        "redis_diskio",
+        "checkoutservice_latency",
+        "emailservice_mem",
+        "adservice_cpu",
+        "currencyservice_latency",
+        "productcatalogservice_mem",
+        "recommendationservice_mem",
+        "currencyservice_workload",
+        "paymentservice_latency",
+        "adservice_workload"
+      ],
+      "service_ranking": [
+        "redis",
+        "checkoutservice",
+        "emailservice",
+        "adservice",
+        "currencyservice"
+      ],
+      "hits": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c8e019ef8ce",
+      "fault": "f3",
+      "top_candidates": [
+        "redis_diskio",
+        "emailservice_mem",
+        "emailservice_cpu",
+        "adservice_cpu",
+        "checkoutservice_latency",
+        "shippingservice_latency",
+        "currencyservice_workload",
+        "adservice_workload",
+        "shippingservice_mem",
+        "productcatalogservice_latency"
+      ],
+      "service_ranking": [
+        "redis",
+        "emailservice",
+        "adservice",
+        "checkoutservice",
+        "shippingservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c2daf744f62",
+      "fault": "f3",
+      "top_candidates": [
+        "redis_diskio",
+        "emailservice_mem",
+        "emailservice_cpu",
+        "paymentservice_latency",
+        "checkoutservice_mem",
+        "shippingservice_latency",
+        "frontend_mem",
+        "productcatalogservice_mem",
+        "checkoutservice_latency",
+        "emailservice_workload"
+      ],
+      "service_ranking": [
+        "redis",
+        "emailservice",
+        "paymentservice",
+        "checkoutservice",
+        "shippingservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cf13fd1c452",
+      "fault": "f3",
+      "top_candidates": [
+        "redis_diskio",
+        "emailservice_mem",
+        "emailservice_cpu",
+        "checkoutservice_latency",
+        "frontend_latency",
+        "paymentservice_cpu",
+        "frontend-external_workload",
+        "adservice_workload",
+        "currencyservice_latency",
+        "currencyservice_cpu"
+      ],
+      "service_ranking": [
+        "redis",
+        "emailservice",
+        "checkoutservice",
+        "frontend",
+        "paymentservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c7b3779025e",
+      "fault": "f4",
+      "top_candidates": [
+        "redis_diskio",
+        "emailservice_mem",
+        "emailservice_cpu",
+        "cartservice_mem",
+        "paymentservice_latency",
+        "frontend-external_workload",
+        "checkoutservice_workload",
+        "adservice_cpu",
+        "shippingservice_latency",
+        "recommendationservice_latency"
+      ],
+      "service_ranking": [
+        "redis",
+        "emailservice",
+        "cartservice",
+        "paymentservice",
+        "frontend-external"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ce203cb5123",
+      "fault": "f4",
+      "top_candidates": [
+        "redis_diskio",
+        "emailservice_mem",
+        "emailservice_cpu",
+        "emailservice_latency",
+        "paymentservice_latency",
+        "currencyservice_latency",
+        "checkoutservice_workload",
+        "paymentservice_workload",
+        "cartservice_mem",
+        "emailservice_socket"
+      ],
+      "service_ranking": [
+        "redis",
+        "emailservice",
+        "paymentservice",
+        "currencyservice",
+        "checkoutservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c591134d606",
+      "fault": "f4",
+      "top_candidates": [
+        "redis_diskio",
+        "emailservice_mem",
+        "emailservice_cpu",
+        "recommendationservice_mem",
+        "frontend_latency",
+        "shippingservice_workload",
+        "recommendationservice_cpu",
+        "checkoutservice_latency",
+        "currencyservice_workload",
+        "paymentservice_workload"
+      ],
+      "service_ranking": [
+        "redis",
+        "emailservice",
+        "recommendationservice",
+        "frontend",
+        "shippingservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c9458543e76",
+      "fault": "f5",
+      "top_candidates": [
+        "redis_diskio",
+        "emailservice_mem",
+        "frontend_mem",
+        "paymentservice_latency",
+        "checkoutservice_latency",
+        "shippingservice_latency",
+        "shippingservice_workload",
+        "checkoutservice_cpu",
+        "paymentservice_cpu",
+        "emailservice_workload"
+      ],
+      "service_ranking": [
+        "redis",
+        "emailservice",
+        "frontend",
+        "paymentservice",
+        "checkoutservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c0dab3f78f9",
+      "fault": "f5",
+      "top_candidates": [
+        "redis_diskio",
+        "emailservice_mem",
+        "checkoutservice_latency",
+        "recommendationservice_mem",
+        "paymentservice_latency",
+        "adservice_mem",
+        "frontend_mem",
+        "shippingservice_mem",
+        "paymentservice_workload",
+        "redis_cpu"
+      ],
+      "service_ranking": [
+        "redis",
+        "emailservice",
+        "checkoutservice",
+        "recommendationservice",
+        "paymentservice"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c69ec341302",
+      "fault": "f5",
+      "top_candidates": [
+        "redis_diskio",
+        "checkoutservice_latency",
+        "paymentservice_cpu",
+        "frontend_mem",
+        "shippingservice_mem",
+        "productcatalogservice_mem",
+        "cartservice_mem",
+        "checkoutservice_cpu",
+        "paymentservice_workload",
+        "currencyservice_latency"
+      ],
+      "service_ranking": [
+        "redis",
+        "checkoutservice",
+        "paymentservice",
+        "frontend",
+        "shippingservice"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

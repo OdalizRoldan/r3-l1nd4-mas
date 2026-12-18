@@ -1,0 +1,3220 @@
+{
+  "provenance": {
+    "method": "b0_chance",
+    "dataset": "re1-tt",
+    "length": 20,
+    "definition": "expected AC@k = min(k, N) / N per case (0 if the answer is not a candidate), as RCAEval 1.12.3 Evaluator.chance_accuracy; Avg@5 = mean of AC@1..5",
+    "candidate_source": "services in the header of the RCAEval metrics file (simple_data.csv where present, else data.csv), folded with rcaeval_metrics.to_service (time, time.1 and _latency-50 ignored)",
+    "rcaeval_reference": "RCAEval 1.12.3 RCAEval/benchmark/evaluation.py, main.py --report-chance",
+    "command": "python agent_v2/baselines/chance.py --dataset re1-tt --length 20",
+    "run_date_utc": "2026-12-17T21:25:42+00:00",
+    "wall_seconds": 26.3,
+    "scorer": "agent_v2/scoring/rcaeval_metrics.py",
+    "registry": "experiments/v2/cases.csv"
+  },
+  "overall": {
+    "n": 125,
+    "AC@1": 0.015625,
+    "AC@2": 0.03125,
+    "AC@3": 0.046875,
+    "AC@4": 0.0625,
+    "AC@5": 0.078125,
+    "Avg@5": 0.046875
+  },
+  "overall_errors_as_miss": {
+    "n": 125,
+    "AC@1": 0.015625,
+    "AC@2": 0.03125,
+    "AC@3": 0.046875,
+    "AC@4": 0.0625,
+    "AC@5": 0.078125,
+    "Avg@5": 0.046875
+  },
+  "by_fault": {
+    "cpu": {
+      "n": 25,
+      "AC@1": 0.015625,
+      "AC@2": 0.03125,
+      "AC@3": 0.046875,
+      "AC@4": 0.0625,
+      "AC@5": 0.078125,
+      "Avg@5": 0.046875
+    },
+    "delay": {
+      "n": 25,
+      "AC@1": 0.015625,
+      "AC@2": 0.03125,
+      "AC@3": 0.046875,
+      "AC@4": 0.0625,
+      "AC@5": 0.078125,
+      "Avg@5": 0.046875
+    },
+    "disk": {
+      "n": 25,
+      "AC@1": 0.015625,
+      "AC@2": 0.03125,
+      "AC@3": 0.046875,
+      "AC@4": 0.0625,
+      "AC@5": 0.078125,
+      "Avg@5": 0.046875
+    },
+    "loss": {
+      "n": 25,
+      "AC@1": 0.015625,
+      "AC@2": 0.03125,
+      "AC@3": 0.046875,
+      "AC@4": 0.0625,
+      "AC@5": 0.078125,
+      "Avg@5": 0.046875
+    },
+    "mem": {
+      "n": 25,
+      "AC@1": 0.015625,
+      "AC@2": 0.03125,
+      "AC@3": 0.046875,
+      "AC@4": 0.0625,
+      "AC@5": 0.078125,
+      "Avg@5": 0.046875
+    }
+  },
+  "errors": [],
+  "error_messages": {},
+  "candidates": {
+    "mean_n": 64.0,
+    "min_n": 64,
+    "max_n": 64,
+    "union": [
+      "ts-admin-basic-info-service",
+      "ts-admin-order-service",
+      "ts-admin-route-service",
+      "ts-admin-travel-service",
+      "ts-admin-user-service",
+      "ts-assurance-mongo",
+      "ts-assurance-service",
+      "ts-auth-mongo",
+      "ts-auth-service",
+      "ts-avatar-service",
+      "ts-basic-service",
+      "ts-cancel-service",
+      "ts-config-mongo",
+      "ts-config-service",
+      "ts-consign-mongo",
+      "ts-consign-price-mongo",
+      "ts-consign-price-service",
+      "ts-consign-service",
+      "ts-contacts-mongo",
+      "ts-contacts-service",
+      "ts-execute-service",
+      "ts-food-map-mongo",
+      "ts-food-map-service",
+      "ts-food-mongo",
+      "ts-food-service",
+      "ts-inside-payment-mongo",
+      "ts-inside-payment-service",
+      "ts-news-service",
+      "ts-notification-service",
+      "ts-order-mongo",
+      "ts-order-other-mongo",
+      "ts-order-other-service",
+      "ts-order-service",
+      "ts-payment-mongo",
+      "ts-payment-service",
+      "ts-preserve-other-service",
+      "ts-preserve-service",
+      "ts-price-mongo",
+      "ts-price-service",
+      "ts-rebook-service",
+      "ts-route-mongo",
+      "ts-route-plan-service",
+      "ts-route-service",
+      "ts-seat-service",
+      "ts-security-mongo",
+      "ts-security-service",
+      "ts-station-mongo",
+      "ts-station-service",
+      "ts-ticket-office-mongo",
+      "ts-ticket-office-service",
+      "ts-ticketinfo-service",
+      "ts-train-mongo",
+      "ts-train-service",
+      "ts-travel-mongo",
+      "ts-travel-plan-service",
+      "ts-travel-service",
+      "ts-travel2-mongo",
+      "ts-travel2-service",
+      "ts-ui-dashboard",
+      "ts-user-mongo",
+      "ts-user-service",
+      "ts-verification-code-service",
+      "ts-voucher-mysql",
+      "ts-voucher-service"
+    ],
+    "answer_missing": []
+  },
+  "secondary": {
+    "rcaeval_window": {
+      "overall": {
+        "n": 125,
+        "AC@1": 0.015625,
+        "AC@2": 0.03125,
+        "AC@3": 0.046875,
+        "AC@4": 0.0625,
+        "AC@5": 0.078125,
+        "Avg@5": 0.046875
+      },
+      "by_fault": {
+        "cpu": {
+          "n": 25,
+          "AC@1": 0.015625,
+          "AC@2": 0.03125,
+          "AC@3": 0.046875,
+          "AC@4": 0.0625,
+          "AC@5": 0.078125,
+          "Avg@5": 0.046875
+        },
+        "delay": {
+          "n": 25,
+          "AC@1": 0.015625,
+          "AC@2": 0.03125,
+          "AC@3": 0.046875,
+          "AC@4": 0.0625,
+          "AC@5": 0.078125,
+          "Avg@5": 0.046875
+        },
+        "disk": {
+          "n": 25,
+          "AC@1": 0.015625,
+          "AC@2": 0.03125,
+          "AC@3": 0.046875,
+          "AC@4": 0.0625,
+          "AC@5": 0.078125,
+          "Avg@5": 0.046875
+        },
+        "loss": {
+          "n": 25,
+          "AC@1": 0.015625,
+          "AC@2": 0.03125,
+          "AC@3": 0.046875,
+          "AC@4": 0.0625,
+          "AC@5": 0.078125,
+          "Avg@5": 0.046875
+        },
+        "mem": {
+          "n": 25,
+          "AC@1": 0.015625,
+          "AC@2": 0.03125,
+          "AC@3": 0.046875,
+          "AC@4": 0.0625,
+          "AC@5": 0.078125,
+          "Avg@5": 0.046875
+        }
+      },
+      "mean_n": 64.0,
+      "min_n": 64,
+      "max_n": 64,
+      "answer_missing": []
+    }
+  },
+  "per_case": [
+    {
+      "case_id": "c039702d206",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c06cc5ef8c8",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c09621a3375",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c0971d41c18",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c09df158980",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c0b6b2c5f33",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c0bdbd39e99",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c0c9a7e62f0",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c138ee48396",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c1445b95fa9",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c14a7d1e0dc",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c1511385d8e",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c16dc8d231e",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c1712ab3d6f",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c1755210b83",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c1756a62061",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c1a54029902",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c1a9bd72ada",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c1c5b7f1f04",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c1dbd3c8ca9",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c22085b53d1",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c2360e34a24",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c2d9cdf17be",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c30c279a0da",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c30cee4df9a",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c311ee2c9a6",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c323ca1dc92",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c32f45f942f",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c33c53d95fc",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c3424cfd804",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c3736ef178b",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c37a23d0960",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c38973beeea",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c398571c732",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c39c4eb0029",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c3a8e2f96e0",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c3b13b3cc19",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c3c26759252",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c3cf9a023cb",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c4476d3f0df",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c46845b333f",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c4df1e40ca3",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c552b0d63b6",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c5e8cb77967",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c5ed9fa6609",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c5f931d91a8",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c6056576cdf",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c6104c5ec64",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c6191f27f1b",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c63e6521a22",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c657ee4c60f",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c658cde0ead",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c65d75d4282",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c675f4f0ec7",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c6a3490fb37",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c6b5191cfc1",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c6e52a9bdcb",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c705cc263ea",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c73bc474982",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c752f2f5aed",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c775518a5d6",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c7957971f8b",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c7e6e727430",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c7fa0668049",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c815065a4e6",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c82475477f9",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c83cb824001",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c8666e9a839",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c8679566c52",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c8be3883daf",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c8d77d46441",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c8d9098ac81",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c9500504a69",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c9985af3926",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c9ab9182d8f",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c9ad2167c5a",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c9b011c73f4",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c9b758715f1",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "c9e698f76e1",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "ca0cee77c15",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "ca176e8c642",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "ca2a87ff89f",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "ca4c1708a58",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "ca726ff4de6",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "ca875cd0e19",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "ca9009faec6",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "ca95331d765",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "ca9770c45f7",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "caa3e862457",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cab4bd82fd0",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cad8fd60f81",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "caf4f032fda",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cb155ab71d6",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cb46c5864e7",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cb6c4fd25dc",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cb81cac2b21",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cb880cd1de1",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cb9a6e37b68",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cba49d75fc5",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cbc2ebaef9c",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cbe5027e163",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cc10378db69",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cc2be256d9e",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cc33fc96c3b",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cc3da571415",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "ccd58859268",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "ccd9fb8adc9",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cd22b2be1ac",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cd487805931",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cd7a8f2076a",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cda83260324",
+      "fault": "disk",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cda85c9b88d",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cdff906b45d",
+      "fault": "loss",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "ce72ef918bf",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "ce8f1b72ded",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cede5c0a586",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cf06c75567d",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cf28215a104",
+      "fault": "cpu",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cf67b0509ca",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cf6960d10a3",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cf8b7de3756",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cf966735eee",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cfb5a43654e",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cfb5bbf2088",
+      "fault": "mem",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    },
+    {
+      "case_id": "cfec53d3c92",
+      "fault": "delay",
+      "n_candidates": 64,
+      "answer_in_candidates": true,
+      "hits": [
+        0.015625,
+        0.03125,
+        0.046875,
+        0.0625,
+        0.078125
+      ],
+      "rcaeval_window": {
+        "n_candidates": 64,
+        "answer_in_candidates": true,
+        "hits": [
+          0.015625,
+          0.03125,
+          0.046875,
+          0.0625,
+          0.078125
+        ]
+      }
+    }
+  ]
+}

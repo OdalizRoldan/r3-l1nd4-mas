@@ -6,9 +6,11 @@ process, or a crash, the same command picks up the queue again::
 
     RCAEVAL_HOME=<clone> uv run python agent_v2/baselines/run_queue.py
 
-Jobs are ordered fastest first, so most results land early; CIRCA on RE2-TT (~36 min per
-case) is last. A job that fails is logged and the queue moves on; re-running the queue
-retries it. ``--dry-run`` lists what would run.
+Jobs are ordered fastest first, so most results land early: RE2, then the fast RE3 and
+RE1 methods, then RCD and MicroRank on RE3/RE1 (RE3 jobs need the mirror built by
+``rcaeval_re3_mirror.py``). CIRCA and mmCIRCA on the Train Ticket systems are deferred
+(commented out). A job that fails is logged and
+the queue moves on; re-running the queue retries it. ``--dry-run`` lists what would run.
 """
 from __future__ import annotations
 
@@ -38,6 +40,41 @@ QUEUE = [
     ("rcd", "re2-tt", RCD_VENV),
     # ("circa", "re2-tt", ".venv"),  # deferred 2026-12-04: ~55 min/case on this machine,
     # stopped twice by memory pressure; reported with the published figures (see README).
+    # RE3 and RE1 (added 2026-12-17). RE3 jobs read the mirror built by
+    # rcaeval_re3_mirror.py, which must exist first (multi-source series derived with
+    # RCAEval's converter, no root_cause.txt). Fast methods first, so that the slow ones
+    # (RCD, MicroRank; several hours each on RE3-TT / RE1-TT) can be left to finish later.
+    ("baro", "re3-ob", ".venv"),
+    ("baro", "re3-ss", ".venv"),
+    ("baro", "re3-tt", ".venv"),
+    ("mmbaro", "re3-ob", ".venv"),
+    ("mmbaro", "re3-ss", ".venv"),
+    ("mmbaro", "re3-tt", ".venv"),
+    ("circa", "re3-ob", ".venv"),
+    ("circa", "re3-ss", ".venv"),
+    ("mmcirca", "re3-ob", ".venv"),
+    ("mmcirca", "re3-ss", ".venv"),
+    ("tracerca", "re3-ob", ".venv"),
+    ("tracerca", "re3-tt", ".venv"),
+    # RE1: metrics only, so no multi-source or trace methods.
+    ("baro", "re1-ob", ".venv"),
+    ("baro", "re1-ss", ".venv"),
+    ("baro", "re1-tt", ".venv"),
+    ("circa", "re1-ob", ".venv"),
+    ("circa", "re1-ss", ".venv"),
+    # slow jobs
+    ("rcd", "re3-ob", RCD_VENV),
+    ("rcd", "re3-ss", RCD_VENV),
+    ("microrank", "re3-ob", ".venv"),
+    ("microrank", "re3-tt", ".venv"),
+    ("rcd", "re1-ob", RCD_VENV),
+    ("rcd", "re1-ss", RCD_VENV),
+    ("rcd", "re3-tt", RCD_VENV),
+    ("rcd", "re1-tt", RCD_VENV),
+    # deferred 2026-12-17, same reason as CIRCA on RE2-TT (about 55 min per case here):
+    # ("circa", "re3-tt", ".venv"),
+    # ("mmcirca", "re3-tt", ".venv"),
+    # ("circa", "re1-tt", ".venv"),
 ]
 
 
@@ -67,6 +104,9 @@ def main(argv: list[str] | None = None) -> int:
         except SystemExit as exc:  # the runner reports failures with SystemExit
             rc = exc.code if isinstance(exc.code, int) else 1
             log(f"FAILED {method} {dataset}: {exc.code}")
+        except Exception as exc:  # noqa: BLE001  one job's crash must not stop the queue
+            rc = 1
+            log(f"FAILED {method} {dataset}: {type(exc).__name__}: {exc}")
         if rc:
             failed.append(f"{method} {dataset} (exit {rc})")
         else:

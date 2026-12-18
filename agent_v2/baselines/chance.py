@@ -10,15 +10,18 @@ the methods rank.
 
 B0 here uses the same formula at the same service level as the project scorer
 (``agent_v2.scoring.rcaeval_metrics.to_service``). The primary candidate set of a case
-is every service named in its ``simple_metrics.csv`` header (``time`` and the
-``_latency-50`` columns that RCAEval drops are ignored). Two secondary candidate sets
-are also reported:
+is every service named in the header of its metrics file (``time`` and the
+``_latency-50`` columns that RCAEval drops are ignored). The metrics file is the one
+RCAEval 1.12.3 ``metric_files`` picks: ``simple_metrics.csv`` on RE2 and RE3; on RE1,
+``simple_data.csv`` where the case has one (RE1-SS, RE1-TT), else ``data.csv`` (RE1-OB).
+Two secondary candidate sets are also reported:
 
 - ``rcaeval_window``: what ``main.py --report-chance`` itself would count, i.e. the
   columns left after its preprocessing (inf -> NaN, ffill, fillna(0), ``length``-minute
   window around the injection, drop ``time``, drop columns constant in the window).
 - ``trace_services``: the services that the trace methods can rank, from the
   ``serviceName`` column of ``traces.csv`` (systems with traces only; read in chunks).
+  A ``traces.csv`` with a header and no rows (RE3-SS) counts as no traces.
 
 The expected hits are exact numbers, not a simulation, so the result is deterministic.
 Downloaded data is untrusted: this module only parses CSV text, it executes nothing.
@@ -46,7 +49,8 @@ from agent_v2.data.registry import read_csv  # noqa: E402
 from agent_v2.scoring.rcaeval_metrics import summarize, to_service  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
-DATASETS = {"re2-ob": ("RE2", "OB"), "re2-ss": ("RE2", "SS"), "re2-tt": ("RE2", "TT")}
+DATASETS = {f"{ds.lower()}-{sys_.lower()}": (ds, sys_)
+            for ds in ("RE1", "RE2", "RE3") for sys_ in ("OB", "SS", "TT")}
 TIME_COLUMNS = ("time", "time.1", "Time")
 MAX_K = 5
 
@@ -66,6 +70,19 @@ def metric_candidates(columns: Iterable[str]) -> list[str]:
     """Services named by metric columns ``<service>_<indicator>``, folded like the scorer."""
     return sorted({to_service(c) for c in columns
                    if c not in TIME_COLUMNS and not c.endswith("_latency-50")})
+
+
+def metric_file(case_path: Path) -> Path:
+    """The metrics file RCAEval 1.12.3 ``metric_files`` would pick for one case.
+
+    ``data.csv`` marks an RE1 case; its ``simple_data.csv`` wins where it exists. Otherwise
+    (RE2, RE3) it is ``simple_metrics.csv``.
+    """
+    case_path = Path(case_path)
+    if (case_path / "data.csv").is_file():
+        simple = case_path / "simple_data.csv"
+        return simple if simple.is_file() else case_path / "data.csv"
+    return case_path / "simple_metrics.csv"
 
 
 def read_header(path: Path) -> list[str]:
@@ -108,8 +125,17 @@ def trace_candidates(path: Path, chunksize: int = 500_000) -> list[str]:
 
 
 def case_dir(data_root: Path, row: dict) -> Path:
-    return (Path(data_root) / f"{row['dataset']}-{row['system']}"
-            / f"{row['service']}_{row['fault']}" / str(row["rep"]))
+    """Folder of a registry row. A rep with no ``<service>_<fault>/<rep>`` folder is looked up
+    in the batch folders the loader numbers on (``<service>_<fault>_<b>/<n>``, rep = n +
+    REPS_PER_BATCH * b; only RE3-TT ``ts-route-service_f3_1`` so far)."""
+    from agent_v2.data.rcaeval import REPS_PER_BATCH
+
+    base = Path(data_root) / f"{row['dataset']}-{row['system']}"
+    plain = base / f"{row['service']}_{row['fault']}" / str(row["rep"])
+    rep = int(row["rep"])
+    batch, n = (rep - 1) // REPS_PER_BATCH, (rep - 1) % REPS_PER_BATCH + 1
+    batched = base / f"{row['service']}_{row['fault']}_{batch}" / str(n)
+    return batched if not plain.is_dir() and batch and batched.is_dir() else plain
 
 
 def score(per_case: Sequence[dict], hits_key: str = "hits") -> dict:
@@ -126,18 +152,22 @@ def build(rows: Sequence[dict], data_root: Path, length: int = 20,
     trace_union: set[str] = set()
     for i, row in enumerate(sorted(rows, key=lambda r: r["case_id"]), 1):
         d = case_dir(data_root, row)
+        if (d / "inject_time.txt").read_text(encoding="utf-8").strip() != str(row["inject_time"]):
+            raise RuntimeError(f"{row['case_id']}: {d} does not hold the registry's inject_time")
         answer = row["service"]
-        cands = metric_candidates(read_header(d / "simple_metrics.csv"))
+        mfile = metric_file(d)
+        cands = metric_candidates(read_header(mfile))
         union.update(cands)
         rec = {"case_id": row["case_id"], "fault": row["fault"], "n_candidates": len(cands),
                "answer_in_candidates": answer in cands,
                "hits": expected_hits(len(cands), answer in cands)}
         if window:
-            w = rcaeval_window_candidates(d / "simple_metrics.csv", int(row["inject_time"]), length)
+            w = rcaeval_window_candidates(mfile, int(row["inject_time"]), length)
             rec["rcaeval_window"] = {"n_candidates": len(w), "answer_in_candidates": answer in w,
                                      "hits": expected_hits(len(w), answer in w)}
-        if traces and (d / "traces.csv").is_file():
-            t = trace_candidates(d / "traces.csv")
+        t = (trace_candidates(d / "traces.csv")
+             if traces and (d / "traces.csv").is_file() else [])
+        if t:  # a header-only traces.csv (RE3-SS) is no traces
             trace_union.update(t)
             rec["trace_services"] = {"n_candidates": len(t), "answer_in_candidates": answer in t,
                                      "hits": expected_hits(len(t), answer in t)}
@@ -178,7 +208,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="B0 chance baseline (spec 008 RCE-007).")
     p.add_argument("--dataset", required=True, choices=sorted(DATASETS))
     p.add_argument("--data-root", type=Path, required=True,
-                   help="folder holding the extracted RE2-OB / RE2-SS / RE2-TT directories")
+                   help="folder holding the extracted RE?-OB / RE?-SS / RE?-TT directories")
     p.add_argument("--registry", type=Path, default=REPO / "experiments/v2/cases.csv")
     p.add_argument("--out-dir", type=Path, default=REPO / "experiments/v2/baselines")
     p.add_argument("--length", type=int, default=20,
@@ -200,8 +230,12 @@ def main(argv: list[str] | None = None) -> int:
             "definition": "expected AC@k = min(k, N) / N per case (0 if the answer is not a "
                           "candidate), as RCAEval 1.12.3 Evaluator.chance_accuracy; Avg@5 = "
                           "mean of AC@1..5",
-            "candidate_source": "services in the simple_metrics.csv header, folded with "
-                                "rcaeval_metrics.to_service (time and _latency-50 ignored)",
+            "candidate_source": (
+                "services in the simple_metrics.csv header, folded with "
+                "rcaeval_metrics.to_service (time and _latency-50 ignored)" if ds != "RE1" else
+                "services in the header of the RCAEval metrics file (simple_data.csv where "
+                "present, else data.csv), folded with rcaeval_metrics.to_service (time, "
+                "time.1 and _latency-50 ignored)"),
             "rcaeval_reference": "RCAEval 1.12.3 RCAEval/benchmark/evaluation.py, "
                                  "main.py --report-chance",
             "command": "python agent_v2/baselines/chance.py --dataset " + args.dataset

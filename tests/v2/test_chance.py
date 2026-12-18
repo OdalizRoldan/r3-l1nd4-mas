@@ -5,8 +5,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from agent_v2.baselines.chance import (build, expected_hits, metric_candidates,
-                                       rcaeval_window_candidates, trace_candidates)
+from agent_v2.baselines.chance import (build, case_dir, expected_hits, metric_candidates,
+                                       metric_file, rcaeval_window_candidates,
+                                       trace_candidates)
 
 
 def _write(path: Path, text: str) -> Path:
@@ -62,6 +63,8 @@ class BuildTest(unittest.TestCase):
             _write(root / "RE2-XX/q_mem/1/simple_metrics.csv", header + data)  # q absent
             _write(root / "RE2-XX/a_cpu/1/traces.csv", "serviceName\na\nb\n")
             _write(root / "RE2-XX/q_mem/1/traces.csv", "serviceName\na\nb\n")
+            _write(root / "RE2-XX/a_cpu/1/inject_time.txt", "10\n")
+            _write(root / "RE2-XX/q_mem/1/inject_time.txt", "10\n")
             rows = [
                 {"case_id": "c1", "dataset": "RE2", "system": "XX", "service": "a",
                  "fault": "cpu", "rep": "1", "inject_time": "10"},
@@ -83,6 +86,43 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(c1["rcaeval_window"]["n_candidates"], 3)
         self.assertEqual(c1["trace_services"]["hits"], [0.5, 1.0, 1.0, 1.0, 1.0])
         self.assertEqual(out["secondary"]["trace_services"]["answer_missing"], ["c2"])
+
+
+class Re1Re3LayoutTest(unittest.TestCase):
+    def test_metric_file_follows_rcaeval_metric_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write(root / "re2/simple_metrics.csv", "time\n")
+            _write(root / "re1ob/data.csv", "time\n")
+            _write(root / "re1ss/data.csv", "time\n")
+            _write(root / "re1ss/simple_data.csv", "time\n")
+            self.assertEqual(metric_file(root / "re2").name, "simple_metrics.csv")
+            self.assertEqual(metric_file(root / "re1ob").name, "data.csv")
+            self.assertEqual(metric_file(root / "re1ss").name, "simple_data.csv")
+
+    def test_batch_folder_holds_reps_beyond_the_first_batch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "RE3-TT/s_f3/3").mkdir(parents=True)
+            (root / "RE3-TT/s_f3_1/2").mkdir(parents=True)
+            row = {"dataset": "RE3", "system": "TT", "service": "s", "fault": "f3"}
+            self.assertEqual(case_dir(root, {**row, "rep": "3"}), root / "RE3-TT/s_f3/3")
+            self.assertEqual(case_dir(root, {**row, "rep": "5"}), root / "RE3-TT/s_f3_1/2")
+
+    def test_header_only_traces_and_wrong_inject_time(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write(root / "RE3-SS/a_f1/1/simple_metrics.csv",
+                   "time,a_cpu,b_cpu\n" + "".join(f"{t},{t},{t % 2}\n" for t in range(20)))
+            _write(root / "RE3-SS/a_f1/1/traces.csv", "traceID,serviceName\n")
+            _write(root / "RE3-SS/a_f1/1/inject_time.txt", "10\n")
+            row = {"case_id": "c1", "dataset": "RE3", "system": "SS", "service": "a",
+                   "fault": "f1", "rep": "1", "inject_time": "10"}
+            out = build([row], root, length=1, log=lambda *a, **k: None)
+            self.assertNotIn("trace_services", out["secondary"])
+            self.assertEqual(out["per_case"][0]["hits"], [0.5, 1.0, 1.0, 1.0, 1.0])
+            with self.assertRaises(RuntimeError):
+                build([{**row, "inject_time": "11"}], root, length=1, log=lambda *a, **k: None)
 
 
 if __name__ == "__main__":

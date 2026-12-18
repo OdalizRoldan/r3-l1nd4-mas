@@ -290,11 +290,21 @@ class SensitivityTest(unittest.TestCase):
         if not files:
             self.skipTest("no baseline JSONs in this checkout")
         reg = read_csv(REPO / "experiments/v2/cases.csv")
+        flag = {r["case_id"]: r["quality_flag"] for r in reg}
         for f in files:
             before = f.read_bytes()
             result = json.loads(before)
+            ids = [c["case_id"] for c in result.get("per_case", [])] + result.get("errors", [])
+            if ids and all(flag.get(i) == "unchecked" for i in ids):
+                # RE1: no quality rule yet (data_schema.md 8.5), so the tool must refuse it
+                with self.assertRaises(ValueError):
+                    sensitivity(result, reg)
+                self.assertEqual(f.read_bytes(), before)
+                continue
             s = sensitivity(result, reg)
-            for k, v in result["overall"].items():
+            if result["overall"] is None:  # every case failed (TraceRCA on RE3-TT)
+                self.assertIsNone(s["all"]["completed"])
+            for k, v in (result["overall"] or {}).items():
                 self.assertAlmostEqual(v, s["all"]["completed"][k], places=12, msg=f"{f} {k}")
             if "overall_errors_as_miss" in result:
                 for k, v in result["overall_errors_as_miss"].items():

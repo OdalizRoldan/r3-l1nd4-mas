@@ -1,0 +1,987 @@
+{
+  "provenance": {
+    "method": "mmbaro",
+    "dataset": "re3-ss",
+    "length": 20,
+    "rcaeval_revision": "1.12.3",
+    "rcaeval_venv": ".venv",
+    "command": "python main.py --method mmbaro --dataset re3-ss --length 20",
+    "run_date_utc": "2026-12-17T22:08:54+00:00",
+    "wall_seconds": 45.3,
+    "segments": 1,
+    "case_timeout_min": 60,
+    "scorer": "agent_v2/scoring/rcaeval_metrics.py",
+    "registry": "experiments/v2/cases.csv"
+  },
+  "cross_check_vs_rcaeval_output": {
+    "printed_avg5": {
+      "f1": 0.78,
+      "f3": 0.74,
+      "f4": 0.66,
+      "f2": 0.8
+    },
+    "matches": true,
+    "mismatches": {},
+    "source": "RCAEval 1.12.3 service_ranks + Evaluator.average_service(5) over the same result files (main.py prints no per-fault Avg@5 for these fault labels)"
+  },
+  "overall": {
+    "n": 30,
+    "AC@1": 0.0,
+    "AC@2": 0.7666666666666667,
+    "AC@3": 0.9333333333333333,
+    "AC@4": 1.0,
+    "AC@5": 1.0,
+    "Avg@5": 0.74
+  },
+  "overall_errors_as_miss": {
+    "n": 30,
+    "AC@1": 0.0,
+    "AC@2": 0.7666666666666667,
+    "AC@3": 0.9333333333333333,
+    "AC@4": 1.0,
+    "AC@5": 1.0,
+    "Avg@5": 0.74
+  },
+  "by_fault": {
+    "f1": {
+      "n": 10,
+      "AC@1": 0.0,
+      "AC@2": 0.9,
+      "AC@3": 1.0,
+      "AC@4": 1.0,
+      "AC@5": 1.0,
+      "Avg@5": 0.78
+    },
+    "f2": {
+      "n": 3,
+      "AC@1": 0.0,
+      "AC@2": 1.0,
+      "AC@3": 1.0,
+      "AC@4": 1.0,
+      "AC@5": 1.0,
+      "Avg@5": 0.8
+    },
+    "f3": {
+      "n": 10,
+      "AC@1": 0.0,
+      "AC@2": 0.8,
+      "AC@3": 0.9,
+      "AC@4": 1.0,
+      "AC@5": 1.0,
+      "Avg@5": 0.74
+    },
+    "f4": {
+      "n": 7,
+      "AC@1": 0.0,
+      "AC@2": 0.42857142857142855,
+      "AC@3": 0.8571428571428571,
+      "AC@4": 1.0,
+      "AC@5": 1.0,
+      "Avg@5": 0.6571428571428571
+    }
+  },
+  "errors": [],
+  "error_messages": {},
+  "per_case": [
+    {
+      "case_id": "c335a0fb40b",
+      "fault": "f1",
+      "top_candidates": [
+        "session-db_diskio",
+        "carts_mem",
+        "carts_latency",
+        "orders_latency",
+        "carts_socket",
+        "front-end_error",
+        "front-end_latency",
+        "front-end_socket",
+        "carts-db_62",
+        "carts_63"
+      ],
+      "service_ranking": [
+        "session",
+        "carts",
+        "orders",
+        "front-end",
+        "catalogue"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c99ebf864de",
+      "fault": "f1",
+      "top_candidates": [
+        "session-db_diskio",
+        "carts_latency",
+        "orders_latency",
+        "carts_mem",
+        "front-end_latency",
+        "carts_socket",
+        "front-end_error",
+        "carts_991",
+        "orders_799",
+        "orders_800"
+      ],
+      "service_ranking": [
+        "session",
+        "carts",
+        "orders",
+        "front-end",
+        "payment"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cdd9722c054",
+      "fault": "f1",
+      "top_candidates": [
+        "session-db_diskio",
+        "orders_latency",
+        "carts_latency",
+        "carts_mem",
+        "front-end_latency",
+        "carts_socket",
+        "orders_21",
+        "orders_22",
+        "front-end_23",
+        "front-end_24"
+      ],
+      "service_ranking": [
+        "session",
+        "orders",
+        "carts",
+        "front-end",
+        "payment"
+      ],
+      "hits": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c0eb91d55b8",
+      "fault": "f1",
+      "top_candidates": [
+        "session-db_diskio",
+        "carts_latency",
+        "catalogue-db_mem",
+        "orders_latency",
+        "carts_mem",
+        "payment_latency",
+        "front-end_latency",
+        "front-end_error",
+        "carts_socket",
+        "carts_994"
+      ],
+      "service_ranking": [
+        "session",
+        "carts",
+        "catalogue",
+        "orders",
+        "payment"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ccde9b25346",
+      "fault": "f3",
+      "top_candidates": [
+        "session-db_diskio",
+        "orders_latency",
+        "payment_latency",
+        "carts_mem",
+        "front-end_error",
+        "carts_latency",
+        "session-db_mem",
+        "front-end_latency",
+        "carts-db_37",
+        "carts_719"
+      ],
+      "service_ranking": [
+        "session",
+        "orders",
+        "payment",
+        "carts",
+        "front-end"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cca3f6a7c34",
+      "fault": "f3",
+      "top_candidates": [
+        "session-db_diskio",
+        "carts_latency",
+        "orders_latency",
+        "carts_mem",
+        "front-end_latency",
+        "carts_socket",
+        "front-end_error",
+        "carts-db_89",
+        "carts_90",
+        "orders_16"
+      ],
+      "service_ranking": [
+        "session",
+        "carts",
+        "orders",
+        "front-end",
+        "rabbitmq-exporter"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cd8a3783cdd",
+      "fault": "f3",
+      "top_candidates": [
+        "session-db_diskio",
+        "carts_latency",
+        "orders_latency",
+        "carts_mem",
+        "payment_mem",
+        "front-end_latency",
+        "front-end_error",
+        "session-db_mem",
+        "carts_socket",
+        "carts_958"
+      ],
+      "service_ranking": [
+        "session",
+        "carts",
+        "orders",
+        "payment",
+        "front-end"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cc913da4415",
+      "fault": "f3",
+      "top_candidates": [
+        "session-db_diskio",
+        "orders_latency",
+        "carts_latency",
+        "carts_mem",
+        "front-end_latency",
+        "front-end_error",
+        "payment_latency",
+        "carts_socket",
+        "front-end_socket",
+        "session-db_mem"
+      ],
+      "service_ranking": [
+        "session",
+        "orders",
+        "carts",
+        "front-end",
+        "payment"
+      ],
+      "hits": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cbfece122a7",
+      "fault": "f4",
+      "top_candidates": [
+        "session-db_diskio",
+        "orders_latency",
+        "carts_mem",
+        "front-end_latency",
+        "carts_latency",
+        "carts_socket",
+        "front-end_error",
+        "orders_8",
+        "orders_9",
+        "front-end_10"
+      ],
+      "service_ranking": [
+        "session",
+        "orders",
+        "carts",
+        "front-end",
+        "shipping"
+      ],
+      "hits": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c2577f35792",
+      "fault": "f4",
+      "top_candidates": [
+        "session-db_diskio",
+        "orders_latency",
+        "carts_latency",
+        "front-end_latency",
+        "carts_mem",
+        "carts_socket",
+        "front-end_error",
+        "carts-db_104",
+        "carts_105",
+        "orders_17"
+      ],
+      "service_ranking": [
+        "session",
+        "orders",
+        "carts",
+        "front-end",
+        "payment"
+      ],
+      "hits": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cd439f190b6",
+      "fault": "f4",
+      "top_candidates": [
+        "session-db_diskio",
+        "orders_latency",
+        "carts_mem",
+        "carts_latency",
+        "front-end_latency",
+        "front-end_error",
+        "orders_22",
+        "orders_23",
+        "front-end_25",
+        "front-end_26"
+      ],
+      "service_ranking": [
+        "session",
+        "orders",
+        "carts",
+        "front-end",
+        "payment"
+      ],
+      "hits": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c40ccb3dc27",
+      "fault": "f4",
+      "top_candidates": [
+        "session-db_diskio",
+        "carts_latency",
+        "carts_mem",
+        "orders_latency",
+        "orders_mem",
+        "front-end_latency",
+        "orders_cpu",
+        "front-end_error",
+        "carts_socket",
+        "orders_1"
+      ],
+      "service_ranking": [
+        "session",
+        "carts",
+        "orders",
+        "front-end",
+        "shipping"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c96bb849362",
+      "fault": "f1",
+      "top_candidates": [
+        "session-db_diskio",
+        "front-end_mem",
+        "catalogue_mem",
+        "front-end_587",
+        "payment_mem",
+        "orders_latency",
+        "front-end_589",
+        "front-end_cpu",
+        "front-end_error",
+        "front-end_611"
+      ],
+      "service_ranking": [
+        "session",
+        "front-end",
+        "catalogue",
+        "payment",
+        "orders"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cef7cf8eb99",
+      "fault": "f1",
+      "top_candidates": [
+        "session-db_diskio",
+        "front-end_mem",
+        "front-end_826",
+        "front-end_cpu",
+        "rabbitmq_mem",
+        "front-end_error",
+        "shipping_mem",
+        "front-end_socket",
+        "queue-master_cpu",
+        "front-end_828"
+      ],
+      "service_ranking": [
+        "session",
+        "front-end",
+        "rabbitmq",
+        "shipping",
+        "queue-master"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c319b3563d2",
+      "fault": "f1",
+      "top_candidates": [
+        "session-db_diskio",
+        "front-end_mem",
+        "front-end_838",
+        "shipping_cpu",
+        "front-end_error",
+        "queue-master_cpu",
+        "front-end_840",
+        "shipping_mem",
+        "front-end_cpu",
+        "front-end_860"
+      ],
+      "service_ranking": [
+        "session",
+        "front-end",
+        "shipping",
+        "queue-master",
+        "rabbitmq-exporter"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c8087c93ef4",
+      "fault": "f2",
+      "top_candidates": [
+        "session-db_diskio",
+        "front-end_mem",
+        "front-end_563",
+        "user_latency",
+        "front-end_error",
+        "user-db_cpu",
+        "front-end_latency",
+        "front-end_workload",
+        "catalogue-db_cpu",
+        "front-end_565"
+      ],
+      "service_ranking": [
+        "session",
+        "front-end",
+        "user",
+        "catalogue",
+        "orders"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cb88741ae61",
+      "fault": "f2",
+      "top_candidates": [
+        "session-db_diskio",
+        "front-end_mem",
+        "front-end_805",
+        "user_mem",
+        "payment_mem",
+        "front-end_error",
+        "front-end_cpu",
+        "front-end_807",
+        "front-end_socket",
+        "rabbitmq-exporter_cpu"
+      ],
+      "service_ranking": [
+        "session",
+        "front-end",
+        "user",
+        "payment",
+        "rabbitmq-exporter"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c7a892f348f",
+      "fault": "f2",
+      "top_candidates": [
+        "session-db_diskio",
+        "front-end_mem",
+        "front-end_808",
+        "user_mem",
+        "front-end_error",
+        "payment_mem",
+        "front-end_810",
+        "front-end_workload",
+        "front-end_836",
+        "front-end_socket"
+      ],
+      "service_ranking": [
+        "session",
+        "front-end",
+        "user",
+        "payment",
+        "rabbitmq-exporter"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c6c3b3bf6c5",
+      "fault": "f3",
+      "top_candidates": [
+        "session-db_diskio",
+        "front-end_mem",
+        "front-end_socket",
+        "front-end_905",
+        "catalogue_mem",
+        "user_mem",
+        "payment_latency",
+        "front-end_907",
+        "front-end_cpu",
+        "user_latency"
+      ],
+      "service_ranking": [
+        "session",
+        "front-end",
+        "catalogue",
+        "user",
+        "payment"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c916e37853b",
+      "fault": "f3",
+      "top_candidates": [
+        "session-db_diskio",
+        "front-end_mem",
+        "front-end_socket",
+        "front-end_806",
+        "front-end_808",
+        "user_mem",
+        "front-end_836",
+        "payment_latency",
+        "front-end_837",
+        "front-end_cpu"
+      ],
+      "service_ranking": [
+        "session",
+        "front-end",
+        "user",
+        "payment",
+        "rabbitmq"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c09c220541d",
+      "fault": "f3",
+      "top_candidates": [
+        "session-db_diskio",
+        "front-end_mem",
+        "payment_mem",
+        "front-end_socket",
+        "front-end_810",
+        "queue-master_mem",
+        "user_latency",
+        "user_mem",
+        "payment_latency",
+        "carts_latency"
+      ],
+      "service_ranking": [
+        "session",
+        "front-end",
+        "payment",
+        "queue-master",
+        "user"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "ce05756af71",
+      "fault": "f1",
+      "top_candidates": [
+        "session-db_diskio",
+        "orders_latency",
+        "orders_mem",
+        "orders_cpu",
+        "orders_835",
+        "orders_error",
+        "front-end_813",
+        "front-end_814",
+        "orders_932",
+        "orders_933"
+      ],
+      "service_ranking": [
+        "session",
+        "orders",
+        "front-end",
+        "payment",
+        "queue-master"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c074e3288f8",
+      "fault": "f1",
+      "top_candidates": [
+        "session-db_diskio",
+        "orders_mem",
+        "orders_cpu",
+        "session-db_mem",
+        "orders_940",
+        "orders_941",
+        "orders_942",
+        "orders_943",
+        "front-end_944",
+        "front-end_945"
+      ],
+      "service_ranking": [
+        "session",
+        "orders",
+        "front-end",
+        "catalogue",
+        "payment"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c47fcf5ddfd",
+      "fault": "f1",
+      "top_candidates": [
+        "session-db_diskio",
+        "orders_mem",
+        "orders_cpu",
+        "orders_latency",
+        "carts_cpu",
+        "rabbitmq_mem",
+        "orders_898",
+        "orders_899",
+        "orders_900",
+        "orders_901"
+      ],
+      "service_ranking": [
+        "session",
+        "orders",
+        "carts",
+        "rabbitmq",
+        "front-end"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c4fbe7467ba",
+      "fault": "f3",
+      "top_candidates": [
+        "session-db_diskio",
+        "orders_latency",
+        "orders_mem",
+        "user_latency",
+        "orders_cpu",
+        "orders_928",
+        "front-end_931",
+        "front-end_101",
+        "orders_error",
+        "orders_10"
+      ],
+      "service_ranking": [
+        "session",
+        "orders",
+        "user",
+        "front-end",
+        "carts"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c73b6137722",
+      "fault": "f3",
+      "top_candidates": [
+        "session-db_diskio",
+        "orders_latency",
+        "orders_mem",
+        "orders_938",
+        "front-end_939",
+        "orders_cpu",
+        "user_mem",
+        "front-end_34",
+        "front-end_35",
+        "orders_3"
+      ],
+      "service_ranking": [
+        "session",
+        "orders",
+        "front-end",
+        "user",
+        "payment"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c52a54667de",
+      "fault": "f3",
+      "top_candidates": [
+        "session-db_diskio",
+        "orders_mem",
+        "orders_921",
+        "front-end_922",
+        "front-end_96",
+        "orders_cpu",
+        "front-end_error",
+        "front-end_7",
+        "front-end_8",
+        "queue-master_mem"
+      ],
+      "service_ranking": [
+        "session",
+        "orders",
+        "front-end",
+        "queue-master",
+        "payment"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cd782e64d7a",
+      "fault": "f4",
+      "top_candidates": [
+        "session-db_diskio",
+        "orders_latency",
+        "front-end_mem",
+        "orders_mem",
+        "payment_mem",
+        "front-end_937",
+        "front-end_11",
+        "front-end_12",
+        "orders_cpu",
+        "payment_latency"
+      ],
+      "service_ranking": [
+        "session",
+        "orders",
+        "front-end",
+        "payment",
+        "user"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "cd3a9eb2d45",
+      "fault": "f4",
+      "top_candidates": [
+        "session-db_diskio",
+        "shipping_latency",
+        "front-end_mem",
+        "orders_mem",
+        "payment_mem",
+        "orders_latency",
+        "user_latency",
+        "front-end_22",
+        "payment_latency",
+        "orders_socket"
+      ],
+      "service_ranking": [
+        "session",
+        "shipping",
+        "front-end",
+        "orders",
+        "payment"
+      ],
+      "hits": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "case_id": "c235bc6a6d3",
+      "fault": "f4",
+      "top_candidates": [
+        "session-db_diskio",
+        "orders_latency",
+        "front-end_mem",
+        "payment_latency",
+        "user_mem",
+        "shipping_latency",
+        "orders_mem",
+        "queue-master_mem",
+        "front-end_error",
+        "front-end_931"
+      ],
+      "service_ranking": [
+        "session",
+        "orders",
+        "front-end",
+        "payment",
+        "user"
+      ],
+      "hits": [
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}
