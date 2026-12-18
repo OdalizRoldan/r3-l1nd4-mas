@@ -282,6 +282,19 @@
   definition; (4) the L3 upstream-caller bias is declared a limitation, L3 is not reopened;
   (5) option C: reduced case input for every LLM arm, the evidence-only pre-ranking only in
   A8/A8b.
+  **Progress (2026-12-17), runner support for OPEN-11 and OPEN-19:** `agent_v2/runner.py`
+  now (a) runs the cases of each run in a seeded shuffle per (arm, model, repetition):
+  `--order-seed` (default 20261218, proposed in OPEN-7/OPEN-11) and `--rep`; seed, derived
+  seed, the order and its sha256 are written to `run.json` (`run_order`), a resumed run
+  continues the same order and a different seed/rep on resume is refused; and (b) re-runs a
+  case whose attempt raised an infrastructure error (connection, timeout, HTTP 408/429/5xx
+  after the provider client's own retries, ngrok endpoint gone), never a model outcome, up
+  to `--max-attempts` (default 3 = 1 + 2 retries); every attempt is in the case record
+  (`attempts`, `n_attempts`, per-attempt `error_kind`/`error_class`/`status_code`) and a case
+  whose attempts all fail stays `error`. Classification in `agent_v2/run_policy.py`. Neither
+  option enters `config_sha256`, so existing dev runs resume unchanged. Pending: the seed
+  value and the retry policy (classification, max attempts, wait) are to be declared in
+  `preregistration.md` (§4.3/§6.7/§10) by the author.
   **Note (2026-12-17):** decision sheet for every point still open, with options,
   recommendation, consequence and code change per point (nothing decided):
   `experiments/v2/prereg_open_points.md`. Its power / type I / TOST figures come from a

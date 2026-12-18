@@ -12,8 +12,52 @@ v1 lives in `agent/` and is frozen at tag `v1.0-online-boutique`; nothing here i
 | `reporting/macros.py` | Run directories -> LaTeX macros and booktabs table with provenance (RDS-070) |
 | `reporting/cost.py` | Cost per case of run directories from the token counters and `config/v2/pricing.yaml` |
 | `stats/compare.py`, `stats/methods.py` | Paired statistics of run directories -> results JSON + markdown summary (spec 008 RCE-050) |
+| `runner.py`, `run_policy.py` | LLM-arm runner: resumable runs, seeded case order, retry after infrastructure errors (see below) |
 | `perturbation/leak_test.py` | Blocking leak test: no case label (and, for perturbed runs, no original name) in model inputs |
 | `kg/` | Multi-source KG per system (S1 manifests, S2 code via tree-sitter, S3 protos, S4 dev-split traces, S5 curated) with provenance, Memgraph loader and validator (P/R/F1, constraints, inter-annotator kappa); see `kg/README.md` |
+
+## Runner (LLM arms)
+
+`runner.py` runs one arm with one model over the registry cases of a split; one invocation is
+one repetition. No case of the test split runs without `--allow-test`.
+
+```bash
+uv run python -m agent_v2.runner --arm A2 --model gpt-oss-120b --system OB --split dev \
+    --run-id <run_id> [--rep 1] [--order-seed 20261218] [--max-attempts 3] [--retry-wait-s 30] \
+    [--workers N] [--fresh]
+```
+
+- Output: `experiments/v2/runs/<run_id>/{run.json,cases.jsonl,summary.json}` and
+  `transcripts/` (not versioned). Resumable: cases already in `cases.jsonl` are skipped;
+  resuming with another configuration (`config_sha256`) is refused.
+- **Run order (preregistration OPEN-11, plan §3).** Cases run in a seeded shuffle: the
+  selected case ids are sorted, then shuffled with
+  `random.Random(int(sha256("<seed>|<arm>|<model>|<rep>")[:16], 16))`. `run.json` records
+  `run_order = {seed, rep, derived_seed, n, order_sha256, order}`. A resumed run continues
+  the same order; resuming with another `--order-seed` or `--rep` is refused. The order is
+  not part of `config_sha256` (repetitions of one arm must share it for
+  `reporting/macros.py`) and scoring never reads it. Runs made before this field resume and
+  record the order with a note that their earlier cases ran in registry order.
+- **Retry after infrastructure errors (OPEN-19).** An attempt that raises an
+  infrastructure error re-runs the whole case (new agent, empty transcript) after
+  `--retry-wait-s`, up to `--max-attempts` attempts in total (default 3 = 1 + 2 retries;
+  1 disables retries). Infrastructure = in the exception chain, a builtin
+  `ConnectionError`/`TimeoutError`, `httpx.TransportError`, `requests.ConnectionError`/
+  `Timeout`, `openai`/`anthropic` `APIConnectionError` (incl. `APITimeoutError`), an SDK
+  `APIStatusError` with status 408, 429 or >= 500, or a 404 carrying an ngrok marker (tunnel
+  gone). These arrive after the provider client's own retries (`providers/base.py`
+  `MAX_RETRIES`); the runner never retries a single call. Never retried: `format_failure`,
+  `abstain`, `no_incident`, a wrong answer, budget exhaustion, leak-gate blocks, tool errors
+  (returned to the model inside the attempt), other 4xx (context length, auth, unknown
+  model), missing cache or environment, and any other exception. Each record carries
+  `attempts` (per attempt: outcome, latency and, for errors, `error_kind`, `error_class`,
+  `status_code`, first error line) and `n_attempts`; error records also carry their own
+  `error_kind`/`error_class`. A case whose attempts all fail stays `error` (a miss in the
+  primary view). Failed attempts' transcripts are kept as
+  `transcripts/<case_id>.attempt<N>.json`. The policy is in `run.json` (`retry_policy`);
+  resuming with another policy is refused. Code: `run_policy.py`.
+- The seed value and the retry policy are to be declared in the preregistration (they are
+  not frozen until the author writes them there).
 
 ## Prompt caching (Anthropic, optional, off by default)
 
