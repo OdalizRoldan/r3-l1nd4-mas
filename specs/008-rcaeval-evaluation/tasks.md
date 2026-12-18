@@ -204,9 +204,7 @@
   0.450/0.850/0.777, A8b 0.550/0.883/0.820; SS A8 = A8b 0.311/0.900/0.762; TT A8
   0.322/0.556/0.533, A8b 0.344/0.600/0.580 (BARO 0.667/0.822/0.800). False rejections of
   the true service on test: 1/60 OB, 5/90 TT (0 on dev). Dev rows reproduce RCE-008.
-  Pending: A8/A8b on the case360/control360 caches (built 2026-12-17, PR #57) as part of
-  the healthy controls (RCE-024); A8 has no "no incident" output, so on controls only the
-  L0 anomaly counts and the A8b rejections are informative.
+  A8/A8b on the case360/control360 caches: done 2026-12-18, see the RCE-024 note.
   **Progress (2026-12-17), B0 on RE3 and RE1:** `chance.py` takes the nine datasets (RE1
   metrics file as RCAEval picks it, RE3-TT batch folder, header-only traces = no traces);
   RE2 B0 re-run identical except date and wall time. AC@1 / AC@3 = Avg@5: RE3-OB
@@ -370,6 +368,17 @@
 - [ ] **RCE-022** Main arms A2, A4, B2 on the other admitted models.
 - [ ] **RCE-023** B2 simple harness and B3 contemporary agent on OB test.
 - [ ] **RCE-024** Healthy controls for all arms run on OB.
+  **Progress (2026-12-18), no-LLM arms only (task stays open for the LLM arms):**
+  `a8_all.py --variant {case360,control360}` on the RE2 caches of those variants (270 cases
+  each, checked against their manifests) -> `experiments/v2/baselines/re2-{ob,ss,tt}/
+  {a8,a8b}_{case360,control360}.json`, `a8_summary_{case360,control360}.json`; `main`
+  outputs unchanged. Window effect, test AC@1 / AC@3 / Avg@5, main -> case360: OB A8b
+  0.550/0.883/0.820 -> 0.517/0.850/0.807, TT A8b 0.344/0.600/0.580 -> 0.267/0.567/0.536,
+  SS 0.311/0.900/0.762 -> 0.322/0.833/0.738. Controls: L0 flags entities in every window
+  (median OB 6, SS 7, TT 28.5; min 2/2/14) and L3 confirms the A8b top-1 in 41/90 OB and
+  82/90 TT healthy windows (SS: no topology, INCONCLUSIVE 90/90); A8b is never empty. So
+  L0 + L3 cannot answer "no incident"; the false-positive rate must come from the LLM arms.
+  Notes in `experiments/v2/baselines/README.md`.
 - [ ] **RCE-025** Perturbation (neutral level only since 2026-12-09) for A2/A4 x 2 models;
   leak gate; TOST.
   **Progress (2026-12-16):** infrastructure ready (branch v2/rce-025-perturb-infra). Renamed

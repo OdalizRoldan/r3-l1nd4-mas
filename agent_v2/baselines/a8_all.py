@@ -22,10 +22,22 @@ per case), with ``<dataset>`` = ``re2-ob`` etc. or ``re3-ob`` etc. for ``--datas
 the summary is ``a8_summary.json`` for RE2 (unchanged) and ``a8_summary_re3.json`` for
 RE3. With ``--manifest`` every cache file is checked against its sha256 first.
 
+``--variant`` picks the L0 cache variant (``agent_v2.evidence.params.VARIANTS``). ``main``
+(600/600 s) writes the files above; any other variant writes ``{a8,a8b}_<variant>.json`` and
+``a8_summary[_re3]_<variant>.json`` next to them, never overwriting the ``main`` files. Those
+add an ``l0_window`` block (anomalous entities per window, L3 verdict on the A8 and A8b
+top-1 and on every anomalous candidate), the quantities of interest on the healthy controls
+(``control360``, RCE-024): A8 has no "no incident" output, and the hits of a control are
+scored against the label of the injection that follows the window, not against a fault in
+it. The variant summary also re-scores the ``main`` A8/A8b files on the same cases
+(window-length effect, ``case360`` vs ``main``).
+
   uv run python -m agent_v2.baselines.a8_all --cache-root <root> --variant main \
       --manifest <re2_main_manifest.json>
   uv run python -m agent_v2.baselines.a8_all --dataset RE3 --variant main \
       --manifest experiments/v2/l0_cache/re3_main_manifest.json
+  uv run python -m agent_v2.baselines.a8_all --cache-root <root> --variant control360 \
+      --manifest experiments/v2/l0_cache/re2_control360_manifest.json
 """
 from __future__ import annotations
 
@@ -34,6 +46,7 @@ import csv
 import datetime as dt
 import json
 import subprocess
+import statistics
 import time
 from collections import Counter
 from pathlib import Path
@@ -41,10 +54,11 @@ from pathlib import Path
 import yaml
 
 from agent_v2.evidence.cache import CACHE_ROOT, REPO, file_sha256
+from agent_v2.evidence.params import VARIANTS
 from agent_v2.runner import ARMS_YAML, l3_tol
 from agent_v2.scoring.rcaeval_metrics import hits_at, summarize
-from agent_v2.validation.consistency import (REJECTED, a8b_ranking, check_cached,
-                                             declared_edges_for, select_mode)
+from agent_v2.validation.consistency import (CONFIRMED, INCONCLUSIVE, REJECTED, a8b_ranking,
+                                             check_cached, declared_edges_for, select_mode)
 
 OUT_ROOT = REPO / "experiments" / "v2" / "baselines"
 MISS = [0, 0, 0, 0, 0]
@@ -55,8 +69,17 @@ def dataset_dir(dataset: str, system: str) -> str:
     return f"{dataset.lower()}-{system.lower()}"
 
 
-def summary_name(dataset: str) -> str:
-    return "a8_summary.json" if dataset == "RE2" else f"a8_summary_{dataset.lower()}.json"
+def summary_name(dataset: str, variant: str = "main") -> str:
+    base = "a8_summary" if dataset == "RE2" else f"a8_summary_{dataset.lower()}"
+    return f"{base}.json" if variant == "main" else f"{base}_{variant}.json"
+
+
+def arm_file(arm: str, variant: str = "main") -> str:
+    """Per-arm output file: ``a8.json`` for ``main``, ``a8_<variant>.json`` otherwise."""
+    return f"{arm}.json" if variant == "main" else f"{arm}_{variant}.json"
+
+
+VERDICTS = (CONFIRMED, INCONCLUSIVE, REJECTED)
 
 
 def _git_head() -> str | None:
@@ -97,6 +120,54 @@ def run_case(row: dict, cache: dict, l3_cfg: dict, declared) -> dict:
                     "rank": rank_b.index(true) + 1 if true in rank_b else None}}
 
 
+def window_stats(cache: dict, l3_cfg: dict, declared) -> dict:
+    """What L0 and L3 say about one analysis window, independent of the case label: the
+    number of anomalous entities and candidates, the L3 verdict on the A8 and A8b top-1
+    (None when the list is empty) and the verdict counts over every anomalous candidate."""
+    g = l3_cfg["g_variant"]
+    tol = l3_tol(l3_cfg, cache)
+    decl = declared if select_mode(cache)["mode"] != "trace" else None
+    rank = [x["service"] for x in cache["prerank"]]
+    rank_b = a8b_ranking(cache, tol, g, decl)
+    verdict = lambda s: check_cached(s, cache, tol, g, decl).status  # noqa: E731
+    cands = cache["anomalous_candidates"]
+    return {"n_anomalous_entities": len(cache["anomalous_entities"]),
+            "n_anomalous_candidates": len(cands), "n_candidates": len(cache["candidates"]),
+            "a8_top1": rank[0] if rank else None,
+            "a8_top1_verdict": verdict(rank[0]) if rank else None,
+            "a8b_top1": rank_b[0] if rank_b else None,
+            "a8b_top1_verdict": verdict(rank_b[0]) if rank_b else None,
+            "a8b_len": len(rank_b),
+            "anomalous_verdicts": dict(sorted(Counter(verdict(s) for s in cands).items()))}
+
+
+def _dist(xs: list[int]) -> dict:
+    return {"median": statistics.median(xs), "min": min(xs), "max": max(xs),
+            "mean": sum(xs) / len(xs), "zero": sum(x == 0 for x in xs)} if xs else {}
+
+
+def window_summary(ws: list[dict]) -> dict:
+    """Aggregate of :func:`window_stats` over the cases of one system."""
+    def count(key: str) -> dict:
+        c = Counter(w[key] for w in ws)
+        return {**{v: c.get(v, 0) for v in VERDICTS}, "empty": c.get(None, 0)}
+
+    tot = Counter()
+    for w in ws:
+        tot.update(w["anomalous_verdicts"])
+    return {"n_windows": len(ws),
+            "anomalous_entities": _dist([w["n_anomalous_entities"] for w in ws]),
+            "anomalous_candidates": _dist([w["n_anomalous_candidates"] for w in ws]),
+            "candidates": _dist([w["n_candidates"] for w in ws]),
+            "a8_top1_verdict": count("a8_top1_verdict"),
+            "a8b_top1_verdict": count("a8b_top1_verdict"),
+            "a8b_empty": sum(w["a8b_len"] == 0 for w in ws),
+            "a8b_len": _dist([w["a8b_len"] for w in ws]),
+            "windows_with_a_confirmed_candidate": sum(
+                w["anomalous_verdicts"].get(CONFIRMED, 0) > 0 for w in ws),
+            "anomalous_candidate_verdicts": {v: tot.get(v, 0) for v in VERDICTS}}
+
+
 def _views(per: list[dict], arm: str) -> dict:
     """overall (errors dropped), overall_errors_as_miss, by_split and by_fault (as miss)."""
     ok = [p for p in per if "error" not in p]
@@ -111,7 +182,8 @@ def _views(per: list[dict], arm: str) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--variant", default="main")
+    ap.add_argument("--variant", default="main", choices=sorted(VARIANTS),
+                    help="L0 cache variant; non-main outputs get the variant in the file name")
     ap.add_argument("--cache-root", type=Path, default=CACHE_ROOT)
     ap.add_argument("--manifest", type=Path, default=None,
                     help="cache manifest (RCE-004b); every file is checked against its sha256")
@@ -142,6 +214,8 @@ def main(argv: list[str] | None = None) -> int:
                 cache = json.loads(p.read_text(encoding="utf-8"))
                 params.add(cache["provenance"]["params_sha256"])
                 res = run_case(r, cache, l3_cfg, declared)
+                if a.variant != "main":
+                    res["l0_window"] = window_stats(cache, l3_cfg, declared)
                 modes[f"{res['l3']['mode']}/{res['l3']['topology']}"] += 1
                 per.append({**base, "cache_sha256": sha, **res})
             except Exception as e:  # noqa: BLE001 - recorded, counted as a miss
@@ -164,6 +238,13 @@ def main(argv: list[str] | None = None) -> int:
                 "l3_config": l3_cfg, "declared_topology_edges": None if declared is None else len(declared),
                 "scorer": "agent_v2/scoring/rcaeval_metrics.py", "llm": None, "tokens": 0,
                 "cost_usd": 0.0}
+        if a.variant != "main":
+            prov["window"] = VARIANTS[a.variant]
+            if VARIANTS[a.variant]["anchor"] < 0:
+                prov["note"] = ("healthy control: no fault in the analysis window; hits are "
+                                "scored against the label of the injection that follows it")
+            l3_summary = {**l3_summary, "l0_window": window_summary(
+                [p["l0_window"] for p in per if "error" not in p])}
         errors = [{"case_id": p["case_id"], "error": p["error"]} for p in per if "error" in p]
         for arm in ("a8", "a8b"):
             doc = {"provenance": {**prov, "method": arm,
@@ -174,7 +255,7 @@ def main(argv: list[str] | None = None) -> int:
                    "errors": [e["case_id"] for e in errors], "error_details": errors,
                    "per_case": [{**{k: v for k, v in p.items() if k not in ("a8", "a8b")},
                                  **p[arm]} for p in per if "error" not in p]}
-            out = a.out_root / dataset_dir(a.dataset, system) / f"{arm}.json"
+            out = a.out_root / dataset_dir(a.dataset, system) / arm_file(arm, a.variant)
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8", newline="\n")
         f = lambda s: "/".join(f"{s[k]:.3f}" for k in ("AC@1", "AC@3", "Avg@5"))  # noqa: E731
@@ -183,9 +264,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{system} {arm:4} all {f(v['overall_errors_as_miss'])}  "
                   + "  ".join(f"{s} {f(x)}" for s, x in v["by_split"].items()))
         print(f"{system} L3 {l3_summary} errors {len(errors)}")
-    summary = compare(a.out_root, rows, a.dataset)
-    (a.out_root / summary_name(a.dataset)).write_text(json.dumps(summary, indent=1) + "\n",
-                                                encoding="utf-8", newline="\n")
+    if a.variant == "main":
+        summary = compare(a.out_root, rows, a.dataset)
+    else:
+        summary = variant_summary(a.out_root, rows, a.dataset, a.variant)
+    (a.out_root / summary_name(a.dataset, a.variant)).write_text(
+        json.dumps(summary, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"wall {time.time() - t0:.1f}s")
     return 0
 
@@ -193,18 +277,22 @@ def main(argv: list[str] | None = None) -> int:
 REFERENCES = ("b0_chance", "baro", "a8", "a8b")
 
 
-def compare(out_root: Path, rows: list[dict], dataset: str = "RE2") -> dict:
+def compare(out_root: Path, rows: list[dict], dataset: str = "RE2",
+            files: dict[str, str] | None = None) -> dict:
     """AC@1/AC@3/Avg@5 by system and split (test, dev, all) for A8, A8b and the B0 and
     BARO files already in ``out_root``, errors and cases missing from a file as misses.
-    B0 per case holds expected hits; the other methods 0/1 hits (``hits`` or a ranking)."""
+    B0 per case holds expected hits; the other methods 0/1 hits (``hits`` or a ranking).
+    ``files`` maps a method name to its file name in each dataset folder (default: the
+    ``REFERENCES`` of the ``main`` variant)."""
+    files = files or {m: f"{m}.json" for m in REFERENCES}
     split = {r["case_id"]: r["split"] for r in rows}
     true = {r["case_id"]: r["service"] for r in rows}
     out = {}
     for system in sorted({r["system"] for r in rows}):
         ids = sorted(r["case_id"] for r in rows if r["system"] == system)
         out[system] = {}
-        for m in REFERENCES:
-            p = out_root / dataset_dir(dataset, system) / f"{m}.json"
+        for m, fname in files.items():
+            p = out_root / dataset_dir(dataset, system) / fname
             if not p.exists():
                 continue
             hits = {}
@@ -221,6 +309,24 @@ def compare(out_root: Path, rows: list[dict], dataset: str = "RE2") -> dict:
                 if sel:
                     cell[s] = summarize([hits.get(i, MISS) for i in sel])
             out[system][m] = cell
+    return out
+
+
+def variant_summary(out_root: Path, rows: list[dict], dataset: str, variant: str) -> dict:
+    """Summary of a non-main variant: AC@k of its A8/A8b and of the ``main`` A8/A8b files
+    on the same cases (missing files are skipped), and the per-system ``l0_window`` block."""
+    files = {"a8": arm_file("a8", variant), "a8b": arm_file("a8b", variant),
+             "a8_main": "a8.json", "a8b_main": "a8b.json"}
+    window = {}
+    for system in sorted({r["system"] for r in rows}):
+        p = out_root / dataset_dir(dataset, system) / arm_file("a8", variant)
+        if p.exists():
+            window[system] = json.loads(p.read_text(encoding="utf-8"))["l3"].get("l0_window")
+    out = {"variant": variant, "window": VARIANTS[variant],
+           "accuracy": compare(out_root, rows, dataset, files), "l0_window": window}
+    if VARIANTS[variant]["anchor"] < 0:
+        out["note"] = ("healthy control: no fault in the analysis window; accuracy is scored "
+                       "against the label of the injection that follows it")
     return out
 
 

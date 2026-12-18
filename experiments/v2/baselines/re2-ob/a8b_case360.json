@@ -1,0 +1,4203 @@
+{
+ "provenance": {
+  "dataset": "re2-ob",
+  "variant": "case360",
+  "commit": "b172b4d8651d0e659499a0a9c55c0410d3ef962f",
+  "run_date_utc": "2026-12-18T15:47:51+00:00",
+  "script": "agent_v2/baselines/a8_all.py",
+  "cache_root": "experiments/v2/cache_l0",
+  "manifest": "experiments/v2/l0_cache/re2_case360_manifest.json",
+  "manifest_sha256": "0537b741947c4aacd034d56d158e6cef7c57d093fd9c0f31fe4a48fea5f6ae7e",
+  "manifest_checked": true,
+  "params_sha256": [
+   "3a7e246078becddf45eaae4cb16b344b9e7e7a43011c8785f1473415afb99213"
+  ],
+  "l3_config": {
+   "g_variant": "strict",
+   "tol_s": 15,
+   "tol_fallback_s": 30
+  },
+  "declared_topology_edges": 15,
+  "scorer": "agent_v2/scoring/rcaeval_metrics.py",
+  "llm": null,
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "window": {
+   "anchor": 0,
+   "w_n": 360,
+   "w_a": 360
+  },
+  "method": "a8b",
+  "definition": "L0 pre-ranking minus the services L3 rejects"
+ },
+ "overall": {
+  "n": 90,
+  "AC@1": 0.4888888888888889,
+  "AC@2": 0.7555555555555555,
+  "AC@3": 0.8333333333333334,
+  "AC@4": 0.8888888888888888,
+  "AC@5": 0.9444444444444444,
+  "Avg@5": 0.7822222222222222
+ },
+ "overall_errors_as_miss": {
+  "n": 90,
+  "AC@1": 0.4888888888888889,
+  "AC@2": 0.7555555555555555,
+  "AC@3": 0.8333333333333334,
+  "AC@4": 0.8888888888888888,
+  "AC@5": 0.9444444444444444,
+  "Avg@5": 0.7822222222222222
+ },
+ "by_split": {
+  "dev": {
+   "n": 30,
+   "AC@1": 0.43333333333333335,
+   "AC@2": 0.6333333333333333,
+   "AC@3": 0.8,
+   "AC@4": 0.8666666666666667,
+   "AC@5": 0.9333333333333333,
+   "Avg@5": 0.7333333333333334
+  },
+  "test": {
+   "n": 60,
+   "AC@1": 0.5166666666666667,
+   "AC@2": 0.8166666666666667,
+   "AC@3": 0.85,
+   "AC@4": 0.9,
+   "AC@5": 0.95,
+   "Avg@5": 0.8066666666666666
+  }
+ },
+ "by_fault": {
+  "cpu": {
+   "n": 15,
+   "AC@1": 0.6,
+   "AC@2": 0.9333333333333333,
+   "AC@3": 0.9333333333333333,
+   "AC@4": 0.9333333333333333,
+   "AC@5": 1.0,
+   "Avg@5": 0.8800000000000001
+  },
+  "delay": {
+   "n": 15,
+   "AC@1": 0.3333333333333333,
+   "AC@2": 0.5333333333333333,
+   "AC@3": 0.6666666666666666,
+   "AC@4": 0.8,
+   "AC@5": 0.8666666666666667,
+   "Avg@5": 0.64
+  },
+  "disk": {
+   "n": 15,
+   "AC@1": 0.6,
+   "AC@2": 0.8666666666666667,
+   "AC@3": 1.0,
+   "AC@4": 1.0,
+   "AC@5": 1.0,
+   "Avg@5": 0.8933333333333333
+  },
+  "loss": {
+   "n": 15,
+   "AC@1": 0.4,
+   "AC@2": 0.6,
+   "AC@3": 0.6666666666666666,
+   "AC@4": 0.8,
+   "AC@5": 0.9333333333333333,
+   "Avg@5": 0.6799999999999999
+  },
+  "mem": {
+   "n": 15,
+   "AC@1": 0.4,
+   "AC@2": 0.8666666666666667,
+   "AC@3": 0.9333333333333333,
+   "AC@4": 1.0,
+   "AC@5": 1.0,
+   "Avg@5": 0.8400000000000001
+  },
+  "socket": {
+   "n": 15,
+   "AC@1": 0.6,
+   "AC@2": 0.7333333333333333,
+   "AC@3": 0.8,
+   "AC@4": 0.8,
+   "AC@5": 0.8666666666666667,
+   "Avg@5": 0.76
+  }
+ },
+ "l3": {
+  "modes": {
+   "trace/observed": 90
+  },
+  "true_verdicts": {
+   "CONFIRMED": 77,
+   "REJECTED": 3,
+   "INCONCLUSIVE": 10
+  },
+  "wrong_rejected_rate": 0.5293132328308208,
+  "mean_a8b_len": 4.088888888888889,
+  "mean_a8_len": 10.0,
+  "l0_window": {
+   "n_windows": 90,
+   "anomalous_entities": {
+    "median": 8.0,
+    "min": 4,
+    "max": 11,
+    "mean": 8.277777777777779,
+    "zero": 0
+   },
+   "anomalous_candidates": {
+    "median": 8.0,
+    "min": 3,
+    "max": 10,
+    "mean": 7.633333333333334,
+    "zero": 0
+   },
+   "candidates": {
+    "median": 10.0,
+    "min": 10,
+    "max": 10,
+    "mean": 10.0,
+    "zero": 0
+   },
+   "a8_top1_verdict": {
+    "CONFIRMED": 64,
+    "INCONCLUSIVE": 11,
+    "REJECTED": 15,
+    "empty": 0
+   },
+   "a8b_top1_verdict": {
+    "CONFIRMED": 76,
+    "INCONCLUSIVE": 14,
+    "REJECTED": 0,
+    "empty": 0
+   },
+   "a8b_empty": 0,
+   "a8b_len": {
+    "median": 4.0,
+    "min": 1,
+    "max": 9,
+    "mean": 4.088888888888889,
+    "zero": 0
+   },
+   "windows_with_a_confirmed_candidate": 79,
+   "anomalous_candidate_verdicts": {
+    "CONFIRMED": 278,
+    "INCONCLUSIVE": 90,
+    "REJECTED": 319
+   }
+  }
+ },
+ "errors": [],
+ "error_details": [],
+ "per_case": [
+  {
+   "case_id": "c0162c972f2",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "c9bd800bf254e07af4dffe2bceec2383740f7657a8f72a24a080eb3ebb2ebaf9",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 8,
+   "wrong_rejected": 5,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 9,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "cartservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 5
+    }
+   },
+   "service_ranking": [
+    "cartservice",
+    "checkoutservice",
+    "paymentservice",
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c04d7d17af5",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "76015394842a5e07b8dc57a43bf1c28a25ba0d67dc1ae8ba8fba877872222dbd",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 9,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 10,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "frontend",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 8,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "INCONCLUSIVE": 3,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "frontend",
+    "currencyservice",
+    "checkoutservice",
+    "recommendationservice",
+    "productcatalogservice",
+    "cartservice",
+    "adservice",
+    "shippingservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
+  },
+  {
+   "case_id": "c06c37ec801",
+   "fault": "cpu",
+   "split": "dev",
+   "cache_sha256": "33ecb1fa5132fcc1ee072c30587ae0c8463a29130d537a79bdd787a0dc054653",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 5,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 5
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "productcatalogservice",
+    "frontend"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c09f10292c2",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "a377aa10dbd6f508373e24ebd612b4cee31d1c2ae4cb33440e5656d64bc5e785",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 4,
+   "wrong_rejected": 0,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "INCONCLUSIVE": 1
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "frontend",
+    "cartservice",
+    "productcatalogservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c0c13d7e162",
+   "fault": "cpu",
+   "split": "dev",
+   "cache_sha256": "46536a456103baa6b2453a8fa727d15fdd4e8126548a572cdc970266e49364b9",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "emailservice",
+    "currencyservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c13edad28b2",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "055aa8b0775af34c0412cf6ffb57cc703d92939ce01c998c9ec9c57e2ef5686b",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 5,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 5
+    }
+   },
+   "service_ranking": [
+    "emailservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c153a70dd6a",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "53c144ebd3c308fc8eb9f60e5655a9ba1f0593a7870ba23383ca12ef96bd80bf",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "frontend",
+    "emailservice",
+    "paymentservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c16398bcfca",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "43b30ac84cdb15ff56e9c177b1aac14068ed392c83856efbe211922aef916d38",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "currencyservice",
+    "checkoutservice",
+    "frontend"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c16c651e9cd",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "ee515a03e2093c5e9c8bf6e06df21cfef293a73b701124cae81624b218b779d3",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 8,
+   "wrong_rejected": 6,
+   "l0_window": {
+    "n_anomalous_entities": 10,
+    "n_anomalous_candidates": 9,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 6
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "frontend",
+    "checkoutservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c1742fae04c",
+   "fault": "loss",
+   "split": "dev",
+   "cache_sha256": "1d167121e24b8845c0193fb56f2c6a30a801455a1bb694497a7d78f86a4fc60b",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at currencyservice",
+   "wrong_candidates": 5,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "recommendationservice",
+    "frontend"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c18fcfce9c5",
+   "fault": "delay",
+   "split": "dev",
+   "cache_sha256": "005480f9b6bf4bee5caa8894bc4cea8c6e592bd4103ad03a5b26570555b13c77",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 8,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 9,
+    "n_candidates": 10,
+    "a8_top1": "checkoutservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 6,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "frontend",
+    "paymentservice",
+    "emailservice",
+    "shippingservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c19f8550540",
+   "fault": "cpu",
+   "split": "dev",
+   "cache_sha256": "2024e3ba869c487a4b3ef3bca67a89a3850b4f9c9428b6441cd3ae307d591fd9",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 5,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "REJECTED": 5
+    }
+   },
+   "service_ranking": [
+    "recommendationservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c1a44aa6bcc",
+   "fault": "disk",
+   "split": "dev",
+   "cache_sha256": "4a0cc3dc47205341a3f05f44767d6c2d0ecacbd66e3c12180c716845c6af54bb",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 5,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 3,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "shippingservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "c1f3e165830",
+   "fault": "loss",
+   "split": "dev",
+   "cache_sha256": "3e504f6e30b318a5c74abc88a0329b2eed2abee099a223b79f1240f0e26fd5d1",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 9,
+   "wrong_rejected": 5,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 10,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "frontend",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 5
+    }
+   },
+   "service_ranking": [
+    "frontend",
+    "productcatalogservice",
+    "recommendationservice",
+    "adservice",
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "c25b46e80df",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "4dff6352d4731358f7363c6b11511e696b41f3816de90320bf73723bb43cfcbe",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "emailservice",
+    "checkoutservice",
+    "frontend",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c28909f450e",
+   "fault": "socket",
+   "split": "dev",
+   "cache_sha256": "3d9768ebc226fc11fd441c8f61caa032e6da5f2aefb99b5557462b8824ce441c",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at emailservice",
+   "wrong_candidates": 5,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 1,
+     "REJECTED": 5
+    }
+   },
+   "service_ranking": [
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c31cdbd2341",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "bab406f598105b4a2fcf61f69f559cdfb4738f270a00f8eef6eb5784c0a0e1fb",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "frontend",
+    "checkoutservice",
+    "productcatalogservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
+  },
+  {
+   "case_id": "c331c1cee10",
+   "fault": "loss",
+   "split": "dev",
+   "cache_sha256": "bbc4b18df57744550309fcce7bb8919e292bafef98b701558d43dc9c344bcf08",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "checkoutservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "frontend",
+    "currencyservice",
+    "emailservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c34f9239e83",
+   "fault": "cpu",
+   "split": "dev",
+   "cache_sha256": "b347d2ce6e300f8223f807d1b3ce5804049dbf0a89dbb04d73d4dcfe9a5b25cc",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 4,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "emailservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c3563eda88b",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "ab699aaca224fd570e9f965679f45b41e43882706a789f4b4de485b5af4c2b9f",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at recommendationservice",
+   "wrong_candidates": 4,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c385ac6df32",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "75fda3e04eaff2883d504bb4e1869b6a1dc7c3429b4ca9450b8602a693ddf34d",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 4,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "frontend",
+    "checkoutservice",
+    "productcatalogservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c399b3cd9db",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "e773b52f7f820fecab2bbf1e6799d494ad8cc5c7c3421350eb96b27c5ef1beb2",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "checkoutservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "frontend",
+    "currencyservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "c3e772b9b18",
+   "fault": "delay",
+   "split": "dev",
+   "cache_sha256": "d1d2f8ee5dd75aaadbf3f4f3157abe8af9000d477ef5684a7923e9976a7c7a97",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 8,
+   "wrong_rejected": 6,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 9,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 6
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "emailservice",
+    "frontend"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c3e7edc7b50",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "20efaea698968db987836a1e02c643cc09b42d67836196777ef0452760b4f64a",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 5,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 5
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c410a89dc06",
+   "fault": "mem",
+   "split": "dev",
+   "cache_sha256": "cd6014f7f2567dfbb9ff068b544270561c02011dc1d0b26b7af2ba6c8b124df4",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "paymentservice",
+    "emailservice",
+    "frontend",
+    "cartservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c42383355d9",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "c2bee5ef00dd178b61e339d64d7f250e005470ef1b69277481269815afbcc10b",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "adservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "frontend",
+    "currencyservice",
+    "shippingservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "c434ca41126",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "9d754dc1d4bd1b39fc3e58154e6048c370d7414313518c3d52a4cf6f9674a5cb",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "recommendationservice",
+    "checkoutservice",
+    "frontend",
+    "paymentservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c47ee40ee9a",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "9444cb02f50142b0954e9d2f29efa528ed73c13d6d8d1cbf48d41f9f1ead27df",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 8,
+   "wrong_rejected": 6,
+   "l0_window": {
+    "n_anomalous_entities": 10,
+    "n_anomalous_candidates": 9,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "frontend",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 6
+    }
+   },
+   "service_ranking": [
+    "frontend",
+    "currencyservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c49be387b10",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "788f06cce1dd7b763c890407cb852387efac893cf97bf02c9c2b25884ed547e1",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 6,
+   "wrong_rejected": 6,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 1,
+     "REJECTED": 6
+    }
+   },
+   "service_ranking": [
+    "emailservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c4a9d4ee2bc",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "b3a775e93c6b67ab84dddd4620646c6d6ff6b7b363c00ed58adeacdc178d5ecb",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 4,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "recommendationservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c4c9fa2ba48",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "0d7b847724a6e13d7927af5cdc060a582ecded979d2471bfe978f20ce56eeca4",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "checkoutservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 7,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "INCONCLUSIVE": 3,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "cartservice",
+    "paymentservice",
+    "frontend",
+    "emailservice",
+    "shippingservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c4d5d06efc4",
+   "fault": "disk",
+   "split": "dev",
+   "cache_sha256": "f6f46d49610c353f0600a5c7f3e1d0a5e9596a6dface0f19584cc3229ce99311",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 5,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 3,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "cartservice",
+    "emailservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c4fba4f5369",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "882e5719b1b720ae576b790234743f930b6b76f8b09bf30609ae2add204d80e6",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 5,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 3,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "emailservice",
+    "paymentservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c518be99545",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "511564fc04cc3369258a8e8d95107a8cf47673ecbb375c183e78f1b7801d820a",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "shippingservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c51bc6d3f75",
+   "fault": "mem",
+   "split": "dev",
+   "cache_sha256": "0d95d0ba60a18360ed3d4f9ca74effaaf99dd8bd4a08f18cef5b49051ce3a33e",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 5,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 5
+    }
+   },
+   "service_ranking": [
+    "emailservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c55f6c6aa70",
+   "fault": "mem",
+   "split": "dev",
+   "cache_sha256": "31b8f68559ef96393c1e794d3d7608c9d50351ed514e8b0f386577789b6b777f",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "checkoutservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "frontend",
+    "emailservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c5626318250",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "970bdfee1a5f1d77030d10028c3d166aff61658b624997d828a2018b836acce8",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 9,
+   "wrong_rejected": 6,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 10,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "frontend",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 6
+    }
+   },
+   "service_ranking": [
+    "frontend",
+    "checkoutservice",
+    "paymentservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c58ff4277b7",
+   "fault": "delay",
+   "split": "dev",
+   "cache_sha256": "2019e02d6ac43346ab4f6011a95d571cb48db639f1b91a2d528355951b6fc836",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "frontend",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "frontend",
+    "checkoutservice",
+    "shippingservice",
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
+  },
+  {
+   "case_id": "c5bbf72e05b",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "f3894bc399c8c78a069d4791fa4da39558527f698c246418e143ffa2137c93a7",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "checkoutservice",
+    "paymentservice",
+    "frontend"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c5ed4222b7b",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "379722ae50f7a17f46446314c9ad09e723e25cd4e30708088e257d9e57adc9c8",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 9,
+   "wrong_rejected": 6,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 10,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "frontend",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 6
+    }
+   },
+   "service_ranking": [
+    "frontend",
+    "recommendationservice",
+    "productcatalogservice",
+    "cartservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c5ed775f582",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "82ef35843380650f5434ad594d7792e6948097efe18bf1806723bd5fdd46ed1e",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 6,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 3,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "emailservice",
+    "cartservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c5f3c50aa6d",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "209a2607a888aa45ba86f2e71d1a19d34c6456ba6719da2ac2799ee74b9932dd",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "checkoutservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "emailservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c5ff0f6f5de",
+   "fault": "disk",
+   "split": "dev",
+   "cache_sha256": "a4082580de4a0cbc4e815f0e1537d60c869dc33cef4ed803cecc816dd252ddcc",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 9,
+   "wrong_rejected": 7,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 10,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "frontend",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 7
+    }
+   },
+   "service_ranking": [
+    "frontend",
+    "checkoutservice",
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "c6000e48a05",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "0393d3abd9120f1225bc9e44a30100e86247764250f97f7282b6d54a4c80d468",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "frontend"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c66945cccc1",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "a02cd4cd7d1204e2cbbff8219e0e2cc9beaf1c96a18a589725d218607a10a352",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "paymentservice",
+    "emailservice",
+    "frontend"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c6cf75fd205",
+   "fault": "mem",
+   "split": "dev",
+   "cache_sha256": "fb4a4f07abbce4b6b7c7aac0417712d7796a5e7a342c0b6b3655fd1b2b5c4ebe",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 9,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 10,
+    "n_candidates": 10,
+    "a8_top1": "adservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 7,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "currencyservice",
+    "checkoutservice",
+    "frontend",
+    "shippingservice",
+    "cartservice",
+    "paymentservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c6dbc7461fb",
+   "fault": "loss",
+   "split": "dev",
+   "cache_sha256": "7fd675db194de6411f615e87fab0e6e005d2c6aed81e51ea0e8da38202ce6af1",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 9,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 10,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 8,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "INCONCLUSIVE": 3,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "frontend",
+    "recommendationservice",
+    "productcatalogservice",
+    "cartservice",
+    "adservice",
+    "shippingservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
+  },
+  {
+   "case_id": "c7e0c363604",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "f6b5ac138ae0847b147a2448f02b140bc571a54b734bb03eeb426f88a12c52ec",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 9,
+   "wrong_rejected": 7,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 10,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 7
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "frontend",
+    "productcatalogservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c845ab9a532",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "1aa427cca0f70595cf5b3e2ce77e07c830e2952359784b20d11bc0d89cc37aa6",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 9,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 10,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 6,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "currencyservice",
+    "checkoutservice",
+    "frontend",
+    "cartservice",
+    "shippingservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c847453ae28",
+   "fault": "disk",
+   "split": "dev",
+   "cache_sha256": "435191b6bcace16d1b5f39688c524955d902881de810b7e881ec6d373a7da1c5",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 6,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 6
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "productcatalogservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c8a116d57e2",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "5fdddcf14a543ae0626affa2bd7293686d0aabd69b89a75b3f382a48dd72bdab",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "emailservice",
+    "frontend"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c8a7ed2442e",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "955f971ed3c25630bc7fa48e1a7381158506fd5ce9402e550b3e4e61a5b3e2e0",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "cartservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "cartservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 6,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "cartservice",
+    "recommendationservice",
+    "currencyservice",
+    "checkoutservice",
+    "frontend",
+    "productcatalogservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": 6
+  },
+  {
+   "case_id": "c8bf39d9db8",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "be3db22e927a599fc13baff3698c0962627c85f52c483816ee15103aee36faa4",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "checkoutservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "emailservice",
+    "paymentservice",
+    "frontend",
+    "currencyservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c8f9418404a",
+   "fault": "socket",
+   "split": "dev",
+   "cache_sha256": "1ed82f0482960badcf2acefda04f0bab70d472a42d92954519d30f6122791f5b",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 9,
+   "wrong_rejected": 7,
+   "l0_window": {
+    "n_anomalous_entities": 10,
+    "n_anomalous_candidates": 10,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 7
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "frontend",
+    "emailservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c8fca2358d7",
+   "fault": "mem",
+   "split": "dev",
+   "cache_sha256": "73ec573ba438ee571827cf06ecd3ee55f4dfe12428e92dc86a17c3a9aaee883e",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 9,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 10,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "frontend",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 9,
+    "anomalous_verdicts": {
+     "CONFIRMED": 7,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "frontend",
+    "recommendationservice",
+    "productcatalogservice",
+    "currencyservice",
+    "adservice",
+    "cartservice",
+    "emailservice",
+    "checkoutservice",
+    "paymentservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "c916074cb7f",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "9aec3c7baca7ad312fa58eda9fba059c8a4ee3cf1988c7c18886ff65b912922b",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 9,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 10,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 7,
+    "anomalous_verdicts": {
+     "CONFIRMED": 6,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "cartservice",
+    "emailservice",
+    "frontend",
+    "recommendationservice",
+    "checkoutservice",
+    "productcatalogservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c953f284f9b",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "458eb89117c6b9413a9529b4b1fcf95dc7f7a9acceb6b157197bd9bcf8070288",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 9,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 10,
+    "n_candidates": 10,
+    "a8_top1": "cartservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "cartservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 7,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "cartservice",
+    "currencyservice",
+    "frontend",
+    "productcatalogservice",
+    "recommendationservice",
+    "adservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
+  },
+  {
+   "case_id": "c9853f224d3",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "cdff1d8c6cd73b88d8743612a5ef875f5d4af42bc5ad2cd4c6cf7674b309bfcb",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 8,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 10,
+    "n_anomalous_candidates": 9,
+    "n_candidates": 10,
+    "a8_top1": "productcatalogservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "productcatalogservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "productcatalogservice",
+    "recommendationservice",
+    "cartservice",
+    "checkoutservice",
+    "frontend"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c990601a5e1",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "186aed970d5f10cb47972f1fe57b1f8b257a8a4008821f1b42b06aa77e5d1e52",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "emailservice",
+    "checkoutservice",
+    "frontend",
+    "paymentservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c9f0339527e",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "1c9f02a635be297fa1855c82137c2e85ae624160a7e6941be792253fb9fec4dc",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 8,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 10,
+    "n_anomalous_candidates": 9,
+    "n_candidates": 10,
+    "a8_top1": "shippingservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 7,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "productcatalogservice",
+    "frontend",
+    "cartservice",
+    "currencyservice",
+    "adservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "ca0da064034",
+   "fault": "socket",
+   "split": "dev",
+   "cache_sha256": "4b0eabd4e431fb126ec4bf9492d4fbd54eb4f5cf7b44b0c8ba6e157a04b9f346",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 5,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 4,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "emailservice",
+    "paymentservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "ca1807d3b3f",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "4b2d0f6c9a995858b31cc7dedf89b7488d339e152faa72d9924a6d319ffcfc66",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "frontend",
+    "adservice",
+    "paymentservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "ca4e40eb141",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "fbecd24f3a487a4741422e674b9a3411578d9b833ca5151e7ed438dd4cc1d406",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 5,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "checkoutservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 5
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "currencyservice",
+    "emailservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "ca5e57e6d50",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "5968a127c667f38e39b011e0b90506d5f647a46536dea539e86db0aea914728a",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 8,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 9,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 6,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "checkoutservice",
+    "adservice",
+    "frontend",
+    "productcatalogservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
+  },
+  {
+   "case_id": "ca72629aba5",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "fb00a184df06afbfc3e9d45ea0015df5258a6d60b41020cf906406afd693057a",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "productcatalogservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cac5552008f",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "91613ca3dc773068351ead88e4c5a82036a7e704076232ba04c09a1dbacefe0d",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 9,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 10,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 7,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "cartservice",
+    "checkoutservice",
+    "frontend",
+    "recommendationservice",
+    "productcatalogservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cb0ea88ff7b",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "f2147ecc57be022dcd1bdf9016ad9a39139fd8b52a23951a907bf620db6cad54",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 9,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 10,
+    "n_candidates": 10,
+    "a8_top1": "checkoutservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 7,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "frontend",
+    "currencyservice",
+    "shippingservice",
+    "emailservice",
+    "paymentservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cb3c90751f1",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "827cd2e50a1fd9bbbe002b7d6348cb563af6df7715bb7d26541dabfecf471041",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 7,
+   "wrong_rejected": 5,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 3,
+     "REJECTED": 5
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "checkoutservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "cb4c7d6019b",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "eb3e62a75e8f90c84041d64f45d8cbe81f28a323c4aa02c161a8707182a6af80",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "currencyservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cb4eda90406",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "f1e24ec548adc163c0b817973998fe0cf816ea33bd408a9740891e1a39990b90",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 6,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "checkoutservice",
+    "adservice",
+    "frontend",
+    "productcatalogservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
+  },
+  {
+   "case_id": "cb7920859c2",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "ff60195579c98a315349c4d25be4811130ed6846879bf70bdbdbc3aad541dba1",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 7,
+    "anomalous_verdicts": {
+     "CONFIRMED": 6,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "currencyservice",
+    "frontend",
+    "checkoutservice",
+    "emailservice",
+    "productcatalogservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": 6
+  },
+  {
+   "case_id": "cbc0013c2e2",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "f5bacd0ccc53f385964838d5b82e6cfff9fb272e5be681c9ecd3638579148eb8",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 9,
+   "wrong_rejected": 6,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 10,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "frontend",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 6
+    }
+   },
+   "service_ranking": [
+    "frontend",
+    "recommendationservice",
+    "productcatalogservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "cbc144e38f0",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "50ab3d0f3031d31d1b6600acc17481ca1d7f79dd4e85735f0f57c3cb83600926",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 3,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "emailservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cbcde244e3d",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "fd80b54ab1cbd0f5f4347ed3c08a9a879370a949487a2e22e4368961f0a4fea1",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "cartservice",
+    "paymentservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cc050cdfa1a",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "ea4536e85944a156a0205b36558b1bfbd9b193adf3e416cf9c3b211ab785e010",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "frontend",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "frontend",
+    "emailservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "cc22aa11dad",
+   "fault": "socket",
+   "split": "dev",
+   "cache_sha256": "f1dda229dddc31eefd3a70588d861b03f21ce0d5c67776673f9fb4549a56e2b2",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "frontend",
+    "adservice",
+    "productcatalogservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cc262c1b469",
+   "fault": "socket",
+   "split": "dev",
+   "cache_sha256": "f1306d6a4d837d25cdd35f570d40b4a5e63aae9dbd39953da4e66aee10beb144",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 5,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "frontend",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 5
+    }
+   },
+   "service_ranking": [
+    "frontend",
+    "recommendationservice",
+    "productcatalogservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "cc3faa6151c",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "d4219667df2582dea24a3edda6c4075342aa2e97f1c94645f9b028c2338d4770",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 7,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "INCONCLUSIVE": 3,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "cartservice",
+    "checkoutservice",
+    "emailservice",
+    "frontend",
+    "shippingservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cc4932cb99c",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "c8c06dfa309a85d7c8abdd46e661f06168c59104a69d4dfe94a175b51c812907",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 4,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "emailservice",
+    "recommendationservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cc7518fba06",
+   "fault": "cpu",
+   "split": "dev",
+   "cache_sha256": "1b7ab7386d68452b17a4ba94e9581c224c34d1c645af7c3d557a1241d9f63417",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 5,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 5
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "frontend",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "ccfaed60640",
+   "fault": "delay",
+   "split": "dev",
+   "cache_sha256": "86fb00685b76e6e9e624db8f0ce148529b7115c756f1a0a6b041ed9a5d13cf26",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 3,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 4,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "frontend",
+    "productcatalogservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cd63d390461",
+   "fault": "disk",
+   "split": "dev",
+   "cache_sha256": "e264a83cf6300da58c06bfd16dcd3883f60e798d1df6ccac7b8049b59797deb0",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 2,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 4,
+    "n_anomalous_candidates": 3,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "emailservice",
+    "currencyservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cd7d865386d",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "9c237788756d529ab3f3a170151b659869faef938c991b977a1d47a18814b090",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 4,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "paymentservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "paymentservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "paymentservice",
+    "checkoutservice",
+    "frontend",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "cddf856ffea",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "76a8040f9ae986cb19d996ae2236255e2c64f2c35ff63911e897af85f94a7d38",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "cartservice",
+    "checkoutservice",
+    "frontend"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cea13652b83",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "7471201946406efecf428381d97a316807aa6ba3201684486b6eed021404ac32",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 6,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 6
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "productcatalogservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "cecd765c82f",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "e82317a4e9a52acb73e0537214ab2b12dcd57f868274fad5c80cb86cf872085d",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 6,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "recommendationservice",
+    "frontend",
+    "cartservice",
+    "checkoutservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "ced36a0cd6a",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "1f5f56fee398d6947676eadc9f0f4cbf683514bec78afaed144dcbf989406a2b",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "productcatalogservice",
+    "frontend",
+    "adservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "cfa373d100f",
+   "fault": "delay",
+   "split": "dev",
+   "cache_sha256": "6c23df5f7bf913578ef26ef4c1c9c12d78ae97753d174bf5895e3fd165b4f3b3",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 9,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 10,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "frontend",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 7,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "frontend",
+    "recommendationservice",
+    "cartservice",
+    "checkoutservice",
+    "productcatalogservice",
+    "currencyservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
+  },
+  {
+   "case_id": "cfba2f76ddb",
+   "fault": "loss",
+   "split": "dev",
+   "cache_sha256": "ed0d002332d3ad52ac70dee480916a8f9717101ace558999116a22108d17536f",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 8,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 10,
+    "n_anomalous_candidates": 9,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "frontend",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 7,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "frontend",
+    "cartservice",
+    "recommendationservice",
+    "productcatalogservice",
+    "currencyservice",
+    "adservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
+  },
+  {
+   "case_id": "cfe3b507109",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "28dc379ea53670e72430510a4b10a8a3cf278da7d2ce49c0c7fe59be1df88cfb",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 8,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 10,
+    "n_anomalous_candidates": 9,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "frontend",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 7,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "frontend",
+    "recommendationservice",
+    "adservice",
+    "productcatalogservice",
+    "cartservice",
+    "checkoutservice",
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
+  }
+ ]
+}
