@@ -89,6 +89,18 @@
   RE3 not registered.
   **RE2 cache built (2026-12-17, RCE-004b):** all 270 RE2 cases, variant `main`, one parameter
   hash; manifest `experiments/v2/l0_cache/re2_main_manifest.json`. RE3 still to register.
+  **Progress (2026-12-17), RE3 cache:** all 90 RE3 cases (30 per system), variant `main`, same
+  parameter hash as RE2; manifest `experiments/v2/l0_cache/re3_main_manifest.json`, written by
+  the new `agent_v2/evidence/manifest.py` (reproduces the three RE2 manifests). Builder change:
+  a header-only modality file counts as absent (13 RE3-SS `traces.csv`); RE2 output unchanged
+  (one case per system rebuilt, sha256 equal to the manifest). Leak test: `root_cause.txt`
+  (8 RE3-SS cases) is a forbidden input (`leak_test.FORBIDDEN_CASE_FILES`); the builder opens
+  only `inject_time.txt` and the three modality CSVs, checked by an audit-hook test
+  (`tests/v2/test_l0_forbidden_inputs.py`). Availability as RE2 (OB logs+traces+error rate, SS
+  logs only, TT logs+traces). Evidence per case median OB 22.5, SS 59, TT 152.5; the true
+  service is an anomalous candidate in 90/90. `case360`/`control360` not built for RE3: the
+  preregistration gives RE3 the main arms only (section 3); about 20 min if the author extends
+  the healthy controls to RE3. Details in `experiments/v2/l0_cache/README.md`.
 - [~] **RCE-005** KG per system + validation report (007 M3), OB first.
   - 2026-12-01, OB done (branch of this commit): profile
     `config/v2/profiles/ob_upstream.yaml` (upstream OB v0.9.0 `d138db5`,
@@ -175,6 +187,14 @@
   Pending: A8/A8b on the case360/control360 caches (built 2026-12-17, PR #57) as part of
   the healthy controls (RCE-024); A8 has no "no incident" output, so on controls only the
   L0 anomaly counts and the A8b rejections are informative.
+  **Progress (2026-12-17), RE3:** `a8_all.py --dataset RE3` on the RE3 `main` cache ->
+  `experiments/v2/baselines/re3-{ob,ss,tt}/{a8,a8b}.json`, `a8_summary_re3.json` (RE2 outputs
+  of the script unchanged). AC@1 / AC@3 / Avg@5: OB A8 0.033/0.867/0.653, A8b 0.200/0.967/0.767;
+  SS A8 = A8b 0.600/0.900/0.840; TT A8 0.533/0.933/0.867, A8b 0.233/0.467/0.413. L3 falsely
+  rejects the true service in 15/30 RE3-TT cases (11 by an earlier anomaly at
+  ts-admin-basic-info-service): the declared upstream-caller limitation, much stronger on
+  code-level faults; reported, not tuned (RE3-TT is the pilot). Notes in
+  `experiments/v2/baselines/README.md`.
 
 ## E0b — L0 and the deterministic layers, no LLM (spec revision 2026-12-09)
 

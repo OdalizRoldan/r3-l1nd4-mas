@@ -7,6 +7,8 @@ Usage:
 
 The module receives file paths, the injection time and the system; the case key and
 directory never reach the output, which passes ``assert_no_leak`` before it is written.
+It opens only ``INPUT_FILES``; answer-bearing files (``root_cause.txt``, RE3-SS) are never
+read. A modality file with a header and no rows counts as absent (RE3-SS traces).
 """
 from __future__ import annotations
 
@@ -28,11 +30,15 @@ from agent_v2.evidence import metrics as M
 from agent_v2.evidence import traces as T
 from agent_v2.evidence.entities import CANDIDATES, SLI
 from agent_v2.evidence.params import PARAMS, VARIANTS, params_sha256
-from agent_v2.perturbation.leak_test import assert_no_leak
+from agent_v2.perturbation.leak_test import (FORBIDDEN_CASE_FILES, assert_no_leak,
+                                             assert_not_forbidden_input)
 
 REPO = Path(__file__).resolve().parents[2]
 CACHE_ROOT = REPO / "experiments" / "v2" / "cache_l0"
 MODALITIES = ("metrics", "logs", "traces")
+# The only files of a case folder the builder opens (allow-list; leak test, forbidden inputs).
+INPUT_FILES = ("inject_time.txt", *(f"{m}.csv" for m in MODALITIES))
+assert not set(INPUT_FILES) & FORBIDDEN_CASE_FILES
 
 
 def file_sha256(path: Path) -> str:
@@ -130,19 +136,35 @@ def evidence_items(metrics: dict, logs: dict, traces: dict, onsets: dict) -> lis
     return items
 
 
+def has_rows(path: Path) -> bool:
+    """True when ``path`` exists and has at least one line after the header.
+
+    RE3-SS ships 13 ``traces.csv`` with the header and no span; such a file counts as
+    absent, so the cache equals the one of a case without the file (RE2-SS, other RE3-SS).
+    """
+    if not path.is_file():
+        return False
+    with open(path, "rb") as fh:
+        fh.readline()
+        return any(line.strip() for line in fh)
+
+
 def build(case: Case, variant: str = "main") -> dict:
     v = VARIANTS[variant]
+    for name in INPUT_FILES:
+        assert_not_forbidden_input(case.path / name)
     t0 = read_inject_time(case.path) + v["anchor"]
     w_n, w_a = v["w_n"], v["w_a"]
     files = {m: case.path / f"{m}.csv" for m in MODALITIES}
+    present = {m: has_rows(f) for m, f in files.items()}
     per: dict[str, dict] = {m: {} for m in MODALITIES}
     g_obs, availability = {"strict": [], "extended": []}, {"error_rate": False, "latency": False,
                                                             "topology": False}
     import pandas as pd
     per["metrics"] = M.analyse(pd.read_csv(files["metrics"]), case.system, t0, w_n, w_a)
-    if files["logs"].exists():
+    if present["logs"]:
         per["logs"] = L.analyse(L.read_logs(files["logs"]), case.system, t0, w_n, w_a)
-    if files["traces"].exists():
+    if present["traces"]:
         per["traces"], g_obs, availability = T.analyse(T.read_traces(files["traces"]), case.system, t0, w_n, w_a)
     entities = sorted(set().union(*[set(per[m]) for m in MODALITIES]))
     onsets = {}
@@ -157,7 +179,7 @@ def build(case: Case, variant: str = "main") -> dict:
         "window": {"w_n": w_n, "w_a": w_a, "anchor": v["anchor"], "time_unit": "s relative to time 0"},
         "candidates": sorted(CANDIDATES[case.system]),
         "sli": SLI[case.system],
-        "availability": {"logs": files["logs"].exists(), "traces": files["traces"].exists(),
+        "availability": {"logs": present["logs"], "traces": present["traces"],
                          "trace_error_rate": availability["error_rate"]},
         "entities": {e: {"kind": next(per[m][e]["kind"] for m in MODALITIES if e in per[m]),
                          "onset": onsets[e]} for e in entities},
@@ -169,7 +191,7 @@ def build(case: Case, variant: str = "main") -> dict:
         "evidence": evidence_items(per["metrics"], per["logs"], per["traces"], onsets),
         "provenance": {
             "params": PARAMS, "params_sha256": params_sha256(),
-            "inputs_sha256": {m: file_sha256(f) for m, f in files.items() if f.exists()},
+            "inputs_sha256": {m: file_sha256(f) for m, f in files.items() if present[m]},
             "versions": {"python": platform.python_version(),
                          **{p: md.version(p) for p in ("numpy", "pandas", "drain3")}},
         },
