@@ -160,8 +160,21 @@ def test_declared_edges_of_the_versioned_kgs(system):
         assert ["checkoutservice", "paymentservice"] in edges
 
 
-def test_system_without_kg_has_no_declared_topology():
+def test_system_without_kg_has_no_declared_topology(monkeypatch):
+    from agent_v2.knowledge import interface
+    monkeypatch.setattr(interface, "KG_EXPORTS", {k: v for k, v in interface.KG_EXPORTS.items() if k != "SS"})
     assert declared_edges_for("SS") is None
+
+
+def test_sock_shop_declared_topology_from_its_kg():
+    """RCE-040/RCE-041: RE2-SS (no traces) gets G_decl from its static KG."""
+    edges = declared_edges_for("SS")
+    assert edges == declared_edges(load_kg("SS")) and edges == sorted(edges)
+    assert {a for a, _ in edges} <= set(CANDIDATES["SS"])
+    assert SLI["SS"] in {a for a, _ in edges}
+    for e in (["front-end", "orders"], ["orders", "payment"], ["orders", "shipping"],
+              ["shipping", "rabbitmq"], ["queue-master", "rabbitmq"], ["user", "user-db"]):
+        assert e in edges
 
 
 # --- the no-traces view of a cache (A9t) ----------------------------------------------

@@ -12,6 +12,8 @@ Scope as the annotation guide (§6): ``src/test/``, ``old-docs/``, ``node_module
 
   uv run python -m agent_v2.kg.audit.text_sweep --profile config/v2/profiles/tt_v010.yaml \
       --source-root <train-ticket v0.1.0> --out experiments/v2/kg_validation/tt_text_sweep.json
+  uv run python -m agent_v2.kg.audit.text_sweep --profile config/v2/profiles/ss_upstream.yaml \
+      --source-root <sock shop checkout> --profile-excludes --out experiments/v2/kg_validation/ss_text_sweep.json
 """
 from __future__ import annotations
 
@@ -29,7 +31,12 @@ SKIP = ("/src/test/", "/old-docs/", "/node_modules/", "ts-ui-dashboard/static/")
 COMMENT = re.compile(r"^\s*(//|#|\*|/\*|<!--)")
 
 
-def sweep(source_root: Path, profile: dict) -> dict:
+def sweep(source_root: Path, profile: dict, profile_excludes: bool = False) -> dict:
+    """`profile_excludes`: also skip the profile's `source.s2_exclude` patterns (Sock Shop:
+    vendored Go libraries, API specs, browser code); off by default so the TT sweep is
+    unchanged."""
+    import fnmatch
+    extra = list((profile.get("source") or {}).get("s2_exclude") or []) if profile_excludes else []
     services = {s["k8s"]: s["name"] for s in profile["services"]}
     stores = {d["k8s"]: d["name"] for d in profile["datastores"]}
     targets = {**services, **stores}
@@ -44,6 +51,8 @@ def sweep(source_root: Path, profile: dict) -> dict:
         for f in sorted(folder.rglob("*")):
             rel = f.relative_to(source_root).as_posix()
             if not f.is_file() or f.suffix not in EXTS or any(x in "/" + rel for x in SKIP):
+                continue
+            if any(fnmatch.fnmatch(rel, p) for p in extra):
                 continue
             files_scanned += 1
             for i, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
@@ -63,7 +72,7 @@ def sweep(source_root: Path, profile: dict) -> dict:
                             text=True).stdout.strip() or None
     return {"system": profile["system"], "source_commit": commit, "files_scanned": files_scanned,
             "rule": "whole-token k8s workload name on a line of another service's folder",
-            "skipped": list(SKIP), "n_pairs": len(pairs), "pairs": pairs}
+            "skipped": list(SKIP) + extra, "n_pairs": len(pairs), "pairs": pairs}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -71,8 +80,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--profile", type=Path, required=True)
     ap.add_argument("--source-root", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--profile-excludes", action="store_true",
+                    help="also skip the profile's source.s2_exclude patterns (used for RE2-SS)")
     a = ap.parse_args(argv)
-    out = sweep(a.source_root, yaml.safe_load(a.profile.read_text(encoding="utf-8")))
+    out = sweep(a.source_root, yaml.safe_load(a.profile.read_text(encoding="utf-8")), a.profile_excludes)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"[sweep] {out['files_scanned']} files, {out['n_pairs']} (service, workload) pairs")

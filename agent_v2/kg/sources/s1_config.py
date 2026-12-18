@@ -14,6 +14,9 @@ manifests):
   bare k8s name, or any scalar that is a `host:port`/URL address, naming a
   deployed workload -> `USES_DB` / `DEPENDS_ON` from the owning workload.
   YAML comments are not data, so commented-out hosts produce nothing.
+- `spring_properties` (Sock Shop, spec 008 RCE-040): the same rule over the
+  `key=value` lines of a Spring `application.properties`; a placeholder with a
+  default (`mongodb://${db:carts-db}:27017/data`) takes its default.
 - `nginx`: every `proxy_pass` URL inside a `location` block -> `DEPENDS_ON`
   from the gateway workload (service level: a location prefix is not a method).
 
@@ -22,6 +25,7 @@ generic) without importing v1 code.
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -72,10 +76,12 @@ def extract(source_root: Path, profile: Profile) -> dict[str, Any]:
     # k8s Service name -> selected workload (app label)
     svc_to_workload: dict[str, str] = {}
     workloads: dict[str, Path] = {}
+    # Label that a k8s Service selects its workload by: `app` (OB, TT), `name` (Sock Shop).
+    sel_label = (profile.raw.get("k8s") or {}).get("selector_label", "app")
     for f, d in docs:
         if d["kind"] == "Service":
             sel = (d.get("spec") or {}).get("selector") or {}
-            app = sel.get("app")
+            app = sel.get(sel_label)
             if app:
                 svc_to_workload[d["metadata"]["name"]] = app
         elif d["kind"] in ("Deployment", "StatefulSet", "DaemonSet"):
@@ -147,6 +153,25 @@ def _yaml_line(text: str, key: str, value: str) -> int | None:
     return None
 
 
+_PLACEHOLDER = re.compile(r"\$\{[^:}]*:([^}]*)\}")
+
+
+def _properties(text: str) -> list[tuple[int, str, str]]:
+    """(line, key, value) of a Java .properties file. Comment lines (`#`, `!`) are not
+    data. A Spring placeholder with a default (`${db:orders-db}`) takes its default,
+    which is what the deployed workload uses unless an env var overrides it (the
+    manifests set none); a placeholder without default is left as is."""
+    out = []
+    for ln, raw in enumerate(text.splitlines(), 1):
+        line = raw.strip()
+        if not line or line[0] in "#!":
+            continue
+        m = re.match(r"^([^=:\s]+)\s*[=:]\s*(.*)$", line)
+        if m:
+            out.append((ln, m.group(1), _PLACEHOLDER.sub(r"\1", m.group(2).strip())))
+    return out
+
+
 def _nginx_proxies(text: str) -> list[tuple[int, str, str]]:
     """(line, location, proxy_pass URL) of an nginx config, by tokens (comments dropped)."""
     out, stack, pending = [], [], []
@@ -211,6 +236,22 @@ def extract_config_files(source_root: Path, profile: Profile) -> dict[str, Any]:
                         etype = "USES_DB" if tgt["_node"] == "datastore" else "DEPENDS_ON"
                         add(etype, owner, tgt["name"], f"{rel}:{line}" if line else rel,
                             f"{'.'.join(path)}={val.strip()}", "config_file")
+            elif spec["kind"] == "spring_properties":
+                host_keys = set(spec.get("host_keys", ["host"]))
+                for line, key, val in _properties(text):
+                    last = key.rsplit(".", 1)[-1]
+                    host = val.strip() if last in host_keys else _host_of(val)
+                    if not host:
+                        continue
+                    tgt = reg.get(_short_host(host))
+                    if tgt is None:
+                        if last in host_keys or ":" in val:
+                            unresolved.append({"workload": owner_k8s, "env": key, "value": val, "file": rel})
+                        continue
+                    if tgt["name"] == owner:
+                        continue
+                    etype = "USES_DB" if tgt["_node"] == "datastore" else "DEPENDS_ON"
+                    add(etype, owner, tgt["name"], f"{rel}:{line}", f"{key}={val}", "config_file")
             elif spec["kind"] == "nginx":
                 for line, loc, url in _nginx_proxies(text):
                     host = _host_of(url)

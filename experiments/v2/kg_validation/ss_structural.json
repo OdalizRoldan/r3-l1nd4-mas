@@ -1,0 +1,1309 @@
+{
+  "system": "RE2-SS",
+  "mode": "structural (no reference yet)",
+  "profile": "config/v2/profiles/ss_upstream.yaml",
+  "profile_sha256": "c99b63b8a06f1978c080eec869f21db22da7707f2f5382614adcff0fe27f6021",
+  "source": {
+    "repo": "https://github.com/microservices-demo/microservices-demo",
+    "tag": "untagged (master head, archived)",
+    "commit": "9dff06fae4981921caec6a62393a6ebfce4b3e3f",
+    "service_repos": [
+      {
+        "dir": "front-end",
+        "repo": "https://github.com/microservices-demo/front-end",
+        "tag": "0.3.12",
+        "commit": "b2308a3ecc70b9ac97b93ce73985e57d5d0c186b"
+      },
+      {
+        "dir": "catalogue",
+        "repo": "https://github.com/microservices-demo/catalogue",
+        "tag": "0.3.5",
+        "commit": "93452255c62cac6e44f5d86376d7cb3c5409e162"
+      },
+      {
+        "dir": "user",
+        "repo": "https://github.com/microservices-demo/user",
+        "tag": "0.4.7",
+        "commit": "1968fe09635e320bb573260a27711f08f7a4a43a"
+      },
+      {
+        "dir": "payment",
+        "repo": "https://github.com/microservices-demo/payment",
+        "tag": "0.4.3",
+        "commit": "923c8b030364fd4e217c54cd1e30150b7cad4266"
+      },
+      {
+        "dir": "carts",
+        "repo": "https://github.com/microservices-demo/carts",
+        "tag": "0.4.8",
+        "commit": "d0a55c9f483269034ab9f2473c1a738b2d7d422b"
+      },
+      {
+        "dir": "orders",
+        "repo": "https://github.com/microservices-demo/orders",
+        "tag": "0.4.7",
+        "commit": "e97ec6530811c92babbcb4227cf2d77896b5c26d"
+      },
+      {
+        "dir": "shipping",
+        "repo": "https://github.com/microservices-demo/shipping",
+        "tag": "0.4.8",
+        "commit": "c3bc9015fdbfce1265370502c4fd19b45120550e"
+      },
+      {
+        "dir": "queue-master",
+        "repo": "https://github.com/microservices-demo/queue-master",
+        "tag": "0.3.1",
+        "commit": "ca72773d51ca4676306e6c5f25835990f3753748"
+      }
+    ]
+  },
+  "tooling": {
+    "tree-sitter": "0.27.0",
+    "tree-sitter-language-pack": "1.28.0"
+  },
+  "kg": {
+    "n_nodes": 61,
+    "n_edges": 79,
+    "edge_counts": {
+      "CALLS": 25,
+      "EXPOSES": 47,
+      "USES_DB": 7
+    },
+    "confidence": {
+      "curated": 6,
+      "high": 4,
+      "medium": 69
+    },
+    "rules": {
+      "R-CALL-M": 19,
+      "R-CUR": 6,
+      "R-EXP": 47,
+      "R-USES": 7
+    },
+    "without_S5": {
+      "n_nodes": 61,
+      "n_edges": 73,
+      "edge_counts": {
+        "CALLS": 19,
+        "EXPOSES": 47,
+        "USES_DB": 7
+      }
+    }
+  },
+  "edge_sets": {
+    "S1": {
+      "service_pair": [],
+      "method": [],
+      "datastore": [
+        [
+          "USES_DB",
+          "Carts",
+          "CartsDb"
+        ],
+        [
+          "USES_DB",
+          "Orders",
+          "OrdersDb"
+        ],
+        [
+          "USES_DB",
+          "Shipping",
+          "Rabbitmq"
+        ],
+        [
+          "USES_DB",
+          "User",
+          "UserDb"
+        ]
+      ]
+    },
+    "S2": {
+      "service_pair": [
+        [
+          "FrontEnd",
+          "Carts"
+        ],
+        [
+          "FrontEnd",
+          "Catalogue"
+        ],
+        [
+          "FrontEnd",
+          "Orders"
+        ],
+        [
+          "FrontEnd",
+          "User"
+        ]
+      ],
+      "method": [
+        [
+          "FrontEnd",
+          "Carts",
+          "DELETE /carts/{customerId}"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "DELETE /carts/{customerId}/items/{itemId}"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "GET /carts/{customerId}/items"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "GET /carts/{customerId}/merge"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "PATCH /carts/{customerId}/items"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "POST /carts/{customerId}/items"
+        ],
+        [
+          "FrontEnd",
+          "Catalogue",
+          "GET /catalogue/{id}"
+        ],
+        [
+          "FrontEnd",
+          "Catalogue",
+          "GET /tags"
+        ],
+        [
+          "FrontEnd",
+          "Orders",
+          "GET /orders/search/customerId"
+        ],
+        [
+          "FrontEnd",
+          "Orders",
+          "POST /orders"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "DELETE /**"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "GET /addresses/**"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "GET /cards/**"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "GET /customers/**"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "GET /login"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "POST /addresses"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "POST /cards"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "POST /customers"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "POST /register"
+        ]
+      ],
+      "datastore": [
+        [
+          "USES_DB",
+          "Carts",
+          "CartsDb"
+        ],
+        [
+          "USES_DB",
+          "Catalogue",
+          "CatalogueDb"
+        ],
+        [
+          "USES_DB",
+          "FrontEnd",
+          "SessionDb"
+        ],
+        [
+          "USES_DB",
+          "Orders",
+          "OrdersDb"
+        ],
+        [
+          "USES_DB",
+          "QueueMaster",
+          "Rabbitmq"
+        ],
+        [
+          "USES_DB",
+          "Shipping",
+          "Rabbitmq"
+        ],
+        [
+          "USES_DB",
+          "User",
+          "UserDb"
+        ]
+      ]
+    },
+    "S3": {
+      "service_pair": [],
+      "method": [],
+      "datastore": []
+    },
+    "S4": {
+      "service_pair": [],
+      "method": [],
+      "datastore": []
+    },
+    "S5": {
+      "service_pair": [
+        [
+          "Orders",
+          "Carts"
+        ],
+        [
+          "Orders",
+          "Payment"
+        ],
+        [
+          "Orders",
+          "Shipping"
+        ],
+        [
+          "Orders",
+          "User"
+        ]
+      ],
+      "method": [
+        [
+          "Orders",
+          "Carts",
+          "GET /carts/{customerId}/items"
+        ],
+        [
+          "Orders",
+          "Payment",
+          "POST /paymentAuth"
+        ],
+        [
+          "Orders",
+          "Shipping",
+          "POST /shipping"
+        ],
+        [
+          "Orders",
+          "User",
+          "GET /addresses/**"
+        ],
+        [
+          "Orders",
+          "User",
+          "GET /cards/**"
+        ],
+        [
+          "Orders",
+          "User",
+          "GET /customers/**"
+        ]
+      ],
+      "datastore": []
+    },
+    "fused": {
+      "service_pair": [
+        [
+          "FrontEnd",
+          "Carts"
+        ],
+        [
+          "FrontEnd",
+          "Catalogue"
+        ],
+        [
+          "FrontEnd",
+          "Orders"
+        ],
+        [
+          "FrontEnd",
+          "User"
+        ],
+        [
+          "Orders",
+          "Carts"
+        ],
+        [
+          "Orders",
+          "Payment"
+        ],
+        [
+          "Orders",
+          "Shipping"
+        ],
+        [
+          "Orders",
+          "User"
+        ]
+      ],
+      "method": [
+        [
+          "FrontEnd",
+          "Carts",
+          "DELETE /carts/{customerId}"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "DELETE /carts/{customerId}/items/{itemId}"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "GET /carts/{customerId}/items"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "GET /carts/{customerId}/merge"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "PATCH /carts/{customerId}/items"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "POST /carts/{customerId}/items"
+        ],
+        [
+          "FrontEnd",
+          "Catalogue",
+          "GET /catalogue/{id}"
+        ],
+        [
+          "FrontEnd",
+          "Catalogue",
+          "GET /tags"
+        ],
+        [
+          "FrontEnd",
+          "Orders",
+          "GET /orders/search/customerId"
+        ],
+        [
+          "FrontEnd",
+          "Orders",
+          "POST /orders"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "DELETE /**"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "GET /addresses/**"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "GET /cards/**"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "GET /customers/**"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "GET /login"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "POST /addresses"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "POST /cards"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "POST /customers"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "POST /register"
+        ],
+        [
+          "Orders",
+          "Carts",
+          "GET /carts/{customerId}/items"
+        ],
+        [
+          "Orders",
+          "Payment",
+          "POST /paymentAuth"
+        ],
+        [
+          "Orders",
+          "Shipping",
+          "POST /shipping"
+        ],
+        [
+          "Orders",
+          "User",
+          "GET /addresses/**"
+        ],
+        [
+          "Orders",
+          "User",
+          "GET /cards/**"
+        ],
+        [
+          "Orders",
+          "User",
+          "GET /customers/**"
+        ]
+      ],
+      "datastore": [
+        [
+          "USES_DB",
+          "Carts",
+          "CartsDb"
+        ],
+        [
+          "USES_DB",
+          "Catalogue",
+          "CatalogueDb"
+        ],
+        [
+          "USES_DB",
+          "FrontEnd",
+          "SessionDb"
+        ],
+        [
+          "USES_DB",
+          "Orders",
+          "OrdersDb"
+        ],
+        [
+          "USES_DB",
+          "QueueMaster",
+          "Rabbitmq"
+        ],
+        [
+          "USES_DB",
+          "Shipping",
+          "Rabbitmq"
+        ],
+        [
+          "USES_DB",
+          "User",
+          "UserDb"
+        ]
+      ]
+    },
+    "fused_without_S4": {
+      "service_pair": [
+        [
+          "FrontEnd",
+          "Carts"
+        ],
+        [
+          "FrontEnd",
+          "Catalogue"
+        ],
+        [
+          "FrontEnd",
+          "Orders"
+        ],
+        [
+          "FrontEnd",
+          "User"
+        ],
+        [
+          "Orders",
+          "Carts"
+        ],
+        [
+          "Orders",
+          "Payment"
+        ],
+        [
+          "Orders",
+          "Shipping"
+        ],
+        [
+          "Orders",
+          "User"
+        ]
+      ],
+      "method": [
+        [
+          "FrontEnd",
+          "Carts",
+          "DELETE /carts/{customerId}"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "DELETE /carts/{customerId}/items/{itemId}"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "GET /carts/{customerId}/items"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "GET /carts/{customerId}/merge"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "PATCH /carts/{customerId}/items"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "POST /carts/{customerId}/items"
+        ],
+        [
+          "FrontEnd",
+          "Catalogue",
+          "GET /catalogue/{id}"
+        ],
+        [
+          "FrontEnd",
+          "Catalogue",
+          "GET /tags"
+        ],
+        [
+          "FrontEnd",
+          "Orders",
+          "GET /orders/search/customerId"
+        ],
+        [
+          "FrontEnd",
+          "Orders",
+          "POST /orders"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "DELETE /**"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "GET /addresses/**"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "GET /cards/**"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "GET /customers/**"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "GET /login"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "POST /addresses"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "POST /cards"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "POST /customers"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "POST /register"
+        ],
+        [
+          "Orders",
+          "Carts",
+          "GET /carts/{customerId}/items"
+        ],
+        [
+          "Orders",
+          "Payment",
+          "POST /paymentAuth"
+        ],
+        [
+          "Orders",
+          "Shipping",
+          "POST /shipping"
+        ],
+        [
+          "Orders",
+          "User",
+          "GET /addresses/**"
+        ],
+        [
+          "Orders",
+          "User",
+          "GET /cards/**"
+        ],
+        [
+          "Orders",
+          "User",
+          "GET /customers/**"
+        ]
+      ],
+      "datastore": [
+        [
+          "USES_DB",
+          "Carts",
+          "CartsDb"
+        ],
+        [
+          "USES_DB",
+          "Catalogue",
+          "CatalogueDb"
+        ],
+        [
+          "USES_DB",
+          "FrontEnd",
+          "SessionDb"
+        ],
+        [
+          "USES_DB",
+          "Orders",
+          "OrdersDb"
+        ],
+        [
+          "USES_DB",
+          "QueueMaster",
+          "Rabbitmq"
+        ],
+        [
+          "USES_DB",
+          "Shipping",
+          "Rabbitmq"
+        ],
+        [
+          "USES_DB",
+          "User",
+          "UserDb"
+        ]
+      ]
+    },
+    "fused_without_S5": {
+      "service_pair": [
+        [
+          "FrontEnd",
+          "Carts"
+        ],
+        [
+          "FrontEnd",
+          "Catalogue"
+        ],
+        [
+          "FrontEnd",
+          "Orders"
+        ],
+        [
+          "FrontEnd",
+          "User"
+        ]
+      ],
+      "method": [
+        [
+          "FrontEnd",
+          "Carts",
+          "DELETE /carts/{customerId}"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "DELETE /carts/{customerId}/items/{itemId}"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "GET /carts/{customerId}/items"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "GET /carts/{customerId}/merge"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "PATCH /carts/{customerId}/items"
+        ],
+        [
+          "FrontEnd",
+          "Carts",
+          "POST /carts/{customerId}/items"
+        ],
+        [
+          "FrontEnd",
+          "Catalogue",
+          "GET /catalogue/{id}"
+        ],
+        [
+          "FrontEnd",
+          "Catalogue",
+          "GET /tags"
+        ],
+        [
+          "FrontEnd",
+          "Orders",
+          "GET /orders/search/customerId"
+        ],
+        [
+          "FrontEnd",
+          "Orders",
+          "POST /orders"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "DELETE /**"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "GET /addresses/**"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "GET /cards/**"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "GET /customers/**"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "GET /login"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "POST /addresses"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "POST /cards"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "POST /customers"
+        ],
+        [
+          "FrontEnd",
+          "User",
+          "POST /register"
+        ]
+      ],
+      "datastore": [
+        [
+          "USES_DB",
+          "Carts",
+          "CartsDb"
+        ],
+        [
+          "USES_DB",
+          "Catalogue",
+          "CatalogueDb"
+        ],
+        [
+          "USES_DB",
+          "FrontEnd",
+          "SessionDb"
+        ],
+        [
+          "USES_DB",
+          "Orders",
+          "OrdersDb"
+        ],
+        [
+          "USES_DB",
+          "QueueMaster",
+          "Rabbitmq"
+        ],
+        [
+          "USES_DB",
+          "Shipping",
+          "Rabbitmq"
+        ],
+        [
+          "USES_DB",
+          "User",
+          "UserDb"
+        ]
+      ]
+    }
+  },
+  "edge_set_sizes": {
+    "S1": {
+      "service_pair": 0,
+      "method": 0,
+      "datastore": 4
+    },
+    "S2": {
+      "service_pair": 4,
+      "method": 19,
+      "datastore": 7
+    },
+    "S3": {
+      "service_pair": 0,
+      "method": 0,
+      "datastore": 0
+    },
+    "S4": {
+      "service_pair": 0,
+      "method": 0,
+      "datastore": 0
+    },
+    "S5": {
+      "service_pair": 4,
+      "method": 6,
+      "datastore": 0
+    },
+    "fused": {
+      "service_pair": 8,
+      "method": 25,
+      "datastore": 7
+    },
+    "fused_without_S4": {
+      "service_pair": 8,
+      "method": 25,
+      "datastore": 7
+    },
+    "fused_without_S5": {
+      "service_pair": 4,
+      "method": 19,
+      "datastore": 7
+    }
+  },
+  "annotation_universe_sizes": {
+    "service_pair": 56,
+    "method": 329,
+    "datastore": 48
+  },
+  "constraints": [
+    {
+      "id": "K1",
+      "description": "every edge has >= 1 source, a known rule, a confidence and evidence",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K2",
+      "description": "every RpcMethod is exposed by exactly one service",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K4",
+      "description": "no dangling nodes",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K5",
+      "description": "label/name invariants (constitution section 4): label = PascalCase name, no :Service, unique names",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K6",
+      "description": "every CALLS method is exposed by the callee (contract)",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K8",
+      "description": "edge endpoint kinds (service->service, service->Database, service->RpcMethod)",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K9",
+      "description": "no self loops",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K10",
+      "description": "every curated (S5) evidence item carries a justification",
+      "passed": true,
+      "violations": []
+    }
+  ],
+  "s1_unresolved": [
+    {
+      "workload": "carts",
+      "env": "spring.zipkin.baseUrl",
+      "value": "http://zipkin:9411/",
+      "file": "carts/src/main/resources/application.properties"
+    },
+    {
+      "workload": "orders",
+      "env": "spring.zipkin.baseUrl",
+      "value": "http://zipkin:9411/",
+      "file": "orders/src/main/resources/application.properties"
+    },
+    {
+      "workload": "shipping",
+      "env": "spring.zipkin.baseUrl",
+      "value": "http://zipkin:9411/",
+      "file": "shipping/src/main/resources/application.properties"
+    }
+  ],
+  "s2_dropped": [],
+  "s2_unresolved": [
+    {
+      "caller": "FrontEnd",
+      "url": "http://catalogue{}",
+      "ref": "front-end/api/catalogue/index.js:12",
+      "reason": "URL host not resolved"
+    },
+    {
+      "caller": "FrontEnd",
+      "url": "http://catalogue{}",
+      "ref": "front-end/api/catalogue/index.js:18",
+      "reason": "URL host not resolved"
+    },
+    {
+      "caller": "FrontEnd",
+      "url": "http://orders{}",
+      "ref": "front-end/api/orders/index.js:45",
+      "reason": "URL host not resolved"
+    },
+    {
+      "caller": "FrontEnd",
+      "url": "{}",
+      "ref": "front-end/api/orders/index.js:83",
+      "reason": "URL host not resolved"
+    },
+    {
+      "caller": "FrontEnd",
+      "url": "{}",
+      "ref": "front-end/api/orders/index.js:98",
+      "reason": "URL host not resolved"
+    },
+    {
+      "caller": "FrontEnd",
+      "url": "{}",
+      "ref": "front-end/helpers/index.js:79",
+      "reason": "URL host not resolved"
+    },
+    {
+      "caller": "Orders",
+      "url": "{}",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:62",
+      "reason": "URL host not resolved"
+    },
+    {
+      "caller": "Orders",
+      "url": "{}",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:65",
+      "reason": "URL host not resolved"
+    },
+    {
+      "caller": "Orders",
+      "url": "{}",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:68",
+      "reason": "URL host not resolved"
+    },
+    {
+      "caller": "Orders",
+      "url": "{}",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:71",
+      "reason": "URL host not resolved"
+    },
+    {
+      "caller": "Orders",
+      "url": "{}",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:85",
+      "reason": "URL host not resolved"
+    },
+    {
+      "caller": "Orders",
+      "url": "{}",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:101",
+      "reason": "URL host not resolved"
+    }
+  ],
+  "s3_unresolved": [
+    {
+      "handler": "Handle('/metrics')",
+      "line": 92,
+      "reason": "route without Methods: no verb",
+      "service": "Catalogue",
+      "ref": "catalogue/transport.go:92"
+    },
+    {
+      "handler": "Handle('/metrics')",
+      "line": 98,
+      "reason": "route without Methods: no verb",
+      "service": "User",
+      "ref": "user/api/transport.go:98"
+    },
+    {
+      "handler": "Handle('/metrics')",
+      "line": 43,
+      "reason": "route without Methods: no verb",
+      "service": "Payment",
+      "ref": "payment/transport.go:43"
+    }
+  ],
+  "curated": [
+    {
+      "type": "CALLS",
+      "src": "Orders",
+      "dst": "Carts",
+      "method": "GET /carts/{customerId}/items",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:71; front-end/api/orders/index.js:74; front-end/api/endpoints.js:20",
+      "detail": "asyncGetService.getDataList(item.items, ...): item.items is set by the front-end to endpoints.cartsUrl + \"/\" + custId + \"/items\" (http://carts/carts/<custId>/items). (by KG build 2026-12-18, pending author approval)"
+    },
+    {
+      "type": "CALLS",
+      "src": "Orders",
+      "dst": "Payment",
+      "method": "POST /paymentAuth",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:85; orders/src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java:11",
+      "detail": "asyncGetService.postResource(config.getPaymentUri(), ...): the URI is built by OrdersConfigurationProperties as new ServiceUri(new Hostname(\"payment\"), new Domain(domain), \"/paymentAuth\") with domain empty by default; S2 cannot evaluate the helper class. (by KG build 2026-12-18, pending author approval)"
+    },
+    {
+      "type": "CALLS",
+      "src": "Orders",
+      "dst": "Shipping",
+      "method": "POST /shipping",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:101; orders/src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java:15",
+      "detail": "asyncGetService.postResource(config.getShippingUri(), ...): the URI is built by OrdersConfigurationProperties as new ServiceUri(new Hostname(\"shipping\"), new Domain(domain), \"/shipping\"); S2 cannot evaluate the helper class. (by KG build 2026-12-18, pending author approval)"
+    },
+    {
+      "type": "CALLS",
+      "src": "Orders",
+      "dst": "User",
+      "method": "GET /addresses/**",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:62; front-end/api/orders/index.js:91; user/users/links.go:26",
+      "detail": "asyncGetService.getResource(item.address, ...): item.address is the self link of the first address returned by user (http://user/addresses/<id>), set by the front-end before POST /orders. (by KG build 2026-12-18, pending author approval)"
+    },
+    {
+      "type": "CALLS",
+      "src": "Orders",
+      "dst": "User",
+      "method": "GET /cards/**",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:68; front-end/api/orders/index.js:106; user/users/links.go:26",
+      "detail": "asyncGetService.getResource(item.card, ...): item.card is the self link of the first card returned by user (http://user/cards/<id>), set by the front-end before POST /orders. (by KG build 2026-12-18, pending author approval)"
+    },
+    {
+      "type": "CALLS",
+      "src": "Orders",
+      "dst": "User",
+      "method": "GET /customers/**",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:65; front-end/api/orders/index.js:67; user/users/links.go:26; user/docker/user/Dockerfile-release:22",
+      "detail": "asyncGetService.getResource(item.customer, ...): item.customer is the hypermedia link the front-end copies from user's GET /customers/{id} response (_links.customer.href); user builds its links as http://<HATEAOS>/customers/<id> and its release image sets HATEAOS=user. (by KG build 2026-12-18, pending author approval)"
+    }
+  ],
+  "deployment_notes": [
+    {
+      "topic": "Version",
+      "rcaeval": "Deployment repo microservices-demo at 9dff06f (last commit, 2023-12-05) with the image tags of its manifests, each the last tag of its service repository. Inferred, not stated by RCAEval.",
+      "fork_v1": "n/a",
+      "evidence": "profile source pin; pod-node-*.csv; metrics_postprocess.log; cluster_info.json log templates vs code"
+    },
+    {
+      "topic": "Poly-repo",
+      "rcaeval": "Nine repositories: one deployment repository plus one per service (front-end, catalogue, user, payment, carts, orders, shipping, queue-master); catalogue-db and user-db images are built from the catalogue and user repositories.",
+      "fork_v1": "n/a",
+      "evidence": "profile source.service_repos"
+    },
+    {
+      "topic": "Load generator",
+      "rcaeval": "RCAEval runs its own loadgenerator pod; not in the pinned manifests, not a KG node.",
+      "fork_v1": "n/a",
+      "evidence": "pod-node-*.csv; deployment conformance in ss.json"
+    },
+    {
+      "topic": "Persistence",
+      "rcaeval": "Three MongoDB (carts-db, orders-db, user-db), one MySQL (catalogue-db), one Redis (session-db, front-end sessions with SESSION_REDIS=true) and RabbitMQ (shipping publishes, queue-master consumes).",
+      "fork_v1": "n/a",
+      "evidence": "manifests; */src/main/resources/application.properties; front-end/config.js"
+    },
+    {
+      "topic": "Communication",
+      "rcaeval": "Synchronous REST (Node request in front-end; Spring in orders via AsyncGetService) and one asynchronous queue (shipping -> rabbitmq -> queue-master). orders follows hypermedia links received in the request body, so some of its call targets are not literals in its code.",
+      "fork_v1": "n/a",
+      "evidence": "front-end/api/*/index.js; orders/src/main/java/**/OrdersController.java; candidates.json s2.unresolved"
+    },
+    {
+      "topic": "Tracing",
+      "rcaeval": "No traces in RE2-SS (RCAEval ships none for Sock Shop); the manifests disable Zipkin (-Dspring.zipkin.enabled=false). No S4.",
+      "fork_v1": "n/a",
+      "evidence": "RE2-SS case folders; manifests JAVA_OPTS"
+    }
+  ],
+  "deployment_conformance": {
+    "n_cases": 90,
+    "distinct_pod_sets": 1,
+    "rcaeval_workloads": [
+      "carts",
+      "carts-db",
+      "catalogue",
+      "catalogue-db",
+      "front-end",
+      "loadgenerator",
+      "orders",
+      "orders-db",
+      "payment",
+      "queue-master",
+      "rabbitmq",
+      "session-db",
+      "shipping",
+      "user",
+      "user-db"
+    ],
+    "manifest_workloads": [
+      "carts",
+      "carts-db",
+      "catalogue",
+      "catalogue-db",
+      "front-end",
+      "orders",
+      "orders-db",
+      "payment",
+      "queue-master",
+      "rabbitmq",
+      "session-db",
+      "shipping",
+      "user",
+      "user-db"
+    ],
+    "only_rcaeval": [
+      "loadgenerator"
+    ],
+    "only_manifests": [],
+    "match": false,
+    "declared_extra_workloads": {
+      "loadgenerator": "RCAEval's own load generator; not part of microservices-demo (its load test is the separate weaveworksdemos/load-test image). Not a KG node: no source, no configuration, never a root cause."
+    },
+    "match_with_declared_extras": true
+  },
+  "text_sweep": {
+    "rule": "whole-token k8s workload name on a line of another service's folder",
+    "files_scanned": 147,
+    "kg_pairs": 15,
+    "kg_pairs_in_sweep": 14,
+    "kg_pairs_not_in_sweep": [
+      [
+        "orders",
+        "carts"
+      ]
+    ],
+    "sweep_pairs_not_in_kg": [
+      {
+        "src": "carts",
+        "dst": "orders",
+        "active_hits": 1,
+        "url_hits": 0,
+        "refs": [
+          "carts/src/main/java/works/weave/socks/cart/middleware/HTTPMonitoringInterceptor.java:40"
+        ]
+      },
+      {
+        "src": "carts",
+        "dst": "user",
+        "active_hits": 5,
+        "url_hits": 0,
+        "refs": [
+          "carts/src/main/java/works/weave/socks/cart/cart/CartContentsResource.java:31",
+          "carts/src/main/java/works/weave/socks/cart/cart/CartContentsResource.java:39",
+          "carts/src/main/java/works/weave/socks/cart/controllers/ItemsController.java:51",
+          "carts/src/main/java/works/weave/socks/cart/controllers/ItemsController.java:56",
+          "carts/src/main/java/works/weave/socks/cart/controllers/ItemsController.java:80"
+        ]
+      },
+      {
+        "src": "catalogue",
+        "dst": "user",
+        "active_hits": 1,
+        "url_hits": 0,
+        "refs": [
+          "catalogue/cmd/cataloguesvc/main.go:46"
+        ]
+      },
+      {
+        "src": "queue-master",
+        "dst": "shipping",
+        "active_hits": 5,
+        "url_hits": 0,
+        "refs": [
+          "queue-master/src/main/java/works/weave/socks/queuemaster/configuration/RabbitMqConfiguration.java:12",
+          "queue-master/src/main/java/works/weave/socks/queuemaster/configuration/ShippingConsumerConfiguration.java:18",
+          "queue-master/src/main/java/works/weave/socks/queuemaster/configuration/ShippingConsumerConfiguration.java:45",
+          "queue-master/src/main/java/works/weave/socks/queuemaster/ShippingTaskHandler.java:5",
+          "queue-master/src/main/java/works/weave/socks/shipping/entities/Shipment.java:1"
+        ]
+      },
+      {
+        "src": "shipping",
+        "dst": "orders",
+        "active_hits": 1,
+        "url_hits": 0,
+        "refs": [
+          "shipping/src/main/java/works/weave/socks/shipping/middleware/HTTPMonitoringInterceptor.java:40"
+        ]
+      }
+    ]
+  }
+}

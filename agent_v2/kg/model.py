@@ -26,6 +26,7 @@ SOURCE_NAMES = {
 }
 EDGE_TYPES = ("CALLS", "DEPENDS_ON", "USES_DB", "EXPOSES")  # OWNS_DB dropped 2026-12-10
 FORBIDDEN_PORTS = (7687, 7688)  # v1 (frozen) and OTel demo stacks
+REST_PARSERS = ("spring_mvc", "spring_data_rest", "gorilla_mux")
 
 _PASCAL = re.compile(r"^[A-Z][A-Za-z0-9]*$")
 
@@ -119,7 +120,8 @@ class Profile:
 
     @property
     def contract_kind(self) -> str:
-        """`proto` (gRPC .proto files, default) or `spring_mvc` (REST controller mappings)."""
+        """`proto` (gRPC .proto files, default), `spring_mvc` (REST controller mappings) or
+        `rest` (several REST route parsers, `contract.parsers`)."""
         return (self.raw.get("contract") or {}).get("kind", "proto")
 
     def by_contract_unit(self) -> dict[str, str]:
@@ -202,8 +204,21 @@ def validate_profile(raw: dict[str, Any]) -> None:
     if len(protos) != len(set(protos)):
         raise ProfileError("a proto service is mapped to two workloads")
     kind = (raw.get("contract") or {}).get("kind", "proto")
-    if kind not in ("proto", "spring_mvc"):
+    if kind not in ("proto", "spring_mvc", "rest"):
         raise ProfileError(f"unknown contract kind {kind!r}")
+    if kind == "rest":
+        parsers = (raw.get("contract") or {}).get("parsers") or []
+        bad = [x for x in parsers if x not in REST_PARSERS]
+        if not parsers or bad:
+            raise ProfileError(f"contract kind 'rest' needs parsers among {REST_PARSERS}; got {parsers}")
+    # Poly-repo systems (Sock Shop): one pinned repository per service, checked out
+    # under source_root/<dir>; `source.repo/commit` is then the deployment repository.
+    for r in raw["source"].get("service_repos") or []:
+        for key in ("dir", "repo", "tag", "commit"):
+            if key not in r:
+                raise ProfileError(f"service_repos entry missing {key!r}: {r}")
+        if not re.fullmatch(r"[0-9a-f]{40}", str(r["commit"])):
+            raise ProfileError(f"service_repos commit must be a full 40-hex SHA: {r}")
     # `trace` describes the S4 grammar; a profile without S4 (RE2-TT, for now) omits it.
     if "trace" in raw:
         for key in ("client_op_regex", "server_op_regex", "noise_op_regex"):

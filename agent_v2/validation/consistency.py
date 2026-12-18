@@ -204,7 +204,8 @@ def declared_edges(kg: dict, candidates: frozenset[str] | None = None) -> list[l
 
 def declared_edges_for(system: str) -> list[list[str]] | None:
     """``G_decl`` of a system from its versioned KG export, or None when the system has no
-    KG yet (RE2-SS before RCE-040): L3 then falls back to no topology."""
+    KG export (``KG_EXPORTS``): L3 then falls back to no topology. RE2-SS has one since
+    RCE-040 (2026-12-18), so its fallback mode is ``declared``."""
     from agent_v2.knowledge.interface import KG_EXPORTS, load_kg, short_system
     if short_system(system) not in KG_EXPORTS:
         return None
