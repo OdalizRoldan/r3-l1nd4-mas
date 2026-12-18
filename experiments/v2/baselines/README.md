@@ -362,6 +362,43 @@ L3 on the true service and its filter power (all cases of the system):
 - On RE2-TT A8 is well below BARO (AC@1 0.32 vs 0.67), unlike on RE2-OB and RE2-SS where it
   is above BARO at AC@1. The L0 pre-ranking is the weak part on TT, not L3.
 
+### A8 and A8b on RE3 (2026-12-17)
+
+Same script and L3 configuration, `--dataset RE3`, on the RE3 `main` cache (every file
+checked against `experiments/v2/l0_cache/re3_main_manifest.json`) into
+`re3-{ob,ss,tt}/{a8,a8b}.json` and `a8_summary_re3.json`. All 90 RE3 cases are test (RE3 is
+secondary, E4; RE3-TT also the E1 pilot). No B0 or classical baselines on RE3 yet, so the
+summary holds A8 and A8b only. No errors (90/90 scored). L3 mode: trace, strict `G_obs`,
+tol 15 s on OB and TT; fallback with no topology on SS. The RE2 outputs of the script are
+unchanged by the `--dataset` option (re-run on the RE2 cache: equal apart from commit,
+date and manifest hash of the checkout).
+
+| System | Split | n | Method | AC@1 | AC@3 | Avg@5 |
+|---|---|---|---|---|---|---|
+| RE3-OB | test | 30 | A8 | 0.0333 | 0.8667 | 0.6533 |
+| RE3-OB | test | 30 | A8b | 0.2000 | 0.9667 | 0.7667 |
+| RE3-SS | test | 30 | A8 | 0.6000 | 0.9000 | 0.8400 |
+| RE3-SS | test | 30 | A8b (fallback, no topology) | 0.6000 | 0.9000 | 0.8400 |
+| RE3-TT | test | 30 | A8 | 0.5333 | 0.9333 | 0.8667 |
+| RE3-TT | test | 30 | A8b | 0.2333 | 0.4667 | 0.4133 |
+
+| System | CONFIRMED | INCONCLUSIVE | REJECTED (false) | Wrong candidates rejected | Mean list length A8 -> A8b |
+|---|---|---|---|---|---|
+| RE3-OB | 13 | 16 | 1 | 61.2 % | 10.0 -> 3.4 |
+| RE3-SS | 0 | 30 | 0 | 0 % | 8.0 -> 7.3 |
+| RE3-TT | 8 | 7 | 15 | 75.2 % | 42.0 -> 8.6 |
+
+- RE3-TT: L3 rejects the true service in 15/30 cases (8 ts-auth-service, 7
+  ts-route-service), 11 of them for "earlier unexplained anomaly at
+  ts-admin-basic-info-service", the same service behind two of the five RE2-TT false
+  rejections. A8b is therefore far below A8 on RE3-TT. This is the upstream-caller bias
+  declared as a limitation on 2026-12-16 (RCE-011 point 4), much stronger on code-level
+  faults; recorded, L3 not reopened (RE3-TT is the engineering pilot, no tuning on it).
+- RE3-OB: A8 puts the true service first in 1/30 cases (top 1 is `frontend` or
+  `checkoutservice` in 22) but in the top 3 in 26; L3 removes the callers and lifts AC@1 to
+  0.20. The true service is a leaf (adservice, cartservice, currencyservice, emailservice)
+  whose code-level faults show first at its callers.
+
 ## Notes on the comparison
 
 - **BARO on RE2-OB reproduces GALA+ exactly**, so data, case set and scoring agree with

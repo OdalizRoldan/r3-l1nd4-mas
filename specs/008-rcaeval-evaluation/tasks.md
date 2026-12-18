@@ -89,6 +89,18 @@
   RE3 not registered.
   **RE2 cache built (2026-12-17, RCE-004b):** all 270 RE2 cases, variant `main`, one parameter
   hash; manifest `experiments/v2/l0_cache/re2_main_manifest.json`. RE3 still to register.
+  **Progress (2026-12-17), RE3 cache:** all 90 RE3 cases (30 per system), variant `main`, same
+  parameter hash as RE2; manifest `experiments/v2/l0_cache/re3_main_manifest.json`, written by
+  the new `agent_v2/evidence/manifest.py` (reproduces the three RE2 manifests). Builder change:
+  a header-only modality file counts as absent (13 RE3-SS `traces.csv`); RE2 output unchanged
+  (one case per system rebuilt, sha256 equal to the manifest). Leak test: `root_cause.txt`
+  (8 RE3-SS cases) is a forbidden input (`leak_test.FORBIDDEN_CASE_FILES`); the builder opens
+  only `inject_time.txt` and the three modality CSVs, checked by an audit-hook test
+  (`tests/v2/test_l0_forbidden_inputs.py`). Availability as RE2 (OB logs+traces+error rate, SS
+  logs only, TT logs+traces). Evidence per case median OB 22.5, SS 59, TT 152.5; the true
+  service is an anomalous candidate in 90/90. `case360`/`control360` not built for RE3: the
+  preregistration gives RE3 the main arms only (section 3); about 20 min if the author extends
+  the healthy controls to RE3. Details in `experiments/v2/l0_cache/README.md`.
 - [~] **RCE-005** KG per system + validation report (007 M3), OB first.
   - 2026-12-01, OB done (branch of this commit): profile
     `config/v2/profiles/ob_upstream.yaml` (upstream OB v0.9.0 `d138db5`,
@@ -201,8 +213,15 @@
   0.081/0.242 (N 12.8), RE3-SS 0.089/0.268 (N 11.4), RE3-TT 0.015/0.044 (N 68.2), RE1-OB
   0.075/0.224 (N 13.4), RE1-SS 0.091/0.273 (N 11.0), RE1-TT 0.016/0.047 (N 64.0). The
   injected service is a header candidate in all 465 cases; it is absent from the RE3-OB
-  trace services in 12 of 30 (adservice, cartservice emit no spans). A8 on RE3 needs its L0
-  cache (RCE-004, RE3 cache branch).
+  trace services in 12 of 30 (adservice, cartservice emit no spans).
+  **Progress (2026-12-17), RE3:** `a8_all.py --dataset RE3` on the RE3 `main` cache ->
+  `experiments/v2/baselines/re3-{ob,ss,tt}/{a8,a8b}.json`, `a8_summary_re3.json` (RE2 outputs
+  of the script unchanged). AC@1 / AC@3 / Avg@5: OB A8 0.033/0.867/0.653, A8b 0.200/0.967/0.767;
+  SS A8 = A8b 0.600/0.900/0.840; TT A8 0.533/0.933/0.867, A8b 0.233/0.467/0.413. L3 falsely
+  rejects the true service in 15/30 RE3-TT cases (11 by an earlier anomaly at
+  ts-admin-basic-info-service): the declared upstream-caller limitation, much stronger on
+  code-level faults; reported, not tuned (RE3-TT is the pilot). Notes in
+  `experiments/v2/baselines/README.md`.
 
 ## E0b — L0 and the deterministic layers, no LLM (spec revision 2026-12-09)
 
@@ -310,6 +329,19 @@
   definition; (4) the L3 upstream-caller bias is declared a limitation, L3 is not reopened;
   (5) option C: reduced case input for every LLM arm, the evidence-only pre-ranking only in
   A8/A8b.
+  **Progress (2026-12-17), runner support for OPEN-11 and OPEN-19:** `agent_v2/runner.py`
+  now (a) runs the cases of each run in a seeded shuffle per (arm, model, repetition):
+  `--order-seed` (default 20261218, proposed in OPEN-7/OPEN-11) and `--rep`; seed, derived
+  seed, the order and its sha256 are written to `run.json` (`run_order`), a resumed run
+  continues the same order and a different seed/rep on resume is refused; and (b) re-runs a
+  case whose attempt raised an infrastructure error (connection, timeout, HTTP 408/429/5xx
+  after the provider client's own retries, ngrok endpoint gone), never a model outcome, up
+  to `--max-attempts` (default 3 = 1 + 2 retries); every attempt is in the case record
+  (`attempts`, `n_attempts`, per-attempt `error_kind`/`error_class`/`status_code`) and a case
+  whose attempts all fail stays `error`. Classification in `agent_v2/run_policy.py`. Neither
+  option enters `config_sha256`, so existing dev runs resume unchanged. Pending: the seed
+  value and the retry policy (classification, max attempts, wait) are to be declared in
+  `preregistration.md` (§4.3/§6.7/§10) by the author.
   **Note (2026-12-17):** decision sheet for every point still open, with options,
   recommendation, consequence and code change per point (nothing decided):
   `experiments/v2/prereg_open_points.md`. Its power / type I / TOST figures come from a
@@ -412,6 +444,20 @@
   strict majority used), bootstrap scheme (OPEN-13), TOST margin (OPEN-15), Holm on
   sensitivity blocks (OPEN-2/4); the cross-model logistic regression / GEE (OPEN-16) is not
   implemented.
+  **Note (2026-12-17): analysis options of the decision sheet, code ready, defaults
+  unchanged.** `experiments/v2/prereg_open_points.md` recommendations are implemented as
+  selectable options of `agent_v2/stats/compare.py` / `methods.py`, recorded in
+  `parameters.analysis_options` (schema `rce050-stats/2` when any is non-default):
+  OPEN-12 `--signflip` (cluster sign-flip on per-case AC@1 differences, exact up to 20
+  clusters, else seeded Monte Carlo; McNemar still reported) and `--family-test signflip`;
+  OPEN-13 `--bootstrap-strata system`; OPEN-10 `--unequal-reps rep1`; OPEN-4 `--families`
+  with a declared family (proposal `config/v2/analysis_families.yaml`, not adopted);
+  OPEN-16/H5 `--model-interaction` (difference of differences, sign-flip). Defaults await
+  the author's decision; when taken, only the defaults flip (plus preregistration text).
+  With defaults the dev files differ from the earlier code only by the added
+  `analysis_options` key. Tests in `tests/v2/test_stats.py` (type I sanity on null data,
+  exact tiny cases, option recording, defaults unchanged). Not covered: between-subset
+  contrasts (H4-size, H2/H3) and the GEE (descriptive, OPEN-16).
 - [ ] **RCE-051** Macros and tables via 007 RDS-070 into the docs repo.
 - [ ] **RCE-052** Cost-effectiveness tables (successes per 1k tokens).
 - [ ] **RCE-053** Anonymized artifact bundle ready for a DOI deposit.

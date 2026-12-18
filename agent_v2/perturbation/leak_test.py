@@ -10,6 +10,9 @@ Two uses, both blocking (a run with hits must not start):
 2. Rename leak (perturbed runs): after applying a rename map, none of the original
    service names may survive in KG, RAG corpus, telemetry or prompts. Pass the
    original names as ``extra_tokens``.
+3. Forbidden inputs: files of a case folder that contain the answer
+   (``FORBIDDEN_CASE_FILES``, e.g. RE3-SS ``root_cause.txt``) must never be opened by a
+   reader that feeds a model; ``assert_not_forbidden_input`` is the gate.
 
 Matching is case-insensitive, treats ``-``/``_``/whitespace as equivalent and ``/``/``\\``
 as equivalent, so ``RE2-OB/checkoutservice_cpu`` also catches ``re2_ob\\CheckoutService-CPU``
@@ -21,6 +24,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Iterable
 
 from agent_v2.data.rcaeval import Case
@@ -50,6 +54,24 @@ def label_tokens(case: Case) -> list[str]:
         case.path.as_posix(),
         str(case.path),
     ]
+
+
+# Files of an RCAEval case folder that hold the answer and must never be read by anything
+# that feeds a model (L0 cache builder, runner, tools). ``root_cause.txt`` ships in 8 RE3-SS
+# cases and holds one log line of the faulty service (experiments/v2/data_schema.md §8.2).
+# Every other file name found in the RE1/RE2/RE3 case folders (2026-12-17) is telemetry or
+# metadata without a label: inject_time.txt, metrics.csv, simple_metrics.csv, logs.csv,
+# traces.csv, metrics.png, metrics_postprocess.log (column list and length warnings),
+# data.csv, simple_data.csv, .DS_Store (and, RE2 only, the derived logts/tracets files,
+# cluster_info.json, pod-node-*.csv). Readers should also allow-list what they open.
+FORBIDDEN_CASE_FILES: frozenset[str] = frozenset({"root_cause.txt"})
+
+
+def assert_not_forbidden_input(path) -> None:
+    """Hard gate for readers of a case folder: refuse an answer-bearing file."""
+    name = Path(path).name.lower()
+    if name in FORBIDDEN_CASE_FILES:
+        raise AssertionError(f"leak test failed: forbidden input file {name!r}")
 
 
 def _walk(obj: Any, where: str = "$") -> Iterable[tuple[str, str]]:

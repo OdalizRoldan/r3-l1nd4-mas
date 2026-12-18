@@ -24,6 +24,17 @@ Resumable: cases already in ``cases.jsonl`` are skipped unless ``--fresh``. A ru
 is bound to its configuration (arm, model, split, config hashes in ``run.json``); resuming
 with a different configuration is refused.
 
+Run order (OPEN-11): cases run in a seeded shuffle of the selected case ids, per (arm, model,
+repetition): ``--order-seed`` (default 20261218) and ``--rep`` (default 1). Seed, derived seed,
+order and its sha256 go to ``run.json`` (``run_order``); a resumed run recomputes the same order
+and skips completed cases. Resuming with another seed or repetition is refused.
+
+Retry (OPEN-19): an attempt that raises an infrastructure error (connection, timeout, 408/429/
+5xx after the provider client's own retries, ngrok endpoint gone; see ``agent_v2.run_policy``)
+re-runs the whole case, up to ``--max-attempts`` attempts in total (default 3). Model outcomes
+are never retried. Every attempt is listed in the record (``attempts``); a case whose attempts
+all fail stays ``error``. The policy goes to ``run.json`` (``retry_policy``).
+
 The test split is refused unless ``--allow-test`` is given; test runs happen only after the
 freeze (spec 008).
 """
@@ -52,6 +63,7 @@ from agent_v2.knowledge.interface import make_backend
 from agent_v2.perturbation.gate import Perturbation
 from agent_v2.perturbation.leak_test import assert_no_leak
 from agent_v2.perturbation.rename_map import OUT_DIR as RENAME_DIR
+from agent_v2 import run_policy as RP
 from agent_v2.scoring.closed_set import Outcome, error, score, validate
 from agent_v2.validation.consistency import TRACE, declared_edges, declared_edges_for, select_mode
 
@@ -231,11 +243,68 @@ def run_case(row: dict, arm_cfg: dict, cfg: dict, provider, data_root: Path,
     except LeakGateError as e:
         rec.update(outcome="error", ranking=[], errors=[f"leak gate: {e}"], output=None,
                    leak_gate={"hits": "blocked", "rename_gate": gate_state})
-    except Exception as e:     # provider or runtime failure: recorded, never retried silently
+    except Exception as e:     # provider or runtime failure: recorded and classified; the
+        # caller re-runs the case only if the class is infrastructure (run_policy, OPEN-19)
         rec.update(outcome="error", ranking=[], output=None,
-                   errors=[f"{type(e).__name__}: {e}"], trace=traceback.format_exc(limit=3))
+                   errors=[f"{type(e).__name__}: {e}"], trace=traceback.format_exc(limit=3),
+                   **RP.classify_exception(e))
     rec["latency_s"] = round(time.time() - t0, 2)
     return rec, transcript
+
+
+def attempt_summary(n: int, rec: dict) -> dict:
+    """One entry of a record's ``attempts`` list."""
+    out = {"attempt": n, "outcome": rec["outcome"], "latency_s": rec.get("latency_s")}
+    if rec["outcome"] == "error":
+        out.update(error_kind=rec.get("error_kind", RP.NON_INFRA),
+                   error_class=rec.get("error_class"), status_code=rec.get("status_code"),
+                   error=(rec.get("errors") or [None])[0])
+    return out
+
+
+def run_with_retry(run_one, max_attempts: int = RP.MAX_ATTEMPTS,
+                   wait_s: float = RP.RETRY_WAIT_S, sleep=time.sleep,
+                   on_retry=None) -> tuple[dict, list]:
+    """Run ``run_one()`` (-> (record, transcript)) until it does not end in an infrastructure
+    error or ``max_attempts`` attempts were made. Returns the last attempt's record with
+    ``attempts`` (one summary per attempt) and ``n_attempts``; a case whose attempts all fail
+    keeps ``outcome == "error"``. ``on_retry(n, rec, transcript)`` sees each failed attempt."""
+    if max_attempts < 1:
+        raise ValueError("max_attempts must be >= 1")
+    attempts: list[dict] = []
+    for n in range(1, max_attempts + 1):
+        rec, transcript = run_one()
+        attempts.append(attempt_summary(n, rec))
+        retry = rec["outcome"] == "error" and rec.get("error_kind") == RP.INFRA
+        if not retry or n == max_attempts:
+            break
+        if on_retry is not None:
+            on_retry(n, rec, transcript)
+        if wait_s > 0:
+            sleep(wait_s)
+    rec.update(attempts=attempts, n_attempts=len(attempts))
+    return rec, transcript
+
+
+def check_run_policy(old: dict, meta: dict, run_dir: Path) -> None:
+    """Refuse resuming a run with another order seed / repetition or retry policy. Runs made
+    before these fields existed (no key in ``run.json``) resume and adopt the current ones."""
+    o_old, o_new = old.get("run_order"), meta["run_order"]
+    if o_old is not None and (o_old["seed"], o_old["rep"]) != (o_new["seed"], o_new["rep"]):
+        raise SystemExit(f"{run_dir} was made with order seed {o_old['seed']} rep {o_old['rep']}; "
+                         "use the same --order-seed/--rep, --fresh or a new --run-id")
+    r_old = old.get("retry_policy")
+    if r_old is not None and r_old != meta["retry_policy"]:
+        raise SystemExit(f"{run_dir} was made with retry policy {r_old}; use the same "
+                         "--max-attempts/--retry-wait-s, --fresh or a new --run-id")
+    if o_old is None:
+        meta["run_order"]["note"] = ("adopted when resuming a run made before seeded ordering; "
+                                     "its earlier records ran in registry order")
+    elif o_old["order_sha256"] != o_new["order_sha256"]:      # another case selection
+        meta["run_order"]["superseded"] = o_old.get("superseded", []) + [
+            {k: o_old[k] for k in ("n", "order_sha256", "order")}]
+    elif "superseded" in o_old:
+        meta["run_order"]["superseded"] = o_old["superseded"]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -262,7 +331,22 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--workers", type=int, default=1,
                     help="cases run concurrently (default 1). Budgets are per case; wall-clock "
                          "figures of concurrent runs include endpoint queueing.")
+    ap.add_argument("--order-seed", type=int, default=RP.ORDER_SEED,
+                    help=f"seed of the case order (default {RP.ORDER_SEED}, OPEN-11)")
+    ap.add_argument("--rep", type=int, default=1,
+                    help="repetition number of this run (1-based); enters the order seed")
+    ap.add_argument("--max-attempts", type=int, default=RP.MAX_ATTEMPTS,
+                    help=f"attempts per case, retrying only infrastructure errors "
+                         f"(default {RP.MAX_ATTEMPTS} = 1 + 2 retries; 1 disables retries)")
+    ap.add_argument("--retry-wait-s", type=float, default=RP.RETRY_WAIT_S,
+                    help=f"pause before re-running a case (default {RP.RETRY_WAIT_S:g} s)")
     a = ap.parse_args(argv)
+    if a.max_attempts < 1:
+        raise SystemExit("--max-attempts must be >= 1")
+    if a.rep < 1:
+        raise SystemExit("--rep must be >= 1")
+    if a.retry_wait_s < 0:
+        raise SystemExit("--retry-wait-s must be >= 0")
 
     rename_gate = a.disable_rename_leak_gate
     if rename_gate is not None:
@@ -299,6 +383,11 @@ def main(argv: list[str] | None = None) -> int:
             "dataset": a.dataset, "system": a.system,
             "config_sha256": config_hashes(arm_cfg, a.model, cfg),
             "budgets": cfg["budgets"], "l3": cfg["l3"], "provider": provider.describe()}
+    order = RP.run_order([r["case_id"] for r in rows], a.order_seed, a.arm, a.model, a.rep)
+    # Run policy: outside config_sha256 on purpose (repetitions differ in rep, and
+    # reporting/macros.py requires equal hashes across the runs of one arm).
+    meta["run_order"] = RP.order_record(order, a.order_seed, a.arm, a.model, a.rep)
+    meta["retry_policy"] = RP.retry_record(a.max_attempts, a.retry_wait_s)
     if perturbations is not None:
         meta["perturbation"] = {"level": a.perturbation,
                                 "maps": {s: p.describe() for s, p in perturbations.items()},
@@ -313,13 +402,15 @@ def main(argv: list[str] | None = None) -> int:
         old = json.loads(run_json.read_text(encoding="utf-8"))
         if old["config_sha256"] != meta["config_sha256"] or old["arm"] != a.arm:
             raise SystemExit(f"{run_dir} was made with another configuration; use --fresh or a new --run-id")
+        check_run_policy(old, meta, run_dir)
     run_json.write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     done = set()
     if jsonl.exists():
         done = {json.loads(l)["case_id"] for l in jsonl.read_text(encoding="utf-8").splitlines() if l}
 
     knowledge_cache: dict = {}
-    todo = [(i, row) for i, row in enumerate(rows, 1) if row["case_id"] not in done]
+    by_id = {r["case_id"]: r for r in rows}
+    todo = [(i, by_id[cid]) for i, cid in enumerate(order, 1) if cid not in done]
     if todo and a.workers > 1:
         # Build the shared backend once, before the threads start.
         key = (arm_cfg["knowledge"], todo[0][1]["system"])
@@ -327,8 +418,17 @@ def main(argv: list[str] | None = None) -> int:
     lock = threading.Lock()
 
     def one(i: int, row: dict) -> None:
-        rec, transcript = run_case(row, arm_cfg, cfg, provider, a.data_root, a.cache_dir,
-                                   backend_kw, knowledge_cache, perturbations, rename_gate)
+        def failed_attempt(n: int, rec: dict, transcript: list) -> None:
+            with lock:
+                (run_dir / "transcripts" / f"{row['case_id']}.attempt{n}.json").write_text(
+                    json.dumps(transcript, ensure_ascii=False, indent=1), encoding="utf-8")
+                print(f"[runner] {i}/{len(rows)} {row['case_id']} attempt {n} "
+                      f"{rec.get('error_class')}: retrying in {a.retry_wait_s:g}s", flush=True)
+
+        rec, transcript = run_with_retry(
+            lambda: run_case(row, arm_cfg, cfg, provider, a.data_root, a.cache_dir,
+                             backend_kw, knowledge_cache, perturbations, rename_gate),
+            a.max_attempts, a.retry_wait_s, on_retry=failed_attempt)
         rec.update(arm=a.arm, model=a.model, backend=arm_cfg["knowledge"])
         with lock:
             with jsonl.open("a", encoding="utf-8", newline="\n") as f:
