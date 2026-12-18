@@ -399,6 +399,71 @@ date and manifest hash of the checkout).
   0.20. The true service is a leaf (adservice, cartservice, currencyservice, emailservice)
   whose code-level faults show first at its callers.
 
+### A8 and A8b on the 360 s windows: case360 and healthy controls (2026-12-18)
+
+Prep for RCE-024, no LLM. Same script and L3 configuration with `--variant case360` and
+`--variant control360` on the RE2 caches of those variants (270 cases each; every file
+checked against `experiments/v2/l0_cache/re2_{case360,control360}_manifest.json`, the LF
+blob of the manifest hashed in `manifest_sha256`). Outputs:
+`re2-{ob,ss,tt}/{a8,a8b}_{case360,control360}.json` and
+`a8_summary_{case360,control360}.json`; the `main` files are not touched (a re-run of `main`
+into a scratch folder is equal to the committed files apart from commit, run date and the
+hash of a CRLF checkout of the manifest). Non-main outputs carry the window in the
+provenance and an `l0_window` block per case and per system (anomalous entities, L3 verdict
+on the A8 and A8b top-1 and on every anomalous candidate). The variant summary re-scores
+the `main` A8/A8b on the same cases (`a8_main`, `a8b_main`). No errors (540/540 scored).
+L3 modes as on `main`: trace on OB and TT, fallback with no topology on SS.
+
+Window-length effect, test split (OB 60, SS 90, TT 90), AC@1 / AC@3 / Avg@5:
+
+| System | Method | main 600/600 | case360 360/360 |
+|---|---|---|---|
+| RE2-OB | A8 | 0.450 / 0.850 / 0.777 | 0.433 / 0.817 / 0.757 |
+| RE2-OB | A8b | 0.550 / 0.883 / 0.820 | 0.517 / 0.850 / 0.807 |
+| RE2-SS | A8 = A8b | 0.311 / 0.900 / 0.762 | 0.322 / 0.833 / 0.738 |
+| RE2-TT | A8 | 0.322 / 0.556 / 0.533 | 0.267 / 0.478 / 0.484 |
+| RE2-TT | A8b | 0.344 / 0.600 / 0.580 | 0.267 / 0.567 / 0.536 |
+
+Shorter windows cost a little almost everywhere (largest drop 0.078, TT A8 AC@3; SS AC@1
+rises by 0.011); A8b stays at or above A8. L3 false rejections of the true service on
+case360: 3/90 OB, 3/90 TT (main: 1, 5).
+
+Healthy controls (`control360`, pseudo-injection 360 s before the injection, both windows
+before the fault). A8 always outputs a ranking, so it has no "no incident" answer; what is
+informative is how much L0 flags and what L3 says about the top candidate:
+
+| System | Anomalous entities, median (range) control / case360 | Anomalous candidates, median (range) control / case360 | A8b length, mean control / case360 |
+|---|---|---|---|
+| RE2-OB | 6 (2-9) / 8 (4-11) | 5 (2-9) / 8 (3-10) | 2.2 / 4.1 |
+| RE2-SS | 7 (2-14) / 8 (5-14) | 5 (1-8) / 7 (3-8) | 4.9 / 6.4 |
+| RE2-TT | 28.5 (14-46) / 35 (22-53) | 20 (10-26) / 23.5 (12-37) | 6.8 / 11.0 |
+
+L3 verdict on the top-1 (90 windows per system; A8b drops REJECTED by construction, so its
+top-1 is CONFIRMED or INCONCLUSIVE; A8b was never empty):
+
+| System | Variant | A8 top-1 C / I / R | A8b top-1 C / I | Windows with >= 1 CONFIRMED candidate |
+|---|---|---|---|---|
+| RE2-OB | control360 | 32 / 35 / 23 | 41 / 49 | 49 |
+| RE2-OB | case360 | 64 / 11 / 15 | 76 / 14 | 79 |
+| RE2-SS | control360 | 0 / 90 / 0 | 0 / 90 | 0 |
+| RE2-SS | case360 | 0 / 90 / 0 | 0 / 90 | 0 |
+| RE2-TT | control360 | 70 / 6 / 14 | 82 / 8 | 88 |
+| RE2-TT | case360 | 80 / 4 / 6 | 86 / 4 | 89 |
+
+- Every control window has L0 anomalies (no zero in any system), fewer than the matching
+  case window, as the cache build already showed (`l0_cache/README.md`).
+- L3 is not a fault detector. On a healthy window it confirms the A8b top-1 in 41/90 OB and
+  82/90 TT windows; on OB it at least drops more (A8b top-1 CONFIRMED 41 vs 76, list length
+  2.2 vs 4.1), on TT almost nothing changes (82 vs 86). On SS (no topology) it can only drop
+  quiet services. A "no incident" answer therefore cannot be derived from L0 + L3 with the
+  frozen thresholds; it has to come from the LLM arms, which is what RCE-024 measures.
+- The accuracy fields of the control files are scored against the label of the injection
+  that follows the window. They are near the rate expected if the top-1 were independent of
+  the label (test AC@1 OB A8 0.217, SS 0.267, TT 0.111; independence from the top-1 and
+  label frequencies over all 90: OB 0.140, SS 0.176, TT 0.102). OB and SS are slightly
+  above it: some services (currencyservice, recommendationservice on OB; carts on SS) are
+  both the most frequent noisy top-1 and frequent targets. Not used as a metric.
+
 ## Notes on the comparison
 
 - **BARO on RE2-OB reproduces GALA+ exactly**, so data, case set and scoring agree with
