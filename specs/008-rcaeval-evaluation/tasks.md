@@ -350,6 +350,17 @@
   (the bootstrap as implemented is anti-conservative, type I 0.065-0.10), OPEN-10 (which
   arms get 3 reps; `compare.py` refuses unequal reps) and OPEN-23 (PR #14 targets `main`
   and its §7 contradicts the 3-rep decision).
+  **Note (2026-12-17), OPEN-23:** the RDS-001 constitution amendment (PR #14, which targets
+  `main`) is carried onto `dev-v2` (branch v2/rds-001-constitution-devv2) with one dated
+  addendum (2026-12-17) aligned with the author's decisions of 2026-12-16: §7 now says the
+  main arms run 3 repetitions per case (A2, A4, B2 per `preregistration.md` §4.2), averaged
+  per case, unit = injection case, cluster resampling; whether A1/A3 and the extra arms also
+  get 3 repetitions, and whether the 20-case non-determinism subset stays, is left to
+  OPEN-10. It also states option C (reduced case input for every LLM arm, pre-ranking only
+  in A8/A8b) and reads "same window" per cache variant (600/600 s main, 360/360 s for
+  `control360`/`case360`). Still saying "pre-declared subset": 007 spec "Constitution
+  amendment" §7 bullet, 008 spec §4 and `preregistration.md` §5.1; to align once OPEN-10 is
+  decided. OPEN-23 closes when that PR is merged (PR #14 to be closed in its favour).
 
 ## E2 — Online Boutique test → CE5, CE6, CE7
 
