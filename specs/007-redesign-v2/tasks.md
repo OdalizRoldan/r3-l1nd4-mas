@@ -145,6 +145,31 @@
   0.432, Qwen3-Embedding-8B 0.421 / 0.647 / 0.730. Winner `qwen3-embedding-8b`, frozen in
   `config/v2/arms.yaml` (k = 5). Weakest tools for both: `get_dependents`, `get_paths`.
   `experiments/v2/rag/retrieval_eval.{json,md}`, `tests/v2/test_retrieval_eval.py`.
+- [~] **RDS-044** Code-aware hybrid RAG (R1 + R4; author decision 2026-12-22, before the
+  preregistration freeze; survey of code-retrieval techniques in the paper worktree).
+  R1: BM25 over the same chunks with an identifier-aware tokenizer, fused with the dense
+  ranking by RRF (constant 60, fixed in advance); R4: deterministic identifier-variant
+  expansion of entity names in the lexical query; no LLM, no KG-derived content. Variants
+  `dense_v0` (RDS-042 behaviour), `hybrid_v1` (R1), `hybrid_qexp_v4` (R1+R4, default for
+  every arm using RAG); k = 5 and a cap of 12 000 returned characters per call for all;
+  per-case `knowledge_results` (characters, chars/4 token estimate) in the runner record.
+  Decision rule written before the rerun (preregistration note 2026-12-22): adopt R1+R4;
+  report recall@5/10 per tool of V0/V1/V4 as descriptive evidence; no tuning.
+  **Progress (2026-12-22):** `agent_v2/knowledge/rag/lexical.py`, `backends/rag.py`
+  (variants, cap, call log), `retrieval_eval.py --variants` (query-vector cache, offline
+  mode), `perturbation/gate.py` (BM25 vocabulary and expansion in the knowledge surface),
+  `runner.py`, `config/v2/arms.yaml`; `tests/v2/test_rag_hybrid.py`. BM25 records
+  `experiments/v2/rag/[neutral/]<sys>/bm25.json`. Lexical-only diagnostics (no embedding
+  needed) in `experiments/v2/rag/retrieval_eval_rds044_lexical.{json,md}`.
+  Pending: (1) the V0/V1/V4 rerun needs the query embeddings of the 37 queries from the
+  Qwen3-Embedding-8B endpoint (`VLLM_BASE_URL` was not set on 2026-12-22); one run of
+  `retrieval_eval --variants dense_v0 hybrid_v1 hybrid_qexp_v4 bm25_v1 bm25_qexp_v4`
+  caches them; (2) the leak gate now finds original names in the BM25 vocabulary of both
+  neutral corpora (identifiers that glue a name to another word, e.g. `frontendServer`,
+  `convertCurrency`, `OrderServiceImpl`, `AuthDto`), which the whole-token text gate does
+  not catch in the chunk text either; perturbed runs of the hybrid variants are blocked
+  until the rename rule is extended (author decision; needs re-embedding the neutral
+  indexes).
 - [x] **RDS-043** Test: prompts and tool schemas identical across backends.
   **Done (2026-12-11):** `tests/v2/test_single_agent.py`: system prompts of kg, rag, kg_text
   and none are identical once the knowledge block is removed (kg and rag fully identical);

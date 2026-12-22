@@ -14,8 +14,9 @@ RAG index, and the renamed candidate set. The gate has two stages, both hard:
    - ``l0_cache`` (the whole renamed L0 entry: everything the evidence tools can return);
    - ``knowledge`` (``knowledge_surface``: the full material a backend answers from:
      ``kg_text`` context, the renamed KG and its entity names, every RAG chunk with its
-     path and id, and for ``kg`` a dump of every node and edge property in the Memgraph
-     stack the executor is bound to).
+     path and id, the RAG BM25 vocabulary and query-expansion variants (RDS-044), and
+     for ``kg`` a dump of every node and edge property in the Memgraph stack the
+     executor is bound to).
 
    A hit raises ``LeakGateError`` naming the channel; the runner records the case as
    ``error`` and the model is never called.
@@ -94,7 +95,8 @@ class Perturbation:
 
     def backend(self, name: str, *, embedder_id: str | None = None, k: int | None = None,
                 rag_cache: Path | None = None, kg_uri: str | None = None, executor=None,
-                index=None, embedder=None) -> KnowledgeBackend:
+                index=None, embedder=None, variant: str | None = None,
+                max_result_chars: int | None = None) -> KnowledgeBackend:
         """The arm's knowledge backend on the renamed artifacts."""
         if name == "none":
             from agent_v2.knowledge.backends.none import NoneBackend
@@ -111,7 +113,8 @@ class Perturbation:
                     raise ValueError("a perturbed rag backend needs an embedder_id")
                 index = load_index(self.system, embedder_id,
                                    cache=(rag_cache or default_cache_dir()) / LEVEL)
-            kw = {"k": k} if k is not None else {}
+            kw = {key: v for key, v in (("k", k), ("variant", variant),
+                                        ("max_result_chars", max_result_chars)) if v is not None}
             return RAGBackend(self.system, embedder=embedder, index=index, kg=self.renamed_kg,
                               candidates=self.candidates, **kw)
         if name == "kg":
@@ -160,6 +163,14 @@ def agent_channels(agent) -> dict[str, Any]:
             "l0_cache": agent.cache}
 
 
+def joined_words(term: str) -> list[str]:
+    """Concatenations (lowercase, no separator) of every run of two or more contiguous words
+    of an identifier (split on ``-``, ``_``, ``.`` and camel case)."""
+    from agent_v2.knowledge.rag.lexical import _CAMEL_PARTS, _SEG
+    w = [p.lower() for seg in _SEG.split(term) for p in _CAMEL_PARTS.findall(seg)]
+    return ["".join(w[i:j]) for i in range(len(w)) for j in range(i + 2, len(w) + 1)]
+
+
 def knowledge_surface(backend: KnowledgeBackend) -> Any:
     """The material a knowledge backend answers from (a superset of its tool results)."""
     out: dict[str, Any] = {"context": backend.context(), "tool_specs": backend.tool_specs()}
@@ -169,6 +180,22 @@ def knowledge_surface(backend: KnowledgeBackend) -> Any:
     index = getattr(backend, "index", None)
     if index is not None:
         out["chunks"] = [c.to_dict() for c in index.chunks]
+    # RDS-044: the BM25 vocabulary (terms after identifier splitting, which can expose a name
+    # glued inside a longer identifier) and the R4 query-expansion variants of every entity.
+    # Multi-word identifiers are also scanned as the concatenations of their contiguous
+    # words (``CART_SERVICE_ADDR`` -> ``cartservice``, ...), because the leak scan treats
+    # ``_``/``-`` as boundaries and would not see ``cartservice`` in ``CART_SERVICE``.
+    bm25 = getattr(backend, "bm25", None)
+    if bm25 is not None:
+        vocab = bm25.vocabulary()
+        out["lexical_vocabulary"] = " ".join(vocab)
+        out["lexical_vocabulary_joined"] = " ".join(sorted({j for t in vocab for j in joined_words(t)}))
+    expansions = getattr(backend, "expansions", None)
+    if callable(expansions):
+        exp = expansions()
+        out["query_expansion"] = exp
+        out["query_expansion_joined"] = {n: sorted({j for v in vs for j in joined_words(v)})
+                                         for n, vs in exp.items()}
     ex = getattr(backend, "ex", None)
     if ex is not None:
         system = getattr(backend, "kg_system", None)

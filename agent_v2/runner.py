@@ -162,6 +162,27 @@ def l3_tol(l3_cfg: dict, cache: dict) -> float:
     return float(l3_cfg.get("tol_fallback_s", l3_cfg["tol_s"]))
 
 
+def rag_backend_kw(cfg: dict) -> dict:
+    """``rag`` backend arguments from ``arms.yaml`` (RDS-044: variant and character cap)."""
+    from agent_v2.knowledge.backends.rag import DEFAULT_VARIANT, MAX_RESULT_CHARS
+    r = cfg["rag"]
+    return {"embedder_id": r["embedder"], "k": r["k"],
+            "variant": r.get("variant", DEFAULT_VARIANT),
+            "max_result_chars": r.get("max_result_chars", MAX_RESULT_CHARS)}
+
+
+def knowledge_result_stats(transcript: list) -> dict:
+    """Characters (and a chars/4 token estimate) of the knowledge-tool results the top-level
+    agent received, from the transcript (RDS-044: budget parity across RAG variants)."""
+    from agent_v2.knowledge.interface import TOOL_NAMES
+    sizes = [len(m.get("content") or "") for m in transcript
+             if m.get("type") == "tool" and m.get("name") in TOOL_NAMES]
+    total = sum(sizes)
+    return {"n": len(sizes), "chars_total": total, "chars_max": max(sizes, default=0),
+            "chars_mean": round(total / len(sizes), 1) if sizes else 0.0,
+            "approx_tokens_total": -(-total // 4)}
+
+
 def run_case(row: dict, arm_cfg: dict, cfg: dict, provider, data_root: Path,
              cache_dir: Path, backend_kw: dict, knowledge_cache: dict,
              perturbations: dict[str, Perturbation] | None = None,
@@ -236,6 +257,7 @@ def run_case(row: dict, arm_cfg: dict, cfg: dict, provider, data_root: Path,
             for tc in m.get("tool_calls") or []:
                 by_name[tc["name"]] = by_name.get(tc["name"], 0) + 1
         rec["tool_calls_by_name"] = dict(sorted(by_name.items()))   # top-level agent only
+        rec["knowledge_results"] = knowledge_result_stats(transcript)
         rec.update(outcome=out.outcome, ranking=list(out.ranking), errors=list(out.errors),
                    output=res.output, counters=res.counters, l3_rounds=res.l3_rounds,
                    verdicts=res.verdicts, leak_gate={"label_scans": len(scans), "hits": 0,
@@ -367,8 +389,7 @@ def main(argv: list[str] | None = None) -> int:
     provider = make_provider(a.model)
     if provider.spec.provider == "anthropic":
         print("[runner] note: this model is billed per token")
-    backend_kw = {"embedder_id": cfg["rag"]["embedder"], "k": cfg["rag"]["k"]} \
-        if arm_cfg["knowledge"] == "rag" else {}
+    backend_kw = rag_backend_kw(cfg) if arm_cfg["knowledge"] == "rag" else {}
 
     rows = select_cases(read_cases(), a.split, a.system, a.dataset, a.cases, a.limit, a.allow_test)
     perturbations = None

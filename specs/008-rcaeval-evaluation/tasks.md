@@ -295,6 +295,12 @@
   open point: the hierarchical arms now hit `max_llm_calls = 20` in 6-14 of 30 cases
   (3 empty forced replies -> `format_failure` in one A2 run); budget choice for the author
   before the freeze.
+  **Note (2026-12-22, RDS-044):** the author approved code-aware hybrid RAG (R1 BM25 + RRF,
+  R4 identifier query expansion) for every arm using RAG, with a per-call cap of 12 000
+  returned characters. The A3/A4 dev runs and token figures above used the dense-only
+  backend (`dense_v0`); they are not comparable with the new default and the A3/A4 token
+  measurements (RCE-012) must be repeated with `hybrid_qexp_v4`. `config_sha256.arms_yaml`
+  changes, so earlier run directories cannot be resumed under the new config.
 - [~] **RCE-012** Measure tokens/case; refine cost estimate (plan §6); user
   confirms scope.
   **Progress (2026-12-15):** gpt-oss-120b on RE2-OB dev, mean tokens per case (input +
@@ -318,6 +324,9 @@
   (values taken from 007/008 only; section 12 lists 27 open points for the
   author). Pending: author approval, resolution of the open points, frozen
   config values from RCE-010..012, and the tag. Not frozen until tagged.
+  **Note (2026-12-22):** `preregistration.md` §4.3 gains the RDS-044 retrieval variants and
+  their decision rule (adopt R1+R4; V0/V1/V4 recall@5/10 per tool descriptive only), written
+  before the retrieval check is rerun.
   **Progress (2026-12-09):** aligned with the revised spec (H1 sole confirmatory
   endpoint, A8b/A9t, healthy controls 360/360 s, errors-as-miss primary);
   7 open points resolved, listed at the top of section 12.
