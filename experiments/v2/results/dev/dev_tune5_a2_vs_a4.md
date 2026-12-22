@@ -4,7 +4,7 @@
 
 **Status:** development: dev split (RE2-OB rep 1), tuning runs; NOT evaluation results.
 
-Commit `0c69523`; schema `rce050-stats/1`; registry sha256 `f99da3b3d146`. Bootstrap: 10000 resamples, seed 20261216, percentile CI95, clusters dataset/system/service/fault, strata dataset/system/fault. Unit = case (repetitions averaged first); model is a factor.
+Commit `b172b4d`; schema `rce050-stats/1`; registry sha256 `6ffb812a18ce`. Bootstrap: 10000 resamples, seed 20261216, percentile CI95, clusters dataset/system/service/fault, strata dataset/system/fault. Unit = case (repetitions averaged first); model is a factor.
 
 Runs:
 
