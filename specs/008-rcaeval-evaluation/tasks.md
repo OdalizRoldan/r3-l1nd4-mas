@@ -183,6 +183,20 @@
   Erratum: the RE2-TT RCD reference was the multi-source RCD row of RCAEval Table 6
   (0.10/0.64/0.54); the metric RCD row is 0.09/0.13/0.13 (GALA+ 0.10/0.19), so the "AC@3
   discrepancy" of 2026-12-04 and 2026-12-14 is withdrawn (README, RE2-TT erratum).
+  **Progress (2026-12-22), RE3/RE1 queue finished (2026-12-18):** the last eight jobs are in
+  `experiments/v2/baselines/` (provenance repo-relative, every registry case covered,
+  cross-check OK where a case completed). Failed = miss, AC@1 / AC@3 / Avg@5 (one unseeded
+  run for RCD): RE3-OB RCD 0.700/0.733/0.720, MicroRank 0.000/0.033/0.020 (2 failed);
+  RE3-SS RCD 0.100/0.467/0.460; RE3-TT RCD 0.000/0.000/0.007, MicroRank fails on all 30
+  (same post-injection KeyError and same cases as TraceRCA); RE1-OB RCD 0.560/0.680/0.675;
+  RE1-SS RCD 0.384/0.488/0.498 (1 failed, Windows file lock in the resume wrapper);
+  RE1-TT RCD 0.096/0.176/0.158. RE1 reference fixed: Pham et al., ASE'24 (DOI
+  10.1145/3691620.3695065) Table 5, Avg@5 per fault only, mean of 10 runs, t_Delta = 0 rows;
+  BARO FSE'24 used a 100-case set without DISK, not RE1. Avg@5 ours vs published: BARO within
+  0.01 on OB/SS; RCD gaps within the measured run-to-run spread; unexplained gaps CIRCA RE1-SS
+  (mem 0.89 vs 0.98, delay, loss), CIRCA RE1-OB disk (0.93 vs 0.70), BARO RE1-TT delay (0.58
+  vs 0.77); causes unchecked (README, "RE1 against ASE'24 Table 5"). Stays [~]: CIRCA and
+  mmCIRCA on RE3-TT and CIRCA on RE1-TT are still deferred.
 - [~] **RCE-007** B0 chance, A8 L0-only on all cases.
   **Progress (2026-11-30):** B0 done on RE2-OB, RE2-SS and RE2-TT (90 cases each) by
   `agent_v2/baselines/chance.py` -> `experiments/v2/baselines/<dataset>/b0_chance.json`.

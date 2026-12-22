@@ -128,10 +128,11 @@ RE3 (30 cases per system, code-level faults f1-f5) and RE1 (125 per system, reso
 network faults, metrics only) were added on 2026-12-17 with the same runner, scorer and
 60-minute per-case limit as RE2. Every case of `experiments/v2/cases.csv` is `test`. Neither
 the RCAEval paper (Table 6 is RE2-TT only; RE3 is only a GitHub demo) nor GALA+ (Table 1 is
-RE2-OB and RE2-TT) reports RE3 or RE1, so there is no published reference column here.
-RE1 figures were published in the earlier papers that introduced those datasets (BARO,
-FSE'24; Pham et al., ASE'24, refs. [15, 16] of the RCAEval paper); they are not in the
-local reference set and are still to be checked before they are cited.
+RE2-OB and RE2-TT) reports RE3 or RE1, so the tables below have no published reference
+column. The published reference for RE1 is Pham et al., ASE'24, "Root Cause Analysis for
+Microservice System based on Causal Inference: How Far Are We?" (DOI
+10.1145/3691620.3695065), Table 5; see "RE1 against ASE'24 Table 5" below. BARO (FSE'24)
+used an earlier 100-case collection without DISK faults, so it is not a reference for RE1.
 
 Columns: n is the number of cases with a ranking; failed cases (upstream exceptions or
 timeouts) are dropped in `overall` and counted as misses in `overall_errors_as_miss`, the
@@ -147,8 +148,9 @@ view used for the paired comparison. Both views are given when they differ.
 | mmCIRCA | 30 | 0 | 0.7000 | 1.0000 | 0.9133 | OK (Evaluator) |
 | TraceRCA, failed dropped | 28 | 2 | 0.0357 | 0.0357 | 0.0500 | OK (Evaluator) |
 | TraceRCA, failed = miss | 30 | | 0.0333 | 0.0333 | 0.0467 | |
-| RCD | queued (see "Still running") | | | | | |
-| MicroRank | queued | | | | | |
+| RCD (unseeded, single run) | 30 | 0 | 0.7000 | 0.7333 | 0.7200 | OK (Evaluator) |
+| MicroRank, failed dropped | 28 | 2 | 0.0000 | 0.0357 | 0.0214 | OK (Evaluator) |
+| MicroRank, failed = miss | 30 | | 0.0000 | 0.0333 | 0.0200 | |
 | B0 chance (mean N = 12.80) | 30 | 0 | 0.0806 | 0.2417 | 0.2417 | n/a (exact) |
 
 ### RE3-SS (Sock Shop), 30 cases
@@ -161,7 +163,7 @@ No spans (13 cases ship a header-only `traces.csv`), so no trace methods.
 | mmBARO | 30 | 0 | 0.0000 | 0.9333 | 0.7400 | OK (Evaluator) |
 | CIRCA | 30 | 0 | 0.6667 | 0.9667 | 0.8933 | OK (Evaluator) |
 | mmCIRCA | 30 | 0 | 0.5000 | 0.9667 | 0.8800 | OK (Evaluator) |
-| RCD | queued | | | | | |
+| RCD (unseeded, single run) | 30 | 0 | 0.1000 | 0.4667 | 0.4600 | OK (Evaluator) |
 | B0 chance (mean N = 11.37) | 30 | 0 | 0.0894 | 0.2682 | 0.2682 | n/a (exact) |
 
 ### RE3-TT (Train Ticket), 30 cases
@@ -173,8 +175,8 @@ No spans (13 cases ship a header-only `traces.csv`), so no trace methods.
 | CIRCA | deferred (see below) | | | | | |
 | mmCIRCA | deferred | | | | | |
 | TraceRCA, failed = miss | 0 of 30 | 30 | 0.0000 | 0.0000 | 0.0000 | n/a (no case) |
-| RCD | queued | | | | | |
-| MicroRank | queued | | | | | |
+| RCD (unseeded, single run) | 30 | 0 | 0.0000 | 0.0000 | 0.0067 | OK (Evaluator) |
+| MicroRank, failed = miss | 0 of 30 | 30 | 0.0000 | 0.0000 | 0.0000 | n/a (no case) |
 | B0 chance (mean N = 68.23) | 30 | 0 | 0.0147 | 0.0440 | 0.0440 | n/a (exact) |
 
 ### RE1-OB, RE1-SS, RE1-TT, 125 cases each
@@ -183,16 +185,61 @@ No spans (13 cases ship a header-only `traces.csv`), so no trace methods.
 |---|---|---|---|---|---|---|---|
 | RE1-OB | BARO | 125 | 0 | 0.7360 | 0.9280 | 0.8960 | OK |
 | RE1-OB | CIRCA | 125 | 0 | 0.6160 | 0.8880 | 0.8448 | OK |
-| RE1-OB | RCD | queued | | | | | |
+| RE1-OB | RCD (unseeded, single run) | 125 | 0 | 0.5600 | 0.6800 | 0.6752 | OK |
 | RE1-OB | B0 chance (mean N = 13.45) | 125 | 0 | 0.0745 | 0.2236 | 0.2236 | n/a (exact) |
 | RE1-SS | BARO | 125 | 0 | 0.8480 | 0.9920 | 0.9600 | OK |
 | RE1-SS | CIRCA | 125 | 0 | 0.7040 | 0.9520 | 0.9024 | OK |
-| RE1-SS | RCD | queued | | | | | |
+| RE1-SS | RCD, failed dropped | 124 | 1 | 0.3871 | 0.4919 | 0.5016 | OK |
+| RE1-SS | RCD, failed = miss | 125 | | 0.3840 | 0.4880 | 0.4976 | |
 | RE1-SS | B0 chance (mean N = 11.01) | 125 | 0 | 0.0908 | 0.2725 | 0.2725 | n/a (exact) |
 | RE1-TT | BARO | 125 | 0 | 0.5600 | 0.8080 | 0.7792 | OK |
 | RE1-TT | CIRCA | deferred | | | | | |
-| RE1-TT | RCD | queued | | | | | |
+| RE1-TT | RCD (unseeded, single run) | 125 | 0 | 0.0960 | 0.1760 | 0.1584 | OK |
 | RE1-TT | B0 chance (mean N = 64.00) | 125 | 0 | 0.0156 | 0.0469 | 0.0469 | n/a (exact) |
+
+### RE1 against ASE'24 Table 5
+
+Pham et al., ASE'24 (DOI 10.1145/3691620.3695065), Table 5 reports Avg@5 per fault type only
+(no AC@1 or AC@3), averaged over 10 runs. Its t_Delta = 0 rows match our setup (RCAEval
+`main.py` with the injection time as given). The published overall below is the plain mean
+of the five fault cells (cpu, mem, disk, delay, loss), which equals our per-case mean
+because every RE1 system has 25 cases per fault. Ours is one run; failed cases dropped.
+
+| System | Method | Avg@5 ours | Avg@5 ASE'24 (t_Delta = 0) | Ours minus published |
+|---|---|---|---|---|
+| RE1-OB | BARO | 0.896 | 0.906 | -0.010 |
+| RE1-OB | CIRCA | 0.845 | 0.816 | +0.029 |
+| RE1-OB | RCD | 0.675 | 0.634 | +0.041 |
+| RE1-SS | BARO | 0.960 | 0.954 | +0.006 |
+| RE1-SS | CIRCA | 0.902 | 0.946 | -0.044 |
+| RE1-SS | RCD | 0.502 (0.498 failed = miss) | 0.510 | -0.008 |
+| RE1-TT | BARO | 0.779 | 0.826 | -0.047 |
+| RE1-TT | RCD | 0.158 | 0.122 | +0.036 |
+
+Our per-fault Avg@5 (from `by_fault` of each JSON; 25 cases per cell except RE1-SS RCD
+delay, 24):
+
+| System | Method | cpu | mem | disk | delay | loss |
+|---|---|---|---|---|---|---|
+| RE1-OB | BARO | 0.984 | 0.992 | 0.936 | 0.920 | 0.648 |
+| RE1-OB | CIRCA | 0.904 | 0.912 | 0.928 | 0.920 | 0.560 |
+| RE1-OB | RCD | 0.936 | 0.880 | 0.792 | 0.248 | 0.520 |
+| RE1-SS | BARO | 0.984 | 0.984 | 0.960 | 0.984 | 0.888 |
+| RE1-SS | CIRCA | 0.936 | 0.888 | 0.920 | 0.944 | 0.824 |
+| RE1-SS | RCD | 0.704 | 0.424 | 0.696 | 0.375 | 0.304 |
+| RE1-TT | BARO | 0.872 | 0.928 | 0.888 | 0.576 | 0.632 |
+| RE1-TT | RCD | 0.120 | 0.000 | 0.432 | 0.112 | 0.128 |
+
+- **BARO on RE1-OB and RE1-SS is within 0.01** of the published figure.
+- **RCD gaps (0.008 to 0.041) are within the measured run-to-run spread.** We ran one
+  unseeded run; ASE'24 averages 10. Our three RE2 runs per system span 0.012 to 0.049 of
+  Avg@5 (see "RCD variance").
+- **Real, unexplained gaps:** CIRCA on RE1-SS (-0.044 overall; lower on mem, 0.89 vs 0.98,
+  and on delay and loss); CIRCA on RE1-OB disk (0.93 vs 0.70, higher); BARO on RE1-TT delay
+  (0.58 vs 0.77). BARO is deterministic given the failure time, so its gap is not run-to-run
+  noise. Possible causes, none checked yet: our CIRCA tie-order fix, the 600 s windows, and
+  the RCAEval code version (1.12.3 here) against the one behind the paper.
+- RE1-TT CIRCA is deferred (see below), so it has no row.
 
 ### Notes on RE3 and RE1
 
@@ -232,6 +279,20 @@ No spans (13 cases ship a header-only `traces.csv`), so no trace methods.
   services that emit no spans (adservice 9, cartservice 3; B0 `trace_services` lists them in
   `answer_missing`), so at most 18 can be hit; on the 15 emailservice cases it ranks
   currencyservice, frontend or checkoutservice first.
+- **MicroRank has the same defect as TraceRCA on RE3.** It fails on all 30 RE3-TT cases with
+  the same `KeyError` on operations that appear only after the injection
+  (`*_OnCommittedResponseWrapper.sendError` in 15, `ts-route-service_RouteRepository.save`
+  in 15; the same 30 cases as TraceRCA), and on the same 2 RE3-OB cases
+  (`currencyservice_Export`). On the 28 scored RE3-OB cases it ranks `frontend` first in 25
+  and never ranks the culprit first (AC@1 0), as on RE2-OB. RE3-TT `microrank.json` has
+  `overall: null` and all 30 cases as misses in `overall_errors_as_miss`.
+- **RCD on RE3.** RE3-OB is the only system where it is competitive (AC@1 0.70; it ranks
+  `emailservice` first in 18 cases); on RE3-TT it is at the chance floor (Avg@5 0.0067 vs
+  B0 0.0440). Each is one unseeded run with the 60-minute per-case limit; no case timed out.
+- **The one RCD failure on RE1-SS is infrastructure, not the method:** case `c1c43507cc7`
+  hit `PermissionError: [WinError 5]` when the resume wrapper renamed
+  `output/.r3l1nd4_case.json.part` (a Windows file lock). It counts as a miss in
+  `overall_errors_as_miss` like any other failure.
 - **RE1 inputs.** RCAEval reads RE1 from `data/online-boutique`, `data/sock-shop-2` and
   `data/train-ticket`; these are directory junctions to the extracted RE1-OB/SS/TT
   (no `root_cause.txt` exists in RE1). The metrics file is `simple_data.csv` where the case
@@ -247,16 +308,15 @@ No spans (13 cases ship a header-only `traces.csv`), so no trace methods.
   RE3-OB N = 7 in every case, Avg@5 0.2571 (answer missing in 12 cases, see above);
   RE3-TT N = 20-27 (mean 26.33), Avg@5 0.1148.
 
-### Deferred and still running
+### Deferred
 
+- **Queue finished on 2026-12-18 15:35** (log `b1_re3_re1.log`, outside the repo). The last
+  eight jobs, RCD RE3-OB, RCD RE3-SS, MicroRank RE3-OB, MicroRank RE3-TT, RCD RE1-OB,
+  RCD RE1-SS, RCD RE3-TT and RCD RE1-TT, ran in that order in one sequential detached process
+  and are in the tables above.
 - **Deferred** (same reason as CIRCA on RE2-TT, about 55 min per case on this machine and
   repeated memory-pressure stops): CIRCA and mmCIRCA on RE3-TT, CIRCA on RE1-TT. They stay
   commented out in `run_queue.py`; to run them later, uncomment and re-run the queue.
-- **Still running when this was written (2026-12-17 18:40)**, in this order, in one
-  sequential detached process (log `b1_re3_re1.log`, outside the repo):
-  RCD RE3-OB, RCD RE3-SS, MicroRank RE3-OB, MicroRank RE3-TT, RCD RE1-OB, RCD RE1-SS,
-  RCD RE3-TT, RCD RE1-TT. The tables above get these rows when they finish. Each is one
-  unseeded run (RCD) with the 60-minute per-case limit.
 - **Resume** after a reboot or a crash (finished jobs are skipped, an interrupted job
   resumes from its last case; check first that no run is alive, then add `--break-lock`
   to a single `rcaeval_classical.py` call only if a killed run left its lock):
