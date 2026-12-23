@@ -2,12 +2,12 @@
  "provenance": {
   "dataset": "re2-ob",
   "variant": "main",
-  "commit": "7837f33fad4d54b392eb06511074c09a99f69ce0",
-  "run_date_utc": "2026-12-17T19:12:00+00:00",
+  "commit": "31c3436c65489c1a667284d5423dc6cc97993aef",
+  "run_date_utc": "2026-12-23T15:21:07+00:00",
   "script": "agent_v2/baselines/a8_all.py",
   "cache_root": "experiments/v2/cache_l0",
   "manifest": "experiments/v2/l0_cache/re2_main_manifest.json",
-  "manifest_sha256": "f9f3179ff817b99a0e8e08d848dfb15aa000b0851eb07765000109be01f4f6f2",
+  "manifest_sha256": "f4925fda8364fbbf11c1a2307ac35e3ad2e0ce52760f1d7ad3691f7dbc5f5444",
   "manifest_checked": true,
   "params_sha256": [
    "3a7e246078becddf45eaae4cb16b344b9e7e7a43011c8785f1473415afb99213"

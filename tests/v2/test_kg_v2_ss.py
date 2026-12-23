@@ -245,10 +245,10 @@ class FrozenSsArtifactTest(unittest.TestCase):
         names = {n["name"] for n in self.kg["nodes"]}
         self.assertNotIn("LoadGenerator", names)
 
-    def test_curated_edges_are_marked_pending(self):
+    def test_curated_edges_are_approved(self):
         cur = yaml.safe_load(CURATED.read_text(encoding="utf-8"))["edges"]
         self.assertTrue(cur)
-        self.assertTrue(all("pending author approval" in e["author"] for e in cur))
+        self.assertTrue(all("approved by the author 2026-12-23" in e["author"] for e in cur))
         s5 = [e for e in self.kg["edges"] if "S5" in e["sources"]]
         self.assertEqual(len(s5), len(cur))
         self.assertTrue(all(e["confidence"] == "curated" and e["rule"] == "R-CUR" for e in s5))

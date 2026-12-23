@@ -393,7 +393,7 @@ rep 1 only and was used to tune L0 and L3.
 | RE2-SS | test | 90 | B0 chance | 0.0907 | 0.2722 | 0.2722 |
 | RE2-SS | test | 90 | BARO | 0.0667 | 0.9556 | 0.7644 |
 | RE2-SS | test | 90 | A8 | 0.3111 | 0.9000 | 0.7622 |
-| RE2-SS | test | 90 | A8b (fallback, no topology) | 0.3111 | 0.9000 | 0.7622 |
+| RE2-SS | test | 90 | A8b (fallback, declared KG) | 0.4111 | 0.9111 | 0.8022 |
 | RE2-TT | test | 90 | B0 chance | 0.0147 | 0.0441 | 0.0441 |
 | RE2-TT | test | 90 | BARO | 0.6667 | 0.8222 | 0.8000 |
 | RE2-TT | test | 90 | A8 | 0.3222 | 0.5556 | 0.5333 |
@@ -410,7 +410,7 @@ L3 on the true service and its filter power (all cases of the system):
 | System | CONFIRMED | INCONCLUSIVE | REJECTED (false) | Wrong candidates rejected | Mean list length A8 -> A8b |
 |---|---|---|---|---|---|
 | RE2-OB | 79 | 10 | 1 | 57.1 % | 10.0 -> 4.0 |
-| RE2-SS | 0 | 90 | 0 | 0 % | 8.0 -> 6.6 |
+| RE2-SS | 83 | 7 | 0 | 43.7 % | 8.0 -> 4.2 |
 | RE2-TT | 68 | 17 | 5 | 60.5 % | 42.0 -> 10.6 |
 
 - False rejections of the true service on test: 1/60 on RE2-OB (currencyservice `delay`,
@@ -438,14 +438,14 @@ date and manifest hash of the checkout).
 | RE3-OB | test | 30 | A8 | 0.0333 | 0.8667 | 0.6533 |
 | RE3-OB | test | 30 | A8b | 0.2000 | 0.9667 | 0.7667 |
 | RE3-SS | test | 30 | A8 | 0.6000 | 0.9000 | 0.8400 |
-| RE3-SS | test | 30 | A8b (fallback, no topology) | 0.6000 | 0.9000 | 0.8400 |
+| RE3-SS | test | 30 | A8b (fallback, declared KG) | 0.6000 | 0.9333 | 0.8467 |
 | RE3-TT | test | 30 | A8 | 0.5333 | 0.9333 | 0.8667 |
 | RE3-TT | test | 30 | A8b | 0.2333 | 0.4667 | 0.4133 |
 
 | System | CONFIRMED | INCONCLUSIVE | REJECTED (false) | Wrong candidates rejected | Mean list length A8 -> A8b |
 |---|---|---|---|---|---|
 | RE3-OB | 13 | 16 | 1 | 61.2 % | 10.0 -> 3.4 |
-| RE3-SS | 0 | 30 | 0 | 0 % | 8.0 -> 7.3 |
+| RE3-SS | 30 | 0 | 0 | 22.1 % | 8.0 -> 5.9 |
 | RE3-TT | 8 | 7 | 15 | 75.2 % | 42.0 -> 8.6 |
 
 - RE3-TT: L3 rejects the true service in 15/30 cases (8 ts-auth-service, 7
@@ -480,7 +480,8 @@ Window-length effect, test split (OB 60, SS 90, TT 90), AC@1 / AC@3 / Avg@5:
 |---|---|---|---|
 | RE2-OB | A8 | 0.450 / 0.850 / 0.777 | 0.433 / 0.817 / 0.757 |
 | RE2-OB | A8b | 0.550 / 0.883 / 0.820 | 0.517 / 0.850 / 0.807 |
-| RE2-SS | A8 = A8b | 0.311 / 0.900 / 0.762 | 0.322 / 0.833 / 0.738 |
+| RE2-SS | A8 | 0.311 / 0.900 / 0.762 | 0.322 / 0.833 / 0.738 |
+| RE2-SS | A8b | 0.411 / 0.911 / 0.802 | 0.367 / 0.867 / 0.771 |
 | RE2-TT | A8 | 0.322 / 0.556 / 0.533 | 0.267 / 0.478 / 0.484 |
 | RE2-TT | A8b | 0.344 / 0.600 / 0.580 | 0.267 / 0.567 / 0.536 |
 
@@ -505,8 +506,8 @@ top-1 is CONFIRMED or INCONCLUSIVE; A8b was never empty):
 |---|---|---|---|---|
 | RE2-OB | control360 | 32 / 35 / 23 | 41 / 49 | 49 |
 | RE2-OB | case360 | 64 / 11 / 15 | 76 / 14 | 79 |
-| RE2-SS | control360 | 0 / 90 / 0 | 0 / 90 | 0 |
-| RE2-SS | case360 | 0 / 90 / 0 | 0 / 90 | 0 |
+| RE2-SS | control360 | 46 / 25 / 19 | 57 / 33 | 57 |
+| RE2-SS | case360 | 73 / 7 / 10 | 82 / 8 | 82 |
 | RE2-TT | control360 | 70 / 6 / 14 | 82 / 8 | 88 |
 | RE2-TT | case360 | 80 / 4 / 6 | 86 / 4 | 89 |
 
@@ -514,8 +515,8 @@ top-1 is CONFIRMED or INCONCLUSIVE; A8b was never empty):
   case window, as the cache build already showed (`l0_cache/README.md`).
 - L3 is not a fault detector. On a healthy window it confirms the A8b top-1 in 41/90 OB and
   82/90 TT windows; on OB it at least drops more (A8b top-1 CONFIRMED 41 vs 76, list length
-  2.2 vs 4.1), on TT almost nothing changes (82 vs 86). On SS (no topology) it can only drop
-  quiet services. A "no incident" answer therefore cannot be derived from L0 + L3 with the
+  2.2 vs 4.1), on TT almost nothing changes (82 vs 86). On SS, with the declared KG since
+  2026-12-23, it confirms 57/90 (case360: 82/90). A "no incident" answer therefore cannot be derived from L0 + L3 with the
   frozen thresholds; it has to come from the LLM arms, which is what RCE-024 measures.
 - The accuracy fields of the control files are scored against the label of the injection
   that follows the window. They are near the rate expected if the top-1 were independent of
@@ -523,6 +524,32 @@ top-1 is CONFIRMED or INCONCLUSIVE; A8b was never empty):
   label frequencies over all 90: OB 0.140, SS 0.176, TT 0.102). OB and SS are slightly
   above it: some services (currencyservice, recommendationservice on OB; carts on SS) are
   both the most frequent noisy top-1 and frequent targets. Not used as a metric.
+
+### A8b on Sock Shop with the declared KG (2026-12-23)
+
+RCE-040 (PR #69) added the Sock Shop KG (61 nodes / 79 edges, including the six S5 curated
+edges of `config/v2/profiles/ss_upstream.curated.yaml`, approved by the author on
+2026-12-23). `KG_EXPORTS["SS"]` makes L3 on RE2-SS and RE3-SS run in fallback mode on the
+declared topology (`fallback/declared`, 90/90 and 30/30) instead of fallback with no
+topology. All A8/A8b files were re-run (`main`, `case360`, `control360` on RE2; `main` on
+RE3; same manifests). OB and TT are unchanged apart from commit and run date; A8 is
+unchanged everywhere (it does not use L3). The SS rows of the tables above are the new
+values; the superseded ones were:
+
+| Dataset | Window | A8b before (no topology), AC@1 / AC@3 / Avg@5 | A8b now (declared KG) |
+|---|---|---|---|
+| RE2-SS | main | 0.311 / 0.900 / 0.762 | 0.411 / 0.911 / 0.802 |
+| RE2-SS | case360 | 0.322 / 0.833 / 0.738 | 0.367 / 0.867 / 0.771 |
+| RE3-SS | main | 0.600 / 0.900 / 0.840 | 0.600 / 0.933 / 0.847 |
+
+- L3 on the true service: RE2-SS 83 CONFIRMED / 7 INCONCLUSIVE / 0 REJECTED (before: 0 / 90
+  / 0); RE3-SS 30 / 0 / 0. No false rejection on SS in any window. Wrong candidates
+  rejected 43.7 % (RE2-SS) and 22.1 % (RE3-SS); A8b list length 8.0 -> 4.2 and 5.9.
+- Healthy controls: with a topology, L3 now confirms the A8b top-1 in 57/90 SS control
+  windows (OB 41, TT 82), so the conclusion of the previous section holds on all three
+  systems: a "no incident" answer cannot come from L0 + L3.
+- The figures in the RE2-SS rows of `l0_dev/` and earlier task notes (A8 = A8b on SS) refer
+  to the run without topology.
 
 ## Notes on the comparison
 

@@ -1298,7 +1298,7 @@
       "source": "S5",
       "kind": "curated",
       "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:71; front-end/api/orders/index.js:74; front-end/api/endpoints.js:20",
-      "detail": "asyncGetService.getDataList(item.items, ...): item.items is set by the front-end to endpoints.cartsUrl + \"/\" + custId + \"/items\" (http://carts/carts/<custId>/items). (by KG build 2026-12-18, pending author approval)"
+      "detail": "asyncGetService.getDataList(item.items, ...): item.items is set by the front-end to endpoints.cartsUrl + \"/\" + custId + \"/items\" (http://carts/carts/<custId>/items). (by KG build 2026-12-18, approved by the author 2026-12-23)"
     },
     {
       "type": "CALLS",
@@ -1308,7 +1308,7 @@
       "source": "S5",
       "kind": "curated",
       "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:85; orders/src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java:11",
-      "detail": "asyncGetService.postResource(config.getPaymentUri(), ...): the URI is built by OrdersConfigurationProperties as new ServiceUri(new Hostname(\"payment\"), new Domain(domain), \"/paymentAuth\") with domain empty by default; S2 cannot evaluate the helper class. (by KG build 2026-12-18, pending author approval)"
+      "detail": "asyncGetService.postResource(config.getPaymentUri(), ...): the URI is built by OrdersConfigurationProperties as new ServiceUri(new Hostname(\"payment\"), new Domain(domain), \"/paymentAuth\") with domain empty by default; S2 cannot evaluate the helper class. (by KG build 2026-12-18, approved by the author 2026-12-23)"
     },
     {
       "type": "CALLS",
@@ -1318,7 +1318,7 @@
       "source": "S5",
       "kind": "curated",
       "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:101; orders/src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java:15",
-      "detail": "asyncGetService.postResource(config.getShippingUri(), ...): the URI is built by OrdersConfigurationProperties as new ServiceUri(new Hostname(\"shipping\"), new Domain(domain), \"/shipping\"); S2 cannot evaluate the helper class. (by KG build 2026-12-18, pending author approval)"
+      "detail": "asyncGetService.postResource(config.getShippingUri(), ...): the URI is built by OrdersConfigurationProperties as new ServiceUri(new Hostname(\"shipping\"), new Domain(domain), \"/shipping\"); S2 cannot evaluate the helper class. (by KG build 2026-12-18, approved by the author 2026-12-23)"
     },
     {
       "type": "CALLS",
@@ -1328,7 +1328,7 @@
       "source": "S5",
       "kind": "curated",
       "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:62; front-end/api/orders/index.js:91; user/users/links.go:26",
-      "detail": "asyncGetService.getResource(item.address, ...): item.address is the self link of the first address returned by user (http://user/addresses/<id>), set by the front-end before POST /orders. (by KG build 2026-12-18, pending author approval)"
+      "detail": "asyncGetService.getResource(item.address, ...): item.address is the self link of the first address returned by user (http://user/addresses/<id>), set by the front-end before POST /orders. (by KG build 2026-12-18, approved by the author 2026-12-23)"
     },
     {
       "type": "CALLS",
@@ -1338,7 +1338,7 @@
       "source": "S5",
       "kind": "curated",
       "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:68; front-end/api/orders/index.js:106; user/users/links.go:26",
-      "detail": "asyncGetService.getResource(item.card, ...): item.card is the self link of the first card returned by user (http://user/cards/<id>), set by the front-end before POST /orders. (by KG build 2026-12-18, pending author approval)"
+      "detail": "asyncGetService.getResource(item.card, ...): item.card is the self link of the first card returned by user (http://user/cards/<id>), set by the front-end before POST /orders. (by KG build 2026-12-18, approved by the author 2026-12-23)"
     },
     {
       "type": "CALLS",
@@ -1348,7 +1348,7 @@
       "source": "S5",
       "kind": "curated",
       "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:65; front-end/api/orders/index.js:67; user/users/links.go:26; user/docker/user/Dockerfile-release:22",
-      "detail": "asyncGetService.getResource(item.customer, ...): item.customer is the hypermedia link the front-end copies from user's GET /customers/{id} response (_links.customer.href); user builds its links as http://<HATEAOS>/customers/<id> and its release image sets HATEAOS=user. (by KG build 2026-12-18, pending author approval)"
+      "detail": "asyncGetService.getResource(item.customer, ...): item.customer is the hypermedia link the front-end copies from user's GET /customers/{id} response (_links.customer.href); user builds its links as http://<HATEAOS>/customers/<id> and its release image sets HATEAOS=user. (by KG build 2026-12-18, approved by the author 2026-12-23)"
     }
   ]
 }

@@ -1,0 +1,42 @@
+{
+  "bolt_uri": "bolt://localhost:7690",
+  "nodes": 61,
+  "edges": 79,
+  "assertions": [
+    {
+      "id": "K1",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K2",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K4",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K5",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K5b",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K6",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "id": "K9",
+      "passed": true,
+      "violations": []
+    }
+  ]
+}

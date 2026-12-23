@@ -2,12 +2,12 @@
  "provenance": {
   "dataset": "re2-ob",
   "variant": "control360",
-  "commit": "b172b4d8651d0e659499a0a9c55c0410d3ef962f",
-  "run_date_utc": "2026-12-18T15:48:01+00:00",
+  "commit": "31c3436c65489c1a667284d5423dc6cc97993aef",
+  "run_date_utc": "2026-12-23T15:21:21+00:00",
   "script": "agent_v2/baselines/a8_all.py",
   "cache_root": "experiments/v2/cache_l0",
   "manifest": "experiments/v2/l0_cache/re2_control360_manifest.json",
-  "manifest_sha256": "d0a422995c2dcb6612f766189175b8eddb755b537157300b8d53bdfa5c65a6ad",
+  "manifest_sha256": "c6f120acacd30c4f1d7d25a93fdd1878fef805e7412fa817ccc4dab6bf28e064",
   "manifest_checked": true,
   "params_sha256": [
    "3a7e246078becddf45eaae4cb16b344b9e7e7a43011c8785f1473415afb99213"

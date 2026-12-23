@@ -390,7 +390,8 @@
   0.550/0.883/0.820 -> 0.517/0.850/0.807, TT A8b 0.344/0.600/0.580 -> 0.267/0.567/0.536,
   SS 0.311/0.900/0.762 -> 0.322/0.833/0.738. Controls: L0 flags entities in every window
   (median OB 6, SS 7, TT 28.5; min 2/2/14) and L3 confirms the A8b top-1 in 41/90 OB and
-  82/90 TT healthy windows (SS: no topology, INCONCLUSIVE 90/90); A8b is never empty. So
+  82/90 TT healthy windows (SS: no topology, INCONCLUSIVE 90/90; with the declared KG of
+  RCE-040, 2026-12-23: 57/90); A8b is never empty. So
   L0 + L3 cannot answer "no incident"; the false-positive rate must come from the LLM arms.
   Notes in `experiments/v2/baselines/README.md`.
 - [ ] **RCE-025** Perturbation (neutral level only since 2026-12-09) for A2/A4 x 2 models;
@@ -458,6 +459,17 @@
   12-20 in `agent_v2/kg/RULES.md`. Pending: author decisions (S5 edges, broker as
   datastore, guide freeze), `ss_human.yaml`, Memgraph load, A8/A8b SS rows re-run with
   the declared topology, main arms, healthy controls.
+  **Decisions (author, 2026-12-23):** the six S5 curated edges are approved (author field
+  updated, KG rebuilt: 61 nodes / 79 edges, only the author strings change); RabbitMQ stays
+  a `:Database` with `USES_DB`, declared as a simplification (no RE2-SS fault targets the
+  broker). **Progress (2026-12-23):** KG loaded into the RE2-SS stack (7690), Memgraph
+  assertions K2-K9 pass (`experiments/v2/kg/ss/memgraph_assertions.json`), structural
+  validation re-run with them (no constraint fails). A8/A8b re-run on every cache variant
+  (RE2 main/case360/control360, RE3 main): OB/TT unchanged apart from provenance; SS A8b
+  now on fallback/declared: RE2-SS 0.311/0.900/0.762 -> 0.411/0.911/0.802, case360 0.322/
+  0.833/0.738 -> 0.367/0.867/0.771, RE3-SS 0.600/0.900/0.840 -> 0.600/0.933/0.847; L3 on
+  the true service RE2-SS 83 C / 7 I / 0 R; healthy SS controls: A8b top-1 CONFIRMED 57/90.
+  Pending: `ss_human.yaml` (blind annotation, author), guide freeze, main arms.
 - [~] **RCE-041** Implement and test the L3 fallback mode (007) before RCE-040.
   **Status (2026-12-16):** implemented (007 plan §7 "Fallback mode"):
   `agent_v2/validation/consistency.py` (`select_mode`, `declared_edges[_for]`, fallback

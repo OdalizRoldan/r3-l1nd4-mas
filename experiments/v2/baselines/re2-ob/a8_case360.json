@@ -2,12 +2,12 @@
  "provenance": {
   "dataset": "re2-ob",
   "variant": "case360",
-  "commit": "b172b4d8651d0e659499a0a9c55c0410d3ef962f",
-  "run_date_utc": "2026-12-18T15:47:51+00:00",
+  "commit": "31c3436c65489c1a667284d5423dc6cc97993aef",
+  "run_date_utc": "2026-12-23T15:21:14+00:00",
   "script": "agent_v2/baselines/a8_all.py",
   "cache_root": "experiments/v2/cache_l0",
   "manifest": "experiments/v2/l0_cache/re2_case360_manifest.json",
-  "manifest_sha256": "0537b741947c4aacd034d56d158e6cef7c57d093fd9c0f31fe4a48fea5f6ae7e",
+  "manifest_sha256": "7f5445216d147e63102f89ffaa104834c10eab5769f65eae132324d77bdb9e63",
   "manifest_checked": true,
   "params_sha256": [
    "3a7e246078becddf45eaae4cb16b344b9e7e7a43011c8785f1473415afb99213"

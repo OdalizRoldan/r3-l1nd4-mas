@@ -105,7 +105,7 @@ uv run python -I agent_v2/kg/cli.py validate --profile $P --kg-dir experiments/v
 ```
 
 The six S5 edges of `ss_upstream.curated.yaml` (calls of `orders` whose URI S2
-cannot resolve) are pending the author's approval; `kg_document(..., exclude=["S5"])`
+cannot resolve) were approved by the author on 2026-12-23; `kg_document(..., exclude=["S5"])`
 gives the KG without them (73 edges instead of 79). The SS KG export is registered in
 `agent_v2/knowledge/interface.py` (`KG_EXPORTS["SS"]`), so L3 fallback mode on RE2-SS
 uses the declared topology (`consistency.declared_edges_for("SS")`).

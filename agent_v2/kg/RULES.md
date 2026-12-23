@@ -209,7 +209,7 @@ rebuilding both from their pinned checkouts).
     (`OrdersConfigurationProperties.ServiceUri`) and calls `user` and `carts` through
     links received in the request body. S2 records the six call sites as unresolved;
     six S5 edges with file:line justifications are proposed in
-    `ss_upstream.curated.yaml`, marked "pending author approval". Without them the KG
+    `ss_upstream.curated.yaml`, approved by the author on 2026-12-23. Without them the KG
     has 73 edges and L3 fallback on RE2-SS has no caller of `payment`, `shipping` or
     the `orders` -> `user`/`carts` links.
 20. **No S4 and no trace part of the reference** (as RE2-TT): RE2-SS ships no traces.
