@@ -1,0 +1,4497 @@
+{
+ "provenance": {
+  "dataset": "re2-ss",
+  "variant": "case360",
+  "commit": "31c3436c65489c1a667284d5423dc6cc97993aef",
+  "run_date_utc": "2026-12-23T15:21:15+00:00",
+  "script": "agent_v2/baselines/a8_all.py",
+  "cache_root": "experiments/v2/cache_l0",
+  "manifest": "experiments/v2/l0_cache/re2_case360_manifest.json",
+  "manifest_sha256": "7f5445216d147e63102f89ffaa104834c10eab5769f65eae132324d77bdb9e63",
+  "manifest_checked": true,
+  "params_sha256": [
+   "3a7e246078becddf45eaae4cb16b344b9e7e7a43011c8785f1473415afb99213"
+  ],
+  "l3_config": {
+   "g_variant": "strict",
+   "tol_s": 15,
+   "tol_fallback_s": 30
+  },
+  "declared_topology_edges": 15,
+  "scorer": "agent_v2/scoring/rcaeval_metrics.py",
+  "llm": null,
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "window": {
+   "anchor": 0,
+   "w_n": 360,
+   "w_a": 360
+  },
+  "method": "a8",
+  "definition": "L0 pre-ranking"
+ },
+ "overall": {
+  "n": 90,
+  "AC@1": 0.32222222222222224,
+  "AC@2": 0.6111111111111112,
+  "AC@3": 0.8333333333333334,
+  "AC@4": 0.9444444444444444,
+  "AC@5": 0.9777777777777777,
+  "Avg@5": 0.7377777777777779
+ },
+ "overall_errors_as_miss": {
+  "n": 90,
+  "AC@1": 0.32222222222222224,
+  "AC@2": 0.6111111111111112,
+  "AC@3": 0.8333333333333334,
+  "AC@4": 0.9444444444444444,
+  "AC@5": 0.9777777777777777,
+  "Avg@5": 0.7377777777777779
+ },
+ "by_split": {
+  "test": {
+   "n": 90,
+   "AC@1": 0.32222222222222224,
+   "AC@2": 0.6111111111111112,
+   "AC@3": 0.8333333333333334,
+   "AC@4": 0.9444444444444444,
+   "AC@5": 0.9777777777777777,
+   "Avg@5": 0.7377777777777779
+  }
+ },
+ "by_fault": {
+  "cpu": {
+   "n": 15,
+   "AC@1": 0.2,
+   "AC@2": 0.4666666666666667,
+   "AC@3": 0.8,
+   "AC@4": 1.0,
+   "AC@5": 1.0,
+   "Avg@5": 0.6933333333333334
+  },
+  "delay": {
+   "n": 15,
+   "AC@1": 0.4,
+   "AC@2": 0.6666666666666666,
+   "AC@3": 0.8666666666666667,
+   "AC@4": 0.8666666666666667,
+   "AC@5": 0.9333333333333333,
+   "Avg@5": 0.7466666666666667
+  },
+  "disk": {
+   "n": 15,
+   "AC@1": 0.4,
+   "AC@2": 0.8,
+   "AC@3": 0.8666666666666667,
+   "AC@4": 1.0,
+   "AC@5": 1.0,
+   "Avg@5": 0.8133333333333332
+  },
+  "loss": {
+   "n": 15,
+   "AC@1": 0.4666666666666667,
+   "AC@2": 0.6666666666666666,
+   "AC@3": 0.8,
+   "AC@4": 0.9333333333333333,
+   "AC@5": 1.0,
+   "Avg@5": 0.7733333333333333
+  },
+  "mem": {
+   "n": 15,
+   "AC@1": 0.2,
+   "AC@2": 0.5333333333333333,
+   "AC@3": 0.8,
+   "AC@4": 0.8666666666666667,
+   "AC@5": 0.9333333333333333,
+   "Avg@5": 0.6666666666666667
+  },
+  "socket": {
+   "n": 15,
+   "AC@1": 0.26666666666666666,
+   "AC@2": 0.5333333333333333,
+   "AC@3": 0.8666666666666667,
+   "AC@4": 1.0,
+   "AC@5": 1.0,
+   "Avg@5": 0.7333333333333333
+  }
+ },
+ "l3": {
+  "modes": {
+   "fallback/declared": 90
+  },
+  "true_verdicts": {
+   "CONFIRMED": 82,
+   "INCONCLUSIVE": 8
+  },
+  "wrong_rejected_rate": 0.4139344262295082,
+  "mean_a8b_len": 4.177777777777778,
+  "mean_a8_len": 8.0,
+  "l0_window": {
+   "n_windows": 90,
+   "anomalous_entities": {
+    "median": 8.0,
+    "min": 5,
+    "max": 14,
+    "mean": 8.71111111111111,
+    "zero": 0
+   },
+   "anomalous_candidates": {
+    "median": 7.0,
+    "min": 3,
+    "max": 8,
+    "mean": 6.4222222222222225,
+    "zero": 0
+   },
+   "candidates": {
+    "median": 8.0,
+    "min": 8,
+    "max": 8,
+    "mean": 8.0,
+    "zero": 0
+   },
+   "a8_top1_verdict": {
+    "CONFIRMED": 73,
+    "INCONCLUSIVE": 7,
+    "REJECTED": 10,
+    "empty": 0
+   },
+   "a8b_top1_verdict": {
+    "CONFIRMED": 82,
+    "INCONCLUSIVE": 8,
+    "REJECTED": 0,
+    "empty": 0
+   },
+   "a8b_empty": 0,
+   "a8b_len": {
+    "median": 4.0,
+    "min": 1,
+    "max": 8,
+    "mean": 4.177777777777778,
+    "zero": 0
+   },
+   "windows_with_a_confirmed_candidate": 82,
+   "anomalous_candidate_verdicts": {
+    "CONFIRMED": 354,
+    "INCONCLUSIVE": 22,
+    "REJECTED": 202
+   }
+  }
+ },
+ "errors": [],
+ "error_details": [],
+ "per_case": [
+  {
+   "case_id": "c051cab2320",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "ac0ec8fc4f43e516a71d04da37161d8bec043b101112160069dcc7ea016502dc",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 4,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "orders",
+    "front-end",
+    "catalogue",
+    "shipping",
+    "payment",
+    "queue-master",
+    "user"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c055c3cd481",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "da3648a30ee68ebac9846ddf88b1fb2836388e33cd6e0016f0a66cdd8435f762",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "user",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 6,
+    "anomalous_verdicts": {
+     "CONFIRMED": 6,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "user",
+    "carts",
+    "front-end",
+    "orders",
+    "queue-master",
+    "payment",
+    "shipping",
+    "catalogue"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c086a0e88d8",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "aac55f4f2f38f3698ecb16cbdc460b5b3251af6be1978f037b05c41e0cc43191",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 4,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "catalogue",
+    "orders",
+    "front-end",
+    "shipping",
+    "payment",
+    "queue-master",
+    "user"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c0fe76ca4cc",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "84f00384ac9b062fab3b5a066575ccd01041c884d3402c006c338188b03f7dfe",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "user",
+    "front-end",
+    "catalogue",
+    "orders",
+    "shipping",
+    "payment",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
+  },
+  {
+   "case_id": "c15867f6309",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "89cc3458b683ae11bb503f1e8996dc73a0ff0f507c93dc013ee257324f02aacb",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "h not reachable in declared topology",
+   "wrong_candidates": 5,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 5,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "orders",
+    "payment",
+    "queue-master",
+    "user",
+    "shipping",
+    "catalogue",
+    "front-end"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "c19e2eacc7c",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "a7758b75460819a6dca8bab250fdc8a870562411264af53c7bc4f6a6aed6ac8a",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "orders",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "orders",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 6,
+    "anomalous_verdicts": {
+     "CONFIRMED": 6,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "orders",
+    "payment",
+    "front-end",
+    "shipping",
+    "queue-master",
+    "catalogue",
+    "user",
+    "carts"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": 7
+  },
+  {
+   "case_id": "c1ac581508f",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "34b21840920b37f69188172a8294b002e625224ded11fc9702c9733bf2e857fa",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "front-end",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "orders",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "front-end",
+    "orders",
+    "user",
+    "catalogue",
+    "carts",
+    "shipping",
+    "payment",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c1d58c187b1",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "e3b479dd0ce98f1f61d53ff5cf6cb8f7cc310c7226a1ce66961fea203a361f8d",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "user",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 6,
+    "anomalous_verdicts": {
+     "CONFIRMED": 6,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "user",
+    "orders",
+    "payment",
+    "carts",
+    "shipping",
+    "front-end",
+    "queue-master",
+    "catalogue"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c1f47a961e0",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "c27cd813ba8c6702b517b108db42b8c1ebd7e97cb4d7a5c823b4a72b20cd1788",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 4,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 8,
+    "a8_top1": "user",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "user",
+    "catalogue",
+    "shipping",
+    "carts",
+    "orders",
+    "front-end",
+    "payment",
+    "queue-master"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c1fdaa723b9",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "12223dd19667ae3af507b3b0dcbc4f325c5457af2f6c4c0ad94a25d8ec559ca7",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "orders",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "orders",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "orders",
+    "front-end",
+    "carts",
+    "queue-master",
+    "payment",
+    "catalogue",
+    "shipping",
+    "user"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
+  },
+  {
+   "case_id": "c21ba3d7470",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "1a523969db70c1bdfef84365007e51079f7583856d71114d8956cabf9ed54dff",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 10,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 6,
+    "anomalous_verdicts": {
+     "CONFIRMED": 6,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "orders",
+    "payment",
+    "shipping",
+    "user",
+    "front-end",
+    "queue-master",
+    "catalogue"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c248a7abfd0",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "88a6ec9e118fd7bbc9bb0b41c66dfdd81cd62910c1bebe74d6c010c41d6db453",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 3,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 8,
+    "a8_top1": "orders",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "orders",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "orders",
+    "payment",
+    "shipping",
+    "front-end",
+    "carts",
+    "catalogue",
+    "queue-master",
+    "user"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c257f2375b2",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "5cc742f5e29d31f79ab0e73e4168a2f0bb657e5cd042fff8d3f19a80b69166f9",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 3,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 8,
+    "a8_top1": "user",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "user",
+    "front-end",
+    "carts",
+    "shipping",
+    "catalogue",
+    "orders",
+    "payment",
+    "queue-master"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c2ab419efca",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "1fe66345b25565db749d9ae562d8f5e5919d9ecfdf7dd25e8b3a4b74c9b68512",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "orders",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "orders",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "orders",
+    "carts",
+    "front-end",
+    "payment",
+    "shipping",
+    "catalogue",
+    "queue-master",
+    "user"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c2c8a1e017a",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "11080088126eb5107dcd7f5feaeb22441d18d6bf85045afcb05b0a514355c4a5",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "catalogue",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "catalogue",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "catalogue",
+    "orders",
+    "front-end",
+    "payment",
+    "shipping",
+    "user",
+    "carts",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c36a75c47a7",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "6f3cbc0683187d0aea884f67aa72723c5b6d8643830c99703ff91c8d202e6e9b",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "catalogue",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "catalogue",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "catalogue",
+    "user",
+    "orders",
+    "front-end",
+    "carts",
+    "shipping",
+    "payment",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c37f1544f12",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "d8fec428f79ab8d8f61400f1c148b61c1f92c502125f0142fdaf34d78959a138",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "user",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "user",
+    "orders",
+    "payment",
+    "shipping",
+    "carts",
+    "front-end",
+    "catalogue",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "c398b1210f6",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "81a1c43843f3a0786e1c9b51cdd852b28406ee97dc5336b04e940f623f91a620",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "front-end",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "front-end",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "front-end",
+    "catalogue",
+    "user",
+    "carts",
+    "orders",
+    "payment",
+    "shipping",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
+  },
+  {
+   "case_id": "c3a7ee3ce1f",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "5e36c99bc90cda0febf7824ea7cda450622445fe383d5eb8948e9008b82b95cb",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 2,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 3,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "shipping",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "shipping",
+    "catalogue",
+    "front-end",
+    "orders",
+    "payment",
+    "queue-master",
+    "user"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "c3aab6ccd93",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "eb86087da96554fce4448ed1ae628e6194ac9d48bd8b440df4d92b648242367a",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 5,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 3,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "orders",
+    "payment",
+    "catalogue",
+    "user",
+    "shipping",
+    "front-end",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c3bbcb6e552",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "45b947acab7e0c2f8326badba3df45c1ee94df54857bf86415cc3bbb0926b26e",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 10,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "orders",
+    "payment",
+    "user",
+    "front-end",
+    "shipping",
+    "catalogue",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
+  },
+  {
+   "case_id": "c3c249484aa",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "ce0ab02f4667e2dc83b5a2a48f8f6c3ff24bbc3e3aa3337539cd714b2918410e",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 10,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "front-end",
+    "orders",
+    "payment",
+    "queue-master",
+    "shipping",
+    "user",
+    "catalogue"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c3f36228c8c",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "ccb97d9308d4af0bae30adc442535ea1616aaa1ddc64367695fb276be889d8fc",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 4,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "payment",
+    "shipping",
+    "catalogue",
+    "front-end",
+    "orders",
+    "queue-master",
+    "user"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c42354b82b0",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "4b80c7099c4342564b6174859cbbfb8b73df26151aa8eef27dd48c28059fecd6",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "user",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "user",
+    "front-end",
+    "catalogue",
+    "shipping",
+    "payment",
+    "orders",
+    "carts",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "c47a9f4a72c",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "8d14407d1ad08908e5e64475645b518719bf9928697b87f9c25e393d105d8409",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "catalogue",
+    "queue-master",
+    "payment",
+    "user",
+    "front-end",
+    "shipping",
+    "orders"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c4df958d7b6",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "fcd30a099070d721e81574163dde21c3478d626a13f6a3304e1b528c739dc8bb",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 6,
+    "anomalous_verdicts": {
+     "CONFIRMED": 6,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "orders",
+    "shipping",
+    "payment",
+    "front-end",
+    "user",
+    "catalogue",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c58be42b2b5",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "c88b42d43675a4432abc59d8cd6e7521954b402df5f342effcbf130cb9715344",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "front-end",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "front-end",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 6,
+    "anomalous_verdicts": {
+     "CONFIRMED": 6,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "front-end",
+    "orders",
+    "carts",
+    "shipping",
+    "payment",
+    "queue-master",
+    "catalogue",
+    "user"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c5ed0d5fb10",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "6edabbb00fd885c0ea1b46699ea4f387df8a89767163d930a72239b5f424187d",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "user",
+    "orders",
+    "front-end",
+    "catalogue",
+    "payment",
+    "shipping",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "c5f0d657158",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "0094c7433ffc8954cfeb60698b3c129bb6fed81b186436d70157d7c7bcd47dca",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 6,
+    "anomalous_verdicts": {
+     "CONFIRMED": 6,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "queue-master",
+    "user",
+    "orders",
+    "front-end",
+    "catalogue",
+    "shipping",
+    "payment"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "c65c52355b1",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "2fcc1623f5feb67c307632f79dcb0abe48be0cb668d4bf759c407188f27b5c1c",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 10,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "user",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "user",
+    "catalogue",
+    "carts",
+    "front-end",
+    "orders",
+    "shipping",
+    "payment",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c68dacf6f1d",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "cfac95e3b5d8b571afab2856d0c83904ea7c0b63af895900908c51323ae600df",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "payment",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "payment",
+    "orders",
+    "shipping",
+    "front-end",
+    "catalogue",
+    "queue-master",
+    "user"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c6a2c360128",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "7c65b74beabfb8a5939ee12c8aa23d08cf44ef93f7c0baaacd17f92d2e68469c",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "front-end",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "catalogue",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "front-end",
+    "catalogue",
+    "user",
+    "carts",
+    "shipping",
+    "orders",
+    "payment",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c6f72361331",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "aff556e81c8cf5b4758561848f186555d6444b47ae3081549d168f47a52da038",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 14,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "front-end",
+    "catalogue",
+    "orders",
+    "user",
+    "payment",
+    "shipping",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "c6fa9bf8da4",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "308022db38d606cf5426794e93245a7be7498adb54ee6bb1435657f97b53ec5f",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 6,
+    "anomalous_verdicts": {
+     "CONFIRMED": 6
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "catalogue",
+    "payment",
+    "front-end",
+    "orders",
+    "user",
+    "queue-master",
+    "shipping"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c718355087b",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "c30ab9922907c719dd4df811dd7ad5832e3cad8f038d5e165c9bd84eff7a1941",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 4,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 8,
+    "a8_top1": "orders",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "orders",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "orders",
+    "user",
+    "front-end",
+    "shipping",
+    "carts",
+    "catalogue",
+    "payment",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c71d7ad313d",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "cce0aefac9e7eb894343afb66c26b8b343aa0cddd958e090c18790662345e3ba",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "catalogue",
+    "orders",
+    "user",
+    "shipping",
+    "front-end",
+    "payment",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "c723c250ccb",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "aebe6190392237a2ab0c3c6aaa5ee3b166b956714f0701bb9baafbdbf0d2129a",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 3,
+   "wrong_rejected": 0,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 4
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "payment",
+    "shipping",
+    "user",
+    "catalogue",
+    "front-end",
+    "orders",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c79fe172ae2",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "3fb2cd9c76059ffbc33642ca15485693b0ed6f0683b0da1a9b3e6e2558c619f5",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "catalogue",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "catalogue",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "catalogue",
+    "carts",
+    "payment",
+    "orders",
+    "user",
+    "queue-master",
+    "front-end",
+    "shipping"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c7b2476d4bb",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "f20381ce7ce69d624376ef67ca1ef015fc617b23f29e47838a145d44a91c56ee",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 4,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "user",
+    "orders",
+    "front-end",
+    "shipping",
+    "catalogue",
+    "payment",
+    "queue-master"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c8250c7254d",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "ac2edd083a93b767f5f23e897b904d5216be71add417c10ab451dd76b012ac15",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 14,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "user",
+    "orders",
+    "front-end",
+    "shipping",
+    "catalogue",
+    "payment",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c8293c488e3",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "5344d369730d2c32341517beacc54ee1a7c09bf60c873281b920c7a4aa6b2653",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 6,
+    "anomalous_verdicts": {
+     "CONFIRMED": 6,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "front-end",
+    "orders",
+    "shipping",
+    "user",
+    "payment",
+    "catalogue",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "c84cc0c9e0c",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "e21b2d70cf9fdd64ec8cb0aba3ca28e86fceed68817a7a2e32c1da5f80f50e53",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 14,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "queue-master",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "queue-master",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 7,
+    "anomalous_verdicts": {
+     "CONFIRMED": 7,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "queue-master",
+    "front-end",
+    "user",
+    "orders",
+    "payment",
+    "shipping",
+    "carts",
+    "catalogue"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
+  },
+  {
+   "case_id": "c8652a9945d",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "6cf31dbee1f7c1da6308a23d12aa42a667f3b74bce8031a9245e9cae2eb97cf6",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 3,
+   "wrong_rejected": 0,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 8,
+    "a8_top1": "user",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4
+    }
+   },
+   "service_ranking": [
+    "user",
+    "catalogue",
+    "front-end",
+    "shipping",
+    "carts",
+    "orders",
+    "payment",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c86abbdedab",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "eab1bd9a06154f5c278bbc0e47c25f06544c04787382458bb17be2198fb77262",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 4,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "shipping",
+    "user",
+    "front-end",
+    "payment",
+    "catalogue",
+    "orders",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "c87c36eec5d",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "b3f77a59bbdf0e37d543e1e18a348d3f4512185d4405766dbcb1f526e88812fb",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "orders",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "orders",
+    "payment",
+    "user",
+    "shipping",
+    "front-end",
+    "catalogue",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
+  },
+  {
+   "case_id": "c8a7370d8ec",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "bdcfd3ebed689112f471db61ce35dd9f5d7bd7982eba693ee1908a2dc25c63ae",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "shipping",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "shipping",
+    "payment",
+    "orders",
+    "front-end",
+    "user",
+    "catalogue",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "c8aa9f3ebb7",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "3c3abb4f5c4ff4a72153d0a85e7428fcd1f6f52b13b2251a7180ed3f88fc92b4",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "payment",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "payment",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "payment",
+    "orders",
+    "queue-master",
+    "carts",
+    "front-end",
+    "shipping",
+    "catalogue",
+    "user"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c8baed45318",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "fd179555afcdeefcd21ef6653bafee8d868b7796326819221366ac3aaf393be9",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "front-end",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "front-end",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "front-end",
+    "carts",
+    "orders",
+    "payment",
+    "shipping",
+    "user",
+    "queue-master",
+    "catalogue"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c8bdcb2e863",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "29a7ec710c6847242b7dd673118c5f0ab83503035216b6665be80256ad2a734f",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 4,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "catalogue",
+    "orders",
+    "front-end",
+    "shipping",
+    "payment",
+    "queue-master",
+    "user"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c8d261be251",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "6fb023ee5ad293e985cd5b7a299898c379f65ec1d563b8bbbb9f13f15a3c3656",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 5,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "user",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 5
+    }
+   },
+   "service_ranking": [
+    "user",
+    "carts",
+    "orders",
+    "front-end",
+    "shipping",
+    "payment",
+    "queue-master",
+    "catalogue"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c8d5cb1418c",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "6f165cf9d4defab0e6eae5be86416d34c4ce34ce349e9c8ef2895e498132611e",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "l0_window": {
+    "n_anomalous_entities": 10,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 8,
+    "anomalous_verdicts": {
+     "CONFIRMED": 8
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "queue-master",
+    "orders",
+    "payment",
+    "front-end",
+    "shipping",
+    "user",
+    "catalogue"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c8ed7fdb245",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "38c45b1550c8b65f33f0e3656734775c1c1897cbb8f615de40af1c6e7c17db20",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "user",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "user",
+    "orders",
+    "front-end",
+    "carts",
+    "catalogue",
+    "payment",
+    "queue-master",
+    "shipping"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c906bfea603",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "cd42e92d7a90f3567268226de4cd531dc27bdced2147d3f17d1f8529b4d76115",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "l0_window": {
+    "n_anomalous_entities": 10,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "orders",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "orders",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 6,
+    "anomalous_verdicts": {
+     "CONFIRMED": 6
+    }
+   },
+   "service_ranking": [
+    "orders",
+    "payment",
+    "shipping",
+    "front-end",
+    "carts",
+    "queue-master",
+    "catalogue",
+    "user"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c938c65fddc",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "9eb49867e6909f090690b7dc0dc6098690d9c1f94b9dee93d0117ff350387b99",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "orders",
+    "payment",
+    "front-end",
+    "catalogue",
+    "shipping",
+    "queue-master",
+    "user"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "c999697750c",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "1f51120590afa9b62b1b52d9751266ede0717d9d27267c22d81565ba9dac40d1",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "user",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "user",
+    "shipping",
+    "carts",
+    "catalogue",
+    "orders",
+    "front-end",
+    "payment",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "ca015c8ed2a",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "2ee8088f44ceb0832648910c55d1bca0665f31dc604300090e52fc411fc06f95",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 2,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 3,
+    "n_candidates": 8,
+    "a8_top1": "shipping",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "shipping",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "shipping",
+    "catalogue",
+    "user",
+    "carts",
+    "front-end",
+    "orders",
+    "payment",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "ca1d94ecf6c",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "cb24d0cebfb2b9ac94d60f14471f8b0313272a0b39ddc7f0d388353393ef1f3b",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "user",
+    "orders",
+    "front-end",
+    "payment",
+    "shipping",
+    "catalogue",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "ca41657abe3",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "4fc42e2f6133cc03430242b835d43a835fd914b51ab44ad16e532c306f6d80b7",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 7,
+    "anomalous_verdicts": {
+     "CONFIRMED": 7,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "front-end",
+    "queue-master",
+    "shipping",
+    "orders",
+    "payment",
+    "user",
+    "catalogue"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
+  },
+  {
+   "case_id": "ca51e11072c",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "f5a2ce50759b30ceb6bdb22e2dd0fdaec1e7a73517d7276f2baaeaab552e4519",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 4,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "front-end",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "front-end",
+    "catalogue",
+    "orders",
+    "payment",
+    "queue-master",
+    "shipping",
+    "user"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "ca6cc3cef56",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "c3d3758c6334663e441bbf5a60915beb3236f9334451e0f589c7a33476b35a84",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "orders",
+    "front-end",
+    "user",
+    "payment",
+    "catalogue",
+    "shipping",
+    "queue-master"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "ca871de33c4",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "9901b2b007c1f31d1a23cce61301c27adca1d85c2f4b37b3775a8dbfeb358e2d",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 4,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 8,
+    "a8_top1": "user",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "user",
+    "catalogue",
+    "front-end",
+    "shipping",
+    "payment",
+    "carts",
+    "orders",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "ca8a50e3fe0",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "0c563d055220b6929c8a0ded843c1852dd9cb7102a41d0da69bdc01e9fcb7d6c",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 0,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "user",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 7,
+    "anomalous_verdicts": {
+     "CONFIRMED": 7
+    }
+   },
+   "service_ranking": [
+    "user",
+    "carts",
+    "catalogue",
+    "orders",
+    "payment",
+    "front-end",
+    "shipping",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "cac98507fc0",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "3a468b46c31cfca744dd084bdc106d050a5d93837e3309432ce1545507de4aed",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 10,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "user",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 6,
+    "anomalous_verdicts": {
+     "CONFIRMED": 6,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "user",
+    "orders",
+    "catalogue",
+    "front-end",
+    "carts",
+    "payment",
+    "shipping",
+    "queue-master"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cad3bb45736",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "d02bb3984119eb29a189f2c1fb7aadff0162527171fc4206c93dd02b09b65855",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "catalogue",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "catalogue",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "catalogue",
+    "carts",
+    "user",
+    "payment",
+    "queue-master",
+    "front-end",
+    "orders",
+    "shipping"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cae54bdb3a5",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "adf7be97a86897be77038b9668acf6ba6767fe73987f4007263f24c02e9930a4",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "front-end",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "front-end",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "front-end",
+    "orders",
+    "payment",
+    "catalogue",
+    "user",
+    "carts",
+    "queue-master",
+    "shipping"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "cb51b22c92a",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "2c0162bac46738dfc0827b4fbbb76516e64323a116c3f536e19f885bfa2a2504",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 14,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "front-end",
+    "user",
+    "orders",
+    "catalogue",
+    "payment",
+    "queue-master",
+    "shipping"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "cb97e40dd45",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "95fcd622cc780e4ba5efdf475ded24675059d51488dc9659bb404727c958131e",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "user",
+    "catalogue",
+    "front-end",
+    "orders",
+    "payment",
+    "shipping",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "cbb282b3a34",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "6baf3b6a4ddae942e220a0437c8c9d6039c9495d435240d22664c7c196865def",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 14,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "user",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 7,
+    "anomalous_verdicts": {
+     "CONFIRMED": 7,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "user",
+    "catalogue",
+    "front-end",
+    "shipping",
+    "carts",
+    "orders",
+    "payment",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "cbe6e94a4ca",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "23b873b26f72349191477c5484eb5b480a07bc90dc42793f63d9569d96968d48",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "orders",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "orders",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "orders",
+    "payment",
+    "front-end",
+    "user",
+    "shipping",
+    "carts",
+    "catalogue",
+    "queue-master"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cc0aa4421b1",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "00f3e302e1513989166ab1a0ca6ecd4cf6d2163071808411b04ca253cf756e23",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "payment",
+    "shipping",
+    "catalogue",
+    "user",
+    "orders",
+    "queue-master",
+    "front-end"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cc450d1408a",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "3d619bb864ad1fe51b445208aefed3681497750b76af2562b59f9ea8bdfeb58a",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "user",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "user",
+    "front-end",
+    "shipping",
+    "catalogue",
+    "orders",
+    "queue-master",
+    "carts",
+    "payment"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
+  },
+  {
+   "case_id": "cc549269521",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "5f33e35861fb8617afc24b91addb1544a75d0ff6ef05f5506591463e4bebc489",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "payment",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "payment",
+    "orders",
+    "front-end",
+    "user",
+    "shipping",
+    "catalogue",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "cc5e870b063",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "0e23820de6807735ebbeed338b80f67ab75fbf6f34f9baa005c94e1acdfbdfaa",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 4,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 8,
+    "a8_top1": "user",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "user",
+    "orders",
+    "front-end",
+    "shipping",
+    "queue-master",
+    "carts",
+    "catalogue",
+    "payment"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cc9967e4c7d",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "885df02c651fbb3337cb74203a44fa2c9a37ea3d6b0d8a56bc30f6e7aa33f119",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 5,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "user",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 4,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "user",
+    "orders",
+    "shipping",
+    "payment",
+    "carts",
+    "catalogue",
+    "front-end",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
+  },
+  {
+   "case_id": "cd757f5e143",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "a6d3b2da3f958861c9a8b4ee79ff1b882f70ec5139651760f36c545fd1ff493b",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "orders",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "orders",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "orders",
+    "carts",
+    "front-end",
+    "payment",
+    "user",
+    "catalogue",
+    "shipping",
+    "queue-master"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cdc1ad38239",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "bfdaee1f4db1195ead37facd67115db39764614346cf24a17e0d6790a2e163a5",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "front-end",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "shipping",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "front-end",
+    "catalogue",
+    "shipping",
+    "user",
+    "payment",
+    "carts",
+    "orders",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": 7
+  },
+  {
+   "case_id": "cdd9a9e2a6f",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "b4e34cbbd4343abe19b30c95ef943f8109417fb1f6a583eb6fd2c9a47cca075a",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "front-end",
+    "user",
+    "orders",
+    "catalogue",
+    "shipping",
+    "payment",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "cdda08f47f6",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "3d9dd425063a6dc769dbf381e89506bc84979b11f3af614a2fc2e190592ddffb",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "front-end",
+    "orders",
+    "user",
+    "queue-master",
+    "shipping",
+    "catalogue",
+    "payment"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cddf94d1a8d",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "fe2103cc3bc3f3aba7fce1865963d44f2b814b025d12f71193501bc1f90a0d7f",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 13,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "orders",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "orders",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "orders",
+    "front-end",
+    "carts",
+    "user",
+    "shipping",
+    "payment",
+    "queue-master",
+    "catalogue"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
+  },
+  {
+   "case_id": "cde2e7d9f4a",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "f183ce9899c78981df48467f9cf84e960abf334b16dfdf71d960d3e2d9c5d342",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 10,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "front-end",
+    "orders",
+    "payment",
+    "user",
+    "shipping",
+    "queue-master",
+    "catalogue"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
+  },
+  {
+   "case_id": "ce18272031f",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "d02b18d597fa69157f4a9a09df666d8c7cc3de9e38e95294097d6a2a48d3d49c",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "user",
+    "orders",
+    "shipping",
+    "payment",
+    "catalogue",
+    "front-end",
+    "queue-master"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "ce4e0fa7d9e",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "223a10f56d10a9a4ca8b195d39057c2c7dce2a19670d588f49175be4fa439007",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 4,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 8,
+    "a8_top1": "catalogue",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "catalogue",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "catalogue",
+    "carts",
+    "front-end",
+    "orders",
+    "shipping",
+    "payment",
+    "queue-master",
+    "user"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "ceccf70c421",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "005499e501512d977862fcd3577cc39ae17e00963b5ce565efca66dd48904d60",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 6,
+   "l0_window": {
+    "n_anomalous_entities": 14,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "catalogue",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "catalogue",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 6
+    }
+   },
+   "service_ranking": [
+    "catalogue",
+    "front-end",
+    "user",
+    "shipping",
+    "orders",
+    "payment",
+    "queue-master",
+    "carts"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cef2ea1f502",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "e51abaa53743f2c1aa038461fecc12c49b6f676aceb01295d915265434ab810e",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 8,
+    "a8_top1": "user",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "user",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 6,
+    "anomalous_verdicts": {
+     "CONFIRMED": 6,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "user",
+    "queue-master",
+    "shipping",
+    "orders",
+    "payment",
+    "carts",
+    "front-end",
+    "catalogue"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "rank": 5
+  },
+  {
+   "case_id": "cf24f1894b0",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "be9b3be783ad75776a165668af64683acd2e57180fc346308a250bbe24d22730",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 0,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 6,
+    "anomalous_verdicts": {
+     "CONFIRMED": 6
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "user",
+    "payment",
+    "orders",
+    "front-end",
+    "shipping",
+    "catalogue",
+    "queue-master"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cf6e82ce62a",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "bc317f8f26cce5fae1b8a9d05f6d238b75a8b5a724475961d02f2cea675bf009",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 11,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "orders",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "orders",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "orders",
+    "front-end",
+    "user",
+    "payment",
+    "shipping",
+    "queue-master",
+    "carts",
+    "catalogue"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ],
+   "rank": 4
+  },
+  {
+   "case_id": "cf81983bc06",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "e329669bb25d420908900d3c5d1f406fd2e25387172104e7a1dab9b7849129ba",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "user",
+    "catalogue",
+    "shipping",
+    "front-end",
+    "orders",
+    "payment",
+    "queue-master"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cf9b0495af7",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "bb1124fddde453bc6ee5f5973be4039b74ebd13dc48e39c300a1e620df23b386",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 8,
+    "a8_top1": "orders",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "orders",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 5,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "orders",
+    "shipping",
+    "front-end",
+    "carts",
+    "payment",
+    "user",
+    "catalogue",
+    "queue-master"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cfd03526eb4",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "cacb4fac4abda2450e4bad36dab44a7a872642b04b05071a3e2f848ba5591747",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 8,
+    "a8_top1": "carts",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "carts",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "carts",
+    "payment",
+    "catalogue",
+    "user",
+    "orders",
+    "front-end",
+    "shipping",
+    "queue-master"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cffb53c93b1",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "d4358ec8670f1290fde9fbd0b0dcddb671d6a5d9c7b428a62a704ba7b72f0ee4",
+   "l3": {
+    "mode": "fallback",
+    "topology": "declared",
+    "n_edges": 15,
+    "tol_s": 30.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 3,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 8,
+    "a8_top1": "payment",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "payment",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 1,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "payment",
+    "carts",
+    "shipping",
+    "user",
+    "catalogue",
+    "front-end",
+    "orders",
+    "queue-master"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  }
+ ]
+}

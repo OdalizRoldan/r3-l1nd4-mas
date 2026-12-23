@@ -1,0 +1,4016 @@
+{
+ "provenance": {
+  "dataset": "re2-ob",
+  "variant": "control360",
+  "commit": "31c3436c65489c1a667284d5423dc6cc97993aef",
+  "run_date_utc": "2026-12-23T15:21:21+00:00",
+  "script": "agent_v2/baselines/a8_all.py",
+  "cache_root": "experiments/v2/cache_l0",
+  "manifest": "experiments/v2/l0_cache/re2_control360_manifest.json",
+  "manifest_sha256": "c6f120acacd30c4f1d7d25a93fdd1878fef805e7412fa817ccc4dab6bf28e064",
+  "manifest_checked": true,
+  "params_sha256": [
+   "3a7e246078becddf45eaae4cb16b344b9e7e7a43011c8785f1473415afb99213"
+  ],
+  "l3_config": {
+   "g_variant": "strict",
+   "tol_s": 15,
+   "tol_fallback_s": 30
+  },
+  "declared_topology_edges": 15,
+  "scorer": "agent_v2/scoring/rcaeval_metrics.py",
+  "llm": null,
+  "tokens": 0,
+  "cost_usd": 0.0,
+  "window": {
+   "anchor": -360,
+   "w_n": 360,
+   "w_a": 360
+  },
+  "note": "healthy control: no fault in the analysis window; hits are scored against the label of the injection that follows it",
+  "method": "a8b",
+  "definition": "L0 pre-ranking minus the services L3 rejects"
+ },
+ "overall": {
+  "n": 90,
+  "AC@1": 0.17777777777777778,
+  "AC@2": 0.25555555555555554,
+  "AC@3": 0.26666666666666666,
+  "AC@4": 0.26666666666666666,
+  "AC@5": 0.26666666666666666,
+  "Avg@5": 0.24666666666666667
+ },
+ "overall_errors_as_miss": {
+  "n": 90,
+  "AC@1": 0.17777777777777778,
+  "AC@2": 0.25555555555555554,
+  "AC@3": 0.26666666666666666,
+  "AC@4": 0.26666666666666666,
+  "AC@5": 0.26666666666666666,
+  "Avg@5": 0.24666666666666667
+ },
+ "by_split": {
+  "dev": {
+   "n": 30,
+   "AC@1": 0.1,
+   "AC@2": 0.2,
+   "AC@3": 0.2,
+   "AC@4": 0.2,
+   "AC@5": 0.2,
+   "Avg@5": 0.18
+  },
+  "test": {
+   "n": 60,
+   "AC@1": 0.21666666666666667,
+   "AC@2": 0.2833333333333333,
+   "AC@3": 0.3,
+   "AC@4": 0.3,
+   "AC@5": 0.3,
+   "Avg@5": 0.27999999999999997
+  }
+ },
+ "by_fault": {
+  "cpu": {
+   "n": 15,
+   "AC@1": 0.13333333333333333,
+   "AC@2": 0.2,
+   "AC@3": 0.2,
+   "AC@4": 0.2,
+   "AC@5": 0.2,
+   "Avg@5": 0.18666666666666668
+  },
+  "delay": {
+   "n": 15,
+   "AC@1": 0.13333333333333333,
+   "AC@2": 0.2,
+   "AC@3": 0.2,
+   "AC@4": 0.2,
+   "AC@5": 0.2,
+   "Avg@5": 0.18666666666666668
+  },
+  "disk": {
+   "n": 15,
+   "AC@1": 0.3333333333333333,
+   "AC@2": 0.3333333333333333,
+   "AC@3": 0.3333333333333333,
+   "AC@4": 0.3333333333333333,
+   "AC@5": 0.3333333333333333,
+   "Avg@5": 0.3333333333333333
+  },
+  "loss": {
+   "n": 15,
+   "AC@1": 0.06666666666666667,
+   "AC@2": 0.2,
+   "AC@3": 0.2,
+   "AC@4": 0.2,
+   "AC@5": 0.2,
+   "Avg@5": 0.17333333333333334
+  },
+  "mem": {
+   "n": 15,
+   "AC@1": 0.3333333333333333,
+   "AC@2": 0.3333333333333333,
+   "AC@3": 0.3333333333333333,
+   "AC@4": 0.3333333333333333,
+   "AC@5": 0.3333333333333333,
+   "Avg@5": 0.3333333333333333
+  },
+  "socket": {
+   "n": 15,
+   "AC@1": 0.06666666666666667,
+   "AC@2": 0.26666666666666666,
+   "AC@3": 0.3333333333333333,
+   "AC@4": 0.3333333333333333,
+   "AC@5": 0.3333333333333333,
+   "Avg@5": 0.26666666666666666
+  }
+ },
+ "l3": {
+  "modes": {
+   "trace/observed": 90
+  },
+  "true_verdicts": {
+   "REJECTED": 66,
+   "CONFIRMED": 14,
+   "INCONCLUSIVE": 10
+  },
+  "wrong_rejected_rate": 0.5748792270531401,
+  "mean_a8b_len": 2.2222222222222223,
+  "mean_a8_len": 10.0,
+  "l0_window": {
+   "n_windows": 90,
+   "anomalous_entities": {
+    "median": 6.0,
+    "min": 2,
+    "max": 9,
+    "mean": 5.688888888888889,
+    "zero": 0
+   },
+   "anomalous_candidates": {
+    "median": 5.0,
+    "min": 2,
+    "max": 9,
+    "mean": 5.155555555555556,
+    "zero": 0
+   },
+   "candidates": {
+    "median": 10.0,
+    "min": 10,
+    "max": 10,
+    "mean": 10.0,
+    "zero": 0
+   },
+   "a8_top1_verdict": {
+    "CONFIRMED": 32,
+    "INCONCLUSIVE": 35,
+    "REJECTED": 23,
+    "empty": 0
+   },
+   "a8b_top1_verdict": {
+    "CONFIRMED": 41,
+    "INCONCLUSIVE": 49,
+    "REJECTED": 0,
+    "empty": 0
+   },
+   "a8b_empty": 0,
+   "a8b_len": {
+    "median": 2.0,
+    "min": 1,
+    "max": 8,
+    "mean": 2.2222222222222223,
+    "zero": 0
+   },
+   "windows_with_a_confirmed_candidate": 49,
+   "anomalous_candidate_verdicts": {
+    "CONFIRMED": 90,
+    "INCONCLUSIVE": 110,
+    "REJECTED": 264
+   }
+  }
+ },
+ "errors": [],
+ "error_details": [],
+ "per_case": [
+  {
+   "case_id": "c0162c972f2",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "6323e897f133bc01406210b56afbd00470d1363422e35ad8e50cec30e4c0597f",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 2,
+   "wrong_rejected": 0,
+   "l0_window": {
+    "n_anomalous_entities": 3,
+    "n_anomalous_candidates": 2,
+    "n_candidates": 10,
+    "a8_top1": "paymentservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "paymentservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2
+    }
+   },
+   "service_ranking": [
+    "paymentservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c04d7d17af5",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "913a922bb139a430e458ce07abc75b48a13719d239a360fa437fc3d342c85b2b",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 5,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "shippingservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c06c37ec801",
+   "fault": "cpu",
+   "split": "dev",
+   "cache_sha256": "712ba83fc902c9f2d53e0868b9c6850f53508901021f6b478485e018cd826e09",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 6,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "paymentservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "paymentservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "paymentservice",
+    "frontend"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c09f10292c2",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "0efcc204d959dbf8ff5dcf94da336a328dc8d092ebebcfea43255d62311233b2",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 5,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "productcatalogservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "productcatalogservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "productcatalogservice",
+    "shippingservice",
+    "adservice",
+    "frontend"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c0c13d7e162",
+   "fault": "cpu",
+   "split": "dev",
+   "cache_sha256": "b0ca6369d880b9538b532f19a443eb5538942aabc368552c4d17ae69d8545cfc",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 5,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "recommendationservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c13edad28b2",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "1f6d12b9ede28e4d8d80aec8b1e6b8476c51981e9fe136de11757b6c8eb585dd",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at paymentservice",
+   "wrong_candidates": 4,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "paymentservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "paymentservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 3,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "paymentservice",
+    "adservice",
+    "productcatalogservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c153a70dd6a",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "efe35f2e72d6177845662d36d39a077aef104047152b71d0f2f9cbff749b2329",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 7,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "REJECTED": 7
+    }
+   },
+   "service_ranking": [
+    "recommendationservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c16398bcfca",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "451ed0ebd4dd609bb3803fdaab7ad4efb9d75d98d6728c4d5f19757fd1d56bd5",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at emailservice",
+   "wrong_candidates": 4,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 3,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "emailservice",
+    "shippingservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c16c651e9cd",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "fbd84b8a7ec8f4e5f62ec8d785bf51171c395b26713f5cc284720dc98a2f87bc",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 4,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "frontend"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c1742fae04c",
+   "fault": "loss",
+   "split": "dev",
+   "cache_sha256": "f947fd57a1eb5b6955bac0776b12e99ae407386e6941eb5640cc02e6bc47c4a8",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "emailservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c18fcfce9c5",
+   "fault": "delay",
+   "split": "dev",
+   "cache_sha256": "bac90301ebd6d0b83187534119d1aa5024b7b3e2c948ed7e6ae1d7d84439f1b6",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 3,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 4,
+    "n_anomalous_candidates": 3,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c19f8550540",
+   "fault": "cpu",
+   "split": "dev",
+   "cache_sha256": "b5ec8311fb6273e0ca428eebde90b13d40198c9ee17e1aa08715ac585a2e91ed",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at currencyservice",
+   "wrong_candidates": 2,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 4,
+    "n_anomalous_candidates": 3,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 1,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c1a44aa6bcc",
+   "fault": "disk",
+   "split": "dev",
+   "cache_sha256": "d2b058c3e35676b5cda1c01eefddb821714fb66afdcab76027fad7a1e7c10c30",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 5,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "paymentservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "recommendationservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c1f3e165830",
+   "fault": "loss",
+   "split": "dev",
+   "cache_sha256": "1cc476652bf7842bedadf61b958c6dba506cbdce5b3101c9e22c037d20539f31",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at emailservice",
+   "wrong_candidates": 6,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "cartservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "cartservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "cartservice",
+    "frontend",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c25b46e80df",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "e6f4901fd7d3e5c930cf3a58c2e2f892e55986dda2c5a98b5c9b99fb2543c69d",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at recommendationservice",
+   "wrong_candidates": 5,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 3,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "shippingservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c28909f450e",
+   "fault": "socket",
+   "split": "dev",
+   "cache_sha256": "50ac042728a40932250a71932ad2a632a1fbb3283175a161fdf63442bea0e8d7",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 4,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "cartservice",
+    "emailservice",
+    "checkoutservice",
+    "frontend"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c31cdbd2341",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "31a644151b68d646ea48af0c3a33b002f18fe6bd6d53193563b9a4a877994097",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 6,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "frontend",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "frontend",
+    "paymentservice",
+    "cartservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c331c1cee10",
+   "fault": "loss",
+   "split": "dev",
+   "cache_sha256": "9a530d2cba2f27287f37e1baf091be67f3d33527a7dd71d8ec70ec40f0e8fe95",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 4,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 4,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 10,
+    "a8_top1": "paymentservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "cartservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "cartservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c34f9239e83",
+   "fault": "cpu",
+   "split": "dev",
+   "cache_sha256": "f0b0dba8c048dcfb8cfaa8407c628a13bdf454c97c8073a072f3801c0e82c5a5",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 4,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 1,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "recommendationservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c3563eda88b",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "a46a0942880ef9263af4497e5e6425ddf9ff76cf69595f8bb2c0c00f4ca6778e",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 3,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 4,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "emailservice",
+    "paymentservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c385ac6df32",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "d25d5389bf67288df6c53f268b452af4415543043d42c2311003552f223192f3",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 4,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "frontend",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "frontend",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c399b3cd9db",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "11af5d634ea9dade915e6a3930f1852eac1494c902b02386d600720bb4b9d81e",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 5,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 5
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c3e772b9b18",
+   "fault": "delay",
+   "split": "dev",
+   "cache_sha256": "6c7f537c030c596cf96c9f8ca2f5ce0365466d7f3c1fe3cacf894cd0a3aca0fa",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at recommendationservice",
+   "wrong_candidates": 4,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c3e7edc7b50",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "7cba4b06f0d8deca5445a1211f3c8fdf9017e7ca43db6f6fc04fcf527b290c6e",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at paymentservice",
+   "wrong_candidates": 6,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "paymentservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "paymentservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "paymentservice",
+    "cartservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c410a89dc06",
+   "fault": "mem",
+   "split": "dev",
+   "cache_sha256": "47ae079614ed478f51f7562d1bf6cd57e8cce1566046c7108355d2caeb660bd0",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 6,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "cartservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "cartservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "cartservice",
+    "adservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c42383355d9",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "f0b4e2dd98edeec0c377b243a8ec6351c698e236874835bf04a2052e6f8a384b",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 6,
+   "wrong_rejected": 5,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 5
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c434ca41126",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "cd29e4bb396661c8126aba02a5fddcf28c508758a75135e468e4291aeca07e41",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at recommendationservice",
+   "wrong_candidates": 3,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 10,
+    "a8_top1": "shippingservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c47ee40ee9a",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "c0caf56839f7be3c7e06a3884471466132482e95a7ef1308b6b7a170e074a7d9",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at paymentservice",
+   "wrong_candidates": 3,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 4,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "paymentservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 1,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "paymentservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c49be387b10",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "f19e9f44b5e24fe0d953bede70d3ba82a1af2ed2fa558e374f1bd242c38ce744",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 2,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 4,
+    "n_anomalous_candidates": 3,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 1,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "emailservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c4a9d4ee2bc",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "dbd1705c35e222d15a6bb5a223923ffcacd871a5eed5fa0bb09309fc1304f328",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 2,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 3,
+    "n_anomalous_candidates": 2,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 1,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c4c9fa2ba48",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "2271ed898b1d41e17d32dd714870313d61e159c5bc59b67c623e8cd4f7f4d2b4",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 3,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 4,
+    "n_anomalous_candidates": 3,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 1,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c4d5d06efc4",
+   "fault": "disk",
+   "split": "dev",
+   "cache_sha256": "b14787613415818d647d748bd91a79f7e493fd7f1f88c0baff9f32d92d82b68d",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at paymentservice",
+   "wrong_candidates": 1,
+   "wrong_rejected": 0,
+   "l0_window": {
+    "n_anomalous_entities": 3,
+    "n_anomalous_candidates": 2,
+    "n_candidates": 10,
+    "a8_top1": "paymentservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "paymentservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 1,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "paymentservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c4fba4f5369",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "2951885493d3fea567b3c4a44c3b5d6acd8cb1142bec3471dfbbb2870fa87b12",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 3,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 3,
+    "n_anomalous_candidates": 3,
+    "n_candidates": 10,
+    "a8_top1": "paymentservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "paymentservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 1,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "paymentservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c518be99545",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "269e9e2598bc803b49be775784c76ddcbdee40c2c8511614aa567ea73baea447",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at currencyservice",
+   "wrong_candidates": 1,
+   "wrong_rejected": 0,
+   "l0_window": {
+    "n_anomalous_entities": 3,
+    "n_anomalous_candidates": 2,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 1,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c51bc6d3f75",
+   "fault": "mem",
+   "split": "dev",
+   "cache_sha256": "8500e68c16066a21e86a832140651874597642882428a107a830562aa9840cb9",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 6,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "cartservice",
+    "checkoutservice",
+    "frontend",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c55f6c6aa70",
+   "fault": "mem",
+   "split": "dev",
+   "cache_sha256": "27807a3fc98b0d5a3e9eb975907767ca4721c509f87806e74873a7bbaaa8bdb8",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at currencyservice",
+   "wrong_candidates": 5,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 3,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "emailservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c5626318250",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "9ad3e6e065515aabcde9730b1e8541f6c5fc9a9ca5cb5961b0d344ecd297fad4",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 5,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 3,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "cartservice",
+    "paymentservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c58ff4277b7",
+   "fault": "delay",
+   "split": "dev",
+   "cache_sha256": "c587db90a85628f8116064b3ffb91da89ac39d5b78829d5c24ca596bee7c0bd0",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at paymentservice",
+   "wrong_candidates": 5,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "paymentservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "paymentservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c5bbf72e05b",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "8b6711ae25f57f323d5f87b6f6ac5f0fcd6a2aa6f7124513cd7fd8349c34c353",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "paymentservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "paymentservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "paymentservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "c5ed4222b7b",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "f32a70bfb594d895f69f8ecbeb96019156877010cf122cbe0b548ed6dcf4652f",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 4,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "recommendationservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c5ed775f582",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "a5c97b80d5c422f28a636e261edd7c902c102637cd574a55d7672c8e80392037",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at currencyservice",
+   "wrong_candidates": 6,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "productcatalogservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 5
+    }
+   },
+   "service_ranking": [
+    "productcatalogservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c5f3c50aa6d",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "dc6b94a67176bf6f4609474ab1b8d010c74721b1334c876e788ea99562b08453",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 5,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c5ff0f6f5de",
+   "fault": "disk",
+   "split": "dev",
+   "cache_sha256": "b4c637455a01a08d9e0615252b39ab4d1b825b29d08e64250e86c68215a8f3fe",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at recommendationservice",
+   "wrong_candidates": 4,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c6000e48a05",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "b4b4c783aa08b681f5ff82b572464edcb5e80de334c18177f6d37525bd0bdd42",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 2,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 3,
+    "n_anomalous_candidates": 3,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "productcatalogservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c66945cccc1",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "90169ec308a3114ee14b090f38033165b549f7eb40b7c1d82d697d25716a5d8b",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 5,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "emailservice",
+    "recommendationservice",
+    "frontend"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c6cf75fd205",
+   "fault": "mem",
+   "split": "dev",
+   "cache_sha256": "8dbf5056fb5da9a975ad43c28da1d08b4b8bdc4f60ec67e94f35b0b2fdb3accb",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 4,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "checkoutservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c6dbc7461fb",
+   "fault": "loss",
+   "split": "dev",
+   "cache_sha256": "f6322f69648881dfd5c67f4c9fc9c7cc46dca227df32dbb051822f3f8c8d50c8",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 5,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "paymentservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "emailservice",
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c7e0c363604",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "88b2edfa64f03e5cc84e0a2ef5aa8693323f84f408c667d7eb2ab9cb2009905c",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 6,
+   "wrong_rejected": 6,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "REJECTED": 6
+    }
+   },
+   "service_ranking": [
+    "recommendationservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c845ab9a532",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "cf7b5b089b9956ca44711d01218131295f5de6cf79d9efbafe1426e191240924",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 4,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 4,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "cartservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "cartservice",
+    "emailservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c847453ae28",
+   "fault": "disk",
+   "split": "dev",
+   "cache_sha256": "8658bf1cbd04d1a8325dd15bc936cd260c2703369f4df5d5f0129ba984af3ccd",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 7,
+   "wrong_rejected": 6,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "REJECTED": 6
+    }
+   },
+   "service_ranking": [
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c8a116d57e2",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "8ab9d1afff9b772d7a8ed64f123c9cff5ce22509562cf80c58716dbcd689f679",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at currencyservice",
+   "wrong_candidates": 4,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c8a7ed2442e",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "26d3142a0c46451f7b49b7ad10ab88a3a8d8fee4ba781c2ec8b0d772188bd6c5",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 5,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c8bf39d9db8",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "8767264b2692f643957372f9072a97b8274e7197e2d5c3eecf1d0a1683a8e548",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at paymentservice",
+   "wrong_candidates": 8,
+   "wrong_rejected": 5,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 9,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "cartservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 6
+    }
+   },
+   "service_ranking": [
+    "cartservice",
+    "shippingservice",
+    "paymentservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c8f9418404a",
+   "fault": "socket",
+   "split": "dev",
+   "cache_sha256": "298e38825d8190a3d09cb002856dad8c3b9bce9cea4ef55c9453da0179dec926",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at checkoutservice",
+   "wrong_candidates": 5,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "emailservice",
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c8fca2358d7",
+   "fault": "mem",
+   "split": "dev",
+   "cache_sha256": "123962e1dad736711734d21483b84593f3915aac156d2f4070951419c72fce96",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 5,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "recommendationservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c916074cb7f",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "141faedf8dc5a920b2940f4251390eeb22d7293f128ea78a09a98d97cedc6dbd",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at emailservice",
+   "wrong_candidates": 5,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "frontend"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c953f284f9b",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "ed148e4103850569b893d535f88a09e64fb0da67dc85ad01ecd2e07720135ad7",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at emailservice",
+   "wrong_candidates": 5,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "checkoutservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "frontend",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c9853f224d3",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "dc3e6d348ad9ad7a603f00328b1e22c3613dcd2f89cec3c37d5c86359183701e",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 4,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "emailservice",
+    "frontend",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "c990601a5e1",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "6fa3eb257557ffcaaee478a912bb7d271b82776e2a984a0a4cc2e3b4c3a776f1",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 2,
+   "wrong_rejected": 0,
+   "l0_window": {
+    "n_anomalous_entities": 3,
+    "n_anomalous_candidates": 3,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 3
+    }
+   },
+   "service_ranking": [
+    "emailservice",
+    "shippingservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "c9f0339527e",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "c5d53a11364bdff7878cda473e674ed693161d37421e90277e32974d27a3e0ce",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 5,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "ca0da064034",
+   "fault": "socket",
+   "split": "dev",
+   "cache_sha256": "26c58e81553e5ff983fb41ad7985606503854935770a7de475dafab12f6980a9",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 3,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "ca1807d3b3f",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "f1c3d8a31c68b982f8c10c53a6bbc1310a7730dbc44fe387892844ed0e951f04",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 4,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 4,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 10,
+    "a8_top1": "adservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "adservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "adservice",
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "ca4e40eb141",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "40fd458d4125b30a30380a5b2c32d9a0f534f40eb3d3d581ba3b92a6ab8a82c3",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 5,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "cartservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "ca5e57e6d50",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "f51ddae4ac6a279939e1ffc183621c4e33b125fd2971753ba366f6286f0534af",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 5,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "cartservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "cartservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "cartservice",
+    "recommendationservice",
+    "frontend",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "ca72629aba5",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "73a1fb39733253ad2daf363e09e779d333dcc4932cf26c405fc19a91f04d1d6d",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at paymentservice",
+   "wrong_candidates": 4,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "cartservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "cartservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "cartservice",
+    "frontend",
+    "paymentservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cac5552008f",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "aa9d15e346dc5b782b25d2b74b7f93c19ee5348d54a649de3c25667e30d66425",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 7,
+   "wrong_rejected": 6,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "frontend",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "REJECTED": 6
+    }
+   },
+   "service_ranking": [
+    "recommendationservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cb0ea88ff7b",
+   "fault": "delay",
+   "split": "test",
+   "cache_sha256": "a99c5f1fd28df40a6a49e849be578fa7c1d99a926b45665df56678c7f13cdaf3",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 7,
+   "wrong_rejected": 6,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 1,
+     "REJECTED": 6
+    }
+   },
+   "service_ranking": [
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cb3c90751f1",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "b05999cb6a54b3a2920f30f6865148f0139acef575ce3c118124dfc47f2d7c58",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at recommendationservice",
+   "wrong_candidates": 8,
+   "wrong_rejected": 6,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 9,
+    "n_candidates": 10,
+    "a8_top1": "adservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "adservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 7
+    }
+   },
+   "service_ranking": [
+    "adservice",
+    "recommendationservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cb4c7d6019b",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "af9bd3a967b233da453bc8be5d2e9139b6bdf51add6a2dde09fce105a38f24e7",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "recommendationservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "cb4eda90406",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "bdcfbbf18f81408d026ad99b99fd09123dd3a78868b70f9fa0449173afc33ea0",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 5,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "frontend",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "frontend",
+    "emailservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cb7920859c2",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "29e9559d805eb211bd482a4699858cba0ae8919519a928f9770e38ba4b52f58d",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 4,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 10,
+    "a8_top1": "cartservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "cartservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "cartservice",
+    "recommendationservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cbc0013c2e2",
+   "fault": "loss",
+   "split": "test",
+   "cache_sha256": "525fabe163fd4a275eabdd7ae5920f9c29fd7812bfd99f8ce6b90d612f5dd01e",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at emailservice",
+   "wrong_candidates": 5,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "REJECTED": 5
+    }
+   },
+   "service_ranking": [
+    "emailservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cbc144e38f0",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "d42590e0ca79b2d242fae08851869ff79ac390a7b4e27cdc9eee95a4da01247f",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at currencyservice",
+   "wrong_candidates": 4,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "checkoutservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 3,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "currencyservice",
+    "shippingservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cbcde244e3d",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "27dd11ec6efa91fbc0bf21acee9e3af2980f7b4158cead741c266f5f94fa6705",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 6,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 6
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "frontend"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cc050cdfa1a",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "e8f79048388f093d23c381696ad57eb23d9083ce7abefd4aa4838d7f8a156f55",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 3,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "emailservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 1,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "emailservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cc22aa11dad",
+   "fault": "socket",
+   "split": "dev",
+   "cache_sha256": "cb72b6be2957d0fc4fc3ee69980a0346371a9985e3ba2b9bcc16dd8b8c26e91c",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at currencyservice",
+   "wrong_candidates": 4,
+   "wrong_rejected": 0,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "paymentservice",
+    "adservice",
+    "frontend"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cc262c1b469",
+   "fault": "socket",
+   "split": "dev",
+   "cache_sha256": "34151b544b26a68ee1cdf2a3df4de989a36040d209338e152bba002c32e477dc",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 4,
+   "wrong_rejected": 1,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 10,
+    "a8_top1": "shippingservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "shippingservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 3,
+     "REJECTED": 1
+    }
+   },
+   "service_ranking": [
+    "shippingservice",
+    "recommendationservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cc3faa6151c",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "05f4f121c664c54e7accbced73e63cb70e482f2a44e3af43492f682e9fe273d5",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 1,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "cc4932cb99c",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "c2eeae49c5344c15bdab35b97e6bcf1a2996778534f6d9bcae5bc95562d9168c",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 2,
+   "wrong_rejected": 0,
+   "l0_window": {
+    "n_anomalous_entities": 2,
+    "n_anomalous_candidates": 2,
+    "n_candidates": 10,
+    "a8_top1": "paymentservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "paymentservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2
+    }
+   },
+   "service_ranking": [
+    "paymentservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cc7518fba06",
+   "fault": "cpu",
+   "split": "dev",
+   "cache_sha256": "afbe7d50b5e60ae4e7e864d45123b0df7f28ca93ad8ca48254da81e24948c419",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 0,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 8,
+    "anomalous_verdicts": {
+     "CONFIRMED": 6,
+     "INCONCLUSIVE": 2
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "recommendationservice",
+    "shippingservice",
+    "frontend",
+    "cartservice",
+    "checkoutservice",
+    "emailservice",
+    "paymentservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  },
+  {
+   "case_id": "ccfaed60640",
+   "fault": "delay",
+   "split": "dev",
+   "cache_sha256": "a04fa95bad92c345cf8bdf84390fbac51e8f59dfc63ef8e45d6588f7c4421688",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 4,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 1,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cd63d390461",
+   "fault": "disk",
+   "split": "dev",
+   "cache_sha256": "5411ff5beccbe36d4e562b7a0aa050fdab0c27b5cfa7ffd9a3ebb6f2e3e389b9",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 4,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 1,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 1,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "checkoutservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cd7d865386d",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "27fe36e0cb8c67e9b2b4511d6019de8cb1cc8c05171cd71e7c3a1866f60a9c79",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 7,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 9,
+    "n_anomalous_candidates": 8,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 5,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "INCONCLUSIVE": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "cartservice",
+    "checkoutservice",
+    "emailservice",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "rank": 3
+  },
+  {
+   "case_id": "cddf856ffea",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "7a03af2c68a5a4c6148ad261309487bea5be986fd29dea929361cbc1d9565849",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "earlier unexplained anomaly at recommendationservice",
+   "wrong_candidates": 6,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 8,
+    "n_anomalous_candidates": 7,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 3,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "adservice",
+    "frontend"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cea13652b83",
+   "fault": "cpu",
+   "split": "test",
+   "cache_sha256": "2383f3a2e3cd446b6014a665afc3e653e35a6d0170953ed1547307cd01263faf",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 6,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "adservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "adservice",
+    "paymentservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cecd765c82f",
+   "fault": "socket",
+   "split": "test",
+   "cache_sha256": "4998e2b95a5e7ed8000e99d0a0bc1dca5c5bc1beb833197fe3f2ce8be1043b78",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 4,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 6,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "recommendationservice",
+    "a8_top1_verdict": "INCONCLUSIVE",
+    "a8b_top1": "recommendationservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "recommendationservice",
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "ced36a0cd6a",
+   "fault": "disk",
+   "split": "test",
+   "cache_sha256": "c5c3d5a79c394ba91081e25ead7ffcfeb085a347fa26fcbf9ed1cd617c6ab64d",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 6,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "CONFIRMED",
+    "a8b_top1": "currencyservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 4,
+    "anomalous_verdicts": {
+     "CONFIRMED": 3,
+     "INCONCLUSIVE": 1,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "currencyservice",
+    "paymentservice",
+    "frontend",
+    "adservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cfa373d100f",
+   "fault": "delay",
+   "split": "dev",
+   "cache_sha256": "a4a256deb49c15b22b1e27b0736328cd3efcdbc25f8b4ab9385520d9fecece59",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "REJECTED",
+   "true_reason": "no anomaly on h",
+   "wrong_candidates": 4,
+   "wrong_rejected": 2,
+   "l0_window": {
+    "n_anomalous_entities": 4,
+    "n_anomalous_candidates": 4,
+    "n_candidates": 10,
+    "a8_top1": "currencyservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 2
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "paymentservice"
+   ],
+   "hits": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "rank": null
+  },
+  {
+   "case_id": "cfba2f76ddb",
+   "fault": "loss",
+   "split": "dev",
+   "cache_sha256": "54fb0a87e1c6290e8e9eb605b1111625f8a75e2fd7487ccf8560fcee0001938b",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "CONFIRMED",
+   "true_reason": "consistent",
+   "wrong_candidates": 5,
+   "wrong_rejected": 4,
+   "l0_window": {
+    "n_anomalous_entities": 7,
+    "n_anomalous_candidates": 6,
+    "n_candidates": 10,
+    "a8_top1": "emailservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "checkoutservice",
+    "a8b_top1_verdict": "CONFIRMED",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "CONFIRMED": 2,
+     "REJECTED": 4
+    }
+   },
+   "service_ranking": [
+    "checkoutservice",
+    "currencyservice"
+   ],
+   "hits": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 2
+  },
+  {
+   "case_id": "cfe3b507109",
+   "fault": "mem",
+   "split": "test",
+   "cache_sha256": "5971e6fc93a606e0af5051148043729f7d3fe1088c767a2938934706033c90f3",
+   "l3": {
+    "mode": "trace",
+    "topology": "observed",
+    "g_variant": "strict",
+    "tol_s": 15.0
+   },
+   "true_verdict": "INCONCLUSIVE",
+   "true_reason": "no symptomatic entry service",
+   "wrong_candidates": 4,
+   "wrong_rejected": 3,
+   "l0_window": {
+    "n_anomalous_entities": 5,
+    "n_anomalous_candidates": 5,
+    "n_candidates": 10,
+    "a8_top1": "cartservice",
+    "a8_top1_verdict": "REJECTED",
+    "a8b_top1": "productcatalogservice",
+    "a8b_top1_verdict": "INCONCLUSIVE",
+    "a8b_len": 2,
+    "anomalous_verdicts": {
+     "INCONCLUSIVE": 2,
+     "REJECTED": 3
+    }
+   },
+   "service_ranking": [
+    "productcatalogservice",
+    "adservice"
+   ],
+   "hits": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "rank": 1
+  }
+ ]
+}

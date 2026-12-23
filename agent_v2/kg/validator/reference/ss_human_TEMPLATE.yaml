@@ -1,0 +1,54 @@
+# Plantilla de anotacion humana (H) de la topologia de runtime de Sock Shop (RE2-SS).
+# Instrucciones completas: ANNOTATION_GUIDE_SS.md (misma carpeta).
+# Copiar este archivo como ss_human.yaml y completar las listas.
+#
+# Campos de cabecera:
+#   system           identificador del sistema (no cambiar).
+#   annotator        quien anota (no cambiar si es la autora).
+#   annotated_on     fecha en que se termina la anotacion, formato "AAAA-MM-DD".
+#   source_commit    commit del repositorio de despliegue anotado (no cambiar).
+#   service_commits  commit de cada repositorio de servicio (no cambiar).
+#
+# calls: una entrada por cada llamada HTTP (origen -> destino . endpoint).
+#   src       servicio que llama (nombre de la tabla de la guia, seccion 4).
+#   dst       servicio llamado.
+#   method    endpoint del destino: "VERBO /ruta" como lo declara el destino (guia, seccion 5).
+#   evidence  carpeta/archivo:linea donde se invoca el cliente HTTP.
+#   Ejemplo inventado (no es del sistema):
+#   - {src: ServiceA, dst: ServiceB, method: "GET /things/{id}", evidence: service-a/api/things/index.js:42}
+#
+# dependencies: dependencias servicio-a-servicio sin metodo identificable.
+#   kind      tipo de dependencia, por ejemplo HTTP-sin-endpoint.
+#   Ejemplo inventado:
+#   - {src: ServiceA, dst: ServiceC, kind: HTTP-sin-endpoint, evidence: service-a/api/c/index.js:17}
+#
+# datastores: aristas servicio -> almacen de datos (incluye el broker de mensajes).
+#   relation  USES_DB (el servicio lee, escribe, publica o consume).
+#   Ejemplo inventado:
+#   - {service: ServiceA, datastore: ServiceADb, relation: USES_DB, evidence: service-a/src/main/resources/application.properties:2}
+#
+# excluded: cosas consideradas y descartadas, con el motivo.
+#   Ejemplo inventado:
+#   - {item: "ServiceA -> zipkin", reason: "host que no es un despliegue de Sock Shop"}
+
+system: RE2-SS
+annotator: "H (author)"
+annotated_on: ""
+source_commit: 9dff06fae4981921caec6a62393a6ebfce4b3e3f
+service_commits:
+  front-end: b2308a3ecc70b9ac97b93ce73985e57d5d0c186b
+  catalogue: 93452255c62cac6e44f5d86376d7cb3c5409e162
+  user: 1968fe09635e320bb573260a27711f08f7a4a43a
+  payment: 923c8b030364fd4e217c54cd1e30150b7cad4266
+  carts: d0a55c9f483269034ab9f2473c1a738b2d7d422b
+  orders: e97ec6530811c92babbcb4227cf2d77896b5c26d
+  shipping: c3bc9015fdbfce1265370502c4fd19b45120550e
+  queue-master: ca72773d51ca4676306e6c5f25835990f3753748
+
+calls: []
+
+dependencies: []
+
+datastores: []
+
+excluded: []

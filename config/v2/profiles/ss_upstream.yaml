@@ -1,0 +1,186 @@
+# System profile v2 -- Sock Shop (Weaveworks microservices-demo) as deployed by RCAEval RE2-SS.
+# ---------------------------------------------------------------------------
+# Spec 007 (FR7-FR9, plan section 3) and spec 008 (RCE-040). Static part only:
+# S1 (manifests + Spring application.properties), S2 (code), S3 (REST routes:
+# Spring MVC controllers, Spring Data REST repositories, gorilla/mux routes in Go),
+# S5 (curated). No S4: RE2-SS ships no traces (spec 008), so the reference is the
+# manual annotation alone (validator/reference/ANNOTATION_GUIDE_SS.md).
+#
+# All system-specific knowledge used by agent_v2/kg lives in this file.
+#
+# Memgraph: v2 stack for RE2-SS is infrastructure/memgraph-rcaeval-ss/
+# (Bolt 7690, Lab 3003). The loader refuses 7687 (v1, frozen) and 7688 (OTel).
+# ---------------------------------------------------------------------------
+
+system: RE2-SS
+display_name: Sock Shop (Weaveworks microservices-demo), RCAEval RE2
+kg_version: v2
+
+memgraph:
+  bolt_uri: bolt://localhost:7690
+  lab_url: http://localhost:3003
+
+# Source pin (RDS-030). RCAEval does not state the Sock Shop version. Sock Shop is a
+# POLY-REPO system (the R1 question of spec 007 RDS-030): one GitHub repository per
+# service plus a deployment repository whose manifests pin each service image by tag.
+# The pin is inferred from the RE2-SS metadata files only (pod-node-*.csv,
+# metrics_postprocess.log container list, cluster_info.json log templates); no metric,
+# log or trace value was used:
+#   - deployment: the 14 workloads of RE2-SS minus RCAEval's own `loadgenerator` are
+#     exactly the 14 Deployments of microservices-demo/deploy/kubernetes/manifests
+#     (complete-demo.yaml has the same images), including the `rabbitmq-exporter`
+#     sidecar container of the rabbitmq pod and `session-db`; the deployment
+#     repository's last commit (9dff06f, 2023-12-05, repository archived since) predates
+#     the first RE2-SS injection (2024-01-18);
+#   - services: each image tag in those manifests (front-end 0.3.12, catalogue 0.3.5,
+#     user 0.4.7, payment 0.4.3, carts 0.4.8, orders 0.4.7, shipping 0.4.8,
+#     queue-master 0.3.1) is the LAST tag of its service repository, so no later
+#     release exists that RCAEval could have run;
+#   - log templates: every application message of the cluster_info.json templates that
+#     is a literal in code occurs in the pinned code of the emitting service (front-end
+#     "Posting Order:", "Merging carts for customer id:"; orders "Sending payment
+#     request: "; shipping "Adding shipment to queue..."; queue-master "Spawning new
+#     container"; go-kit `"method", "<Name>"` keys of catalogue, user and payment); the
+#     remaining fragments are framework formats (go-kit, Spring Boot, morgan, mongod).
+# Checkout layout expected by the extractors (agent_v2/kg/README.md, RE2-SS section):
+# source_root/microservices-demo = deployment repo at `commit`; source_root/<dir> = each
+# service repo at its `commit` below.
+source:
+  repo: https://github.com/microservices-demo/microservices-demo
+  tag: "untagged (master head, archived)"
+  commit: 9dff06fae4981921caec6a62393a6ebfce4b3e3f
+  service_repos:
+    - {dir: front-end,    repo: https://github.com/microservices-demo/front-end,    tag: "0.3.12", commit: b2308a3ecc70b9ac97b93ce73985e57d5d0c186b}
+    - {dir: catalogue,    repo: https://github.com/microservices-demo/catalogue,    tag: "0.3.5",  commit: 93452255c62cac6e44f5d86376d7cb3c5409e162}
+    - {dir: user,         repo: https://github.com/microservices-demo/user,         tag: "0.4.7",  commit: 1968fe09635e320bb573260a27711f08f7a4a43a}
+    - {dir: payment,      repo: https://github.com/microservices-demo/payment,      tag: "0.4.3",  commit: 923c8b030364fd4e217c54cd1e30150b7cad4266}
+    - {dir: carts,        repo: https://github.com/microservices-demo/carts,        tag: "0.4.8",  commit: d0a55c9f483269034ab9f2473c1a738b2d7d422b}
+    - {dir: orders,       repo: https://github.com/microservices-demo/orders,       tag: "0.4.7",  commit: e97ec6530811c92babbcb4227cf2d77896b5c26d}
+    - {dir: shipping,     repo: https://github.com/microservices-demo/shipping,     tag: "0.4.8",  commit: c3bc9015fdbfce1265370502c4fd19b45120550e}
+    - {dir: queue-master, repo: https://github.com/microservices-demo/queue-master, tag: "0.3.1",  commit: ca72773d51ca4676306e6c5f25835990f3753748}
+  # Paths relative to source_root.
+  manifests_dir: microservices-demo/deploy/kubernetes/manifests
+  proto_files: []
+  src_dir: .
+  s2_exclude:
+    - "**/vendor/**"
+    - "**/*_test.go"
+    - "**/test/**"
+    - "**/src/test/**"
+    - "**/node_modules/**"
+    - "**/api-spec/**"
+    - "**/apispec/**"
+    - "**/docker/**"
+    # Browser code served by the front-end: it runs in the client, not in the pod.
+    - "front-end/public/**"
+
+rcaeval:
+  dataset_dir: RE2-SS
+  # spec 008 plan section 2: RE2-SS is entirely in the test split. No dev reps.
+  dev_reps: []
+
+# k8s Services of Sock Shop select their pods by the `name` label (OB/TT use `app`).
+k8s:
+  selector_label: name
+
+# REST contract (S3), method = "VERB /path" as the callee serves it. A gorilla/mux
+# PathPrefix route is written "VERB /prefix/**". Spring Data REST repositories expose
+# the framework's default collection, item and search resources.
+contract:
+  kind: rest
+  parsers: [spring_mvc, spring_data_rest, gorilla_mux]
+
+# Service registry. `name` = PascalCase of the k8s name (constitution section 4);
+# `k8s` is the deployment / Service name and the RCAEval metrics/logs entity. No
+# trace_names: RE2-SS has no traces.
+services:
+  - {name: FrontEnd,    k8s: front-end,    language: javascript, src: front-end,    trace_names: []}
+  - {name: Catalogue,   k8s: catalogue,    language: go,         src: catalogue,    trace_names: []}
+  - {name: User,        k8s: user,         language: go,         src: user,         trace_names: []}
+  - {name: Payment,     k8s: payment,      language: go,         src: payment,      trace_names: []}
+  - {name: Carts,       k8s: carts,        language: java,       src: carts,        trace_names: []}
+  - {name: Orders,      k8s: orders,       language: java,       src: orders,       trace_names: []}
+  - {name: Shipping,    k8s: shipping,     language: java,       src: shipping,     trace_names: []}
+  - {name: QueueMaster, k8s: queue-master, language: java,       src: queue-master, trace_names: []}
+
+# Separately deployed stateful components. RabbitMQ (a message broker) is modelled as a
+# datastore: a separately deployed stateful workload reached through a client library,
+# which is also how L0 classifies the `rabbitmq` metric entity (agent_v2/evidence/
+# entities.py). Refinement pending author review (agent_v2/kg/RULES.md, RE2-SS section).
+datastores:
+  - {name: CartsDb,     k8s: carts-db,     engine: mongodb,  metric_entity: carts-db}
+  - {name: CatalogueDb, k8s: catalogue-db, engine: mysql,    metric_entity: catalogue-db}
+  - {name: OrdersDb,    k8s: orders-db,    engine: mongodb,  metric_entity: orders-db}
+  - {name: UserDb,      k8s: user-db,      engine: mongodb,  metric_entity: user-db}
+  - {name: SessionDb,   k8s: session-db,   engine: redis,    metric_entity: session-db}
+  - {name: Rabbitmq,    k8s: rabbitmq,     engine: rabbitmq, metric_entity: rabbitmq}
+
+# Workloads RCAEval ran that are not in the pinned manifests (deployment conformance).
+deployment_extra_workloads:
+  - {k8s: loadgenerator, reason: "RCAEval's own load generator; not part of microservices-demo (its load test is the separate weaveworksdemos/load-test image). Not a KG node: no source, no configuration, never a root cause."}
+
+# Service configuration files (S1). Datastore and broker hosts are in each Spring
+# application.properties (placeholders with defaults); the manifests only carry
+# `mongo=user-db:27017` for user.
+config_files:
+  - {kind: spring_properties, glob: "*/src/main/resources/application.properties", service_dir_part: 0, host_keys: [host]}
+
+# S2 code signatures (tree-sitter AST; identifier text only).
+code:
+  java:
+    # orders: asyncGetService.getResource(uri, ...) / postResource(uri, body, ...).
+    # The URIs come from the request body (hypermedia links) or from
+    # OrdersConfigurationProperties methods: the call sites are recorded, the hosts
+    # are not resolvable on the AST (logged in candidates.json s2.unresolved).
+    rest_client:
+      receiver: '(?i)^(this\.)?asyncgetservice$'
+      verb_arg: 1
+      methods: {getResource: GET, getDataList: GET, postResource: POST}
+  javascript:
+    # front-end (Node.js `request` library and its helper wrapper).
+    rest_client:
+      functions: {request: GET, "request.get": GET, "request.post": POST, "helpers.simpleHttpRequest": GET}
+      options_url_keys: [uri, url]
+      options_verb_key: method
+  drivers:
+    go:
+      - {kind: invocation, name: sqlx.Open,           engine: mysql}
+      - {kind: invocation, name: sql.Open,            engine: mysql}
+      - {kind: invocation, name: mgo.DialWithTimeout, engine: mongodb}
+      - {kind: invocation, name: mgo.Dial,            engine: mongodb}
+    java:
+      - {kind: type, name: MongoRepository,          engine: mongodb}
+      - {kind: type, name: MongoTemplate,            engine: mongodb}
+      - {kind: type, name: RabbitTemplate,           engine: rabbitmq}
+      - {kind: type, name: CachingConnectionFactory, engine: rabbitmq}
+    javascript:
+      # connect-redis session store: `new RedisStore({host: ...})`
+      - {kind: type, name: RedisStore, engine: redis}
+
+# How the system RCAEval ran relates to the pinned upstream. Rendered into
+# experiments/v2/kg_validation/ss.md. (`fork_v1` is "n/a": v1 profiled Online Boutique.)
+deployment_notes:
+  - topic: Version
+    rcaeval: "Deployment repo microservices-demo at 9dff06f (last commit, 2023-12-05) with the image tags of its manifests, each the last tag of its service repository. Inferred, not stated by RCAEval."
+    fork_v1: "n/a"
+    evidence: "profile source pin; pod-node-*.csv; metrics_postprocess.log; cluster_info.json log templates vs code"
+  - topic: Poly-repo
+    rcaeval: "Nine repositories: one deployment repository plus one per service (front-end, catalogue, user, payment, carts, orders, shipping, queue-master); catalogue-db and user-db images are built from the catalogue and user repositories."
+    fork_v1: "n/a"
+    evidence: "profile source.service_repos"
+  - topic: Load generator
+    rcaeval: "RCAEval runs its own loadgenerator pod; not in the pinned manifests, not a KG node."
+    fork_v1: "n/a"
+    evidence: "pod-node-*.csv; deployment conformance in ss.json"
+  - topic: Persistence
+    rcaeval: "Three MongoDB (carts-db, orders-db, user-db), one MySQL (catalogue-db), one Redis (session-db, front-end sessions with SESSION_REDIS=true) and RabbitMQ (shipping publishes, queue-master consumes)."
+    fork_v1: "n/a"
+    evidence: "manifests; */src/main/resources/application.properties; front-end/config.js"
+  - topic: Communication
+    rcaeval: "Synchronous REST (Node request in front-end; Spring in orders via AsyncGetService) and one asynchronous queue (shipping -> rabbitmq -> queue-master). orders follows hypermedia links received in the request body, so some of its call targets are not literals in its code."
+    fork_v1: "n/a"
+    evidence: "front-end/api/*/index.js; orders/src/main/java/**/OrdersController.java; candidates.json s2.unresolved"
+  - topic: Tracing
+    rcaeval: "No traces in RE2-SS (RCAEval ships none for Sock Shop); the manifests disable Zipkin (-Dspring.zipkin.enabled=false). No S4."
+    fork_v1: "n/a"
+    evidence: "RE2-SS case folders; manifests JAVA_OPTS"
