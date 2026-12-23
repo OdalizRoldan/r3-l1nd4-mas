@@ -1,0 +1,371 @@
+{
+ "system": "RE2-SS",
+ "source_commit": null,
+ "files_scanned": 147,
+ "rule": "whole-token k8s workload name on a line of another service's folder",
+ "skipped": [
+  "/src/test/",
+  "/old-docs/",
+  "/node_modules/",
+  "ts-ui-dashboard/static/",
+  "**/vendor/**",
+  "**/*_test.go",
+  "**/test/**",
+  "**/src/test/**",
+  "**/node_modules/**",
+  "**/api-spec/**",
+  "**/apispec/**",
+  "**/docker/**",
+  "front-end/public/**"
+ ],
+ "n_pairs": 20,
+ "pairs": [
+  {
+   "src": "carts",
+   "dst": "carts-db",
+   "dst_kind": "datastore",
+   "src_name": "Carts",
+   "dst_name": "CartsDb",
+   "n_hits": 2,
+   "active_hits": 2,
+   "url_hits": 0,
+   "refs": [
+    "carts/src/main/java/works/weave/socks/cart/controllers/HealthCheckController.java:32",
+    "carts/src/main/resources/application.properties:2"
+   ]
+  },
+  {
+   "src": "carts",
+   "dst": "orders",
+   "dst_kind": "service",
+   "src_name": "Carts",
+   "dst_name": "Orders",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "carts/src/main/java/works/weave/socks/cart/middleware/HTTPMonitoringInterceptor.java:40"
+   ]
+  },
+  {
+   "src": "carts",
+   "dst": "user",
+   "dst_kind": "service",
+   "src_name": "Carts",
+   "dst_name": "User",
+   "n_hits": 5,
+   "active_hits": 5,
+   "url_hits": 0,
+   "refs": [
+    "carts/src/main/java/works/weave/socks/cart/cart/CartContentsResource.java:31",
+    "carts/src/main/java/works/weave/socks/cart/cart/CartContentsResource.java:39",
+    "carts/src/main/java/works/weave/socks/cart/controllers/ItemsController.java:51",
+    "carts/src/main/java/works/weave/socks/cart/controllers/ItemsController.java:56",
+    "carts/src/main/java/works/weave/socks/cart/controllers/ItemsController.java:80"
+   ]
+  },
+  {
+   "src": "catalogue",
+   "dst": "catalogue-db",
+   "dst_kind": "datastore",
+   "src_name": "Catalogue",
+   "dst_name": "CatalogueDb",
+   "n_hits": 9,
+   "active_hits": 9,
+   "url_hits": 0,
+   "refs": [
+    "catalogue/cmd/cataloguesvc/main.go:46",
+    "catalogue/docker-compose-zipkin.yml:21",
+    "catalogue/docker-compose-zipkin.yml:23",
+    "catalogue/docker-compose-zipkin.yml:25",
+    "catalogue/docker-compose.yml:20",
+    "catalogue/docker-compose.yml:22",
+    "catalogue/docker-compose.yml:24",
+    "catalogue/scripts/build.sh:48",
+    "catalogue/service.go:173"
+   ]
+  },
+  {
+   "src": "catalogue",
+   "dst": "user",
+   "dst_kind": "service",
+   "src_name": "Catalogue",
+   "dst_name": "User",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "catalogue/cmd/cataloguesvc/main.go:46"
+   ]
+  },
+  {
+   "src": "front-end",
+   "dst": "carts",
+   "dst_kind": "service",
+   "src_name": "FrontEnd",
+   "dst_name": "Carts",
+   "n_hits": 13,
+   "active_hits": 13,
+   "url_hits": 1,
+   "refs": [
+    "front-end/api/cart/index.js:16",
+    "front-end/api/cart/index.js:29",
+    "front-end/api/cart/index.js:52",
+    "front-end/api/cart/index.js:84",
+    "front-end/api/cart/index.js:89",
+    "front-end/api/cart/index.js:132",
+    "front-end/api/cart/index.js:137",
+    "front-end/api/endpoints.js:20",
+    "front-end/api/orders/index.js:74",
+    "front-end/api/user/index.js:215"
+   ]
+  },
+  {
+   "src": "front-end",
+   "dst": "catalogue",
+   "dst_kind": "service",
+   "src_name": "FrontEnd",
+   "dst_name": "Catalogue",
+   "n_hits": 10,
+   "active_hits": 10,
+   "url_hits": 2,
+   "refs": [
+    "front-end/api/cart/index.js:77",
+    "front-end/api/cart/index.js:125",
+    "front-end/api/catalogue/index.js:10",
+    "front-end/api/catalogue/index.js:11",
+    "front-end/api/catalogue/index.js:17",
+    "front-end/api/catalogue/index.js:18",
+    "front-end/api/endpoints.js:18",
+    "front-end/api/endpoints.js:19",
+    "front-end/server.js:12",
+    "front-end/server.js:49"
+   ]
+  },
+  {
+   "src": "front-end",
+   "dst": "orders",
+   "dst_kind": "service",
+   "src_name": "FrontEnd",
+   "dst_name": "Orders",
+   "n_hits": 10,
+   "active_hits": 10,
+   "url_hits": 1,
+   "refs": [
+    "front-end/api/endpoints.js:21",
+    "front-end/api/orders/index.js:11",
+    "front-end/api/orders/index.js:22",
+    "front-end/api/orders/index.js:28",
+    "front-end/api/orders/index.js:43",
+    "front-end/api/orders/index.js:44",
+    "front-end/api/orders/index.js:48",
+    "front-end/api/orders/index.js:122",
+    "front-end/server.js:13",
+    "front-end/server.js:50"
+   ]
+  },
+  {
+   "src": "front-end",
+   "dst": "session-db",
+   "dst_kind": "datastore",
+   "src_name": "FrontEnd",
+   "dst_name": "SessionDb",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "front-end/config.js:16"
+   ]
+  },
+  {
+   "src": "front-end",
+   "dst": "user",
+   "dst_kind": "service",
+   "src_name": "FrontEnd",
+   "dst_name": "User",
+   "n_hits": 13,
+   "active_hits": 12,
+   "url_hits": 5,
+   "refs": [
+    "front-end/api/cart/index.js:11",
+    "front-end/api/cart/index.js:27",
+    "front-end/api/endpoints.js:22",
+    "front-end/api/endpoints.js:23",
+    "front-end/api/endpoints.js:24",
+    "front-end/api/endpoints.js:25",
+    "front-end/api/endpoints.js:26",
+    "front-end/api/orders/index.js:28",
+    "front-end/api/user/index.js:46",
+    "front-end/api/user/index.js:110"
+   ]
+  },
+  {
+   "src": "orders",
+   "dst": "carts",
+   "dst_kind": "service",
+   "src_name": "Orders",
+   "dst_name": "Carts",
+   "n_hits": 1,
+   "active_hits": 0,
+   "url_hits": 0,
+   "refs": [
+    "orders/src/main/java/works/weave/socks/orders/entities/CustomerOrder.java:14"
+   ]
+  },
+  {
+   "src": "orders",
+   "dst": "orders-db",
+   "dst_kind": "datastore",
+   "src_name": "Orders",
+   "dst_name": "OrdersDb",
+   "n_hits": 4,
+   "active_hits": 4,
+   "url_hits": 0,
+   "refs": [
+    "orders/docker-compose-zipkin.yml:20",
+    "orders/docker-compose-zipkin.yml:22",
+    "orders/src/main/java/works/weave/socks/orders/controllers/HealthCheckController.java:32",
+    "orders/src/main/resources/application.properties:2"
+   ]
+  },
+  {
+   "src": "orders",
+   "dst": "payment",
+   "dst_kind": "service",
+   "src_name": "Orders",
+   "dst_name": "Payment",
+   "n_hits": 11,
+   "active_hits": 10,
+   "url_hits": 0,
+   "refs": [
+    "orders/src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java:12",
+    "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:78",
+    "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:79",
+    "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:84",
+    "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:85",
+    "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:87",
+    "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:90",
+    "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:91",
+    "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:92",
+    "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:95"
+   ]
+  },
+  {
+   "src": "orders",
+   "dst": "shipping",
+   "dst_kind": "service",
+   "src_name": "Orders",
+   "dst_name": "Shipping",
+   "n_hits": 4,
+   "active_hits": 3,
+   "url_hits": 0,
+   "refs": [
+    "orders/src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java:16",
+    "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:137",
+    "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:156",
+    "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:158"
+   ]
+  },
+  {
+   "src": "orders",
+   "dst": "user",
+   "dst_kind": "service",
+   "src_name": "Orders",
+   "dst_name": "User",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:132"
+   ]
+  },
+  {
+   "src": "queue-master",
+   "dst": "rabbitmq",
+   "dst_kind": "datastore",
+   "src_name": "QueueMaster",
+   "dst_name": "Rabbitmq",
+   "n_hits": 6,
+   "active_hits": 6,
+   "url_hits": 0,
+   "refs": [
+    "queue-master/src/main/java/works/weave/socks/queuemaster/configuration/RabbitMqConfiguration.java:22",
+    "queue-master/src/main/java/works/weave/socks/queuemaster/controllers/HealthCheckController.java:3",
+    "queue-master/src/main/java/works/weave/socks/queuemaster/controllers/HealthCheckController.java:36",
+    "queue-master/src/main/java/works/weave/socks/queuemaster/controllers/HealthCheckController.java:47",
+    "queue-master/src/main/java/works/weave/socks/queuemaster/controllers/HealthCheckController.java:51",
+    "queue-master/src/main/java/works/weave/socks/queuemaster/DockerSpawner.java:47"
+   ]
+  },
+  {
+   "src": "queue-master",
+   "dst": "shipping",
+   "dst_kind": "service",
+   "src_name": "QueueMaster",
+   "dst_name": "Shipping",
+   "n_hits": 5,
+   "active_hits": 5,
+   "url_hits": 0,
+   "refs": [
+    "queue-master/src/main/java/works/weave/socks/queuemaster/configuration/RabbitMqConfiguration.java:12",
+    "queue-master/src/main/java/works/weave/socks/queuemaster/configuration/ShippingConsumerConfiguration.java:18",
+    "queue-master/src/main/java/works/weave/socks/queuemaster/configuration/ShippingConsumerConfiguration.java:45",
+    "queue-master/src/main/java/works/weave/socks/queuemaster/ShippingTaskHandler.java:5",
+    "queue-master/src/main/java/works/weave/socks/shipping/entities/Shipment.java:1"
+   ]
+  },
+  {
+   "src": "shipping",
+   "dst": "orders",
+   "dst_kind": "service",
+   "src_name": "Shipping",
+   "dst_name": "Orders",
+   "n_hits": 1,
+   "active_hits": 1,
+   "url_hits": 0,
+   "refs": [
+    "shipping/src/main/java/works/weave/socks/shipping/middleware/HTTPMonitoringInterceptor.java:40"
+   ]
+  },
+  {
+   "src": "shipping",
+   "dst": "rabbitmq",
+   "dst_kind": "datastore",
+   "src_name": "Shipping",
+   "dst_name": "Rabbitmq",
+   "n_hits": 6,
+   "active_hits": 6,
+   "url_hits": 0,
+   "refs": [
+    "shipping/src/main/java/works/weave/socks/shipping/configuration/RabbitMqConfiguration.java:20",
+    "shipping/src/main/java/works/weave/socks/shipping/controllers/ShippingController.java:3",
+    "shipping/src/main/java/works/weave/socks/shipping/controllers/ShippingController.java:60",
+    "shipping/src/main/java/works/weave/socks/shipping/controllers/ShippingController.java:72",
+    "shipping/src/main/java/works/weave/socks/shipping/controllers/ShippingController.java:75",
+    "shipping/src/main/resources/application.properties:2"
+   ]
+  },
+  {
+   "src": "user",
+   "dst": "user-db",
+   "dst_kind": "datastore",
+   "src_name": "User",
+   "dst_name": "UserDb",
+   "n_hits": 11,
+   "active_hits": 11,
+   "url_hits": 0,
+   "refs": [
+    "user/api/service.go:146",
+    "user/docker-compose-zipkin.yml:12",
+    "user/docker-compose-zipkin.yml:17",
+    "user/docker-compose-zipkin.yml:19",
+    "user/docker-compose-zipkin.yml:20",
+    "user/docker-compose-zipkin.yml:21",
+    "user/docker-compose.yml:16",
+    "user/docker-compose.yml:20",
+    "user/docker-compose.yml:22",
+    "user/docker-compose.yml:23"
+   ]
+  }
+ ]
+}

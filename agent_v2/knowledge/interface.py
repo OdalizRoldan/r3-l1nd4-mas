@@ -27,8 +27,10 @@ from agent_v2.evidence.entities import CANDIDATES
 
 ROOT = Path(__file__).resolve().parents[2]
 KG_EXPORTS = {"OB": ROOT / "experiments/v2/kg/ob/kg.json",
+              "SS": ROOT / "experiments/v2/kg/ss/kg.json",   # RCE-040; static KG, no S4
               "TT": ROOT / "experiments/v2/kg/tt/kg.json"}
 PROFILES = {"OB": ROOT / "config/v2/profiles/ob_upstream.yaml",
+            "SS": ROOT / "config/v2/profiles/ss_upstream.yaml",
             "TT": ROOT / "config/v2/profiles/tt_v010.yaml"}
 BACKENDS = ("kg", "rag", "kg_text", "none")
 MAX_HOPS = 4

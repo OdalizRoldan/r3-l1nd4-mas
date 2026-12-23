@@ -13,9 +13,10 @@ node kinds only.
 - Datastore drivers (`code.drivers`): invocation or type names mapped to an
   engine; resolved to the deployed datastore of that engine (`USES_DB`).
   Drivers of engines that are not deployed are kept as `dropped` (logged).
-- REST client calls (spec 008 RCE-030, Train Ticket): invocations of the
-  profile's `rest_client` (Java `restTemplate.exchange(url, HttpMethod.X, ...)`,
-  Python `urllib.request.Request(url=...)`). The URL argument is evaluated on the
+- REST client calls (spec 008 RCE-030, Train Ticket; RCE-040, Sock Shop): invocations
+  of the profile's `rest_client` (Java `restTemplate.exchange(url, HttpMethod.X, ...)`,
+  Python `urllib.request.Request(url=...)`, JavaScript `request(options, cb)`,
+  `rest_js.py`). The URL argument is evaluated on the
   AST (literals, `+` concatenation, identifiers bound in the enclosing method or
   class; one alternative per reaching assignment), its host resolved to a
   workload by k8s name and its path matched against the callee's S3 endpoints
@@ -37,7 +38,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from agent_v2.kg.model import Candidate, Evidence, Profile
-from agent_v2.kg.sources import rest
+from agent_v2.kg.sources import rest, rest_js
 
 EXTENSIONS = {".go": "go", ".py": "python", ".cs": "csharp", ".java": "java", ".js": "javascript"}
 
@@ -74,6 +75,7 @@ SYNTAX = {
         "call": "call_expression", "function": "function",
         "member": "member_expression", "object": "object", "name": "property",
         "assign": {}, "string": {"string"},
+        "type_parents": {"new_expression"},  # `new RedisStore(...)` (driver kind `type`)
     },
 }
 
@@ -246,8 +248,10 @@ def extract(source_root: Path, profile: Profile, contract: dict[str, list[str]],
                         "S2", "stub_call", ref, f"{psvc}.{method} via generated client stub")))
 
             rest_spec = (code.get(lang) or {}).get("rest_client")
-            if rest_spec and lang in rest.REST_CALLS:
-                for site in rest.REST_CALLS[lang](root, rest_spec):
+            if rest_spec and (lang in rest.REST_CALLS or lang in rest_js.REST_CALLS_JS):
+                sites = rest.REST_CALLS[lang](root, rest_spec) if lang in rest.REST_CALLS \
+                    else rest_js.REST_CALLS_JS[lang](root, rest_spec, f, parsers[lang])
+                for site in sites:
                     for url in site["urls"]:
                         _rest_candidate(site, url, f"{rel}:{site['line']}", caller, reg, by_proto, contract,
                                         candidates, dropped, unresolved)

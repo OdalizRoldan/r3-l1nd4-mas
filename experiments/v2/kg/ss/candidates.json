@@ -1,0 +1,1354 @@
+{
+  "system": "RE2-SS",
+  "profile": "config/v2/profiles/ss_upstream.yaml",
+  "profile_sha256": "c99b63b8a06f1978c080eec869f21db22da7707f2f5382614adcff0fe27f6021",
+  "source": {
+    "repo": "https://github.com/microservices-demo/microservices-demo",
+    "tag": "untagged (master head, archived)",
+    "commit": "9dff06fae4981921caec6a62393a6ebfce4b3e3f",
+    "service_repos": [
+      {
+        "dir": "front-end",
+        "repo": "https://github.com/microservices-demo/front-end",
+        "tag": "0.3.12",
+        "commit": "b2308a3ecc70b9ac97b93ce73985e57d5d0c186b"
+      },
+      {
+        "dir": "catalogue",
+        "repo": "https://github.com/microservices-demo/catalogue",
+        "tag": "0.3.5",
+        "commit": "93452255c62cac6e44f5d86376d7cb3c5409e162"
+      },
+      {
+        "dir": "user",
+        "repo": "https://github.com/microservices-demo/user",
+        "tag": "0.4.7",
+        "commit": "1968fe09635e320bb573260a27711f08f7a4a43a"
+      },
+      {
+        "dir": "payment",
+        "repo": "https://github.com/microservices-demo/payment",
+        "tag": "0.4.3",
+        "commit": "923c8b030364fd4e217c54cd1e30150b7cad4266"
+      },
+      {
+        "dir": "carts",
+        "repo": "https://github.com/microservices-demo/carts",
+        "tag": "0.4.8",
+        "commit": "d0a55c9f483269034ab9f2473c1a738b2d7d422b"
+      },
+      {
+        "dir": "orders",
+        "repo": "https://github.com/microservices-demo/orders",
+        "tag": "0.4.7",
+        "commit": "e97ec6530811c92babbcb4227cf2d77896b5c26d"
+      },
+      {
+        "dir": "shipping",
+        "repo": "https://github.com/microservices-demo/shipping",
+        "tag": "0.4.8",
+        "commit": "c3bc9015fdbfce1265370502c4fd19b45120550e"
+      },
+      {
+        "dir": "queue-master",
+        "repo": "https://github.com/microservices-demo/queue-master",
+        "tag": "0.3.1",
+        "commit": "ca72773d51ca4676306e6c5f25835990f3753748"
+      }
+    ]
+  },
+  "tooling": {
+    "tree-sitter": "0.27.0",
+    "tree-sitter-language-pack": "1.28.0"
+  },
+  "input_sha256": {
+    "carts/src/main/java/works/weave/socks/cart/controllers/CartsController.java": "9196fe35fce9a287d3497b5b49d745afea01481d415655c99ac91ab51a57a868",
+    "carts/src/main/java/works/weave/socks/cart/controllers/HealthCheckController.java": "cd838113338724440e2d581e61a0d1816f86de03d1f211ab732d6d53567b042a",
+    "carts/src/main/java/works/weave/socks/cart/controllers/ItemsController.java": "7ff18d62341b0e6f3fea08f555a89cf781bbdf7a93466cbbf1bf4be39b9584c8",
+    "carts/src/main/java/works/weave/socks/cart/repositories/ItemRepository.java": "c4927fcbed424c1ba4dbc05e9b43e7e43bd555ab1e6f2b92f27ffe7debf9bb9e",
+    "carts/src/main/resources/application.properties": "5e7a29088af12eec4db708717ca08e1c9a4f5a81e9f1145c1899fb9c543afd15",
+    "catalogue/transport.go": "bef4cd4ce165835cd7b176f75c8cbe600b2ef1f367f97d870d9e30459c799247",
+    "microservices-demo/deploy/kubernetes/manifests/00-sock-shop-ns.yaml": "af47036cc03c23a07d3ae37edc4ca5159f67b20d9886bbb91934df9363caf224",
+    "microservices-demo/deploy/kubernetes/manifests/01-carts-dep.yaml": "bb503cd8630d7db18ed1f035e07f2b3570d58c35b2cfe7568fbe61a797197502",
+    "microservices-demo/deploy/kubernetes/manifests/02-carts-svc.yml": "0d0bace2ca56689ee64cf5bbca935e9ffc00ff11f83f707cb3c45450aa6eab26",
+    "microservices-demo/deploy/kubernetes/manifests/03-carts-db-dep.yaml": "b6d61016e99ffd9f1e7fdd5aeaae45fefdad308c3111fa855c1fc9114c95023f",
+    "microservices-demo/deploy/kubernetes/manifests/04-carts-db-svc.yaml": "b91ffbc15ea3dabf4c905c60c383aff30b9f0604b91298fe5a15345b4d244788",
+    "microservices-demo/deploy/kubernetes/manifests/05-catalogue-dep.yaml": "b636c30706c7b153eb1700575b03c8842144f987fc4538bf8a150f91c2e0c239",
+    "microservices-demo/deploy/kubernetes/manifests/06-catalogue-svc.yaml": "baf63bc18388d5eb22f388058283d0d0fe0c148dc4c093d163dd2479810c9fb9",
+    "microservices-demo/deploy/kubernetes/manifests/07-catalogue-db-dep.yaml": "4f09eb2972f4c8f413308514b5fa01874794582924163ed6466b140b1f4427ad",
+    "microservices-demo/deploy/kubernetes/manifests/08-catalogue-db-svc.yaml": "9d9de3be26a89730dc6c2d3e14c3b96676cc1b4411ece22d96a305bdcc097f3a",
+    "microservices-demo/deploy/kubernetes/manifests/09-front-end-dep.yaml": "282ff1115e5c6b1a1b60d3fb0cd426e2af554b698fb2c0ff7d00f4964151bb2a",
+    "microservices-demo/deploy/kubernetes/manifests/10-front-end-svc.yaml": "d2a6ff16f3aa8f8e159be5205b2a8836648386e32241e7949b31694453474e71",
+    "microservices-demo/deploy/kubernetes/manifests/11-orders-dep.yaml": "a59c5ceadec983332ed512d5c7d50489aa21c5663dd3ee4f2e8457c61930e926",
+    "microservices-demo/deploy/kubernetes/manifests/12-orders-svc.yaml": "fd303ca277b5dc4817371926c67795421cf6d6dc6c8fe0bde10daf6419ae96c7",
+    "microservices-demo/deploy/kubernetes/manifests/13-orders-db-dep.yaml": "2241fd53b55713cc225258a7d85262a7fdda12cc7fc3809a043539ffa5fd5054",
+    "microservices-demo/deploy/kubernetes/manifests/14-orders-db-svc.yaml": "1cce55ef0e26efbf46de98c009f669296ed2bc9c0e0e42e8dc950121241605ff",
+    "microservices-demo/deploy/kubernetes/manifests/15-payment-dep.yaml": "7313840536d676ac6564505cfcb8eae4bac206d8686b0cc6bae65495fe44b727",
+    "microservices-demo/deploy/kubernetes/manifests/16-payment-svc.yaml": "0c81cfb010fc09790f8a1ce4aeda3e0c49be809b154bc0711f9293ee7bd7c053",
+    "microservices-demo/deploy/kubernetes/manifests/17-queue-master-dep.yaml": "2a0e5cecee692b6104e543ba40453ad494b7a96647c65b24aebe7a41b403179f",
+    "microservices-demo/deploy/kubernetes/manifests/18-queue-master-svc.yaml": "9ea1dd34e9598c6f9041ed22f4c0f13e9be96604c272d3b40ba3364392c96576",
+    "microservices-demo/deploy/kubernetes/manifests/19-rabbitmq-dep.yaml": "72c961a07167352ad6833b15aa5aa4a0ee9b3caf0f2c46ac72652f0272effc1c",
+    "microservices-demo/deploy/kubernetes/manifests/20-rabbitmq-svc.yaml": "229eea96ae1bc00ebf1954a7dbd6cd34580169d5274e56a9860c2137903ad284",
+    "microservices-demo/deploy/kubernetes/manifests/21-session-db-dep.yaml": "1257a4c3e2a1c07959ed44ac0fa20a6ba6b32f5b6640d5cd18149b2fae15b020",
+    "microservices-demo/deploy/kubernetes/manifests/22-session-db-svc.yaml": "2cb98d74a517d54986a46c20f6414640a3ad511a56ff284acb1b14efc3ffc1bd",
+    "microservices-demo/deploy/kubernetes/manifests/23-shipping-dep.yaml": "3646e6c8fb274e42c356dca2fafe41026bf22e1792b56089a39c0f019f92b38c",
+    "microservices-demo/deploy/kubernetes/manifests/24-shipping-svc.yaml": "da38fcaa8a10dd36430fe1d02eeb60da33467dbee5b53cc97c1a2943b3609848",
+    "microservices-demo/deploy/kubernetes/manifests/25-user-dep.yaml": "f93209ecbab9f89f05d1082034f98ba91dd7c241405d5a2d3b08a909251d8f2a",
+    "microservices-demo/deploy/kubernetes/manifests/26-user-svc.yaml": "0a7e5b9492c36f71eabe93581acac2f92d3fc8b4502871533693d274263886f5",
+    "microservices-demo/deploy/kubernetes/manifests/27-user-db-dep.yaml": "ea257c86eb36e51d87f7716d154fb2cce5aff0f258025feafcbb38d68dd89c60",
+    "microservices-demo/deploy/kubernetes/manifests/28-user-db-svc.yaml": "5ec1de9545c9969b19d1768ef821af5fb7ba5171cc77e3d8fd084603e2ec6a0f",
+    "orders/src/main/java/works/weave/socks/orders/controllers/HealthCheckController.java": "87d1e6ef408169d687f55eafa79ebda9105c194fd90774ce558a27e29c912b69",
+    "orders/src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java": "a5962eafb65de7091f9cc41a16e10df71c9a2df5782976c7e53ed311294d1bb9",
+    "orders/src/main/resources/application.properties": "fd32c6d4908129b4e7dfcc0058044f0c49a8bd212a041e8d25c4fb3a853359c7",
+    "payment/transport.go": "548cac760f4dfdefd6edb694f66425f66442a6f5a7241005e6e3e1816b85f157",
+    "queue-master/src/main/java/works/weave/socks/queuemaster/controllers/HealthCheckController.java": "dd4e7a3e5f6655beec3920481275cc9d09684d504e4825416b81e22e6418179c",
+    "queue-master/src/main/resources/application.properties": "5b6efb79e276a8561b27d4e177f186d6944e6958262254247b620a37a894d7b9",
+    "shipping/src/main/java/works/weave/socks/shipping/controllers/ShippingController.java": "be9ee9acc2c65a0fbdf1081dd9491ef15c6dee7a4badf81ead0497e943e537ed",
+    "shipping/src/main/resources/application.properties": "b8a487697605acca27d082812c9fdf139c6d9d353c2c74d152f28c71a5e77828",
+    "user/api/transport.go": "b7774efa9b3d31582674d36289abee1d0e8642737be56d51fafee44be2fea712"
+  },
+  "s4_input": null,
+  "s1": {
+    "workloads": [
+      "carts",
+      "carts-db",
+      "catalogue",
+      "catalogue-db",
+      "front-end",
+      "orders",
+      "orders-db",
+      "payment",
+      "queue-master",
+      "rabbitmq",
+      "session-db",
+      "shipping",
+      "user",
+      "user-db"
+    ],
+    "unresolved_env": [
+      {
+        "workload": "carts",
+        "env": "spring.zipkin.baseUrl",
+        "value": "http://zipkin:9411/",
+        "file": "carts/src/main/resources/application.properties"
+      },
+      {
+        "workload": "orders",
+        "env": "spring.zipkin.baseUrl",
+        "value": "http://zipkin:9411/",
+        "file": "orders/src/main/resources/application.properties"
+      },
+      {
+        "workload": "shipping",
+        "env": "spring.zipkin.baseUrl",
+        "value": "http://zipkin:9411/",
+        "file": "shipping/src/main/resources/application.properties"
+      }
+    ]
+  },
+  "s2": {
+    "files_scanned": {
+      "FrontEnd": 9,
+      "Catalogue": 5,
+      "User": 11,
+      "Payment": 6,
+      "Carts": 25,
+      "Orders": 25,
+      "Shipping": 8,
+      "QueueMaster": 12
+    },
+    "dropped": [],
+    "unresolved": [
+      {
+        "caller": "FrontEnd",
+        "url": "http://catalogue{}",
+        "ref": "front-end/api/catalogue/index.js:12",
+        "reason": "URL host not resolved"
+      },
+      {
+        "caller": "FrontEnd",
+        "url": "http://catalogue{}",
+        "ref": "front-end/api/catalogue/index.js:18",
+        "reason": "URL host not resolved"
+      },
+      {
+        "caller": "FrontEnd",
+        "url": "http://orders{}",
+        "ref": "front-end/api/orders/index.js:45",
+        "reason": "URL host not resolved"
+      },
+      {
+        "caller": "FrontEnd",
+        "url": "{}",
+        "ref": "front-end/api/orders/index.js:83",
+        "reason": "URL host not resolved"
+      },
+      {
+        "caller": "FrontEnd",
+        "url": "{}",
+        "ref": "front-end/api/orders/index.js:98",
+        "reason": "URL host not resolved"
+      },
+      {
+        "caller": "FrontEnd",
+        "url": "{}",
+        "ref": "front-end/helpers/index.js:79",
+        "reason": "URL host not resolved"
+      },
+      {
+        "caller": "Orders",
+        "url": "{}",
+        "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:62",
+        "reason": "URL host not resolved"
+      },
+      {
+        "caller": "Orders",
+        "url": "{}",
+        "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:65",
+        "reason": "URL host not resolved"
+      },
+      {
+        "caller": "Orders",
+        "url": "{}",
+        "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:68",
+        "reason": "URL host not resolved"
+      },
+      {
+        "caller": "Orders",
+        "url": "{}",
+        "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:71",
+        "reason": "URL host not resolved"
+      },
+      {
+        "caller": "Orders",
+        "url": "{}",
+        "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:85",
+        "reason": "URL host not resolved"
+      },
+      {
+        "caller": "Orders",
+        "url": "{}",
+        "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:101",
+        "reason": "URL host not resolved"
+      }
+    ]
+  },
+  "s3": {
+    "contract": {
+      "catalogue": [
+        "GET /catalogue",
+        "GET /catalogue/images/**",
+        "GET /catalogue/size",
+        "GET /catalogue/{id}",
+        "GET /health/**",
+        "GET /tags"
+      ],
+      "user": [
+        "DELETE /**",
+        "GET /addresses/**",
+        "GET /cards/**",
+        "GET /customers/**",
+        "GET /health/**",
+        "GET /login",
+        "POST /addresses",
+        "POST /cards",
+        "POST /customers",
+        "POST /register"
+      ],
+      "payment": [
+        "GET /health",
+        "POST /paymentAuth"
+      ],
+      "carts": [
+        "DELETE /carts/{customerId}",
+        "DELETE /carts/{customerId}/items/{itemId}",
+        "DELETE /items/{id}",
+        "GET /carts/{customerId}",
+        "GET /carts/{customerId}/items",
+        "GET /carts/{customerId}/items/{itemId}",
+        "GET /carts/{customerId}/merge",
+        "GET /health",
+        "GET /items",
+        "GET /items/{id}",
+        "PATCH /carts/{customerId}/items",
+        "PATCH /items/{id}",
+        "POST /carts/{customerId}/items",
+        "POST /items",
+        "PUT /items/{id}"
+      ],
+      "orders": [
+        "DELETE /orders/{id}",
+        "GET /health",
+        "GET /orders",
+        "GET /orders/search",
+        "GET /orders/search/customerId",
+        "GET /orders/{id}",
+        "PATCH /orders/{id}",
+        "POST /orders",
+        "PUT /orders/{id}"
+      ],
+      "shipping": [
+        "GET /health",
+        "GET /shipping",
+        "GET /shipping/{id}",
+        "POST /shipping"
+      ],
+      "queue-master": [
+        "GET /health"
+      ]
+    },
+    "unmapped_proto_services": [],
+    "unresolved_mappings": [
+      {
+        "handler": "Handle('/metrics')",
+        "line": 92,
+        "reason": "route without Methods: no verb",
+        "service": "Catalogue",
+        "ref": "catalogue/transport.go:92"
+      },
+      {
+        "handler": "Handle('/metrics')",
+        "line": 98,
+        "reason": "route without Methods: no verb",
+        "service": "User",
+        "ref": "user/api/transport.go:98"
+      },
+      {
+        "handler": "Handle('/metrics')",
+        "line": 43,
+        "reason": "route without Methods: no verb",
+        "service": "Payment",
+        "ref": "payment/transport.go:43"
+      }
+    ],
+    "services_without_contract": [
+      "FrontEnd"
+    ]
+  },
+  "s5": {
+    "path": "config/v2/profiles/ss_upstream.curated.yaml",
+    "n": 6
+  },
+  "candidates": [
+    {
+      "type": "USES_DB",
+      "src": "Carts",
+      "dst": "CartsDb",
+      "method": null,
+      "source": "S1",
+      "kind": "config_file",
+      "ref": "carts/src/main/resources/application.properties:2",
+      "detail": "spring.data.mongodb.uri=mongodb://carts-db:27017/data"
+    },
+    {
+      "type": "USES_DB",
+      "src": "Orders",
+      "dst": "OrdersDb",
+      "method": null,
+      "source": "S1",
+      "kind": "config_file",
+      "ref": "orders/src/main/resources/application.properties:2",
+      "detail": "spring.data.mongodb.uri=mongodb://orders-db:27017/data"
+    },
+    {
+      "type": "USES_DB",
+      "src": "Shipping",
+      "dst": "Rabbitmq",
+      "method": null,
+      "source": "S1",
+      "kind": "config_file",
+      "ref": "shipping/src/main/resources/application.properties:2",
+      "detail": "spring.rabbitmq.host=rabbitmq"
+    },
+    {
+      "type": "USES_DB",
+      "src": "User",
+      "dst": "UserDb",
+      "method": null,
+      "source": "S1",
+      "kind": "env_var",
+      "ref": "microservices-demo/deploy/kubernetes/manifests/25-user-dep.yaml#user/user/env/mongo",
+      "detail": "mongo=user-db:27017"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Carts",
+      "method": "DELETE /carts/{customerId}",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/cart/index.js:32",
+      "detail": "request DELETE http://carts/carts/{}"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Carts",
+      "method": "DELETE /carts/{customerId}/items/{itemId}",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/cart/index.js:55",
+      "detail": "request DELETE http://carts/carts/{}/items/{}"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Carts",
+      "method": "GET /carts/{customerId}/items",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/cart/index.js:16",
+      "detail": "request GET http://carts/carts/{}/items"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Carts",
+      "method": "GET /carts/{customerId}/merge",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/user/index.js:192",
+      "detail": "request GET http://carts/carts/{}/merge?sessionId={}"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Carts",
+      "method": "GET /carts/{customerId}/merge",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/user/index.js:221",
+      "detail": "request GET http://carts/carts/{}/merge?sessionId={}"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Carts",
+      "method": "GET /carts/{customerId}/merge",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/user/index.js:286",
+      "detail": "request GET http://carts/carts/{}/merge?sessionId={}"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Carts",
+      "method": "PATCH /carts/{customerId}/items",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/cart/index.js:138",
+      "detail": "request PATCH http://carts/carts/{}/items"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Carts",
+      "method": "POST /carts/{customerId}/items",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/cart/index.js:90",
+      "detail": "request POST http://carts/carts/{}/items"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Catalogue",
+      "method": "GET /catalogue/{id}",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/cart/index.js:125",
+      "detail": "request GET http://catalogue/catalogue/{}"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Catalogue",
+      "method": "GET /catalogue/{id}",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/cart/index.js:77",
+      "detail": "request GET http://catalogue/catalogue/{}"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Catalogue",
+      "method": "GET /tags",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/catalogue/index.js:22",
+      "detail": "helpers.simpleHttpRequest GET http://catalogue/tags"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Orders",
+      "method": "GET /orders/search/customerId",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/orders/index.js:22",
+      "detail": "request GET http://orders/orders/search/customerId?sort=date&custId={}"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "Orders",
+      "method": "POST /orders",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/orders/index.js:128",
+      "detail": "request POST http://orders/orders"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "DELETE /**",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/user/index.js:136",
+      "detail": "request DELETE http://user/customers/{}"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "DELETE /**",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/user/index.js:153",
+      "detail": "request DELETE http://user/addresses/{}"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "DELETE /**",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/user/index.js:170",
+      "detail": "request DELETE http://user/cards/{}"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "GET /addresses/**",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/user/index.js:18",
+      "detail": "helpers.simpleHttpRequest GET http://user/addresses"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "GET /cards/**",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/user/index.js:11",
+      "detail": "helpers.simpleHttpRequest GET http://user/cards/{}"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "GET /cards/**",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/user/index.js:21",
+      "detail": "helpers.simpleHttpRequest GET http://user/cards"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "GET /customers/**",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/orders/index.js:60",
+      "detail": "request GET http://user/customers/{}"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "GET /customers/**",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/user/index.js:15",
+      "detail": "helpers.simpleHttpRequest GET http://user/customers"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "GET /customers/**",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/user/index.js:71",
+      "detail": "request GET http://user/customers/{}/cards"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "GET /customers/**",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/user/index.js:8",
+      "detail": "helpers.simpleHttpRequest GET http://user/customers/{}"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "GET /customers/**",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/user/index.js:94",
+      "detail": "request GET http://user/customers/{}/addresses"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "GET /login",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/user/index.js:261",
+      "detail": "request GET http://user/login"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "POST /addresses",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/user/index.js:55",
+      "detail": "request POST http://user/addresses"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "POST /cards",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/user/index.js:119",
+      "detail": "request POST http://user/cards"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "POST /customers",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/user/index.js:35",
+      "detail": "request POST http://user/customers"
+    },
+    {
+      "type": "CALLS",
+      "src": "FrontEnd",
+      "dst": "User",
+      "method": "POST /register",
+      "source": "S2",
+      "kind": "rest_call",
+      "ref": "front-end/api/user/index.js:192",
+      "detail": "request POST http://user/register"
+    },
+    {
+      "type": "USES_DB",
+      "src": "Carts",
+      "dst": "CartsDb",
+      "method": null,
+      "source": "S2",
+      "kind": "driver",
+      "ref": "carts/src/main/java/works/weave/socks/cart/controllers/HealthCheckController.java:20",
+      "detail": "type MongoTemplate (mongodb); identity from a host literal in the same file"
+    },
+    {
+      "type": "USES_DB",
+      "src": "Carts",
+      "dst": "CartsDb",
+      "method": null,
+      "source": "S2",
+      "kind": "driver",
+      "ref": "carts/src/main/java/works/weave/socks/cart/repositories/CartRepository.java:11",
+      "detail": "type MongoRepository (mongodb); identity from the service's own configuration (S1)"
+    },
+    {
+      "type": "USES_DB",
+      "src": "Carts",
+      "dst": "CartsDb",
+      "method": null,
+      "source": "S2",
+      "kind": "driver",
+      "ref": "carts/src/main/java/works/weave/socks/cart/repositories/ItemRepository.java:8",
+      "detail": "type MongoRepository (mongodb); identity from the service's own configuration (S1)"
+    },
+    {
+      "type": "USES_DB",
+      "src": "Catalogue",
+      "dst": "CatalogueDb",
+      "method": null,
+      "source": "S2",
+      "kind": "driver",
+      "ref": "catalogue/cmd/cataloguesvc/main.go:98",
+      "detail": "invocation sqlx.Open (mysql)"
+    },
+    {
+      "type": "USES_DB",
+      "src": "FrontEnd",
+      "dst": "SessionDb",
+      "method": null,
+      "source": "S2",
+      "kind": "driver",
+      "ref": "front-end/config.js:16",
+      "detail": "type RedisStore (redis)"
+    },
+    {
+      "type": "USES_DB",
+      "src": "Orders",
+      "dst": "OrdersDb",
+      "method": null,
+      "source": "S2",
+      "kind": "driver",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/HealthCheckController.java:20",
+      "detail": "type MongoTemplate (mongodb); identity from a host literal in the same file"
+    },
+    {
+      "type": "USES_DB",
+      "src": "Orders",
+      "dst": "OrdersDb",
+      "method": null,
+      "source": "S2",
+      "kind": "driver",
+      "ref": "orders/src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java:12",
+      "detail": "type MongoRepository (mongodb); identity from the service's own configuration (S1)"
+    },
+    {
+      "type": "USES_DB",
+      "src": "QueueMaster",
+      "dst": "Rabbitmq",
+      "method": null,
+      "source": "S2",
+      "kind": "driver",
+      "ref": "queue-master/src/main/java/works/weave/socks/queuemaster/configuration/RabbitMqConfiguration.java:22",
+      "detail": "type CachingConnectionFactory (rabbitmq)"
+    },
+    {
+      "type": "USES_DB",
+      "src": "QueueMaster",
+      "dst": "Rabbitmq",
+      "method": null,
+      "source": "S2",
+      "kind": "driver",
+      "ref": "queue-master/src/main/java/works/weave/socks/queuemaster/configuration/ShippingConsumerConfiguration.java:21",
+      "detail": "type RabbitTemplate (rabbitmq)"
+    },
+    {
+      "type": "USES_DB",
+      "src": "QueueMaster",
+      "dst": "Rabbitmq",
+      "method": null,
+      "source": "S2",
+      "kind": "driver",
+      "ref": "queue-master/src/main/java/works/weave/socks/queuemaster/configuration/ShippingConsumerConfiguration.java:22",
+      "detail": "type RabbitTemplate (rabbitmq)"
+    },
+    {
+      "type": "USES_DB",
+      "src": "QueueMaster",
+      "dst": "Rabbitmq",
+      "method": null,
+      "source": "S2",
+      "kind": "driver",
+      "ref": "queue-master/src/main/java/works/weave/socks/queuemaster/controllers/HealthCheckController.java:24",
+      "detail": "type RabbitTemplate (rabbitmq)"
+    },
+    {
+      "type": "USES_DB",
+      "src": "Shipping",
+      "dst": "Rabbitmq",
+      "method": null,
+      "source": "S2",
+      "kind": "driver",
+      "ref": "shipping/src/main/java/works/weave/socks/shipping/configuration/RabbitMqConfiguration.java:25",
+      "detail": "type CachingConnectionFactory (rabbitmq)"
+    },
+    {
+      "type": "USES_DB",
+      "src": "Shipping",
+      "dst": "Rabbitmq",
+      "method": null,
+      "source": "S2",
+      "kind": "driver",
+      "ref": "shipping/src/main/java/works/weave/socks/shipping/configuration/RabbitMqConfiguration.java:44",
+      "detail": "type RabbitTemplate (rabbitmq)"
+    },
+    {
+      "type": "USES_DB",
+      "src": "Shipping",
+      "dst": "Rabbitmq",
+      "method": null,
+      "source": "S2",
+      "kind": "driver",
+      "ref": "shipping/src/main/java/works/weave/socks/shipping/configuration/RabbitMqConfiguration.java:45",
+      "detail": "type RabbitTemplate (rabbitmq)"
+    },
+    {
+      "type": "USES_DB",
+      "src": "Shipping",
+      "dst": "Rabbitmq",
+      "method": null,
+      "source": "S2",
+      "kind": "driver",
+      "ref": "shipping/src/main/java/works/weave/socks/shipping/controllers/ShippingController.java:24",
+      "detail": "type RabbitTemplate (rabbitmq)"
+    },
+    {
+      "type": "USES_DB",
+      "src": "User",
+      "dst": "UserDb",
+      "method": null,
+      "source": "S2",
+      "kind": "driver",
+      "ref": "user/db/mongodb/mongodb.go:42",
+      "detail": "invocation mgo.DialWithTimeout (mongodb); identity from the service's own configuration (S1)"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.DELETE /carts/{customerId}",
+      "method": "DELETE /carts/{customerId}",
+      "source": "S3",
+      "kind": "rest_mapping",
+      "ref": "carts/src/main/java/works/weave/socks/cart/controllers/CartsController.java:29",
+      "detail": "CartsController.delete -> DELETE /carts/{customerId}"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.DELETE /carts/{customerId}/items/{itemId}",
+      "method": "DELETE /carts/{customerId}/items/{itemId}",
+      "source": "S3",
+      "kind": "rest_mapping",
+      "ref": "carts/src/main/java/works/weave/socks/cart/controllers/ItemsController.java:63",
+      "detail": "ItemsController.removeItem -> DELETE /carts/{customerId}/items/{itemId}"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.DELETE /items/{id}",
+      "method": "DELETE /items/{id}",
+      "source": "S3",
+      "kind": "rest_repository",
+      "ref": "carts/src/main/java/works/weave/socks/cart/repositories/ItemRepository.java:7",
+      "detail": "ItemRepository (item) -> DELETE /items/{id}"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.GET /carts/{customerId}",
+      "method": "GET /carts/{customerId}",
+      "source": "S3",
+      "kind": "rest_mapping",
+      "ref": "carts/src/main/java/works/weave/socks/cart/controllers/CartsController.java:23",
+      "detail": "CartsController.get -> GET /carts/{customerId}"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.GET /carts/{customerId}/items",
+      "method": "GET /carts/{customerId}/items",
+      "source": "S3",
+      "kind": "rest_mapping",
+      "ref": "carts/src/main/java/works/weave/socks/cart/controllers/ItemsController.java:39",
+      "detail": "ItemsController.getItems -> GET /carts/{customerId}/items"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.GET /carts/{customerId}/items/{itemId}",
+      "method": "GET /carts/{customerId}/items/{itemId}",
+      "source": "S3",
+      "kind": "rest_mapping",
+      "ref": "carts/src/main/java/works/weave/socks/cart/controllers/ItemsController.java:33",
+      "detail": "ItemsController.get -> GET /carts/{customerId}/items/{itemId}"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.GET /carts/{customerId}/merge",
+      "method": "GET /carts/{customerId}/merge",
+      "source": "S3",
+      "kind": "rest_mapping",
+      "ref": "carts/src/main/java/works/weave/socks/cart/controllers/CartsController.java:35",
+      "detail": "CartsController.mergeCarts -> GET /carts/{customerId}/merge"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.GET /health",
+      "method": "GET /health",
+      "source": "S3",
+      "kind": "rest_mapping",
+      "ref": "carts/src/main/java/works/weave/socks/cart/controllers/HealthCheckController.java:23",
+      "detail": "HealthCheckController.getHealth -> GET /health"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.GET /items",
+      "method": "GET /items",
+      "source": "S3",
+      "kind": "rest_repository",
+      "ref": "carts/src/main/java/works/weave/socks/cart/repositories/ItemRepository.java:7",
+      "detail": "ItemRepository (collection) -> GET /items"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.GET /items/{id}",
+      "method": "GET /items/{id}",
+      "source": "S3",
+      "kind": "rest_repository",
+      "ref": "carts/src/main/java/works/weave/socks/cart/repositories/ItemRepository.java:7",
+      "detail": "ItemRepository (item) -> GET /items/{id}"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.PATCH /carts/{customerId}/items",
+      "method": "PATCH /carts/{customerId}/items",
+      "source": "S3",
+      "kind": "rest_mapping",
+      "ref": "carts/src/main/java/works/weave/socks/cart/controllers/ItemsController.java:76",
+      "detail": "ItemsController.updateItem -> PATCH /carts/{customerId}/items"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.PATCH /items/{id}",
+      "method": "PATCH /items/{id}",
+      "source": "S3",
+      "kind": "rest_repository",
+      "ref": "carts/src/main/java/works/weave/socks/cart/repositories/ItemRepository.java:7",
+      "detail": "ItemRepository (item) -> PATCH /items/{id}"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.POST /carts/{customerId}/items",
+      "method": "POST /carts/{customerId}/items",
+      "source": "S3",
+      "kind": "rest_mapping",
+      "ref": "carts/src/main/java/works/weave/socks/cart/controllers/ItemsController.java:45",
+      "detail": "ItemsController.addToCart -> POST /carts/{customerId}/items"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.POST /items",
+      "method": "POST /items",
+      "source": "S3",
+      "kind": "rest_repository",
+      "ref": "carts/src/main/java/works/weave/socks/cart/repositories/ItemRepository.java:7",
+      "detail": "ItemRepository (collection) -> POST /items"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Carts",
+      "dst": "Carts.PUT /items/{id}",
+      "method": "PUT /items/{id}",
+      "source": "S3",
+      "kind": "rest_repository",
+      "ref": "carts/src/main/java/works/weave/socks/cart/repositories/ItemRepository.java:7",
+      "detail": "ItemRepository (item) -> PUT /items/{id}"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Catalogue",
+      "dst": "Catalogue.GET /catalogue",
+      "method": "GET /catalogue",
+      "source": "S3",
+      "kind": "rest_route",
+      "ref": "catalogue/transport.go:38",
+      "detail": "Path(/catalogue) -> GET /catalogue"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Catalogue",
+      "dst": "Catalogue.GET /catalogue/images/**",
+      "method": "GET /catalogue/images/**",
+      "source": "S3",
+      "kind": "rest_route",
+      "ref": "catalogue/transport.go:78",
+      "detail": "PathPrefix(/catalogue/images/) -> GET /catalogue/images/**"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Catalogue",
+      "dst": "Catalogue.GET /catalogue/size",
+      "method": "GET /catalogue/size",
+      "source": "S3",
+      "kind": "rest_route",
+      "ref": "catalogue/transport.go:48",
+      "detail": "Path(/catalogue/size) -> GET /catalogue/size"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Catalogue",
+      "dst": "Catalogue.GET /catalogue/{id}",
+      "method": "GET /catalogue/{id}",
+      "source": "S3",
+      "kind": "rest_route",
+      "ref": "catalogue/transport.go:58",
+      "detail": "Path(/catalogue/{id}) -> GET /catalogue/{id}"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Catalogue",
+      "dst": "Catalogue.GET /health/**",
+      "method": "GET /health/**",
+      "source": "S3",
+      "kind": "rest_route",
+      "ref": "catalogue/transport.go:82",
+      "detail": "PathPrefix(/health) -> GET /health/**"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Catalogue",
+      "dst": "Catalogue.GET /tags",
+      "method": "GET /tags",
+      "source": "S3",
+      "kind": "rest_route",
+      "ref": "catalogue/transport.go:68",
+      "detail": "Path(/tags) -> GET /tags"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Orders",
+      "dst": "Orders.DELETE /orders/{id}",
+      "method": "DELETE /orders/{id}",
+      "source": "S3",
+      "kind": "rest_repository",
+      "ref": "orders/src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java:11",
+      "detail": "CustomerOrderRepository (item) -> DELETE /orders/{id}"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Orders",
+      "dst": "Orders.GET /health",
+      "method": "GET /health",
+      "source": "S3",
+      "kind": "rest_mapping",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/HealthCheckController.java:23",
+      "detail": "HealthCheckController.getHealth -> GET /health"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Orders",
+      "dst": "Orders.GET /orders",
+      "method": "GET /orders",
+      "source": "S3",
+      "kind": "rest_repository",
+      "ref": "orders/src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java:11",
+      "detail": "CustomerOrderRepository (collection) -> GET /orders"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Orders",
+      "dst": "Orders.GET /orders/search",
+      "method": "GET /orders/search",
+      "source": "S3",
+      "kind": "rest_repository",
+      "ref": "orders/src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java:11",
+      "detail": "CustomerOrderRepository (search index) -> GET /orders/search"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Orders",
+      "dst": "Orders.GET /orders/search/customerId",
+      "method": "GET /orders/search/customerId",
+      "source": "S3",
+      "kind": "rest_repository",
+      "ref": "orders/src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java:13",
+      "detail": "CustomerOrderRepository.findByCustomerId -> GET /orders/search/customerId"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Orders",
+      "dst": "Orders.GET /orders/{id}",
+      "method": "GET /orders/{id}",
+      "source": "S3",
+      "kind": "rest_repository",
+      "ref": "orders/src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java:11",
+      "detail": "CustomerOrderRepository (item) -> GET /orders/{id}"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Orders",
+      "dst": "Orders.PATCH /orders/{id}",
+      "method": "PATCH /orders/{id}",
+      "source": "S3",
+      "kind": "rest_repository",
+      "ref": "orders/src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java:11",
+      "detail": "CustomerOrderRepository (item) -> PATCH /orders/{id}"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Orders",
+      "dst": "Orders.POST /orders",
+      "method": "POST /orders",
+      "source": "S3",
+      "kind": "rest_repository",
+      "ref": "orders/src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java:11",
+      "detail": "CustomerOrderRepository (collection) -> POST /orders"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Orders",
+      "dst": "Orders.PUT /orders/{id}",
+      "method": "PUT /orders/{id}",
+      "source": "S3",
+      "kind": "rest_repository",
+      "ref": "orders/src/main/java/works/weave/socks/orders/repositories/CustomerOrderRepository.java:11",
+      "detail": "CustomerOrderRepository (item) -> PUT /orders/{id}"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Payment",
+      "dst": "Payment.GET /health",
+      "method": "GET /health",
+      "source": "S3",
+      "kind": "rest_route",
+      "ref": "payment/transport.go:36",
+      "detail": "Path(/health) -> GET /health"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Payment",
+      "dst": "Payment.POST /paymentAuth",
+      "method": "POST /paymentAuth",
+      "source": "S3",
+      "kind": "rest_route",
+      "ref": "payment/transport.go:29",
+      "detail": "Path(/paymentAuth) -> POST /paymentAuth"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "QueueMaster",
+      "dst": "QueueMaster.GET /health",
+      "method": "GET /health",
+      "source": "S3",
+      "kind": "rest_mapping",
+      "ref": "queue-master/src/main/java/works/weave/socks/queuemaster/controllers/HealthCheckController.java:27",
+      "detail": "HealthCheckController.getHealth -> GET /health"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Shipping",
+      "dst": "Shipping.GET /health",
+      "method": "GET /health",
+      "source": "S3",
+      "kind": "rest_mapping",
+      "ref": "shipping/src/main/java/works/weave/socks/shipping/controllers/ShippingController.java:52",
+      "detail": "ShippingController.getHealth -> GET /health"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Shipping",
+      "dst": "Shipping.GET /shipping",
+      "method": "GET /shipping",
+      "source": "S3",
+      "kind": "rest_mapping",
+      "ref": "shipping/src/main/java/works/weave/socks/shipping/controllers/ShippingController.java:26",
+      "detail": "ShippingController.getShipping -> GET /shipping"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Shipping",
+      "dst": "Shipping.GET /shipping/{id}",
+      "method": "GET /shipping/{id}",
+      "source": "S3",
+      "kind": "rest_mapping",
+      "ref": "shipping/src/main/java/works/weave/socks/shipping/controllers/ShippingController.java:31",
+      "detail": "ShippingController.getShippingById -> GET /shipping/{id}"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "Shipping",
+      "dst": "Shipping.POST /shipping",
+      "method": "POST /shipping",
+      "source": "S3",
+      "kind": "rest_mapping",
+      "ref": "shipping/src/main/java/works/weave/socks/shipping/controllers/ShippingController.java:37",
+      "detail": "ShippingController.postShipping -> POST /shipping"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.DELETE /**",
+      "method": "DELETE /**",
+      "source": "S3",
+      "kind": "rest_route",
+      "ref": "user/api/transport.go:86",
+      "detail": "PathPrefix(/) -> DELETE /**"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.GET /addresses/**",
+      "method": "GET /addresses/**",
+      "source": "S3",
+      "kind": "rest_route",
+      "ref": "user/api/transport.go:62",
+      "detail": "PathPrefix(/addresses) -> GET /addresses/**"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.GET /cards/**",
+      "method": "GET /cards/**",
+      "source": "S3",
+      "kind": "rest_route",
+      "ref": "user/api/transport.go:56",
+      "detail": "PathPrefix(/cards) -> GET /cards/**"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.GET /customers/**",
+      "method": "GET /customers/**",
+      "source": "S3",
+      "kind": "rest_route",
+      "ref": "user/api/transport.go:50",
+      "detail": "PathPrefix(/customers) -> GET /customers/**"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.GET /health/**",
+      "method": "GET /health/**",
+      "source": "S3",
+      "kind": "rest_route",
+      "ref": "user/api/transport.go:92",
+      "detail": "PathPrefix(/health) -> GET /health/**"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.GET /login",
+      "method": "GET /login",
+      "source": "S3",
+      "kind": "rest_route",
+      "ref": "user/api/transport.go:38",
+      "detail": "Path(/login) -> GET /login"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.POST /addresses",
+      "method": "POST /addresses",
+      "source": "S3",
+      "kind": "rest_route",
+      "ref": "user/api/transport.go:74",
+      "detail": "Path(/addresses) -> POST /addresses"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.POST /cards",
+      "method": "POST /cards",
+      "source": "S3",
+      "kind": "rest_route",
+      "ref": "user/api/transport.go:80",
+      "detail": "Path(/cards) -> POST /cards"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.POST /customers",
+      "method": "POST /customers",
+      "source": "S3",
+      "kind": "rest_route",
+      "ref": "user/api/transport.go:68",
+      "detail": "Path(/customers) -> POST /customers"
+    },
+    {
+      "type": "EXPOSES",
+      "src": "User",
+      "dst": "User.POST /register",
+      "method": "POST /register",
+      "source": "S3",
+      "kind": "rest_route",
+      "ref": "user/api/transport.go:44",
+      "detail": "Path(/register) -> POST /register"
+    },
+    {
+      "type": "CALLS",
+      "src": "Orders",
+      "dst": "Carts",
+      "method": "GET /carts/{customerId}/items",
+      "source": "S5",
+      "kind": "curated",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:71; front-end/api/orders/index.js:74; front-end/api/endpoints.js:20",
+      "detail": "asyncGetService.getDataList(item.items, ...): item.items is set by the front-end to endpoints.cartsUrl + \"/\" + custId + \"/items\" (http://carts/carts/<custId>/items). (by KG build 2026-12-18, approved by the author 2026-12-23)"
+    },
+    {
+      "type": "CALLS",
+      "src": "Orders",
+      "dst": "Payment",
+      "method": "POST /paymentAuth",
+      "source": "S5",
+      "kind": "curated",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:85; orders/src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java:11",
+      "detail": "asyncGetService.postResource(config.getPaymentUri(), ...): the URI is built by OrdersConfigurationProperties as new ServiceUri(new Hostname(\"payment\"), new Domain(domain), \"/paymentAuth\") with domain empty by default; S2 cannot evaluate the helper class. (by KG build 2026-12-18, approved by the author 2026-12-23)"
+    },
+    {
+      "type": "CALLS",
+      "src": "Orders",
+      "dst": "Shipping",
+      "method": "POST /shipping",
+      "source": "S5",
+      "kind": "curated",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:101; orders/src/main/java/works/weave/socks/orders/config/OrdersConfigurationProperties.java:15",
+      "detail": "asyncGetService.postResource(config.getShippingUri(), ...): the URI is built by OrdersConfigurationProperties as new ServiceUri(new Hostname(\"shipping\"), new Domain(domain), \"/shipping\"); S2 cannot evaluate the helper class. (by KG build 2026-12-18, approved by the author 2026-12-23)"
+    },
+    {
+      "type": "CALLS",
+      "src": "Orders",
+      "dst": "User",
+      "method": "GET /addresses/**",
+      "source": "S5",
+      "kind": "curated",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:62; front-end/api/orders/index.js:91; user/users/links.go:26",
+      "detail": "asyncGetService.getResource(item.address, ...): item.address is the self link of the first address returned by user (http://user/addresses/<id>), set by the front-end before POST /orders. (by KG build 2026-12-18, approved by the author 2026-12-23)"
+    },
+    {
+      "type": "CALLS",
+      "src": "Orders",
+      "dst": "User",
+      "method": "GET /cards/**",
+      "source": "S5",
+      "kind": "curated",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:68; front-end/api/orders/index.js:106; user/users/links.go:26",
+      "detail": "asyncGetService.getResource(item.card, ...): item.card is the self link of the first card returned by user (http://user/cards/<id>), set by the front-end before POST /orders. (by KG build 2026-12-18, approved by the author 2026-12-23)"
+    },
+    {
+      "type": "CALLS",
+      "src": "Orders",
+      "dst": "User",
+      "method": "GET /customers/**",
+      "source": "S5",
+      "kind": "curated",
+      "ref": "orders/src/main/java/works/weave/socks/orders/controllers/OrdersController.java:65; front-end/api/orders/index.js:67; user/users/links.go:26; user/docker/user/Dockerfile-release:22",
+      "detail": "asyncGetService.getResource(item.customer, ...): item.customer is the hypermedia link the front-end copies from user's GET /customers/{id} response (_links.customer.href); user builds its links as http://<HATEAOS>/customers/<id> and its release image sets HATEAOS=user. (by KG build 2026-12-18, approved by the author 2026-12-23)"
+    }
+  ]
+}
