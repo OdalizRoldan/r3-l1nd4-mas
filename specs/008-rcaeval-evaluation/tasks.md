@@ -183,6 +183,20 @@
   Erratum: the RE2-TT RCD reference was the multi-source RCD row of RCAEval Table 6
   (0.10/0.64/0.54); the metric RCD row is 0.09/0.13/0.13 (GALA+ 0.10/0.19), so the "AC@3
   discrepancy" of 2026-12-04 and 2026-12-14 is withdrawn (README, RE2-TT erratum).
+  **Progress (2026-12-22), RE3/RE1 queue finished (2026-12-18):** the last eight jobs are in
+  `experiments/v2/baselines/` (provenance repo-relative, every registry case covered,
+  cross-check OK where a case completed). Failed = miss, AC@1 / AC@3 / Avg@5 (one unseeded
+  run for RCD): RE3-OB RCD 0.700/0.733/0.720, MicroRank 0.000/0.033/0.020 (2 failed);
+  RE3-SS RCD 0.100/0.467/0.460; RE3-TT RCD 0.000/0.000/0.007, MicroRank fails on all 30
+  (same post-injection KeyError and same cases as TraceRCA); RE1-OB RCD 0.560/0.680/0.675;
+  RE1-SS RCD 0.384/0.488/0.498 (1 failed, Windows file lock in the resume wrapper);
+  RE1-TT RCD 0.096/0.176/0.158. RE1 reference fixed: Pham et al., ASE'24 (DOI
+  10.1145/3691620.3695065) Table 5, Avg@5 per fault only, mean of 10 runs, t_Delta = 0 rows;
+  BARO FSE'24 used a 100-case set without DISK, not RE1. Avg@5 ours vs published: BARO within
+  0.01 on OB/SS; RCD gaps within the measured run-to-run spread; unexplained gaps CIRCA RE1-SS
+  (mem 0.89 vs 0.98, delay, loss), CIRCA RE1-OB disk (0.93 vs 0.70), BARO RE1-TT delay (0.58
+  vs 0.77); causes unchecked (README, "RE1 against ASE'24 Table 5"). Stays [~]: CIRCA and
+  mmCIRCA on RE3-TT and CIRCA on RE1-TT are still deferred.
 - [~] **RCE-007** B0 chance, A8 L0-only on all cases.
   **Progress (2026-11-30):** B0 done on RE2-OB, RE2-SS and RE2-TT (90 cases each) by
   `agent_v2/baselines/chance.py` -> `experiments/v2/baselines/<dataset>/b0_chance.json`.
@@ -204,9 +218,7 @@
   0.450/0.850/0.777, A8b 0.550/0.883/0.820; SS A8 = A8b 0.311/0.900/0.762; TT A8
   0.322/0.556/0.533, A8b 0.344/0.600/0.580 (BARO 0.667/0.822/0.800). False rejections of
   the true service on test: 1/60 OB, 5/90 TT (0 on dev). Dev rows reproduce RCE-008.
-  Pending: A8/A8b on the case360/control360 caches (built 2026-12-17, PR #57) as part of
-  the healthy controls (RCE-024); A8 has no "no incident" output, so on controls only the
-  L0 anomaly counts and the A8b rejections are informative.
+  A8/A8b on the case360/control360 caches: done 2026-12-18, see the RCE-024 note.
   **Progress (2026-12-17), B0 on RE3 and RE1:** `chance.py` takes the nine datasets (RE1
   metrics file as RCAEval picks it, RE3-TT batch folder, header-only traces = no traces);
   RE2 B0 re-run identical except date and wall time. AC@1 / AC@3 = Avg@5: RE3-OB
@@ -370,6 +382,17 @@
 - [ ] **RCE-022** Main arms A2, A4, B2 on the other admitted models.
 - [ ] **RCE-023** B2 simple harness and B3 contemporary agent on OB test.
 - [ ] **RCE-024** Healthy controls for all arms run on OB.
+  **Progress (2026-12-18), no-LLM arms only (task stays open for the LLM arms):**
+  `a8_all.py --variant {case360,control360}` on the RE2 caches of those variants (270 cases
+  each, checked against their manifests) -> `experiments/v2/baselines/re2-{ob,ss,tt}/
+  {a8,a8b}_{case360,control360}.json`, `a8_summary_{case360,control360}.json`; `main`
+  outputs unchanged. Window effect, test AC@1 / AC@3 / Avg@5, main -> case360: OB A8b
+  0.550/0.883/0.820 -> 0.517/0.850/0.807, TT A8b 0.344/0.600/0.580 -> 0.267/0.567/0.536,
+  SS 0.311/0.900/0.762 -> 0.322/0.833/0.738. Controls: L0 flags entities in every window
+  (median OB 6, SS 7, TT 28.5; min 2/2/14) and L3 confirms the A8b top-1 in 41/90 OB and
+  82/90 TT healthy windows (SS: no topology, INCONCLUSIVE 90/90); A8b is never empty. So
+  L0 + L3 cannot answer "no incident"; the false-positive rate must come from the LLM arms.
+  Notes in `experiments/v2/baselines/README.md`.
 - [ ] **RCE-025** Perturbation (neutral level only since 2026-12-09) for A2/A4 x 2 models;
   leak gate; TOST.
   **Progress (2026-12-16):** infrastructure ready (branch v2/rce-025-perturb-infra). Renamed
@@ -491,6 +514,17 @@
   `analysis_options` key. Tests in `tests/v2/test_stats.py` (type I sanity on null data,
   exact tiny cases, option recording, defaults unchanged). Not covered: between-subset
   contrasts (H4-size, H2/H3) and the GEE (descriptive, OPEN-16).
+  **Note (2026-12-18): dev files regenerated after the RE3/RE1 registry change.** The three
+  `experiments/v2/results/dev/` files recorded registry sha256 `f99da3b3d146` (commit
+  `0c69523`); after RCE-003 (RE3 and RE1 cases) the registry is `6ffb812a18ce`. Rerun with
+  the commands of `experiments/v2/results/README.md` (current defaults, no options) at
+  `b172b4d`. Only provenance changed: `commit`, `inputs.registry.sha256`,
+  `inputs.code_sha256` of `stats/compare.py` and `stats/methods.py`, plus the
+  `parameters.analysis_options` key (all defaults) added by the 2026-12-17 code; schema
+  still `rce050-stats/1`, every statistic identical (key-by-key comparison). No generated
+  macro or table reads these files (RDS-070 macros read the run directories).
+  `experiments/v2/results/prereg_sim/power_sim.json` still records the old registry hash
+  and was not regenerated here.
 - [ ] **RCE-051** Macros and tables via 007 RDS-070 into the docs repo.
 - [ ] **RCE-052** Cost-effectiveness tables (successes per 1k tokens).
 - [ ] **RCE-053** Anonymized artifact bundle ready for a DOI deposit.

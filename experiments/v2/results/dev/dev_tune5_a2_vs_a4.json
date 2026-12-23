@@ -938,7 +938,7 @@
    ]
   }
  ],
- "commit": "0c69523",
+ "commit": "b172b4d",
  "comparisons": [
   {
    "first": "A2",
@@ -1368,12 +1368,12 @@
   "code_sha256": {
    "agent_v2/reporting/macros.py": "5de187b8da813a4e7150a0879e79250017ed5d71a4ad83a5bd71c03397c1351e",
    "agent_v2/scoring/rcaeval_metrics.py": "46d5e0887547df4e93ba9ed44f396b7d5f40006392bcd31b805b3517b5028b5b",
-   "agent_v2/stats/compare.py": "df2517e1e2dd7ea40b6b8fb937645c76b043bdf4da19efc83f74d62e16911148",
-   "agent_v2/stats/methods.py": "37e6d1014c07f324d997f1cd7ed0e5843b2e495493a9bb7532aeb62cca310bda"
+   "agent_v2/stats/compare.py": "873c8894522733b2ac6091e4a63cc4d6c7a1e8d54ed1527739e7dc85c821475d",
+   "agent_v2/stats/methods.py": "5a2226435118b6c1abb287ec114be0389f6227e4076a94187d9d7d97cab32d9a"
   },
   "registry": {
    "path": "experiments/v2/cases.csv",
-   "sha256": "f99da3b3d1463c844e71e84d082c4b0516d8ed7bb3bacf81a647544d193a999e"
+   "sha256": "6ffb812a18ce6506504ce615cca3642985c009abc5ec1e6415d7ed815056fcca"
   },
   "runs": [
    {
@@ -1432,6 +1432,62 @@
  },
  "parameters": {
   "alpha": 0.05,
+  "analysis_options": {
+   "bootstrap_strata": {
+    "choices": [
+     "system_fault",
+     "system"
+    ],
+    "open_point": "OPEN-13",
+    "strata": [
+     "dataset",
+     "system",
+     "fault"
+    ],
+    "value": "system_fault"
+   },
+   "defaults": true,
+   "family_test": {
+    "choices": [
+     "mcnemar",
+     "signflip"
+    ],
+    "open_point": "OPEN-12",
+    "value": "mcnemar"
+   },
+   "model_interactions": {
+    "open_point": "OPEN-16",
+    "test": "cluster sign-flip",
+    "value": []
+   },
+   "secondary_family": {
+    "open_point": "OPEN-4",
+    "path": null,
+    "value": "pairs_present"
+   },
+   "signflip": {
+    "cluster": [
+     "dataset",
+     "system",
+     "service",
+     "fault"
+    ],
+    "enabled": false,
+    "exact_max_clusters": 20,
+    "flips": 100000,
+    "open_point": "OPEN-12",
+    "seed": 20261216,
+    "statistic": "mean over cases of the per-case AC@1 difference"
+   },
+   "unequal_reps": {
+    "choices": [
+     "refuse",
+     "rep1"
+    ],
+    "open_point": "OPEN-10",
+    "value": "refuse"
+   }
+  },
   "bootstrap": {
    "ci_level": 0.95,
    "ci_method": "percentile",
