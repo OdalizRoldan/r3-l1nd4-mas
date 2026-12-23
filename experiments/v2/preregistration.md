@@ -189,7 +189,28 @@ sha256) before tagging; this draft does not contain them [OPEN-8]:
 - `config/v2/budgets.yaml`: tool calls, LLM calls, input/output tokens,
   wall-clock per case (identical for all arms); windows `W_n`, `W_a` (007
   default 10 min / 10 min); L3 `tol`.
-- `config/v2/arms.yaml` including the embedding winner (007 FR12).
+- `config/v2/arms.yaml` including the embedding winner (007 FR12) and the RAG
+  retrieval variant and character cap (007 FR12b, RDS-044; see the note below).
+
+**Note added 2026-12-22, before the retrieval check is rerun (RDS-044).** The author
+approved two code-retrieval changes to the RAG backend used by every arm with
+`knowledge: rag` (A3, A4, A9t-A4): R1, hybrid retrieval (BM25 over the same chunks with
+an identifier-aware tokenizer, k1 = 1.2, b = 0.75, fused with the dense ranking by
+reciprocal rank fusion with constant 60), and R4, deterministic expansion of each entity
+name in the lexical query into its identifier variants (rule in
+`agent_v2/knowledge/rag/lexical.py`). Declared variants: V0 `dense_v0` (the RDS-042
+backend), V1 `hybrid_v1` (R1), V4 `hybrid_qexp_v4` (R1+R4). Decision rule: R1+R4 is
+adopted as approved by the author; the retrieval check (`retrieval_eval.py --variants`,
+the same 37 RDS-042 queries, embedder `qwen3-embedding-8b`, k = 5) reports recall@5 and
+recall@10 per tool and overall for V0, V1 and V4, plus the returned characters per call,
+as descriptive evidence only; no constant is tuned on it and no other variant is tried.
+k = 5 and a cap of 12 000 returned characters per knowledge-tool call apply to every
+variant. Not adopted: chunk headers (R2), syntax-aware chunking (R3), rerankers, LLM
+query rewriting, embedder changes. `arms.yaml` sha256 after the change (file bytes):
+`a875ecdfabfd2888e2beee701b817f020e34b3f4684c156615c585f96c15b32b` (runner
+`config_sha256.arms_yaml` `8abcab392d215e5db5f27dd289f7ffede3c0697cb89459f3a7c8fdf7e49338fc`).
+A3/A4 dev runs and token measurements made with the dense-only backend (RCE-011/012) are
+not comparable with the adopted variant.
 - `config/v2/models.yaml` (model ids; vLLM version, quantization and parser as
   recorded by the admission gate).
 - Prompt files and commit of `agent_v2/`.

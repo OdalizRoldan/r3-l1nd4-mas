@@ -6,9 +6,19 @@
 # agent_v2/knowledge/rag/retrieval_eval.py). Overall recall@5 0.421 vs 0.264 (nomic-embed-text).
 # Query embeddings at run time need the endpoint in VLLM_BASE_URL; the document vectors are
 # the cached index recorded in experiments/v2/rag/<sys>/index_qwen3-embedding-8b.json.
+#
+# Retrieval variant (RDS-044, approved by the author 2026-12-22, before the preregistration
+# freeze): hybrid_qexp_v4 = dense ranking + code-aware BM25 over the same chunks, fused by
+# reciprocal rank fusion (constant 60), with the BM25 query expanded into the identifier
+# variants of each entity name (agent_v2/knowledge/rag/lexical.py). dense_v0 is the RDS-042
+# behaviour and hybrid_v1 is R1 alone; both stay selectable here. max_result_chars caps the
+# characters returned per knowledge-tool call, equal for every variant. Descriptive evidence:
+# experiments/v2/rag/retrieval_eval_rds044.{json,md}.
 rag:
   embedder: qwen3-embedding-8b
   k: 5
+  variant: hybrid_qexp_v4
+  max_result_chars: 12000
 
 # Arms of spec 008 that the runner can run (spec 008 §3, arms table). Hierarchical arms use
 # all three evidence agents unless `evidence_agents` says otherwise (RDS-052).

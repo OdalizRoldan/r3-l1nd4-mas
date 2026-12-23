@@ -1,0 +1,27 @@
+{
+ "system": "OB",
+ "level": "original",
+ "source_index": "qwen3-embedding-8b",
+ "chunks_sha256": "f97ac073f85976751fef1f71e0a1b7f5ff6fcd0988c1ab183e220796075d81c5",
+ "bm25": {
+  "tokenizer": "ident-v1",
+  "k1": 1.2,
+  "b": 0.75,
+  "idf": "ln(1 + (N - df + 0.5) / (df + 0.5))",
+  "min_term_len": 2,
+  "n_docs": 146,
+  "avgdl": 252.6233,
+  "vocab_size": 3096,
+  "vocab_sha256": "bdc86c2f3feda44156f7557a143ec62d4673a5e7a7274ef324fecdb3bacf1b76",
+  "df_sha256": "a3fb54fef0c0a80042ed0841664ed49eb47378333f8af8189a3f78157f3d415b"
+ },
+ "rrf_k": 60,
+ "expansion": {
+  "service_suffix": "service",
+  "env_suffixes": [
+   "_ADDR",
+   "_HOST",
+   "_PORT"
+  ]
+ }
+}

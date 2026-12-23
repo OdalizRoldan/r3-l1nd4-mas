@@ -1,0 +1,3559 @@
+{
+ "embedder": "qwen3-embedding-8b",
+ "k": 5,
+ "max_result_chars": 12000,
+ "rrf_k": 60,
+ "variants": {
+  "bm25_v1": {
+   "dense": false,
+   "lexical": true,
+   "expand": false
+  },
+  "bm25_qexp_v4": {
+   "dense": false,
+   "lexical": true,
+   "expand": true
+  }
+ },
+ "per_query": {
+  "bm25_v1": [
+   {
+    "system": "OB",
+    "tool": "get_dependencies",
+    "args": {
+     "service": "cartservice"
+    },
+    "n_gold": 2,
+    "top10": [
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "helm-chart/values.yaml:1-60",
+     "src/cartservice/src/services/CartService.cs:1-51",
+     "src/cartservice/src/Startup.cs:46-84",
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:46-105",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:46-105",
+     "src/cartservice/src/services/HealthCheckService.cs:1-41",
+     "helm-chart/values.yaml:181-197"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.5,
+    "hit@10": 1.0,
+    "chars": 8755,
+    "approx_tokens": 2189,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_dependencies",
+    "args": {
+     "service": "checkoutservice"
+    },
+    "n_gold": 14,
+    "top10": [
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:46-105",
+     "helm-chart/values.yaml:1-60",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:46-105",
+     "src/cartservice/src/Startup.cs:46-84",
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/cartservice/src/services/CartService.cs:1-51",
+     "src/frontend/deployment_details.go:1-60",
+     "src/cartservice/src/services/HealthCheckService.cs:1-41"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 11617,
+    "approx_tokens": 2905,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_dependencies",
+    "args": {
+     "service": "frontend"
+    },
+    "n_gold": 18,
+    "top10": [
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:46-105",
+     "helm-chart/values.yaml:1-60",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:46-105",
+     "src/frontend/deployment_details.go:1-60",
+     "src/cartservice/src/Startup.cs:46-84",
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/cartservice/src/services/CartService.cs:1-51",
+     "src/cartservice/src/services/HealthCheckService.cs:1-41"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 11617,
+    "approx_tokens": 2905,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_dependencies",
+    "args": {
+     "service": "recommendationservice"
+    },
+    "n_gold": 2,
+    "top10": [
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:46-105",
+     "helm-chart/values.yaml:136-195",
+     "helm-chart/values.yaml:1-60",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:46-105",
+     "src/cartservice/src/Startup.cs:46-84",
+     "src/recommendationservice/client.py:1-39",
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/cartservice/src/services/CartService.cs:1-51"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 9996,
+    "approx_tokens": 2499,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_dependents",
+    "args": {
+     "service": "redis"
+    },
+    "n_gold": 2,
+    "top10": [
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/cartservice/src/Startup.cs:46-84",
+     "src/cartservice/src/services/CartService.cs:1-51",
+     "src/cartservice/src/services/HealthCheckService.cs:1-41",
+     "src/currencyservice/server.js:91-150",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:1-60",
+     "src/emailservice/logger.py:1-41",
+     "src/recommendationservice/logger.py:1-41",
+     "src/currencyservice/server.js:136-195"
+    ],
+    "recall@5": 0.5,
+    "hit@5": 1.0,
+    "recall@10": 0.5,
+    "hit@10": 1.0,
+    "chars": 7588,
+    "approx_tokens": 1897,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_dependents",
+    "args": {
+     "service": "currencyservice"
+    },
+    "n_gold": 5,
+    "top10": [
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/currencyservice/server.js:91-150",
+     "src/currencyservice/server.js:136-195",
+     "src/cartservice/src/services/CartService.cs:1-51",
+     "src/cartservice/src/services/HealthCheckService.cs:1-41",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:1-60",
+     "src/currencyservice/client.js:1-60",
+     "src/emailservice/logger.py:1-41",
+     "src/recommendationservice/logger.py:1-41"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 7705,
+    "approx_tokens": 1927,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_dependents",
+    "args": {
+     "service": "recommendationservice"
+    },
+    "n_gold": 2,
+    "top10": [
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/recommendationservice/logger.py:1-41",
+     "src/cartservice/src/services/CartService.cs:1-51",
+     "protos/demo.proto:46-105",
+     "src/cartservice/src/services/HealthCheckService.cs:1-41",
+     "src/currencyservice/server.js:91-150",
+     "src/recommendationservice/client.py:1-39",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:1-60",
+     "src/emailservice/logger.py:1-41"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 6927,
+    "approx_tokens": 1732,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_dependents",
+    "args": {
+     "service": "productcatalogservice"
+    },
+    "n_gold": 7,
+    "top10": [
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/cartservice/src/services/CartService.cs:1-51",
+     "src/cartservice/src/services/HealthCheckService.cs:1-41",
+     "src/currencyservice/server.js:91-150",
+     "protos/demo.proto:46-105",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:1-60",
+     "src/emailservice/logger.py:1-41",
+     "src/recommendationservice/logger.py:1-41",
+     "src/currencyservice/server.js:136-195"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 7438,
+    "approx_tokens": 1860,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_paths",
+    "args": {
+     "source": "checkoutservice",
+     "target": "redis"
+    },
+    "n_gold": 5,
+    "top10": [
+     "src/cartservice/src/Startup.cs:46-84",
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/checkoutservice/money/money.go:46-105",
+     "src/emailservice/logger.py:1-41",
+     "src/recommendationservice/logger.py:1-41",
+     "kubernetes-manifests/redis.yaml:1-60",
+     "src/frontend/money/money.go:46-105",
+     "src/cartservice/src/services/HealthCheckService.cs:1-41",
+     "kubernetes-manifests/loadgenerator.yaml:1-60",
+     "kubernetes-manifests/checkoutservice.yaml:1-60"
+    ],
+    "recall@5": 0.2,
+    "hit@5": 1.0,
+    "recall@10": 0.2,
+    "hit@10": 1.0,
+    "chars": 8147,
+    "approx_tokens": 2037,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_paths",
+    "args": {
+     "source": "frontend",
+     "target": "emailservice"
+    },
+    "n_gold": 4,
+    "top10": [
+     "src/cartservice/src/Startup.cs:46-84",
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/emailservice/logger.py:1-41",
+     "kubernetes-manifests/loadgenerator.yaml:1-60",
+     "src/recommendationservice/logger.py:1-41",
+     "src/frontend/money/money.go:46-105",
+     "kubernetes-manifests/loadgenerator.yaml:46-82",
+     "kubernetes-manifests/emailservice.yaml:1-60",
+     "src/checkoutservice/money/money.go:46-105",
+     "src/cartservice/src/services/HealthCheckService.cs:1-41"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 7339,
+    "approx_tokens": 1835,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_paths",
+    "args": {
+     "source": "frontend",
+     "target": "paymentservice"
+    },
+    "n_gold": 4,
+    "top10": [
+     "src/cartservice/src/Startup.cs:46-84",
+     "src/cartservice/src/Startup.cs:1-60",
+     "kubernetes-manifests/loadgenerator.yaml:1-60",
+     "src/emailservice/logger.py:1-41",
+     "src/recommendationservice/logger.py:1-41",
+     "src/frontend/money/money.go:46-105",
+     "kubernetes-manifests/loadgenerator.yaml:46-82",
+     "src/checkoutservice/money/money.go:46-105",
+     "src/cartservice/src/services/HealthCheckService.cs:1-41",
+     "kubernetes-manifests/paymentservice.yaml:1-60"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 7339,
+    "approx_tokens": 1835,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_paths",
+    "args": {
+     "source": "frontend",
+     "target": "redis"
+    },
+    "n_gold": 6,
+    "top10": [
+     "src/cartservice/src/Startup.cs:46-84",
+     "src/cartservice/src/Startup.cs:1-60",
+     "kubernetes-manifests/loadgenerator.yaml:1-60",
+     "src/emailservice/logger.py:1-41",
+     "src/recommendationservice/logger.py:1-41",
+     "src/frontend/money/money.go:46-105",
+     "kubernetes-manifests/redis.yaml:1-60",
+     "kubernetes-manifests/loadgenerator.yaml:46-82",
+     "src/checkoutservice/money/money.go:46-105",
+     "src/cartservice/src/services/HealthCheckService.cs:1-41"
+    ],
+    "recall@5": 0.16666666666666666,
+    "hit@5": 1.0,
+    "recall@10": 0.16666666666666666,
+    "hit@10": 1.0,
+    "chars": 7339,
+    "approx_tokens": 1835,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_datastores",
+    "args": {
+     "service": "cartservice"
+    },
+    "n_gold": 2,
+    "top10": [
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:46-105",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:46-105",
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:91-150",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:91-150",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:136-169",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:136-184",
+     "src/cartservice/src/Startup.cs:46-84"
+    ],
+    "recall@5": 0.5,
+    "hit@5": 1.0,
+    "recall@10": 0.5,
+    "hit@10": 1.0,
+    "chars": 11988,
+    "approx_tokens": 2997,
+    "truncated": true
+   },
+   {
+    "system": "OB",
+    "tool": "describe_service",
+    "args": {
+     "service": "productcatalogservice"
+    },
+    "n_gold": 3,
+    "top10": [
+     "kubernetes-manifests/productcatalogservice.yaml:1-60",
+     "kubernetes-manifests/recommendationservice.yaml:1-60",
+     "kubernetes-manifests/checkoutservice.yaml:1-60",
+     "kubernetes-manifests/shippingservice.yaml:1-60",
+     "kubernetes-manifests/currencyservice.yaml:1-60",
+     "kubernetes-manifests/paymentservice.yaml:1-60",
+     "kubernetes-manifests/emailservice.yaml:1-60",
+     "kubernetes-manifests/adservice.yaml:1-60",
+     "kubernetes-manifests/cartservice.yaml:1-60",
+     "kubernetes-manifests/redis.yaml:1-60"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 5634,
+    "approx_tokens": 1409,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "describe_service",
+    "args": {
+     "service": "cartservice"
+    },
+    "n_gold": 3,
+    "top10": [
+     "kubernetes-manifests/cartservice.yaml:1-60",
+     "helm-chart/values.yaml:1-60",
+     "kubernetes-manifests/shippingservice.yaml:1-60",
+     "kubernetes-manifests/currencyservice.yaml:1-60",
+     "kubernetes-manifests/paymentservice.yaml:1-60",
+     "kubernetes-manifests/productcatalogservice.yaml:1-60",
+     "kubernetes-manifests/emailservice.yaml:1-60",
+     "kubernetes-manifests/adservice.yaml:1-60",
+     "kubernetes-manifests/recommendationservice.yaml:1-60",
+     "kubernetes-manifests/checkoutservice.yaml:1-60"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 6101,
+    "approx_tokens": 1526,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "describe_service",
+    "args": {
+     "service": "checkoutservice"
+    },
+    "n_gold": 1,
+    "top10": [
+     "kubernetes-manifests/checkoutservice.yaml:1-60",
+     "kubernetes-manifests/shippingservice.yaml:1-60",
+     "kubernetes-manifests/currencyservice.yaml:1-60",
+     "kubernetes-manifests/paymentservice.yaml:1-60",
+     "kubernetes-manifests/productcatalogservice.yaml:1-60",
+     "kubernetes-manifests/emailservice.yaml:1-60",
+     "kubernetes-manifests/adservice.yaml:1-60",
+     "kubernetes-manifests/recommendationservice.yaml:1-60",
+     "kubernetes-manifests/cartservice.yaml:1-60",
+     "kubernetes-manifests/redis.yaml:1-60"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 5540,
+    "approx_tokens": 1385,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "describe_service",
+    "args": {
+     "service": "paymentservice"
+    },
+    "n_gold": 1,
+    "top10": [
+     "kubernetes-manifests/paymentservice.yaml:1-60",
+     "kubernetes-manifests/checkoutservice.yaml:1-60",
+     "src/paymentservice/logger.js:1-27",
+     "protos/demo.proto:136-195",
+     "kubernetes-manifests/shippingservice.yaml:1-60",
+     "kubernetes-manifests/currencyservice.yaml:1-60",
+     "kubernetes-manifests/productcatalogservice.yaml:1-60",
+     "kubernetes-manifests/emailservice.yaml:1-60",
+     "kubernetes-manifests/adservice.yaml:1-60",
+     "kubernetes-manifests/recommendationservice.yaml:1-60"
+    ],
+    "recall@5": 1.0,
+    "hit@5": 1.0,
+    "recall@10": 1.0,
+    "hit@10": 1.0,
+    "chars": 5417,
+    "approx_tokens": 1355,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_dependencies",
+    "args": {
+     "service": "ts-voucher-service"
+    },
+    "n_gold": 4,
+    "top10": [
+     "ts-voucher-service/server.py:91-150",
+     "ts-voucher-service/server.py:136-155",
+     "curated/curated.yaml:1-17",
+     "ts-voucher-service/server.py:46-105",
+     "ts-voucher-service/server.py:1-60",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:46-105",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1396-1455",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:181-240",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1981-2013",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:226-285"
+    ],
+    "recall@5": 1.0,
+    "hit@5": 1.0,
+    "recall@10": 1.0,
+    "hit@10": 1.0,
+    "chars": 8315,
+    "approx_tokens": 2079,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_dependencies",
+    "args": {
+     "service": "ts-admin-basic-info-service"
+    },
+    "n_gold": 20,
+    "top10": [
+     "curated/curated.yaml:1-17",
+     "ts-voucher-service/server.py:91-150",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:46-105",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:181-240",
+     "ts-admin-basic-info-service/src/main/java/adminbasic/AdminBasicInfoApplication.java:1-31",
+     "ts-voucher-service/server.py:136-155",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:226-285",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:91-150",
+     "ts-ui-dashboard/nginx.conf:316-375",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1-60"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 11133,
+    "approx_tokens": 2784,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_dependencies",
+    "args": {
+     "service": "ts-admin-route-service"
+    },
+    "n_gold": 3,
+    "top10": [
+     "curated/curated.yaml:1-17",
+     "ts-voucher-service/server.py:91-150",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:46-105",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:181-240",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:226-285",
+     "ts-voucher-service/server.py:136-155",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:91-150",
+     "ts-admin-route-service/src/main/java/adminroute/AdminRouteApplication.java:1-30",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:91-150",
+     "ts-admin-route-service/src/main/java/adminroute/controller/AdminRouteController.java:1-44"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 11972,
+    "approx_tokens": 2993,
+    "truncated": true
+   },
+   {
+    "system": "TT",
+    "tool": "get_dependencies",
+    "args": {
+     "service": "ts-contacts-service"
+    },
+    "n_gold": 2,
+    "top10": [
+     "curated/curated.yaml:1-17",
+     "ts-voucher-service/server.py:91-150",
+     "ts-contacts-service/src/main/resources/application.yml:1-14",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:46-105",
+     "ts-voucher-service/server.py:136-155",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:181-240",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:226-285",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:91-150",
+     "ts-ticket-office-service/bin/db.js:136-188",
+     "ts-contacts-service/src/main/java/contacts/ContactsApplication.java:1-31"
+    ],
+    "recall@5": 0.5,
+    "hit@5": 1.0,
+    "recall@10": 0.5,
+    "hit@10": 1.0,
+    "chars": 7204,
+    "approx_tokens": 1801,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_dependents",
+    "args": {
+     "service": "ts-station-mongo"
+    },
+    "n_gold": 2,
+    "top10": [
+     "curated/curated.yaml:1-17",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:631-690",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:136-195",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:181-240",
+     "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:91-140",
+     "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:46-105",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:136-195",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:676-735",
+     "ts-ticket-office-service/app.js:1-53",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:91-150"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 7662,
+    "approx_tokens": 1916,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_dependents",
+    "args": {
+     "service": "ts-notification-service"
+    },
+    "n_gold": 4,
+    "top10": [
+     "curated/curated.yaml:1-17",
+     "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:91-140",
+     "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:46-105",
+     "ts-notification-service/src/main/java/notification/config/EmailConfig.java:1-20",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:676-735",
+     "ts-notification-service/src/main/java/notification/config/SecurityConfig.java:1-60",
+     "ts-notification-service/src/main/java/notification/config/EmailProperties.java:1-50",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:631-690",
+     "ts-notification-service/src/main/java/notification/service/MailService.java:1-48",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:136-195"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 9616,
+    "approx_tokens": 2404,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_dependents",
+    "args": {
+     "service": "ts-order-other-service"
+    },
+    "n_gold": 21,
+    "top10": [
+     "curated/curated.yaml:1-17",
+     "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:91-140",
+     "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:46-105",
+     "ts-order-other-service/src/main/java/other/entity/Order.java:1-60",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:46-105",
+     "ts-preserve-other-service/src/main/java/preserveOther/entity/Order.java:1-60",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:91-150",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:181-240",
+     "ts-order-other-service/src/main/java/other/service/OrderOtherServiceImpl.java:316-375",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:136-195"
+    ],
+    "recall@5": 0.09523809523809523,
+    "hit@5": 1.0,
+    "recall@10": 0.14285714285714285,
+    "hit@10": 1.0,
+    "chars": 11976,
+    "approx_tokens": 2994,
+    "truncated": true
+   },
+   {
+    "system": "TT",
+    "tool": "get_dependents",
+    "args": {
+     "service": "ts-order-mongo"
+    },
+    "n_gold": 2,
+    "top10": [
+     "curated/curated.yaml:1-17",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:91-150",
+     "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:91-140",
+     "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:46-105",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:631-690",
+     "ts-preserve-other-service/src/main/java/preserveOther/entity/Order.java:1-60",
+     "ts-ticket-office-service/app.js:1-53",
+     "ts-order-service/src/main/resources/application.yml:1-17",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:46-105",
+     "ts-order-other-service/src/main/java/other/entity/Order.java:1-60"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.5,
+    "hit@10": 1.0,
+    "chars": 9752,
+    "approx_tokens": 2438,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_paths",
+    "args": {
+     "source": "ts-admin-travel-service",
+     "target": "ts-seat-service"
+    },
+    "n_gold": 7,
+    "top10": [
+     "ts-voucher-service/server.py:1-60",
+     "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:361-415",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:46-105",
+     "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:136-195",
+     "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:361-396",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:226-285",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:91-150",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:136-195",
+     "ts-admin-travel-service/src/main/resources/application.yml:1-9",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:181-240"
+    ],
+    "recall@5": 0.2857142857142857,
+    "hit@5": 1.0,
+    "recall@10": 0.2857142857142857,
+    "hit@10": 1.0,
+    "chars": 11976,
+    "approx_tokens": 2994,
+    "truncated": true
+   },
+   {
+    "system": "TT",
+    "tool": "get_paths",
+    "args": {
+     "source": "ts-travel2-service",
+     "target": "ts-order-service"
+    },
+    "n_gold": 3,
+    "top10": [
+     "ts-voucher-service/server.py:1-60",
+     "curated/curated.yaml:1-17",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:46-105",
+     "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:226-285",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:226-285",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:181-240",
+     "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:181-240",
+     "ts-travel2-service/src/main/java/travel2/repository/TripRepository.java:1-21",
+     "ts-order-other-service/src/main/java/other/service/OrderOtherServiceImpl.java:91-150",
+     "ts-travel2-service/src/main/java/travel2/config/SecurityConfig.java:1-60"
+    ],
+    "recall@5": 0.3333333333333333,
+    "hit@5": 1.0,
+    "recall@10": 0.6666666666666666,
+    "hit@10": 1.0,
+    "chars": 12000,
+    "approx_tokens": 3000,
+    "truncated": true
+   },
+   {
+    "system": "TT",
+    "tool": "get_paths",
+    "args": {
+     "source": "ts-preserve-other-service",
+     "target": "ts-train-service"
+    },
+    "n_gold": 2,
+    "top10": [
+     "curated/curated.yaml:1-17",
+     "ts-voucher-service/server.py:1-60",
+     "ts-preserve-other-service/src/main/java/preserveOther/entity/OrderStatus.java:1-60",
+     "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:1-60",
+     "ts-preserve-other-service/src/main/java/preserveOther/entity/TravelResult.java:1-28",
+     "ts-preserve-other-service/src/main/java/preserveOther/entity/TrainType.java:1-31",
+     "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:46-105",
+     "ts-preserve-other-service/src/main/java/preserveOther/entity/Seat.java:1-29",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:811-870",
+     "ts-preserve-other-service/src/main/java/preserveOther/entity/FoodOrder.java:1-34"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 8183,
+    "approx_tokens": 2046,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_paths",
+    "args": {
+     "source": "ts-admin-travel-service",
+     "target": "ts-order-other-service"
+    },
+    "n_gold": 5,
+    "top10": [
+     "ts-voucher-service/server.py:1-60",
+     "curated/curated.yaml:1-17",
+     "ts-order-other-service/src/main/java/other/repository/OrderOtherRepository.java:1-60",
+     "ts-order-other-service/src/main/java/other/service/OrderOtherServiceImpl.java:91-150",
+     "ts-order-other-service/src/main/java/other/service/OrderOtherServiceImpl.java:46-105",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1486-1545",
+     "ts-order-other-service/src/main/java/other/config/SecurityConfig.java:46-90",
+     "ts-order-other-service/src/main/java/other/service/OrderOtherServiceImpl.java:361-420",
+     "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:46-105",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:136-195"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 10871,
+    "approx_tokens": 2718,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_datastores",
+    "args": {
+     "service": "ts-food-map-service"
+    },
+    "n_gold": 3,
+    "top10": [
+     "ts-food-map-service/src/main/java/food/init/InitData.java:1-60",
+     "ts-food-map-service/src/main/resources/application.yml:1-16",
+     "ts-food-map-service/src/main/java/food/init/InitData.java:46-105",
+     "ts-food-map-service/src/main/java/food/controller/FoodStoreController.java:1-48",
+     "ts-food-map-service/src/main/java/food/repository/FoodStoreRepository.java:1-25",
+     "ts-food-map-service/src/main/java/food/entity/FoodStore.java:1-38",
+     "ts-food-map-service/src/main/java/food/service/FoodMapService.java:1-27",
+     "ts-food-map-service/src/main/java/food/service/FoodMapServiceImpl.java:1-60",
+     "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:181-228",
+     "ts-food-map-service/src/main/java/food/service/FoodMapServiceImpl.java:46-103"
+    ],
+    "recall@5": 0.6666666666666666,
+    "hit@5": 1.0,
+    "recall@10": 0.6666666666666666,
+    "hit@10": 1.0,
+    "chars": 7135,
+    "approx_tokens": 1784,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_datastores",
+    "args": {
+     "service": "ts-config-service"
+    },
+    "n_gold": 2,
+    "top10": [
+     "ts-voucher-service/server.py:1-60",
+     "ts-voucher-service/server.py:46-105",
+     "ts-config-service/src/main/resources/application.yml:1-17",
+     "ts-food-map-service/src/main/java/food/init/InitData.java:1-60",
+     "ts-config-service/src/main/java/config/SecurityConfig.java:1-60",
+     "ts-voucher-service/server.py:91-150",
+     "ts-food-map-service/src/main/java/food/init/InitData.java:46-105",
+     "ts-config-service/src/main/java/config/init/InitData.java:1-28",
+     "ts-assurance-service/src/main/java/assurance/config/SecurityConfig.java:1-60",
+     "ts-cancel-service/src/main/java/cancel/config/SecurityConfig.java:1-60"
+    ],
+    "recall@5": 0.5,
+    "hit@5": 1.0,
+    "recall@10": 0.5,
+    "hit@10": 1.0,
+    "chars": 10041,
+    "approx_tokens": 2511,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_datastores",
+    "args": {
+     "service": "ts-payment-service"
+    },
+    "n_gold": 3,
+    "top10": [
+     "ts-payment-service/src/main/resources/application.yml:1-17",
+     "ts-voucher-service/server.py:1-60",
+     "ts-food-map-service/src/main/java/food/init/InitData.java:1-60",
+     "ts-voucher-service/server.py:46-105",
+     "ts-payment-service/src/main/java/com/trainticket/config/SecurityConfig.java:1-60",
+     "ts-food-map-service/src/main/java/food/init/InitData.java:46-105",
+     "ts-payment-service/src/main/java/com/trainticket/config/SecurityConfig.java:46-81",
+     "curated/curated.yaml:1-17",
+     "ts-voucher-service/server.py:91-150",
+     "ts-inside-payment-service/src/main/java/inside_payment/config/SecurityConfig.java:1-60"
+    ],
+    "recall@5": 0.3333333333333333,
+    "hit@5": 1.0,
+    "recall@10": 0.3333333333333333,
+    "hit@10": 1.0,
+    "chars": 10015,
+    "approx_tokens": 2504,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_datastores",
+    "args": {
+     "service": "ts-travel2-service"
+    },
+    "n_gold": 2,
+    "top10": [
+     "ts-travel2-service/src/main/resources/application.yml:1-16",
+     "ts-voucher-service/server.py:1-60",
+     "ts-ui-dashboard/nginx.conf:1-60",
+     "ts-voucher-service/server.py:46-105",
+     "ts-travel2-service/src/main/java/travel2/config/SecurityConfig.java:1-60",
+     "ts-food-map-service/src/main/java/food/init/InitData.java:1-60",
+     "ts-travel2-service/src/main/java/travel2/config/SecurityConfig.java:46-88",
+     "ts-travel2-service/src/main/java/travel2/entity/TripResponse.java:1-60",
+     "ts-voucher-service/server.py:91-150",
+     "ts-travel2-service/src/main/java/travel2/entity/Travel.java:1-25"
+    ],
+    "recall@5": 0.5,
+    "hit@5": 1.0,
+    "recall@10": 0.5,
+    "hit@10": 1.0,
+    "chars": 9413,
+    "approx_tokens": 2354,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "describe_service",
+    "args": {
+     "service": "ts-food-map-service"
+    },
+    "n_gold": 7,
+    "top10": [
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:496-555",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:451-510",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1621-1680",
+     "ts-food-map-service/src/main/resources/application.yml:1-16",
+     "ts-food-map-service/src/main/java/food/controller/TrainFoodController.java:1-40",
+     "ts-food-map-service/src/main/java/food/controller/FoodStoreController.java:1-48",
+     "ts-food-map-service/src/main/java/food/service/FoodMapService.java:1-27",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:451-510",
+     "ts-food-map-service/src/main/java/food/config/SecurityConfig.java:46-74",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:811-855"
+    ],
+    "recall@5": 0.42857142857142855,
+    "hit@5": 1.0,
+    "recall@10": 1.0,
+    "hit@10": 1.0,
+    "chars": 5286,
+    "approx_tokens": 1322,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "describe_service",
+    "args": {
+     "service": "ts-payment-service"
+    },
+    "n_gold": 4,
+    "top10": [
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:766-825",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1711-1770",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1756-1815",
+     "ts-ui-dashboard/nginx.conf:181-240",
+     "ts-ui-dashboard/nginx.conf:136-195",
+     "ts-payment-service/src/main/java/com/trainticket/repository/PaymentRepository.java:1-21",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:361-420",
+     "ts-payment-service/src/main/resources/application.yml:1-17",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:721-780",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:316-375"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 6556,
+    "approx_tokens": 1639,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "describe_service",
+    "args": {
+     "service": "ts-config-service"
+    },
+    "n_gold": 6,
+    "top10": [
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:316-375",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1576-1635",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:271-330",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1531-1590",
+     "ts-config-service/src/main/java/config/service/ConfigService.java:1-56",
+     "ts-config-service/src/main/java/config/SecurityConfig.java:46-87",
+     "ts-config-service/src/main/java/config/repository/ConfigRepository.java:1-36",
+     "ts-ui-dashboard/nginx.conf:46-105",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:271-318",
+     "ts-config-service/src/main/resources/application.yml:1-17"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 5605,
+    "approx_tokens": 1402,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "describe_service",
+    "args": {
+     "service": "ts-consign-service"
+    },
+    "n_gold": 6,
+    "top10": [
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:361-420",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1576-1635",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:406-465",
+     "ts-ui-dashboard/nginx.conf:271-330",
+     "ts-consign-service/src/main/resources/application.yml:1-16",
+     "ts-consign-service/src/main/java/consign/repository/ConsignRepository.java:1-47",
+     "ts-consign-service/src/main/java/consign/config/SecurityConfig.java:46-81",
+     "ts-consign-service/src/main/java/consign/service/ConsignService.java:1-59",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:496-555",
+     "ts-consign-service/src/main/java/consign/controller/ConsignController.java:1-57"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 1.0,
+    "hit@10": 1.0,
+    "chars": 5824,
+    "approx_tokens": 1456,
+    "truncated": false
+   }
+  ],
+  "bm25_qexp_v4": [
+   {
+    "system": "OB",
+    "tool": "get_dependencies",
+    "args": {
+     "service": "cartservice"
+    },
+    "n_gold": 2,
+    "top10": [
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "src/cartservice/src/Startup.cs:46-84",
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:46-105",
+     "src/cartservice/src/services/CartService.cs:1-51",
+     "helm-chart/values.yaml:1-60",
+     "src/cartservice/src/services/HealthCheckService.cs:1-41",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:46-105",
+     "helm-chart/values.yaml:181-197"
+    ],
+    "recall@5": 0.5,
+    "hit@5": 1.0,
+    "recall@10": 0.5,
+    "hit@10": 1.0,
+    "chars": 10865,
+    "approx_tokens": 2717,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_dependencies",
+    "args": {
+     "service": "checkoutservice"
+    },
+    "n_gold": 14,
+    "top10": [
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "src/cartservice/src/Startup.cs:46-84",
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:46-105",
+     "src/checkoutservice/main.go:181-240",
+     "kubernetes-manifests/frontend.yaml:46-105",
+     "src/checkoutservice/main.go:46-105",
+     "helm-chart/values.yaml:1-60",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:46-105"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 10865,
+    "approx_tokens": 2717,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_dependencies",
+    "args": {
+     "service": "frontend"
+    },
+    "n_gold": 18,
+    "top10": [
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "src/cartservice/src/Startup.cs:46-84",
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:46-105",
+     "kubernetes-manifests/loadgenerator.yaml:1-60",
+     "helm-chart/values.yaml:1-60",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:46-105",
+     "src/frontend/deployment_details.go:1-60",
+     "src/adservice/src/main/java/hipstershop/AdServiceClient.java:91-116"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 10865,
+    "approx_tokens": 2717,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_dependencies",
+    "args": {
+     "service": "recommendationservice"
+    },
+    "n_gold": 2,
+    "top10": [
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "src/cartservice/src/Startup.cs:46-84",
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:1-60",
+     "src/recommendationservice/client.py:1-39",
+     "kubernetes-manifests/frontend.yaml:46-105",
+     "helm-chart/values.yaml:136-195",
+     "src/recommendationservice/recommendation_server.py:91-150",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:46-105",
+     "helm-chart/values.yaml:1-60"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 8932,
+    "approx_tokens": 2233,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_dependents",
+    "args": {
+     "service": "redis"
+    },
+    "n_gold": 2,
+    "top10": [
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/cartservice/src/Startup.cs:46-84",
+     "kubernetes-manifests/cartservice.yaml:1-60",
+     "kubernetes-manifests/cartservice.yaml:46-78",
+     "src/adservice/src/main/java/hipstershop/AdServiceClient.java:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "src/cartservice/src/services/CartService.cs:1-51",
+     "src/currencyservice/server.js:136-195",
+     "src/cartservice/src/services/HealthCheckService.cs:1-41",
+     "src/currencyservice/server.js:91-150"
+    ],
+    "recall@5": 1.0,
+    "hit@5": 1.0,
+    "recall@10": 1.0,
+    "hit@10": 1.0,
+    "chars": 7390,
+    "approx_tokens": 1848,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_dependents",
+    "args": {
+     "service": "currencyservice"
+    },
+    "n_gold": 5,
+    "top10": [
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/currencyservice/server.js:136-195",
+     "kubernetes-manifests/checkoutservice.yaml:46-86",
+     "src/currencyservice/server.js:91-150",
+     "src/cartservice/src/Startup.cs:46-84",
+     "kubernetes-manifests/frontend.yaml:46-105",
+     "src/adservice/src/main/java/hipstershop/AdServiceClient.java:1-60",
+     "src/currencyservice/client.js:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "src/cartservice/src/services/CartService.cs:1-51"
+    ],
+    "recall@5": 0.2,
+    "hit@5": 1.0,
+    "recall@10": 0.4,
+    "hit@10": 1.0,
+    "chars": 8252,
+    "approx_tokens": 2063,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_dependents",
+    "args": {
+     "service": "recommendationservice"
+    },
+    "n_gold": 2,
+    "top10": [
+     "src/cartservice/src/Startup.cs:1-60",
+     "kubernetes-manifests/frontend.yaml:46-105",
+     "protos/demo.proto:46-105",
+     "src/recommendationservice/client.py:1-39",
+     "src/cartservice/src/Startup.cs:46-84",
+     "src/recommendationservice/recommendation_server.py:91-150",
+     "src/adservice/src/main/java/hipstershop/AdServiceClient.java:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "kubernetes-manifests/recommendationservice.yaml:1-60",
+     "src/cartservice/src/services/CartService.cs:1-51"
+    ],
+    "recall@5": 0.5,
+    "hit@5": 1.0,
+    "recall@10": 0.5,
+    "hit@10": 1.0,
+    "chars": 8249,
+    "approx_tokens": 2063,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_dependents",
+    "args": {
+     "service": "productcatalogservice"
+    },
+    "n_gold": 7,
+    "top10": [
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/cartservice/src/Startup.cs:46-84",
+     "src/adservice/src/main/java/hipstershop/AdServiceClient.java:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "src/cartservice/src/services/CartService.cs:1-51",
+     "src/productcatalogservice/product_catalog.go:1-60",
+     "src/currencyservice/server.js:136-195",
+     "src/cartservice/src/services/HealthCheckService.cs:1-41",
+     "protos/demo.proto:46-105",
+     "kubernetes-manifests/checkoutservice.yaml:1-60"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.14285714285714285,
+    "hit@10": 1.0,
+    "chars": 8843,
+    "approx_tokens": 2211,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_paths",
+    "args": {
+     "source": "checkoutservice",
+     "target": "redis"
+    },
+    "n_gold": 5,
+    "top10": [
+     "src/cartservice/src/Startup.cs:46-84",
+     "src/cartservice/src/Startup.cs:1-60",
+     "kubernetes-manifests/cartservice.yaml:1-60",
+     "kubernetes-manifests/cartservice.yaml:46-78",
+     "kubernetes-manifests/frontend.yaml:46-105",
+     "kubernetes-manifests/checkoutservice.yaml:1-60",
+     "src/checkoutservice/main.go:91-150",
+     "src/frontend/main.go:91-150",
+     "src/checkoutservice/main.go:46-105",
+     "kubernetes-manifests/loadgenerator.yaml:1-60"
+    ],
+    "recall@5": 0.4,
+    "hit@5": 1.0,
+    "recall@10": 0.4,
+    "hit@10": 1.0,
+    "chars": 7971,
+    "approx_tokens": 1993,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_paths",
+    "args": {
+     "source": "frontend",
+     "target": "emailservice"
+    },
+    "n_gold": 4,
+    "top10": [
+     "src/cartservice/src/Startup.cs:46-84",
+     "kubernetes-manifests/loadgenerator.yaml:1-60",
+     "kubernetes-manifests/loadgenerator.yaml:46-82",
+     "kubernetes-manifests/checkoutservice.yaml:46-86",
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/checkoutservice/main.go:91-150",
+     "src/emailservice/email_client.py:1-39",
+     "src/emailservice/logger.py:1-41",
+     "src/emailservice/email_server.py:1-60",
+     "kubernetes-manifests/emailservice.yaml:1-60"
+    ],
+    "recall@5": 0.25,
+    "hit@5": 1.0,
+    "recall@10": 0.25,
+    "hit@10": 1.0,
+    "chars": 7438,
+    "approx_tokens": 1860,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_paths",
+    "args": {
+     "source": "frontend",
+     "target": "paymentservice"
+    },
+    "n_gold": 4,
+    "top10": [
+     "src/cartservice/src/Startup.cs:46-84",
+     "kubernetes-manifests/loadgenerator.yaml:1-60",
+     "kubernetes-manifests/checkoutservice.yaml:1-60",
+     "kubernetes-manifests/loadgenerator.yaml:46-82",
+     "kubernetes-manifests/checkoutservice.yaml:46-86",
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/checkoutservice/main.go:91-150",
+     "src/paymentservice/server.js:1-60",
+     "src/paymentservice/server.js:46-105",
+     "kubernetes-manifests/paymentservice.yaml:1-60"
+    ],
+    "recall@5": 0.25,
+    "hit@5": 1.0,
+    "recall@10": 0.25,
+    "hit@10": 1.0,
+    "chars": 6202,
+    "approx_tokens": 1551,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_paths",
+    "args": {
+     "source": "frontend",
+     "target": "redis"
+    },
+    "n_gold": 6,
+    "top10": [
+     "src/cartservice/src/Startup.cs:46-84",
+     "src/cartservice/src/Startup.cs:1-60",
+     "kubernetes-manifests/loadgenerator.yaml:1-60",
+     "kubernetes-manifests/loadgenerator.yaml:46-82",
+     "kubernetes-manifests/cartservice.yaml:1-60",
+     "kubernetes-manifests/cartservice.yaml:46-78",
+     "kubernetes-manifests/redis.yaml:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "src/emailservice/logger.py:1-41",
+     "src/recommendationservice/logger.py:1-41"
+    ],
+    "recall@5": 0.3333333333333333,
+    "hit@5": 1.0,
+    "recall@10": 0.3333333333333333,
+    "hit@10": 1.0,
+    "chars": 7412,
+    "approx_tokens": 1853,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "get_datastores",
+    "args": {
+     "service": "cartservice"
+    },
+    "n_gold": 2,
+    "top10": [
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:46-105",
+     "src/cartservice/src/Startup.cs:1-60",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:46-105",
+     "src/cartservice/src/Startup.cs:46-84",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:91-150",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:91-150",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:136-169",
+     "src/cartservice/src/cartstore/SpannerCartStore.cs:136-184"
+    ],
+    "recall@5": 0.5,
+    "hit@5": 1.0,
+    "recall@10": 0.5,
+    "hit@10": 1.0,
+    "chars": 11999,
+    "approx_tokens": 3000,
+    "truncated": true
+   },
+   {
+    "system": "OB",
+    "tool": "describe_service",
+    "args": {
+     "service": "productcatalogservice"
+    },
+    "n_gold": 3,
+    "top10": [
+     "kubernetes-manifests/checkoutservice.yaml:1-60",
+     "kubernetes-manifests/recommendationservice.yaml:1-60",
+     "kubernetes-manifests/productcatalogservice.yaml:1-60",
+     "src/productcatalogservice/product_catalog.go:1-60",
+     "kubernetes-manifests/checkoutservice.yaml:46-86",
+     "kubernetes-manifests/cartservice.yaml:1-60",
+     "kubernetes-manifests/recommendationservice.yaml:46-81",
+     "kubernetes-manifests/loadgenerator.yaml:1-60",
+     "src/productcatalogservice/server.go:91-150",
+     "kubernetes-manifests/frontend.yaml:46-105"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 6010,
+    "approx_tokens": 1503,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "describe_service",
+    "args": {
+     "service": "cartservice"
+    },
+    "n_gold": 3,
+    "top10": [
+     "kubernetes-manifests/checkoutservice.yaml:46-86",
+     "kubernetes-manifests/cartservice.yaml:1-60",
+     "kubernetes-manifests/frontend.yaml:46-105",
+     "kubernetes-manifests/checkoutservice.yaml:1-60",
+     "src/cartservice/src/Startup.cs:46-84",
+     "kubernetes-manifests/cartservice.yaml:46-78",
+     "src/cartservice/src/cartstore/AlloyDBCartStore.cs:1-60",
+     "src/cartservice/src/Program.cs:1-26",
+     "kubernetes-manifests/recommendationservice.yaml:1-60",
+     "src/cartservice/src/Startup.cs:1-60"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 7127,
+    "approx_tokens": 1782,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "describe_service",
+    "args": {
+     "service": "checkoutservice"
+    },
+    "n_gold": 1,
+    "top10": [
+     "kubernetes-manifests/checkoutservice.yaml:1-60",
+     "kubernetes-manifests/frontend.yaml:46-105",
+     "kubernetes-manifests/checkoutservice.yaml:46-86",
+     "src/checkoutservice/main.go:91-150",
+     "src/frontend/main.go:91-150",
+     "kubernetes-manifests/recommendationservice.yaml:1-60",
+     "src/checkoutservice/main.go:46-105",
+     "kubernetes-manifests/cartservice.yaml:1-60",
+     "src/checkoutservice/main.go:181-240",
+     "kubernetes-manifests/loadgenerator.yaml:1-60"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 8905,
+    "approx_tokens": 2227,
+    "truncated": false
+   },
+   {
+    "system": "OB",
+    "tool": "describe_service",
+    "args": {
+     "service": "paymentservice"
+    },
+    "n_gold": 1,
+    "top10": [
+     "kubernetes-manifests/checkoutservice.yaml:1-60",
+     "kubernetes-manifests/checkoutservice.yaml:46-86",
+     "kubernetes-manifests/paymentservice.yaml:1-60",
+     "src/checkoutservice/main.go:91-150",
+     "src/paymentservice/server.js:1-60",
+     "protos/demo.proto:136-195",
+     "kubernetes-manifests/recommendationservice.yaml:1-60",
+     "kubernetes-manifests/cartservice.yaml:1-60",
+     "src/paymentservice/server.js:46-105",
+     "kubernetes-manifests/loadgenerator.yaml:1-60"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 1.0,
+    "hit@10": 1.0,
+    "chars": 6479,
+    "approx_tokens": 1620,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_dependencies",
+    "args": {
+     "service": "ts-voucher-service"
+    },
+    "n_gold": 4,
+    "top10": [
+     "ts-voucher-service/server.py:91-150",
+     "ts-voucher-service/server.py:46-105",
+     "ts-voucher-service/server.py:136-155",
+     "curated/curated.yaml:1-17",
+     "ts-voucher-service/server.py:1-60",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1396-1455",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1981-2013",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:46-105",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:181-240",
+     "ts-contacts-service/src/main/resources/application.yml:1-14"
+    ],
+    "recall@5": 1.0,
+    "hit@5": 1.0,
+    "recall@10": 1.0,
+    "hit@10": 1.0,
+    "chars": 8315,
+    "approx_tokens": 2079,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_dependencies",
+    "args": {
+     "service": "ts-admin-basic-info-service"
+    },
+    "n_gold": 20,
+    "top10": [
+     "curated/curated.yaml:1-17",
+     "ts-voucher-service/server.py:91-150",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1-60",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:46-105",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:46-105",
+     "ts-admin-basic-info-service/src/main/resources/application.yml:1-9",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:181-240",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1441-1500",
+     "ts-admin-basic-info-service/src/main/java/adminbasic/AdminBasicInfoApplication.java:1-31",
+     "ts-voucher-service/server.py:46-105"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 9118,
+    "approx_tokens": 2280,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_dependencies",
+    "args": {
+     "service": "ts-admin-route-service"
+    },
+    "n_gold": 3,
+    "top10": [
+     "curated/curated.yaml:1-17",
+     "ts-voucher-service/server.py:91-150",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:46-105",
+     "ts-route-service/src/main/resources/application.yml:1-17",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:181-240",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:91-150",
+     "ts-admin-route-service/src/main/resources/application.yml:1-9",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1486-1545",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:226-285",
+     "ts-voucher-service/server.py:46-105"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 10383,
+    "approx_tokens": 2596,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_dependencies",
+    "args": {
+     "service": "ts-contacts-service"
+    },
+    "n_gold": 2,
+    "top10": [
+     "curated/curated.yaml:1-17",
+     "ts-contacts-service/src/main/resources/application.yml:1-14",
+     "ts-voucher-service/server.py:91-150",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:46-105",
+     "ts-voucher-service/server.py:1-60",
+     "ts-voucher-service/server.py:46-105",
+     "ts-voucher-service/server.py:136-155",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:181-240",
+     "ts-consign-service/src/main/resources/application.yml:1-16",
+     "ts-auth-service/src/main/resources/application.yaml:1-13"
+    ],
+    "recall@5": 0.5,
+    "hit@5": 1.0,
+    "recall@10": 0.5,
+    "hit@10": 1.0,
+    "chars": 9326,
+    "approx_tokens": 2332,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_dependents",
+    "args": {
+     "service": "ts-station-mongo"
+    },
+    "n_gold": 2,
+    "top10": [
+     "curated/curated.yaml:1-17",
+     "ts-station-service/src/main/resources/application.yml:1-17",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:631-690",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:136-195",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:181-240",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:676-735",
+     "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:91-140",
+     "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:46-105",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:451-510",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:136-195"
+    ],
+    "recall@5": 0.5,
+    "hit@5": 1.0,
+    "recall@10": 0.5,
+    "hit@10": 1.0,
+    "chars": 4540,
+    "approx_tokens": 1135,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_dependents",
+    "args": {
+     "service": "ts-notification-service"
+    },
+    "n_gold": 4,
+    "top10": [
+     "curated/curated.yaml:1-17",
+     "ts-notification-service/src/main/java/notification/config/EmailProperties.java:1-50",
+     "ts-notification-service/src/main/resources/application.yml:1-39",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:676-735",
+     "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:91-140",
+     "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:46-105",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:631-690",
+     "ts-notification-service/src/main/java/notification/config/EmailConfig.java:1-20",
+     "ts-notification-service/src/main/java/notification/config/SecurityConfig.java:1-60",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1666-1725"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 7853,
+    "approx_tokens": 1964,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_dependents",
+    "args": {
+     "service": "ts-order-other-service"
+    },
+    "n_gold": 21,
+    "top10": [
+     "curated/curated.yaml:1-17",
+     "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:91-140",
+     "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:46-105",
+     "ts-order-other-service/src/main/resources/application.yml:1-41",
+     "ts-order-other-service/src/main/java/other/entity/Order.java:1-60",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:46-105",
+     "ts-preserve-other-service/src/main/java/preserveOther/entity/Order.java:1-60",
+     "ts-notification-service/src/main/java/notification/config/EmailProperties.java:1-50",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:91-150",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:181-240"
+    ],
+    "recall@5": 0.047619047619047616,
+    "hit@5": 1.0,
+    "recall@10": 0.14285714285714285,
+    "hit@10": 1.0,
+    "chars": 9888,
+    "approx_tokens": 2472,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_dependents",
+    "args": {
+     "service": "ts-order-mongo"
+    },
+    "n_gold": 2,
+    "top10": [
+     "curated/curated.yaml:1-17",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:91-150",
+     "ts-order-service/src/main/resources/application.yml:1-17",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:631-690",
+     "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:91-140",
+     "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:46-105",
+     "ts-order-other-service/src/main/resources/application.yml:1-41",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:451-510",
+     "ts-preserve-other-service/src/main/resources/application.yml:1-19",
+     "ts-preserve-other-service/src/main/java/preserveOther/entity/Order.java:1-60"
+    ],
+    "recall@5": 0.5,
+    "hit@5": 1.0,
+    "recall@10": 0.5,
+    "hit@10": 1.0,
+    "chars": 6920,
+    "approx_tokens": 1730,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_paths",
+    "args": {
+     "source": "ts-admin-travel-service",
+     "target": "ts-seat-service"
+    },
+    "n_gold": 7,
+    "top10": [
+     "ts-voucher-service/server.py:1-60",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:136-195",
+     "ts-admin-travel-service/src/main/resources/application.yml:1-9",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1486-1545",
+     "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:361-415",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:46-105",
+     "ts-voucher-service/server.py:46-105",
+     "ts-route-plan-service/src/main/java/plan/service/RoutePlanServiceImpl.java:136-195",
+     "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:361-396",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:226-285"
+    ],
+    "recall@5": 0.14285714285714285,
+    "hit@5": 1.0,
+    "recall@10": 0.2857142857142857,
+    "hit@10": 1.0,
+    "chars": 7603,
+    "approx_tokens": 1901,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_paths",
+    "args": {
+     "source": "ts-travel2-service",
+     "target": "ts-order-service"
+    },
+    "n_gold": 3,
+    "top10": [
+     "ts-voucher-service/server.py:1-60",
+     "ts-travel2-service/src/main/resources/application.yml:1-16",
+     "ts-ui-dashboard/nginx.conf:1-60",
+     "ts-voucher-service/server.py:46-105",
+     "ts-order-service/src/main/resources/application.yml:1-17",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1261-1320",
+     "curated/curated.yaml:1-17",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:46-105",
+     "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:226-285",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1936-1995"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.3333333333333333,
+    "hit@10": 1.0,
+    "chars": 7245,
+    "approx_tokens": 1812,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_paths",
+    "args": {
+     "source": "ts-preserve-other-service",
+     "target": "ts-train-service"
+    },
+    "n_gold": 2,
+    "top10": [
+     "ts-preserve-other-service/src/main/resources/application.yml:1-19",
+     "ts-voucher-service/server.py:1-60",
+     "ts-train-service/src/main/resources/application.yml:1-17",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:811-870",
+     "curated/curated.yaml:1-17",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1756-1815",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:766-825",
+     "ts-preserve-other-service/src/main/java/preserveOther/entity/OrderStatus.java:1-60",
+     "ts-preserve-service/src/main/resources/application.yml:1-19",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1216-1275"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 5937,
+    "approx_tokens": 1485,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_paths",
+    "args": {
+     "source": "ts-admin-travel-service",
+     "target": "ts-order-other-service"
+    },
+    "n_gold": 5,
+    "top10": [
+     "ts-voucher-service/server.py:1-60",
+     "ts-order-other-service/src/main/resources/application.yml:1-41",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1486-1545",
+     "ts-voucher-service/server.py:46-105",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:136-195",
+     "ts-admin-travel-service/src/main/resources/application.yml:1-9",
+     "curated/curated.yaml:1-17",
+     "ts-order-other-service/src/main/java/other/repository/OrderOtherRepository.java:1-60",
+     "ts-order-other-service/src/main/java/other/service/OrderOtherServiceImpl.java:91-150",
+     "ts-order-other-service/src/main/java/other/service/OrderOtherServiceImpl.java:46-105"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 8290,
+    "approx_tokens": 2073,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_datastores",
+    "args": {
+     "service": "ts-food-map-service"
+    },
+    "n_gold": 3,
+    "top10": [
+     "ts-food-map-service/src/main/resources/application.yml:1-16",
+     "ts-food-map-service/src/main/java/food/init/InitData.java:1-60",
+     "ts-food-map-service/src/main/java/food/init/InitData.java:46-105",
+     "ts-food-map-service/src/main/java/food/controller/FoodStoreController.java:1-48",
+     "ts-food-map-service/src/main/java/food/repository/FoodStoreRepository.java:1-25",
+     "ts-food-map-service/src/main/java/food/entity/FoodStore.java:1-38",
+     "ts-food-map-service/src/main/java/food/service/FoodMapService.java:1-27",
+     "ts-food-map-service/src/main/java/food/service/FoodMapServiceImpl.java:1-60",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:496-555",
+     "ts-food-service/src/main/java/foodsearch/service/FoodServiceImpl.java:181-228"
+    ],
+    "recall@5": 0.6666666666666666,
+    "hit@5": 1.0,
+    "recall@10": 0.6666666666666666,
+    "hit@10": 1.0,
+    "chars": 7135,
+    "approx_tokens": 1784,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_datastores",
+    "args": {
+     "service": "ts-config-service"
+    },
+    "n_gold": 2,
+    "top10": [
+     "ts-config-service/src/main/resources/application.yml:1-17",
+     "ts-voucher-service/server.py:46-105",
+     "ts-voucher-service/server.py:1-60",
+     "ts-voucher-service/server.py:91-150",
+     "ts-notification-service/src/main/java/notification/config/EmailProperties.java:1-50",
+     "ts-contacts-service/src/main/resources/application.yml:1-14",
+     "ts-food-map-service/src/main/java/food/init/InitData.java:1-60",
+     "ts-consign-service/src/main/resources/application.yml:1-16",
+     "ts-auth-service/src/main/resources/application.yaml:1-13",
+     "ts-user-service/src/main/resources/application.yaml:1-14"
+    ],
+    "recall@5": 0.5,
+    "hit@5": 1.0,
+    "recall@10": 0.5,
+    "hit@10": 1.0,
+    "chars": 8083,
+    "approx_tokens": 2021,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_datastores",
+    "args": {
+     "service": "ts-payment-service"
+    },
+    "n_gold": 3,
+    "top10": [
+     "ts-payment-service/src/main/resources/application.yml:1-17",
+     "ts-voucher-service/server.py:46-105",
+     "ts-voucher-service/server.py:1-60",
+     "ts-inside-payment-service/src/main/resources/application.yml:1-17",
+     "ts-voucher-service/server.py:91-150",
+     "ts-contacts-service/src/main/resources/application.yml:1-14",
+     "ts-food-map-service/src/main/java/food/init/InitData.java:1-60",
+     "ts-consign-service/src/main/resources/application.yml:1-16",
+     "ts-auth-service/src/main/resources/application.yaml:1-13",
+     "ts-user-service/src/main/resources/application.yaml:1-14"
+    ],
+    "recall@5": 0.3333333333333333,
+    "hit@5": 1.0,
+    "recall@10": 0.3333333333333333,
+    "hit@10": 1.0,
+    "chars": 7416,
+    "approx_tokens": 1854,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "get_datastores",
+    "args": {
+     "service": "ts-travel2-service"
+    },
+    "n_gold": 2,
+    "top10": [
+     "ts-travel2-service/src/main/resources/application.yml:1-16",
+     "ts-ui-dashboard/nginx.conf:1-60",
+     "ts-voucher-service/server.py:1-60",
+     "ts-voucher-service/server.py:46-105",
+     "ts-voucher-service/server.py:91-150",
+     "ts-travel-service/src/main/resources/application.yml:1-16",
+     "ts-travel2-service/src/main/java/travel2/config/SecurityConfig.java:1-60",
+     "ts-contacts-service/src/main/resources/application.yml:1-14",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1261-1320",
+     "ts-food-map-service/src/main/java/food/init/InitData.java:1-60"
+    ],
+    "recall@5": 0.5,
+    "hit@5": 1.0,
+    "recall@10": 0.5,
+    "hit@10": 1.0,
+    "chars": 8433,
+    "approx_tokens": 2109,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "describe_service",
+    "args": {
+     "service": "ts-food-map-service"
+    },
+    "n_gold": 7,
+    "top10": [
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:496-555",
+     "ts-food-map-service/src/main/resources/application.yml:1-16",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1621-1680",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:451-510",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:811-855",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:451-510",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:766-825",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:496-555",
+     "ts-food-map-service/src/main/java/food/controller/TrainFoodController.java:1-40",
+     "ts-food-map-service/src/main/java/food/controller/FoodStoreController.java:1-48"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 1.0,
+    "hit@10": 1.0,
+    "chars": 4466,
+    "approx_tokens": 1117,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "describe_service",
+    "args": {
+     "service": "ts-payment-service"
+    },
+    "n_gold": 4,
+    "top10": [
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:766-825",
+     "ts-payment-service/src/main/resources/application.yml:1-17",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1756-1815",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1711-1770",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:721-780",
+     "ts-ui-dashboard/nginx.conf:181-240",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:361-420",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:766-825",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1666-1725",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:316-375"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 4286,
+    "approx_tokens": 1072,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "describe_service",
+    "args": {
+     "service": "ts-config-service"
+    },
+    "n_gold": 6,
+    "top10": [
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:316-375",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1576-1635",
+     "ts-config-service/src/main/resources/application.yml:1-17",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:271-330",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1531-1590",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1-60",
+     "ts-notification-service/src/main/java/notification/config/EmailProperties.java:1-50",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:631-690",
+     "ts-config-service/src/main/java/config/service/ConfigService.java:1-56",
+     "ts-voucher-service/server.py:46-105"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 4783,
+    "approx_tokens": 1196,
+    "truncated": false
+   },
+   {
+    "system": "TT",
+    "tool": "describe_service",
+    "args": {
+     "service": "ts-consign-service"
+    },
+    "n_gold": 6,
+    "top10": [
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:361-420",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:1576-1635",
+     "ts-consign-service/src/main/resources/application.yml:1-16",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:406-465",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:811-855",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:496-555",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part2.yml:316-375",
+     "deployment/kubernetes-manifests/quickstart-k8s/quickstart-ts-deployment-part1.yml:541-600",
+     "ts-consign-price-service/src/main/resources/application.yml:1-16",
+     "ts-ui-dashboard/nginx.conf:271-330"
+    ],
+    "recall@5": 0.0,
+    "hit@5": 0.0,
+    "recall@10": 0.0,
+    "hit@10": 0.0,
+    "chars": 4622,
+    "approx_tokens": 1156,
+    "truncated": false
+   }
+  ]
+ },
+ "aggregate": {
+  "bm25_v1": {
+   "overall": {
+    "n": 37,
+    "recall@5": 0.1894,
+    "recall@10": 0.2692,
+    "hit@5": 0.4054,
+    "hit@10": 0.4865
+   },
+   "system:OB": {
+    "n": 17,
+    "recall@5": 0.1392,
+    "recall@10": 0.1686,
+    "hit@5": 0.2941,
+    "hit@10": 0.3529
+   },
+   "system:TT": {
+    "n": 20,
+    "recall@5": 0.2321,
+    "recall@10": 0.3548,
+    "hit@5": 0.5,
+    "hit@10": 0.6
+   },
+   "tool:describe_service": {
+    "n": 8,
+    "recall@5": 0.1786,
+    "recall@10": 0.375,
+    "hit@5": 0.25,
+    "hit@10": 0.375
+   },
+   "tool:get_datastores": {
+    "n": 5,
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "hit@5": 1.0,
+    "hit@10": 1.0
+   },
+   "tool:get_dependencies": {
+    "n": 8,
+    "recall@5": 0.1875,
+    "recall@10": 0.25,
+    "hit@5": 0.25,
+    "hit@10": 0.375
+   },
+   "tool:get_dependents": {
+    "n": 8,
+    "recall@5": 0.0744,
+    "recall@10": 0.1429,
+    "hit@5": 0.25,
+    "hit@10": 0.375
+   },
+   "tool:get_paths": {
+    "n": 8,
+    "recall@5": 0.1232,
+    "recall@10": 0.1649,
+    "hit@5": 0.5,
+    "hit@10": 0.5
+   }
+  },
+  "bm25_qexp_v4": {
+   "overall": {
+    "n": 37,
+    "recall@5": 0.2331,
+    "recall@10": 0.3118,
+    "hit@5": 0.5135,
+    "hit@10": 0.6216
+   },
+   "system:OB": {
+    "n": 17,
+    "recall@5": 0.2314,
+    "recall@10": 0.3104,
+    "hit@5": 0.5294,
+    "hit@10": 0.6471
+   },
+   "system:TT": {
+    "n": 20,
+    "recall@5": 0.2345,
+    "recall@10": 0.3131,
+    "hit@5": 0.5,
+    "hit@10": 0.6
+   },
+   "tool:describe_service": {
+    "n": 8,
+    "recall@5": 0.0,
+    "recall@10": 0.25,
+    "hit@5": 0.0,
+    "hit@10": 0.25
+   },
+   "tool:get_datastores": {
+    "n": 5,
+    "recall@5": 0.5,
+    "recall@10": 0.5,
+    "hit@5": 1.0,
+    "hit@10": 1.0
+   },
+   "tool:get_dependencies": {
+    "n": 8,
+    "recall@5": 0.25,
+    "recall@10": 0.25,
+    "hit@5": 0.375,
+    "hit@10": 0.375
+   },
+   "tool:get_dependents": {
+    "n": 8,
+    "recall@5": 0.3435,
+    "recall@10": 0.3982,
+    "hit@5": 0.75,
+    "hit@10": 0.875
+   },
+   "tool:get_paths": {
+    "n": 8,
+    "recall@5": 0.172,
+    "recall@10": 0.2315,
+    "hit@5": 0.625,
+    "hit@10": 0.75
+   }
+  }
+ },
+ "result_size": {
+  "bm25_v1": {
+   "overall": {
+    "chars_mean": 8568.2,
+    "chars_max": 12000,
+    "approx_tokens_mean": 2142.4,
+    "n_truncated": 5
+   },
+   "system:OB": {
+    "chars_mean": 8028.6,
+    "chars_max": 11988,
+    "approx_tokens_mean": 2007.5,
+    "n_truncated": 1
+   },
+   "system:TT": {
+    "chars_mean": 9026.8,
+    "chars_max": 12000,
+    "approx_tokens_mean": 2256.9,
+    "n_truncated": 4
+   },
+   "tool:describe_service": {
+    "chars_mean": 5745.4,
+    "chars_max": 6556,
+    "approx_tokens_mean": 1436.8,
+    "n_truncated": 0
+   },
+   "tool:get_datastores": {
+    "chars_mean": 9718.4,
+    "chars_max": 11988,
+    "approx_tokens_mean": 2430.0,
+    "n_truncated": 1
+   },
+   "tool:get_dependencies": {
+    "chars_mean": 10076.1,
+    "chars_max": 11972,
+    "approx_tokens_mean": 2519.4,
+    "n_truncated": 1
+   },
+   "tool:get_dependents": {
+    "chars_mean": 8583.0,
+    "chars_max": 11976,
+    "approx_tokens_mean": 2146.0,
+    "n_truncated": 1
+   },
+   "tool:get_paths": {
+    "chars_mean": 9149.2,
+    "chars_max": 12000,
+    "approx_tokens_mean": 2287.5,
+    "n_truncated": 2
+   }
+  },
+  "bm25_qexp_v4": {
+   "overall": {
+    "chars_mean": 7795.8,
+    "chars_max": 11999,
+    "approx_tokens_mean": 1949.4,
+    "n_truncated": 1
+   },
+   "system:OB": {
+    "chars_mean": 8459.1,
+    "chars_max": 11999,
+    "approx_tokens_mean": 2115.2,
+    "n_truncated": 1
+   },
+   "system:TT": {
+    "chars_mean": 7232.1,
+    "chars_max": 10383,
+    "approx_tokens_mean": 1808.4,
+    "n_truncated": 0
+   },
+   "tool:describe_service": {
+    "chars_mean": 5834.8,
+    "chars_max": 8905,
+    "approx_tokens_mean": 1459.1,
+    "n_truncated": 0
+   },
+   "tool:get_datastores": {
+    "chars_mean": 8613.2,
+    "chars_max": 11999,
+    "approx_tokens_mean": 2153.6,
+    "n_truncated": 1
+   },
+   "tool:get_dependencies": {
+    "chars_mean": 9833.6,
+    "chars_max": 10865,
+    "approx_tokens_mean": 2458.9,
+    "n_truncated": 0
+   },
+   "tool:get_dependents": {
+    "chars_mean": 7741.9,
+    "chars_max": 9888,
+    "approx_tokens_mean": 1935.8,
+    "n_truncated": 0
+   },
+   "tool:get_paths": {
+    "chars_mean": 7262.2,
+    "chars_max": 8290,
+    "approx_tokens_mean": 1816.0,
+    "n_truncated": 0
+   }
+  }
+ },
+ "queries": [
+  {
+   "system": "OB",
+   "tool": "get_dependencies",
+   "args": {
+    "service": "cartservice"
+   },
+   "text": "Which services, operations and data stores does cartservice call or connect to? Client calls, service addresses and database connection settings of cartservice.",
+   "gold": [
+    "kubernetes-manifests/cartservice.yaml#cartservice/server/env/REDIS_ADDR",
+    "src/cartservice/src/Startup.cs:36"
+   ],
+   "covering": {
+    "kubernetes-manifests/cartservice.yaml#cartservice/server/env/REDIS_ADDR": [
+     "kubernetes-manifests/cartservice.yaml:1-60",
+     "kubernetes-manifests/cartservice.yaml:46-78"
+    ],
+    "src/cartservice/src/Startup.cs:36": [
+     "src/cartservice/src/Startup.cs:1-60"
+    ]
+   }
+  },
+  {
+   "system": "OB",
+   "tool": "get_dependencies",
+   "args": {
+    "service": "checkoutservice"
+   },
+   "text": "Which services, operations and data stores does checkoutservice call or connect to? Client calls, service addresses and database connection settings of checkoutservice.",
+   "gold": [
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/CART_SERVICE_ADDR",
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/CURRENCY_SERVICE_ADDR",
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/EMAIL_SERVICE_ADDR",
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/PAYMENT_SERVICE_ADDR",
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/PRODUCT_CATALOG_SERVICE_ADDR",
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/SHIPPING_SERVICE_ADDR",
+    "src/checkoutservice/main.go:311",
+    "src/checkoutservice/main.go:322",
+    "src/checkoutservice/main.go:330",
+    "src/checkoutservice/main.go:341",
+    "src/checkoutservice/main.go:357",
+    "src/checkoutservice/main.go:367",
+    "src/checkoutservice/main.go:377",
+    "src/checkoutservice/main.go:384"
+   ],
+   "covering": {
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/CART_SERVICE_ADDR": [
+     "kubernetes-manifests/checkoutservice.yaml:46-86"
+    ],
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/CURRENCY_SERVICE_ADDR": [
+     "kubernetes-manifests/checkoutservice.yaml:46-86"
+    ],
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/EMAIL_SERVICE_ADDR": [
+     "kubernetes-manifests/checkoutservice.yaml:46-86"
+    ],
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/PAYMENT_SERVICE_ADDR": [
+     "kubernetes-manifests/checkoutservice.yaml:1-60",
+     "kubernetes-manifests/checkoutservice.yaml:46-86"
+    ],
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/PRODUCT_CATALOG_SERVICE_ADDR": [
+     "kubernetes-manifests/checkoutservice.yaml:1-60",
+     "kubernetes-manifests/checkoutservice.yaml:46-86"
+    ],
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/SHIPPING_SERVICE_ADDR": [
+     "kubernetes-manifests/checkoutservice.yaml:1-60",
+     "kubernetes-manifests/checkoutservice.yaml:46-86"
+    ],
+    "src/checkoutservice/main.go:311": [
+     "src/checkoutservice/main.go:271-330"
+    ],
+    "src/checkoutservice/main.go:322": [
+     "src/checkoutservice/main.go:271-330",
+     "src/checkoutservice/main.go:316-375"
+    ],
+    "src/checkoutservice/main.go:330": [
+     "src/checkoutservice/main.go:271-330",
+     "src/checkoutservice/main.go:316-375"
+    ],
+    "src/checkoutservice/main.go:341": [
+     "src/checkoutservice/main.go:316-375"
+    ],
+    "src/checkoutservice/main.go:357": [
+     "src/checkoutservice/main.go:316-375"
+    ],
+    "src/checkoutservice/main.go:367": [
+     "src/checkoutservice/main.go:316-375",
+     "src/checkoutservice/main.go:361-391"
+    ],
+    "src/checkoutservice/main.go:377": [
+     "src/checkoutservice/main.go:361-391"
+    ],
+    "src/checkoutservice/main.go:384": [
+     "src/checkoutservice/main.go:361-391"
+    ]
+   }
+  },
+  {
+   "system": "OB",
+   "tool": "get_dependencies",
+   "args": {
+    "service": "frontend"
+   },
+   "text": "Which services, operations and data stores does frontend call or connect to? Client calls, service addresses and database connection settings of frontend.",
+   "gold": [
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/AD_SERVICE_ADDR",
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/CART_SERVICE_ADDR",
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/CHECKOUT_SERVICE_ADDR",
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/CURRENCY_SERVICE_ADDR",
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/PRODUCT_CATALOG_SERVICE_ADDR",
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/RECOMMENDATION_SERVICE_ADDR",
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/SHIPPING_SERVICE_ADDR",
+    "src/frontend/handlers.go:353",
+    "src/frontend/rpc.go:100",
+    "src/frontend/rpc.go:123",
+    "src/frontend/rpc.go:31",
+    "src/frontend/rpc.go:46",
+    "src/frontend/rpc.go:52",
+    "src/frontend/rpc.go:58",
+    "src/frontend/rpc.go:63",
+    "src/frontend/rpc.go:68",
+    "src/frontend/rpc.go:81",
+    "src/frontend/rpc.go:88"
+   ],
+   "covering": {
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/AD_SERVICE_ADDR": [
+     "kubernetes-manifests/frontend.yaml:46-105"
+    ],
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/CART_SERVICE_ADDR": [
+     "kubernetes-manifests/frontend.yaml:46-105"
+    ],
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/CHECKOUT_SERVICE_ADDR": [
+     "kubernetes-manifests/frontend.yaml:46-105"
+    ],
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/CURRENCY_SERVICE_ADDR": [
+     "kubernetes-manifests/frontend.yaml:46-105"
+    ],
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/PRODUCT_CATALOG_SERVICE_ADDR": [
+     "kubernetes-manifests/frontend.yaml:46-105"
+    ],
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/RECOMMENDATION_SERVICE_ADDR": [
+     "kubernetes-manifests/frontend.yaml:46-105"
+    ],
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/SHIPPING_SERVICE_ADDR": [
+     "kubernetes-manifests/frontend.yaml:46-105"
+    ],
+    "src/frontend/handlers.go:353": [
+     "src/frontend/handlers.go:316-375"
+    ],
+    "src/frontend/rpc.go:100": [
+     "src/frontend/rpc.go:46-105",
+     "src/frontend/rpc.go:91-127"
+    ],
+    "src/frontend/rpc.go:123": [
+     "src/frontend/rpc.go:91-127"
+    ],
+    "src/frontend/rpc.go:31": [
+     "src/frontend/rpc.go:1-60"
+    ],
+    "src/frontend/rpc.go:46": [
+     "src/frontend/rpc.go:1-60",
+     "src/frontend/rpc.go:46-105"
+    ],
+    "src/frontend/rpc.go:52": [
+     "src/frontend/rpc.go:1-60",
+     "src/frontend/rpc.go:46-105"
+    ],
+    "src/frontend/rpc.go:58": [
+     "src/frontend/rpc.go:1-60",
+     "src/frontend/rpc.go:46-105"
+    ],
+    "src/frontend/rpc.go:63": [
+     "src/frontend/rpc.go:46-105"
+    ],
+    "src/frontend/rpc.go:68": [
+     "src/frontend/rpc.go:46-105"
+    ],
+    "src/frontend/rpc.go:81": [
+     "src/frontend/rpc.go:46-105"
+    ],
+    "src/frontend/rpc.go:88": [
+     "src/frontend/rpc.go:46-105"
+    ]
+   }
+  },
+  {
+   "system": "OB",
+   "tool": "get_dependencies",
+   "args": {
+    "service": "recommendationservice"
+   },
+   "text": "Which services, operations and data stores does recommendationservice call or connect to? Client calls, service addresses and database connection settings of recommendationservice.",
+   "gold": [
+    "kubernetes-manifests/recommendationservice.yaml#recommendationservice/server/env/PRODUCT_CATALOG_SERVICE_ADDR",
+    "src/recommendationservice/recommendation_server.py:70"
+   ],
+   "covering": {
+    "kubernetes-manifests/recommendationservice.yaml#recommendationservice/server/env/PRODUCT_CATALOG_SERVICE_ADDR": [
+     "kubernetes-manifests/recommendationservice.yaml:1-60",
+     "kubernetes-manifests/recommendationservice.yaml:46-81"
+    ],
+    "src/recommendationservice/recommendation_server.py:70": [
+     "src/recommendationservice/recommendation_server.py:46-105"
+    ]
+   }
+  },
+  {
+   "system": "OB",
+   "tool": "get_dependents",
+   "args": {
+    "service": "redis"
+   },
+   "text": "Which services call redis or use it? Code or configuration in other services that references redis.",
+   "gold": [
+    "kubernetes-manifests/cartservice.yaml#cartservice/server/env/REDIS_ADDR",
+    "src/cartservice/src/Startup.cs:36"
+   ],
+   "covering": {
+    "kubernetes-manifests/cartservice.yaml#cartservice/server/env/REDIS_ADDR": [
+     "kubernetes-manifests/cartservice.yaml:1-60",
+     "kubernetes-manifests/cartservice.yaml:46-78"
+    ],
+    "src/cartservice/src/Startup.cs:36": [
+     "src/cartservice/src/Startup.cs:1-60"
+    ]
+   }
+  },
+  {
+   "system": "OB",
+   "tool": "get_dependents",
+   "args": {
+    "service": "currencyservice"
+   },
+   "text": "Which services call currencyservice or use it? Code or configuration in other services that references currencyservice.",
+   "gold": [
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/CURRENCY_SERVICE_ADDR",
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/CURRENCY_SERVICE_ADDR",
+    "src/checkoutservice/main.go:357",
+    "src/frontend/rpc.go:31",
+    "src/frontend/rpc.go:81"
+   ],
+   "covering": {
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/CURRENCY_SERVICE_ADDR": [
+     "kubernetes-manifests/checkoutservice.yaml:46-86"
+    ],
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/CURRENCY_SERVICE_ADDR": [
+     "kubernetes-manifests/frontend.yaml:46-105"
+    ],
+    "src/checkoutservice/main.go:357": [
+     "src/checkoutservice/main.go:316-375"
+    ],
+    "src/frontend/rpc.go:31": [
+     "src/frontend/rpc.go:1-60"
+    ],
+    "src/frontend/rpc.go:81": [
+     "src/frontend/rpc.go:46-105"
+    ]
+   }
+  },
+  {
+   "system": "OB",
+   "tool": "get_dependents",
+   "args": {
+    "service": "recommendationservice"
+   },
+   "text": "Which services call recommendationservice or use it? Code or configuration in other services that references recommendationservice.",
+   "gold": [
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/RECOMMENDATION_SERVICE_ADDR",
+    "src/frontend/rpc.go:100"
+   ],
+   "covering": {
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/RECOMMENDATION_SERVICE_ADDR": [
+     "kubernetes-manifests/frontend.yaml:46-105"
+    ],
+    "src/frontend/rpc.go:100": [
+     "src/frontend/rpc.go:46-105",
+     "src/frontend/rpc.go:91-127"
+    ]
+   }
+  },
+  {
+   "system": "OB",
+   "tool": "get_dependents",
+   "args": {
+    "service": "productcatalogservice"
+   },
+   "text": "Which services call productcatalogservice or use it? Code or configuration in other services that references productcatalogservice.",
+   "gold": [
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/PRODUCT_CATALOG_SERVICE_ADDR",
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/PRODUCT_CATALOG_SERVICE_ADDR",
+    "kubernetes-manifests/recommendationservice.yaml#recommendationservice/server/env/PRODUCT_CATALOG_SERVICE_ADDR",
+    "src/checkoutservice/main.go:341",
+    "src/frontend/rpc.go:46",
+    "src/frontend/rpc.go:52",
+    "src/recommendationservice/recommendation_server.py:70"
+   ],
+   "covering": {
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/PRODUCT_CATALOG_SERVICE_ADDR": [
+     "kubernetes-manifests/checkoutservice.yaml:1-60",
+     "kubernetes-manifests/checkoutservice.yaml:46-86"
+    ],
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/PRODUCT_CATALOG_SERVICE_ADDR": [
+     "kubernetes-manifests/frontend.yaml:46-105"
+    ],
+    "kubernetes-manifests/recommendationservice.yaml#recommendationservice/server/env/PRODUCT_CATALOG_SERVICE_ADDR": [
+     "kubernetes-manifests/recommendationservice.yaml:1-60",
+     "kubernetes-manifests/recommendationservice.yaml:46-81"
+    ],
+    "src/checkoutservice/main.go:341": [
+     "src/checkoutservice/main.go:316-375"
+    ],
+    "src/frontend/rpc.go:46": [
+     "src/frontend/rpc.go:1-60",
+     "src/frontend/rpc.go:46-105"
+    ],
+    "src/frontend/rpc.go:52": [
+     "src/frontend/rpc.go:1-60",
+     "src/frontend/rpc.go:46-105"
+    ],
+    "src/recommendationservice/recommendation_server.py:70": [
+     "src/recommendationservice/recommendation_server.py:46-105"
+    ]
+   }
+  },
+  {
+   "system": "OB",
+   "tool": "get_paths",
+   "args": {
+    "source": "checkoutservice",
+    "target": "redis"
+   },
+   "text": "How does checkoutservice reach redis, directly or through other services? Calls made by checkoutservice and calls into redis.",
+   "gold": [
+    "kubernetes-manifests/cartservice.yaml#cartservice/server/env/REDIS_ADDR",
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/CART_SERVICE_ADDR",
+    "src/cartservice/src/Startup.cs:36",
+    "src/checkoutservice/main.go:322",
+    "src/checkoutservice/main.go:330"
+   ],
+   "covering": {
+    "kubernetes-manifests/cartservice.yaml#cartservice/server/env/REDIS_ADDR": [
+     "kubernetes-manifests/cartservice.yaml:1-60",
+     "kubernetes-manifests/cartservice.yaml:46-78"
+    ],
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/CART_SERVICE_ADDR": [
+     "kubernetes-manifests/checkoutservice.yaml:46-86"
+    ],
+    "src/cartservice/src/Startup.cs:36": [
+     "src/cartservice/src/Startup.cs:1-60"
+    ],
+    "src/checkoutservice/main.go:322": [
+     "src/checkoutservice/main.go:271-330",
+     "src/checkoutservice/main.go:316-375"
+    ],
+    "src/checkoutservice/main.go:330": [
+     "src/checkoutservice/main.go:271-330",
+     "src/checkoutservice/main.go:316-375"
+    ]
+   }
+  },
+  {
+   "system": "OB",
+   "tool": "get_paths",
+   "args": {
+    "source": "frontend",
+    "target": "emailservice"
+   },
+   "text": "How does frontend reach emailservice, directly or through other services? Calls made by frontend and calls into emailservice.",
+   "gold": [
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/EMAIL_SERVICE_ADDR",
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/CHECKOUT_SERVICE_ADDR",
+    "src/checkoutservice/main.go:377",
+    "src/frontend/handlers.go:353"
+   ],
+   "covering": {
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/EMAIL_SERVICE_ADDR": [
+     "kubernetes-manifests/checkoutservice.yaml:46-86"
+    ],
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/CHECKOUT_SERVICE_ADDR": [
+     "kubernetes-manifests/frontend.yaml:46-105"
+    ],
+    "src/checkoutservice/main.go:377": [
+     "src/checkoutservice/main.go:361-391"
+    ],
+    "src/frontend/handlers.go:353": [
+     "src/frontend/handlers.go:316-375"
+    ]
+   }
+  },
+  {
+   "system": "OB",
+   "tool": "get_paths",
+   "args": {
+    "source": "frontend",
+    "target": "paymentservice"
+   },
+   "text": "How does frontend reach paymentservice, directly or through other services? Calls made by frontend and calls into paymentservice.",
+   "gold": [
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/PAYMENT_SERVICE_ADDR",
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/CHECKOUT_SERVICE_ADDR",
+    "src/checkoutservice/main.go:367",
+    "src/frontend/handlers.go:353"
+   ],
+   "covering": {
+    "kubernetes-manifests/checkoutservice.yaml#checkoutservice/server/env/PAYMENT_SERVICE_ADDR": [
+     "kubernetes-manifests/checkoutservice.yaml:1-60",
+     "kubernetes-manifests/checkoutservice.yaml:46-86"
+    ],
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/CHECKOUT_SERVICE_ADDR": [
+     "kubernetes-manifests/frontend.yaml:46-105"
+    ],
+    "src/checkoutservice/main.go:367": [
+     "src/checkoutservice/main.go:316-375",
+     "src/checkoutservice/main.go:361-391"
+    ],
+    "src/frontend/handlers.go:353": [
+     "src/frontend/handlers.go:316-375"
+    ]
+   }
+  },
+  {
+   "system": "OB",
+   "tool": "get_paths",
+   "args": {
+    "source": "frontend",
+    "target": "redis"
+   },
+   "text": "How does frontend reach redis, directly or through other services? Calls made by frontend and calls into redis.",
+   "gold": [
+    "kubernetes-manifests/cartservice.yaml#cartservice/server/env/REDIS_ADDR",
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/CART_SERVICE_ADDR",
+    "src/cartservice/src/Startup.cs:36",
+    "src/frontend/rpc.go:58",
+    "src/frontend/rpc.go:63",
+    "src/frontend/rpc.go:68"
+   ],
+   "covering": {
+    "kubernetes-manifests/cartservice.yaml#cartservice/server/env/REDIS_ADDR": [
+     "kubernetes-manifests/cartservice.yaml:1-60",
+     "kubernetes-manifests/cartservice.yaml:46-78"
+    ],
+    "kubernetes-manifests/frontend.yaml#frontend/server/env/CART_SERVICE_ADDR": [
+     "kubernetes-manifests/frontend.yaml:46-105"
+    ],
+    "src/cartservice/src/Startup.cs:36": [
+     "src/cartservice/src/Startup.cs:1-60"
+    ],
+    "src/frontend/rpc.go:58": [
+     "src/frontend/rpc.go:1-60",
+     "src/frontend/rpc.go:46-105"
+    ],
+    "src/frontend/rpc.go:63": [
+     "src/frontend/rpc.go:46-105"
+    ],
+    "src/frontend/rpc.go:68": [
+     "src/frontend/rpc.go:46-105"
+    ]
+   }
+  },
+  {
+   "system": "OB",
+   "tool": "get_datastores",
+   "args": {
+    "service": "cartservice"
+   },
+   "text": "Which databases or caches does cartservice read or write? Database driver, connection and data store configuration of cartservice.",
+   "gold": [
+    "kubernetes-manifests/cartservice.yaml#cartservice/server/env/REDIS_ADDR",
+    "src/cartservice/src/Startup.cs:36"
+   ],
+   "covering": {
+    "kubernetes-manifests/cartservice.yaml#cartservice/server/env/REDIS_ADDR": [
+     "kubernetes-manifests/cartservice.yaml:1-60",
+     "kubernetes-manifests/cartservice.yaml:46-78"
+    ],
+    "src/cartservice/src/Startup.cs:36": [
+     "src/cartservice/src/Startup.cs:1-60"
+    ]
+   }
+  },
+  {
+   "system": "OB",
+   "tool": "describe_service",
+   "args": {
+    "service": "productcatalogservice"
+   },
+   "text": "What does productcatalogservice do? Operations exposed by productcatalogservice, its API contract, implementation language and deployment.",
+   "gold": [
+    "protos/demo.proto:70",
+    "protos/demo.proto:71",
+    "protos/demo.proto:72"
+   ],
+   "covering": {
+    "protos/demo.proto:70": [
+     "protos/demo.proto:46-105"
+    ],
+    "protos/demo.proto:71": [
+     "protos/demo.proto:46-105"
+    ],
+    "protos/demo.proto:72": [
+     "protos/demo.proto:46-105"
+    ]
+   }
+  },
+  {
+   "system": "OB",
+   "tool": "describe_service",
+   "args": {
+    "service": "cartservice"
+   },
+   "text": "What does cartservice do? Operations exposed by cartservice, its API contract, implementation language and deployment.",
+   "gold": [
+    "protos/demo.proto:22",
+    "protos/demo.proto:23",
+    "protos/demo.proto:24"
+   ],
+   "covering": {
+    "protos/demo.proto:22": [
+     "protos/demo.proto:1-60"
+    ],
+    "protos/demo.proto:23": [
+     "protos/demo.proto:1-60"
+    ],
+    "protos/demo.proto:24": [
+     "protos/demo.proto:1-60"
+    ]
+   }
+  },
+  {
+   "system": "OB",
+   "tool": "describe_service",
+   "args": {
+    "service": "checkoutservice"
+   },
+   "text": "What does checkoutservice do? Operations exposed by checkoutservice, its API contract, implementation language and deployment.",
+   "gold": [
+    "protos/demo.proto:223"
+   ],
+   "covering": {
+    "protos/demo.proto:223": [
+     "protos/demo.proto:181-240"
+    ]
+   }
+  },
+  {
+   "system": "OB",
+   "tool": "describe_service",
+   "args": {
+    "service": "paymentservice"
+   },
+   "text": "What does paymentservice do? Operations exposed by paymentservice, its API contract, implementation language and deployment.",
+   "gold": [
+    "protos/demo.proto:176"
+   ],
+   "covering": {
+    "protos/demo.proto:176": [
+     "protos/demo.proto:136-195"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "get_dependencies",
+   "args": {
+    "service": "ts-voucher-service"
+   },
+   "text": "Which services, operations and data stores does ts-voucher-service call or connect to? Client calls, service addresses and database connection settings of ts-voucher-service.",
+   "gold": [
+    "ts-voucher-service/server.py:111",
+    "ts-voucher-service/server.py:35",
+    "ts-voucher-service/server.py:57",
+    "ts-voucher-service/server.py:70"
+   ],
+   "covering": {
+    "ts-voucher-service/server.py:111": [
+     "ts-voucher-service/server.py:91-150"
+    ],
+    "ts-voucher-service/server.py:35": [
+     "ts-voucher-service/server.py:1-60"
+    ],
+    "ts-voucher-service/server.py:57": [
+     "ts-voucher-service/server.py:1-60",
+     "ts-voucher-service/server.py:46-105"
+    ],
+    "ts-voucher-service/server.py:70": [
+     "ts-voucher-service/server.py:46-105"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "get_dependencies",
+   "args": {
+    "service": "ts-admin-basic-info-service"
+   },
+   "text": "Which services, operations and data stores does ts-admin-basic-info-service call or connect to? Client calls, service addresses and database connection settings of ts-admin-basic-info-service.",
+   "gold": [
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:113",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:127",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:142",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:157",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:172",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:187",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:201",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:215",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:229",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:241",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:254",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:267",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:281",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:295",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:308",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:37",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:52",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:67",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:83",
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:97"
+   ],
+   "covering": {
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:113": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:91-150"
+    ],
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:127": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:91-150"
+    ],
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:142": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:91-150",
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:136-195"
+    ],
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:157": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:136-195"
+    ],
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:172": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:136-195"
+    ],
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:187": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:136-195",
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:181-240"
+    ],
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:201": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:181-240"
+    ],
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:215": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:181-240"
+    ],
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:229": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:181-240",
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:226-285"
+    ],
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:241": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:226-285"
+    ],
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:254": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:226-285"
+    ],
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:267": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:226-285"
+    ],
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:281": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:226-285",
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:271-315"
+    ],
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:295": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:271-315"
+    ],
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:308": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:271-315"
+    ],
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:37": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:1-60"
+    ],
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:52": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:1-60",
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:46-105"
+    ],
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:67": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:46-105"
+    ],
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:83": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:46-105"
+    ],
+    "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:97": [
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:46-105",
+     "ts-admin-basic-info-service/src/main/java/adminbasic/service/AdminBasicInfoServiceImpl.java:91-150"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "get_dependencies",
+   "args": {
+    "service": "ts-admin-route-service"
+   },
+   "text": "Which services, operations and data stores does ts-admin-route-service call or connect to? Client calls, service addresses and database connection settings of ts-admin-route-service.",
+   "gold": [
+    "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java:27",
+    "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java:40",
+    "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java:53"
+   ],
+   "covering": {
+    "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java:27": [
+     "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java:1-60"
+    ],
+    "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java:40": [
+     "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java:1-60"
+    ],
+    "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java:53": [
+     "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java:1-60",
+     "ts-admin-route-service/src/main/java/adminroute/service/AdminRouteServiceImpl.java:46-61"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "get_dependencies",
+   "args": {
+    "service": "ts-contacts-service"
+   },
+   "text": "Which services, operations and data stores does ts-contacts-service call or connect to? Client calls, service addresses and database connection settings of ts-contacts-service.",
+   "gold": [
+    "ts-contacts-service/src/main/java/contacts/repository/ContactsRepository.java:14",
+    "ts-contacts-service/src/main/resources/application.yml:9"
+   ],
+   "covering": {
+    "ts-contacts-service/src/main/java/contacts/repository/ContactsRepository.java:14": [
+     "ts-contacts-service/src/main/java/contacts/repository/ContactsRepository.java:1-49"
+    ],
+    "ts-contacts-service/src/main/resources/application.yml:9": [
+     "ts-contacts-service/src/main/resources/application.yml:1-14"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "get_dependents",
+   "args": {
+    "service": "ts-station-mongo"
+   },
+   "text": "Which services call ts-station-mongo or use it? Code or configuration in other services that references ts-station-mongo.",
+   "gold": [
+    "ts-station-service/src/main/java/fdse/microservice/repository/StationRepository.java:9",
+    "ts-station-service/src/main/resources/application.yml:6"
+   ],
+   "covering": {
+    "ts-station-service/src/main/java/fdse/microservice/repository/StationRepository.java:9": [
+     "ts-station-service/src/main/java/fdse/microservice/repository/StationRepository.java:1-17"
+    ],
+    "ts-station-service/src/main/resources/application.yml:6": [
+     "ts-station-service/src/main/resources/application.yml:1-17"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "get_dependents",
+   "args": {
+    "service": "ts-notification-service"
+   },
+   "text": "Which services call ts-notification-service or use it? Code or configuration in other services that references ts-notification-service.",
+   "gold": [
+    "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:134",
+    "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:268",
+    "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:263",
+    "ts-ui-dashboard/nginx.conf:161"
+   ],
+   "covering": {
+    "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:134": [
+     "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:91-150"
+    ],
+    "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:268": [
+     "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:226-285"
+    ],
+    "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:263": [
+     "ts-preserve-service/src/main/java/preserve/service/PreserveServiceImpl.java:226-285"
+    ],
+    "ts-ui-dashboard/nginx.conf:161": [
+     "ts-ui-dashboard/nginx.conf:136-195"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "get_dependents",
+   "args": {
+    "service": "ts-order-other-service"
+   },
+   "text": "Which services call ts-order-other-service or use it? Code or configuration in other services that references ts-order-other-service.",
+   "gold": [
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:119",
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:147",
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:52",
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:88",
+    "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:240",
+    "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:290",
+    "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:128",
+    "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:151",
+    "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:327",
+    "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:50",
+    "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:367",
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:283",
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:299",
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:316",
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:335",
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:238",
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:95",
+    "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:128",
+    "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:228",
+    "ts-ui-dashboard/nginx.conf:116",
+    "ts-voucher-service/server.py:57"
+   ],
+   "covering": {
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:119": [
+     "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:91-150"
+    ],
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:147": [
+     "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:91-150",
+     "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:136-160"
+    ],
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:52": [
+     "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:1-60",
+     "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:46-105"
+    ],
+    "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:88": [
+     "ts-admin-order-service/src/main/java/adminorder/service/AdminOrderServiceImpl.java:46-105"
+    ],
+    "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:240": [
+     "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:181-240",
+     "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:226-285"
+    ],
+    "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:290": [
+     "ts-cancel-service/src/main/java/cancel/service/CancelServiceImpl.java:271-299"
+    ],
+    "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:128": [
+     "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:91-150"
+    ],
+    "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:151": [
+     "ts-execute-service/src/main/java/execute/serivce/ExecuteServiceImpl.java:136-160"
+    ],
+    "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:327": [
+     "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:271-330",
+     "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:316-348"
+    ],
+    "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:50": [
+     "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:1-60",
+     "ts-inside-payment-service/src/main/java/inside_payment/service/InsidePaymentServiceImpl.java:46-105"
+    ],
+    "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:367": [
+     "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:316-375",
+     "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:361-404"
+    ],
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:283": [
+     "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:226-285",
+     "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:271-330"
+    ],
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:299": [
+     "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:271-330"
+    ],
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:316": [
+     "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:271-330",
+     "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:316-375"
+    ],
+    "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:335": [
+     "ts-rebook-service/src/main/java/rebook/service/RebookServiceImpl.java:316-375"
+    ],
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:238": [
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:181-240",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:226-285"
+    ],
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:95": [
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:46-105",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:91-150"
+    ],
+    "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:128": [
+     "ts-security-service/src/main/java/security/service/SecurityServiceImpl.java:91-140"
+    ],
+    "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:228": [
+     "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:181-240",
+     "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:226-285"
+    ],
+    "ts-ui-dashboard/nginx.conf:116": [
+     "ts-ui-dashboard/nginx.conf:91-150"
+    ],
+    "ts-voucher-service/server.py:57": [
+     "ts-voucher-service/server.py:1-60",
+     "ts-voucher-service/server.py:46-105"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "get_dependents",
+   "args": {
+    "service": "ts-order-mongo"
+   },
+   "text": "Which services call ts-order-mongo or use it? Code or configuration in other services that references ts-order-mongo.",
+   "gold": [
+    "ts-order-service/src/main/java/order/repository/OrderRepository.java:15",
+    "ts-order-service/src/main/resources/application.yml:10"
+   ],
+   "covering": {
+    "ts-order-service/src/main/java/order/repository/OrderRepository.java:15": [
+     "ts-order-service/src/main/java/order/repository/OrderRepository.java:1-30"
+    ],
+    "ts-order-service/src/main/resources/application.yml:10": [
+     "ts-order-service/src/main/resources/application.yml:1-17"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "get_paths",
+   "args": {
+    "source": "ts-admin-travel-service",
+    "target": "ts-seat-service"
+   },
+   "text": "How does ts-admin-travel-service reach ts-seat-service, directly or through other services? Calls made by ts-admin-travel-service and calls into ts-seat-service.",
+   "gold": [
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:109",
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:130",
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:36",
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:53",
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:83",
+    "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:368",
+    "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:385"
+   ],
+   "covering": {
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:109": [
+     "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:91-139"
+    ],
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:130": [
+     "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:91-139"
+    ],
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:36": [
+     "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:1-60"
+    ],
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:53": [
+     "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:1-60",
+     "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:46-105"
+    ],
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:83": [
+     "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:46-105"
+    ],
+    "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:368": [
+     "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:316-375",
+     "ts-travel-service/src/main/java/travel/service/TravelServiceImpl.java:361-396"
+    ],
+    "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:385": [
+     "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:361-415"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "get_paths",
+   "args": {
+    "source": "ts-travel2-service",
+    "target": "ts-order-service"
+   },
+   "text": "How does ts-travel2-service reach ts-order-service, directly or through other services? Calls made by ts-travel2-service and calls into ts-order-service.",
+   "gold": [
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:200",
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:59",
+    "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:385"
+   ],
+   "covering": {
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:200": [
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:181-240"
+    ],
+    "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:59": [
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:1-60",
+     "ts-seat-service/src/main/java/seat/service/SeatServiceImpl.java:46-105"
+    ],
+    "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:385": [
+     "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:361-415"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "get_paths",
+   "args": {
+    "source": "ts-preserve-other-service",
+    "target": "ts-train-service"
+   },
+   "text": "How does ts-preserve-other-service reach ts-train-service, directly or through other services? Calls made by ts-preserve-other-service and calls into ts-train-service.",
+   "gold": [
+    "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:339",
+    "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:329"
+   ],
+   "covering": {
+    "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:339": [
+     "ts-preserve-other-service/src/main/java/preserveOther/service/PreserveOtherServiceImpl.java:316-375"
+    ],
+    "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:329": [
+     "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:271-330",
+     "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:316-375"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "get_paths",
+   "args": {
+    "source": "ts-admin-travel-service",
+    "target": "ts-order-other-service"
+   },
+   "text": "How does ts-admin-travel-service reach ts-order-other-service, directly or through other services? Calls made by ts-admin-travel-service and calls into ts-order-other-service.",
+   "gold": [
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:109",
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:130",
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:53",
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:83",
+    "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:228"
+   ],
+   "covering": {
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:109": [
+     "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:91-139"
+    ],
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:130": [
+     "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:91-139"
+    ],
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:53": [
+     "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:1-60",
+     "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:46-105"
+    ],
+    "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:83": [
+     "ts-admin-travel-service/src/main/java/admintravel/service/AdminTravelServiceImpl.java:46-105"
+    ],
+    "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:228": [
+     "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:181-240",
+     "ts-travel2-service/src/main/java/travel2/service/Travel2ServiceImpl.java:226-285"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "get_datastores",
+   "args": {
+    "service": "ts-food-map-service"
+   },
+   "text": "Which databases or caches does ts-food-map-service read or write? Database driver, connection and data store configuration of ts-food-map-service.",
+   "gold": [
+    "ts-food-map-service/src/main/java/food/repository/FoodStoreRepository.java:12",
+    "ts-food-map-service/src/main/java/food/repository/TrainFoodRepository.java:13",
+    "ts-food-map-service/src/main/resources/application.yml:9"
+   ],
+   "covering": {
+    "ts-food-map-service/src/main/java/food/repository/FoodStoreRepository.java:12": [
+     "ts-food-map-service/src/main/java/food/repository/FoodStoreRepository.java:1-25"
+    ],
+    "ts-food-map-service/src/main/java/food/repository/TrainFoodRepository.java:13": [
+     "ts-food-map-service/src/main/java/food/repository/TrainFoodRepository.java:1-24"
+    ],
+    "ts-food-map-service/src/main/resources/application.yml:9": [
+     "ts-food-map-service/src/main/resources/application.yml:1-16"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "get_datastores",
+   "args": {
+    "service": "ts-config-service"
+   },
+   "text": "Which databases or caches does ts-config-service read or write? Database driver, connection and data store configuration of ts-config-service.",
+   "gold": [
+    "ts-config-service/src/main/java/config/repository/ConfigRepository.java:11",
+    "ts-config-service/src/main/resources/application.yml:6"
+   ],
+   "covering": {
+    "ts-config-service/src/main/java/config/repository/ConfigRepository.java:11": [
+     "ts-config-service/src/main/java/config/repository/ConfigRepository.java:1-36"
+    ],
+    "ts-config-service/src/main/resources/application.yml:6": [
+     "ts-config-service/src/main/resources/application.yml:1-17"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "get_datastores",
+   "args": {
+    "service": "ts-payment-service"
+   },
+   "text": "Which databases or caches does ts-payment-service read or write? Database driver, connection and data store configuration of ts-payment-service.",
+   "gold": [
+    "ts-payment-service/src/main/java/com/trainticket/repository/AddMoneyRepository.java:9",
+    "ts-payment-service/src/main/java/com/trainticket/repository/PaymentRepository.java:11",
+    "ts-payment-service/src/main/resources/application.yml:10"
+   ],
+   "covering": {
+    "ts-payment-service/src/main/java/com/trainticket/repository/AddMoneyRepository.java:9": [
+     "ts-payment-service/src/main/java/com/trainticket/repository/AddMoneyRepository.java:1-10"
+    ],
+    "ts-payment-service/src/main/java/com/trainticket/repository/PaymentRepository.java:11": [
+     "ts-payment-service/src/main/java/com/trainticket/repository/PaymentRepository.java:1-21"
+    ],
+    "ts-payment-service/src/main/resources/application.yml:10": [
+     "ts-payment-service/src/main/resources/application.yml:1-17"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "get_datastores",
+   "args": {
+    "service": "ts-travel2-service"
+   },
+   "text": "Which databases or caches does ts-travel2-service read or write? Database driver, connection and data store configuration of ts-travel2-service.",
+   "gold": [
+    "ts-travel2-service/src/main/java/travel2/repository/TripRepository.java:11",
+    "ts-travel2-service/src/main/resources/application.yml:10"
+   ],
+   "covering": {
+    "ts-travel2-service/src/main/java/travel2/repository/TripRepository.java:11": [
+     "ts-travel2-service/src/main/java/travel2/repository/TripRepository.java:1-21"
+    ],
+    "ts-travel2-service/src/main/resources/application.yml:10": [
+     "ts-travel2-service/src/main/resources/application.yml:1-16"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "describe_service",
+   "args": {
+    "service": "ts-food-map-service"
+   },
+   "text": "What does ts-food-map-service do? Operations exposed by ts-food-map-service, its API contract, implementation language and deployment.",
+   "gold": [
+    "ts-food-map-service/src/main/java/food/controller/FoodStoreController.java:24",
+    "ts-food-map-service/src/main/java/food/controller/FoodStoreController.java:30",
+    "ts-food-map-service/src/main/java/food/controller/FoodStoreController.java:37",
+    "ts-food-map-service/src/main/java/food/controller/FoodStoreController.java:44",
+    "ts-food-map-service/src/main/java/food/controller/TrainFoodController.java:22",
+    "ts-food-map-service/src/main/java/food/controller/TrainFoodController.java:28",
+    "ts-food-map-service/src/main/java/food/controller/TrainFoodController.java:35"
+   ],
+   "covering": {
+    "ts-food-map-service/src/main/java/food/controller/FoodStoreController.java:24": [
+     "ts-food-map-service/src/main/java/food/controller/FoodStoreController.java:1-48"
+    ],
+    "ts-food-map-service/src/main/java/food/controller/FoodStoreController.java:30": [
+     "ts-food-map-service/src/main/java/food/controller/FoodStoreController.java:1-48"
+    ],
+    "ts-food-map-service/src/main/java/food/controller/FoodStoreController.java:37": [
+     "ts-food-map-service/src/main/java/food/controller/FoodStoreController.java:1-48"
+    ],
+    "ts-food-map-service/src/main/java/food/controller/FoodStoreController.java:44": [
+     "ts-food-map-service/src/main/java/food/controller/FoodStoreController.java:1-48"
+    ],
+    "ts-food-map-service/src/main/java/food/controller/TrainFoodController.java:22": [
+     "ts-food-map-service/src/main/java/food/controller/TrainFoodController.java:1-40"
+    ],
+    "ts-food-map-service/src/main/java/food/controller/TrainFoodController.java:28": [
+     "ts-food-map-service/src/main/java/food/controller/TrainFoodController.java:1-40"
+    ],
+    "ts-food-map-service/src/main/java/food/controller/TrainFoodController.java:35": [
+     "ts-food-map-service/src/main/java/food/controller/TrainFoodController.java:1-40"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "describe_service",
+   "args": {
+    "service": "ts-payment-service"
+   },
+   "text": "What does ts-payment-service do? Operations exposed by ts-payment-service, its API contract, implementation language and deployment.",
+   "gold": [
+    "ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java:23",
+    "ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java:28",
+    "ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java:33",
+    "ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java:38"
+   ],
+   "covering": {
+    "ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java:23": [
+     "ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java:1-42"
+    ],
+    "ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java:28": [
+     "ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java:1-42"
+    ],
+    "ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java:33": [
+     "ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java:1-42"
+    ],
+    "ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java:38": [
+     "ts-payment-service/src/main/java/com/trainticket/controller/PaymentController.java:1-42"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "describe_service",
+   "args": {
+    "service": "ts-config-service"
+   },
+   "text": "What does ts-config-service do? Operations exposed by ts-config-service, its API contract, implementation language and deployment.",
+   "gold": [
+    "ts-config-service/src/main/java/config/controller/ConfigController.java:26",
+    "ts-config-service/src/main/java/config/controller/ConfigController.java:32",
+    "ts-config-service/src/main/java/config/controller/ConfigController.java:38",
+    "ts-config-service/src/main/java/config/controller/ConfigController.java:44",
+    "ts-config-service/src/main/java/config/controller/ConfigController.java:51",
+    "ts-config-service/src/main/java/config/controller/ConfigController.java:57"
+   ],
+   "covering": {
+    "ts-config-service/src/main/java/config/controller/ConfigController.java:26": [
+     "ts-config-service/src/main/java/config/controller/ConfigController.java:1-60"
+    ],
+    "ts-config-service/src/main/java/config/controller/ConfigController.java:32": [
+     "ts-config-service/src/main/java/config/controller/ConfigController.java:1-60"
+    ],
+    "ts-config-service/src/main/java/config/controller/ConfigController.java:38": [
+     "ts-config-service/src/main/java/config/controller/ConfigController.java:1-60"
+    ],
+    "ts-config-service/src/main/java/config/controller/ConfigController.java:44": [
+     "ts-config-service/src/main/java/config/controller/ConfigController.java:1-60"
+    ],
+    "ts-config-service/src/main/java/config/controller/ConfigController.java:51": [
+     "ts-config-service/src/main/java/config/controller/ConfigController.java:1-60",
+     "ts-config-service/src/main/java/config/controller/ConfigController.java:46-64"
+    ],
+    "ts-config-service/src/main/java/config/controller/ConfigController.java:57": [
+     "ts-config-service/src/main/java/config/controller/ConfigController.java:1-60",
+     "ts-config-service/src/main/java/config/controller/ConfigController.java:46-64"
+    ]
+   }
+  },
+  {
+   "system": "TT",
+   "tool": "describe_service",
+   "args": {
+    "service": "ts-consign-service"
+   },
+   "text": "What does ts-consign-service do? Operations exposed by ts-consign-service, its API contract, implementation language and deployment.",
+   "gold": [
+    "ts-consign-service/src/main/java/consign/controller/ConsignController.java:24",
+    "ts-consign-service/src/main/java/consign/controller/ConsignController.java:29",
+    "ts-consign-service/src/main/java/consign/controller/ConsignController.java:35",
+    "ts-consign-service/src/main/java/consign/controller/ConsignController.java:40",
+    "ts-consign-service/src/main/java/consign/controller/ConsignController.java:46",
+    "ts-consign-service/src/main/java/consign/controller/ConsignController.java:52"
+   ],
+   "covering": {
+    "ts-consign-service/src/main/java/consign/controller/ConsignController.java:24": [
+     "ts-consign-service/src/main/java/consign/controller/ConsignController.java:1-57"
+    ],
+    "ts-consign-service/src/main/java/consign/controller/ConsignController.java:29": [
+     "ts-consign-service/src/main/java/consign/controller/ConsignController.java:1-57"
+    ],
+    "ts-consign-service/src/main/java/consign/controller/ConsignController.java:35": [
+     "ts-consign-service/src/main/java/consign/controller/ConsignController.java:1-57"
+    ],
+    "ts-consign-service/src/main/java/consign/controller/ConsignController.java:40": [
+     "ts-consign-service/src/main/java/consign/controller/ConsignController.java:1-57"
+    ],
+    "ts-consign-service/src/main/java/consign/controller/ConsignController.java:46": [
+     "ts-consign-service/src/main/java/consign/controller/ConsignController.java:1-57"
+    ],
+    "ts-consign-service/src/main/java/consign/controller/ConsignController.java:52": [
+     "ts-consign-service/src/main/java/consign/controller/ConsignController.java:1-57"
+    ]
+   }
+  }
+ ],
+ "dropped": [],
+ "indexes": {
+  "OB": {
+   "chunks_sha256": "f97ac073f85976751fef1f71e0a1b7f5ff6fcd0988c1ab183e220796075d81c5",
+   "vectors_sha256": "661780200726d97db055d11128bed71b4d1f0e8d4e42dda670e0e876d66fb76e"
+  },
+  "TT": {
+   "chunks_sha256": "1654b5e729768a879b29dded62374b9c8f53ebd3ad6d400f9881b9d08dc7a0e2",
+   "vectors_sha256": "e2bed9d518ef854dcae44951d70616119602b449b134132e307c511f6c4f7d11"
+  }
+ },
+ "bm25": {
+  "OB": {
+   "tokenizer": "ident-v1",
+   "k1": 1.2,
+   "b": 0.75,
+   "idf": "ln(1 + (N - df + 0.5) / (df + 0.5))",
+   "min_term_len": 2,
+   "n_docs": 146,
+   "avgdl": 252.6233,
+   "vocab_size": 3096,
+   "vocab_sha256": "bdc86c2f3feda44156f7557a143ec62d4673a5e7a7274ef324fecdb3bacf1b76",
+   "df_sha256": "a3fb54fef0c0a80042ed0841664ed49eb47378333f8af8189a3f78157f3d415b"
+  },
+  "TT": {
+   "tokenizer": "ident-v1",
+   "k1": 1.2,
+   "b": 0.75,
+   "idf": "ln(1 + (N - df + 0.5) / (df + 0.5))",
+   "min_term_len": 2,
+   "n_docs": 909,
+   "avgdl": 218.3003,
+   "vocab_size": 7898,
+   "vocab_sha256": "0bb112059e4020eae9fb1dc8957ece10c8e532f978c3ef5c1f267f0d0c60d5f4",
+   "df_sha256": "f5c7330b6077564b716018f0ffd4940f31935e48d7465a713b312789b862824d"
+  }
+ }
+}
