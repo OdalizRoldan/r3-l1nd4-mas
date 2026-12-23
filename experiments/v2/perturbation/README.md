@@ -90,6 +90,39 @@ from a remote vLLM endpoint: a rebuild whose sha256 differs is a different index
 Result (2026-12-16): RE2-OB 146 chunks (vectors sha256 `421bf2dd...`), RE2-TT 909 chunks
 (`6f73b53f...`), 4096 dims, same chunk counts as the unperturbed indexes.
 
+## Names glued inside identifiers (2026-12-23, RDS-044 / RCE-025)
+
+The extended gate (BM25 vocabulary and joined words, `gate.knowledge_surface`) found
+original names inside longer identifiers in the neutral corpora built on 2026-12-16: 6 hits
+OB (`frontendServer`, `frontendMessage`, `chargeCard`, `convertCurrency`,
+`annotationsOnlyForCartservice`), 28 hits TT (`OrderServiceImpl`, `AuthDto`, `getAllUsers`,
+`USER_SERVICE_IP_URI`, `order.service`, `Food-Service`, ...). The `Rewriter` now has a third
+pass (module docstring of `agent_v2/perturbation/rename_map.py`): a run of whole words inside
+an identifier whose concatenation is an original is renamed (`OrderServiceImpl` ->
+`Route21Impl`, `frontendServer` -> `svc04Server`). The maps and their sha256 do not change.
+
+Effect of the new pass (offline check, 2026-12-23):
+
+| Artifact | OB | TT |
+|---|---|---|
+| neutral chunks (fresh rename) | 30 of 146 change; `chunks.jsonl` sha256 `465a34e0...`; 0 gate hits | 246 of 909 change; `6726f638...`; 0 gate hits |
+| renamed KG (`renamed_kg_sha256`) | unchanged `3a425fda...` | `3a6f5daa...` -> `52909afd...` (155 strings: code paths and handler names) |
+| renamed L0 entries | unchanged | 90/90 `main`, 90/90 `case360`, 89/90 `control360` entries (Java logger names in log templates) |
+
+The cached neutral indexes and `kg_load_tt.json` predate the pass and are stale: the gate
+still blocks a perturbed run on them (6 / 28 hits). Before any perturbed run:
+
+1. Re-embed both neutral indexes with the recipe of "Renamed RAG index" above (needs
+   `VLLM_BASE_URL`), then rewrite the BM25 records with
+   `uv run python -m agent_v2.knowledge.rag.lexical` (it rewrites all four `bm25.json`; only
+   the two `neutral/` ones should change). The new `chunks_sha256` must equal the values in
+   the table.
+2. Reload the TT neutral stack (Bolt 7693) with the TT load command of "Renamed KG stacks"
+   (`--report-out experiments/v2/perturbation/kg_load_tt.json`); the report's
+   `renamed_kg_sha256` must be `52909afdda5b9e1e445c2a72302e605c7ee8a52e4d8d13c402fa8c464987bb63`.
+   The OB stack (7692) does not need a reload.
+   Done 2026-12-23: `kg_load_tt.json` regenerated, hash as above, every load check passes.
+
 ## Running a perturbed arm
 
     uv run python -m agent_v2.runner --arm A2 --model <model> --system OB --split dev \

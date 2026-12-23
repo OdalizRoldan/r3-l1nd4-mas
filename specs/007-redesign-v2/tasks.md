@@ -170,6 +170,9 @@
   not catch in the chunk text either; perturbed runs of the hybrid variants are blocked
   until the rename rule is extended (author decision; needs re-embedding the neutral
   indexes).
+  **Update (2026-12-23):** rename rule extended (Rewriter pass 3, word runs inside
+  identifiers; spec 008 RCE-025 note): freshly renamed corpora give 0 gate hits for OB and
+  TT. Still pending: re-embedding the neutral indexes and reloading the TT neutral stack.
 - [x] **RDS-043** Test: prompts and tool schemas identical across backends.
   **Done (2026-12-11):** `tests/v2/test_single_agent.py`: system prompts of kg, rag, kg_text
   and none are identical once the knowledge block is removed (kg and rag fully identical);

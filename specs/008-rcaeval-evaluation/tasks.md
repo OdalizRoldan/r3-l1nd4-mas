@@ -313,6 +313,9 @@
   backend (`dense_v0`); they are not comparable with the new default and the A3/A4 token
   measurements (RCE-012) must be repeated with `hybrid_qexp_v4`. `config_sha256.arms_yaml`
   changes, so earlier run directories cannot be resumed under the new config.
+  **Note (2026-12-23):** the leak in the neutral corpora found by the extended gate is fixed
+  in the `Rewriter` (third pass, see RCE-025); the neutral indexes must be re-embedded
+  before a perturbed run of any RAG variant.
 - [~] **RCE-012** Measure tokens/case; refine cost estimate (plan §6); user
   confirms scope.
   **Progress (2026-12-15):** gpt-oss-120b on RE2-OB dev, mean tokens per case (input +
@@ -416,6 +419,22 @@
   A1-A4 on three RE2-OB dev cases and the TT knowledge surface passes; a kg backend bound
   to 7689 and the unperturbed indexes are caught. How-to:
   `experiments/v2/perturbation/README.md`. Pending: the runs and TOST.
+  **Note (2026-12-23, RDS-044/RCE-025):** the neutral rename left original names glued
+  inside longer identifiers (`frontendServer`, `chargeCard`, `OrderServiceImpl`, `AuthDto`,
+  `seat.service.SeatServiceImpl`): the extended gate (BM25 vocabulary + joined words) found
+  6 hits in the OB and 28 in the TT neutral corpus, and the same fragments were visible to
+  `dense_v0`, to the TT renamed KG (code paths, handler names) and to every renamed TT L0
+  entry (Java logger names in log templates; no TT dev case was ever run perturbed). The
+  `Rewriter` gained a third pass that renames word runs at camel/separator boundaries
+  inside identifiers (`agent_v2/perturbation/rename_map.py`, `tests/v2/
+  test_rename_identifiers.py`); words are never cut (`reorder`, `authority` stay) and
+  single-word originals keep the whole-token policy. Rename maps and their sha256 are
+  unchanged. Freshly renamed corpora: 0 hits OB and TT (30/146 OB and 246/909 TT chunks
+  change). Renamed OB KG and OB L0 unchanged; renamed TT KG sha256 `3a6f5daa...` ->
+  `52909afd...`; 269 of 270 TT L0 entries (main, case360, control360) change. Pending before any perturbed run: re-embed
+  both neutral indexes (`VLLM_BASE_URL`) and rewrite `neutral/<sys>/bm25.json`; reload the
+  TT neutral stack (7693) and rewrite `kg_load_tt.json`. Commands in
+  `experiments/v2/perturbation/README.md`.
 - [ ] **RCE-026** Non-determinism subset (20 cases x 3).
 - [ ] **RCE-027** Gate: A2 above chance and compared with BARO; report.
 
