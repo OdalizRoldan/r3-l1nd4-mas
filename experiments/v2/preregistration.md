@@ -449,6 +449,14 @@ v2 line before the tag.
   evidence agents) and ended without an answer. gpt-oss-120b never exceeded 22,
   so its dev runs are unaffected. The binding effort limit remains
   `max_llm_calls = 30` and the token budgets.
+- *Tool-call budget after the RE3-TT pilot* (2026-12-29): `max_tool_calls`
+  raised from 80 to 120 for every model and arm. The RE3-TT engineering pilot
+  (section 3: budget and format only, results descriptive; Sonnet 4.6, A2, 10
+  cases stratified by service and fault, run
+  `experiments/v2/runs/pilot-RE3TT-A2-sonnet/`) reached 80 tool calls in 8 of 10
+  cases and ended 3 of them without a final JSON object (forced reply after the
+  budget). Cost 0.64 USD per case with caching, about 2.3 times RE2-OB dev. No
+  prompt was changed after the pilot.
 - *CIRCA on RE3-TT*: not run locally (two `ts-auth-service_f2` cases exceeded
   120 min each); the published figure is used, as for RE2-TT and RE1-TT.
 
