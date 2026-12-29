@@ -442,6 +442,13 @@ v2 line before the tag.
   followed by a valid JSON answer, despite the prompt asking for JSON only. The
   open models' existing dev replies are unaffected (offline audit, section 6.7).
 - *Prompt caching*: on for Sonnet 4.6, 5-minute TTL (section 4.2).
+- *Tool-call budget* (2026-12-29): `max_tool_calls` raised from 40 to 80 for
+  every model and arm. On RE2-OB dev, Sonnet 4.6 issues about 2.5 tool calls per
+  LLM turn (gpt-oss-120b 0.9) because it requests several evidence tools in
+  parallel; its first A2 case reached 40 (shared by the orchestrator and the
+  evidence agents) and ended without an answer. gpt-oss-120b never exceeded 22,
+  so its dev runs are unaffected. The binding effort limit remains
+  `max_llm_calls = 30` and the token budgets.
 - *CIRCA on RE3-TT*: not run locally (two `ts-auth-service_f2` cases exceeded
   120 min each); the published figure is used, as for RE2-TT and RE1-TT.
 

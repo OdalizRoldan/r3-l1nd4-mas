@@ -1,0 +1,91 @@
+{
+ "run_id": "dev-B2-sonnet",
+ "arm": "B2",
+ "arm_config": {
+  "architecture": "simple_harness",
+  "knowledge": "none",
+  "l3": false,
+  "raw_tables": true
+ },
+ "split": "dev",
+ "dataset": "RE2",
+ "system": "OB",
+ "config_sha256": {
+  "arms_yaml": "0507d67e2f45311e10c187180a3c08dad9e250d01a238e5c6aa74ad8e9941a35",
+  "models_yaml": "a435383312e840170b8ddf901d61074314e73548d95b75fe8b53bc531d846300",
+  "prompts": "5019c8cf6ef51af447ee4a51a4805927df0e220facd35ddde38dc4d6bbc7affe",
+  "arm": "723e6d83b27c4b7cb470abd06c518cfb5377b313e1b914182a9c2172a09a1cbf",
+  "model": "sonnet-4.6"
+ },
+ "budgets": {
+  "max_llm_calls": 30,
+  "max_tool_calls": 40,
+  "max_input_tokens": 400000,
+  "max_output_tokens": 40000,
+  "max_wall_clock_s": 900,
+  "max_l3_rounds": 2,
+  "max_subagent_llm_calls": 4
+ },
+ "l3": {
+  "g_variant": "strict",
+  "tol_s": 15,
+  "tol_fallback_s": 30
+ },
+ "provider": {
+  "name": "sonnet-4.6",
+  "provider": "anthropic",
+  "model": "claude-sonnet-4-6",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "prompt_caching": {
+   "ttl": "5m",
+   "mode": "automatic (top-level cache_control)"
+  }
+ },
+ "run_order": {
+  "seed": 20261218,
+  "rep": 1,
+  "key": "sha256(seed|arm|model|rep)[:16]",
+  "derived_seed": 16491925895451460066,
+  "n": 30,
+  "order_sha256": "8af119f6156ffdf9307d061faaff7c567ef8b92e2ed8527738fa373b3e4fe838",
+  "order": [
+   "c3e772b9b18",
+   "c4d5d06efc4",
+   "c6cf75fd205",
+   "c8f9418404a",
+   "c58ff4277b7",
+   "cfa373d100f",
+   "c1a44aa6bcc",
+   "c19f8550540",
+   "c34f9239e83",
+   "c55f6c6aa70",
+   "c8fca2358d7",
+   "cc7518fba06",
+   "cc22aa11dad",
+   "cfba2f76ddb",
+   "c6dbc7461fb",
+   "ca0da064034",
+   "c847453ae28",
+   "c331c1cee10",
+   "ccfaed60640",
+   "c28909f450e",
+   "c1742fae04c",
+   "c5ff0f6f5de",
+   "cc262c1b469",
+   "c06c37ec801",
+   "c18fcfce9c5",
+   "cd63d390461",
+   "c410a89dc06",
+   "c1f3e165830",
+   "c51bc6d3f75",
+   "c0c13d7e162"
+  ]
+ },
+ "retry_policy": {
+  "max_attempts": 3,
+  "wait_s": 30.0,
+  "retry_on": "infrastructure",
+  "classification_version": 1
+ }
+}

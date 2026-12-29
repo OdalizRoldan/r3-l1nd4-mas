@@ -1,0 +1,90 @@
+{
+ "run_id": "dev-A2-sonnet",
+ "arm": "A2",
+ "arm_config": {
+  "architecture": "hierarchical",
+  "knowledge": "kg",
+  "l3": true
+ },
+ "split": "dev",
+ "dataset": "RE2",
+ "system": "OB",
+ "config_sha256": {
+  "arms_yaml": "7c3ec12643777e99666b127019c295556e2362581f093490efe6d38e572ee96a",
+  "models_yaml": "a435383312e840170b8ddf901d61074314e73548d95b75fe8b53bc531d846300",
+  "prompts": "6b5ab6d204cff09d0793279d822960808ba854d458a6280df522a6529ed26a85",
+  "arm": "7f0ef120c1638da65003f37a32b2bdeffa246841904ab5bdf3472cfc30d7a754",
+  "model": "sonnet-4.6"
+ },
+ "budgets": {
+  "max_llm_calls": 30,
+  "max_tool_calls": 80,
+  "max_input_tokens": 400000,
+  "max_output_tokens": 40000,
+  "max_wall_clock_s": 900,
+  "max_l3_rounds": 2,
+  "max_subagent_llm_calls": 4
+ },
+ "l3": {
+  "g_variant": "strict",
+  "tol_s": 15,
+  "tol_fallback_s": 30
+ },
+ "provider": {
+  "name": "sonnet-4.6",
+  "provider": "anthropic",
+  "model": "claude-sonnet-4-6",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "prompt_caching": {
+   "ttl": "5m",
+   "mode": "automatic (top-level cache_control)"
+  }
+ },
+ "run_order": {
+  "seed": 20261218,
+  "rep": 1,
+  "key": "sha256(seed|arm|model|rep)[:16]",
+  "derived_seed": 10156209113012510397,
+  "n": 30,
+  "order_sha256": "c14bf1fe9d3627e6304c5e1b3434636bc944c2f2b7d4581220220eb800a0ec93",
+  "order": [
+   "cfa373d100f",
+   "c331c1cee10",
+   "c4d5d06efc4",
+   "c51bc6d3f75",
+   "c6dbc7461fb",
+   "c06c37ec801",
+   "c8fca2358d7",
+   "cc7518fba06",
+   "c18fcfce9c5",
+   "c1742fae04c",
+   "c6cf75fd205",
+   "c8f9418404a",
+   "c847453ae28",
+   "cfba2f76ddb",
+   "cd63d390461",
+   "c28909f450e",
+   "c3e772b9b18",
+   "cc262c1b469",
+   "c410a89dc06",
+   "c55f6c6aa70",
+   "c34f9239e83",
+   "c5ff0f6f5de",
+   "c1f3e165830",
+   "cc22aa11dad",
+   "c0c13d7e162",
+   "c1a44aa6bcc",
+   "ca0da064034",
+   "c58ff4277b7",
+   "ccfaed60640",
+   "c19f8550540"
+  ]
+ },
+ "retry_policy": {
+  "max_attempts": 3,
+  "wait_s": 30.0,
+  "retry_on": "infrastructure",
+  "classification_version": 1
+ }
+}
