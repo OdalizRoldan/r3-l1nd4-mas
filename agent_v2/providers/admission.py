@@ -9,9 +9,11 @@ A model enters the grid only if it passes two checks, each at >= 90%:
 - **Schema conformance** (10 prompts): given a case summary, the model must answer with the
   final output JSON of spec 007 (FR5). Pass = the reply text, stripped of surrounding
   whitespace, parses as one JSON object and ``agent_v2.scoring.closed_set.validate`` does not
-  return ``format_failure``. Nothing is repaired: a reply wrapped in a code fence fails. The
-  rate with one code fence removed is also reported (``schema_pass_rate_lenient``) so the
-  runner's parsing policy (RDS-050) can be decided on data; admission uses the strict rate.
+  return ``format_failure``. Admission uses the runner's envelope rule
+  (``schema_pass_rate_lenient``, ``closed_set.extract_reply_json``, author's decisions
+  2026-12-28/29, preregistered): one code fence wrapping the reply and/or text before a JSON
+  object that ends it are removed first; nothing else is repaired. The strict rate (bare JSON
+  only) is still reported, as the share of replies that did not need the rule.
 
 Prompts are fixed, in English, and use synthetic entity names (``svc-alpha`` ...), never the
 names of a real system. For schema validation the synthetic names are mapped onto the RE2-OB
@@ -39,7 +41,7 @@ from typing import Any
 
 from agent_v2.knowledge.interface import MAX_HOPS, TOOL_SPECS
 from agent_v2.providers.base import ROOT, Provider, load_models, make_provider
-from agent_v2.scoring.closed_set import validate
+from agent_v2.scoring.closed_set import extract_reply_json, validate
 
 THRESHOLD = 0.9
 OUT_JSON = ROOT / "experiments/v2/model_admission.json"
@@ -158,12 +160,8 @@ def check_tool_call(calls: list[dict], tool: str, expected: dict) -> tuple[bool,
 
 
 def _strip_fence(text: str) -> str:
-    t = text.strip()
-    if t.startswith("```") and t.endswith("```"):
-        t = t[3:-3]
-        if t.startswith("json"):
-            t = t[4:]
-    return t.strip()
+    """The runner's envelope rule (``closed_set.extract_reply_json``), so gate and runs agree."""
+    return extract_reply_json(text)[0]
 
 
 def check_schema(text: str, case_id: str) -> dict[str, Any]:
@@ -232,8 +230,12 @@ def run_gate(provider: Provider, log=print) -> dict[str, Any]:
             "model": provider.describe(), "tool_pass_rate": tr, "schema_pass_rate": sr,
             "schema_pass_rate_lenient": srl,
             "status_match": sum(r.get("status") == r["expected_status"] for r in schema_rows),
-            "admitted": tr >= THRESHOLD and sr >= THRESHOLD, "usage": usage,
+            "admitted": _admitted(tr, srl), "usage": usage,
             "wall_seconds": round(time.time() - t0, 1), "tool": tool_rows, "schema": schema_rows}
+
+
+def _admitted(tool_rate: float, schema_rate_runner_rule: float) -> bool:
+    return tool_rate >= THRESHOLD and schema_rate_runner_rule >= THRESHOLD
 
 
 def load_results(path: Path = OUT_JSON) -> dict[str, Any]:
@@ -245,15 +247,24 @@ def load_results(path: Path = OUT_JSON) -> dict[str, Any]:
 def write_results(res: dict[str, Any], path: Path = OUT_JSON, md: Path = OUT_MD) -> None:
     res["gate"] = {"threshold": THRESHOLD, "n_tool": len(TOOL_PROMPTS), "n_schema": len(SCHEMA_PROMPTS),
                    "prompts_sha256": prompts_sha256(), "module": "agent_v2/providers/admission.py",
-                   "schema_rule": "strict: reply is one JSON object; closed_set.validate is not format_failure"}
+                   "schema_rule": "runner envelope rule (closed_set.extract_reply_json): one code "
+                                  "fence and/or text before a JSON object that ends the reply are "
+                                  "removed, then closed_set.validate is not format_failure; strict = "
+                                  "bare JSON only, reported only (rule of 2026-12-28/29, author's "
+                                  "decisions)"}
+    for m in res["models"].values():  # admission always follows the current rule
+        if m.get("status") == "run":
+            m["admitted"] = _admitted(m["tool_pass_rate"], m["schema_pass_rate_lenient"])
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     lines = ["# Model admission gate (spec 007 RDS-011)", "",
              f"Threshold {THRESHOLD:.0%} on each check; {len(TOOL_PROMPTS)} tool-calling and "
              f"{len(SCHEMA_PROMPTS)} schema prompts (`agent_v2/providers/admission.py`, prompts "
-             f"sha256 `{res['gate']['prompts_sha256'][:12]}`). Schema = strict (no code fence); "
-             "the lenient rate removes one code fence and is reported for RDS-050 only.", "",
-             "| Model | Served as | Tool calling | Schema (strict) | Schema (lenient) | Status match | Admitted |",
+             f"sha256 `{res['gate']['prompts_sha256'][:12]}`). Admission uses the runner's envelope "
+             "rule (`closed_set.extract_reply_json`, author's decisions 2026-12-28/29): one code "
+             "fence and/or text before a JSON object that ends the reply are removed before "
+             "parsing, for every model; the strict rate (bare JSON only) is reported only.", "",
+             "| Model | Served as | Tool calling | Schema (strict) | Schema (runner rule) | Status match | Admitted |",
              "|---|---|---|---|---|---|---|"]
     for name, m in res["models"].items():
         if m.get("status") != "run":
@@ -266,6 +277,7 @@ def write_results(res: dict[str, Any], path: Path = OUT_JSON, md: Path = OUT_MD)
     lines += ["", "vLLM version, quantization and tool parser are not exposed by the proxy unless "
               "noted (`unknown`); the endpoint operator must fill them in. The endpoint URL is "
               "ephemeral and is not recorded.", ""]
+    lines += [n.rstrip() + "\n" for n in res.get("notes", [])]  # hand-written, kept in the JSON
     md.write_text("\n".join(lines), encoding="utf-8")
 
 

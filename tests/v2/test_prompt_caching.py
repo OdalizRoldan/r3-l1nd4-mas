@@ -85,9 +85,13 @@ def _key(monkeypatch):
 
 # --- config -------------------------------------------------------------------------------
 
-def test_default_is_off_for_every_model():
-    for spec in B.load_models().values():
-        assert cache_ttl(spec) is None and cache_control(spec) is None
+def test_caching_is_on_only_for_sonnet_with_5m():
+    """Author's decision 2026-12-28 (preregistered): Sonnet 4.6 at 5m, every other model off."""
+    for name, spec in B.load_models().items():
+        if name == "sonnet-4.6":
+            assert cache_ttl(spec) == "5m" and cache_control(spec) == {"type": "ephemeral"}
+        else:
+            assert cache_ttl(spec) is None and cache_control(spec) is None
 
 
 @pytest.mark.parametrize("v", [None, False, "off", "OFF"])

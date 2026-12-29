@@ -174,6 +174,8 @@ def test_check_schema_strict_and_lenient():
     fenced = "```json\n" + good + "\n```"
     r = adm.check_schema(fenced, "gate-01")
     assert not r["strict"]["pass"] and r["lenient"]["pass"]
+    assert adm.check_schema("Answer:\n" + fenced, "gate-01")["lenient"]["pass"]
+    assert not adm.check_schema(fenced + "\nthanks", "gate-01")["lenient"]["pass"]
     bad = json.dumps({**GOOD, "ranking": [{"service": "checkoutservice", "score": 1}]})
     assert not adm.check_schema(bad, "gate-01")["strict"]["pass"]   # real name, not a candidate here
     assert not adm.check_schema(json.dumps({**GOOD, "case_id": "gate-02"}), "gate-01")["strict"]["pass"]

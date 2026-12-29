@@ -12,6 +12,7 @@ models:
     provider: anthropic
     model: claude-sonnet-4-6
     temperature: 0
+    prompt_caching: 5m   # author's decision 2026-12-28 (billing only, preregistered)
   gpt-oss-120b:
     provider: openai_compat
     base_url_env: VLLM_BASE_URL
