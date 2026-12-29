@@ -323,6 +323,18 @@
   bound in 8 of 30 cases (the one format_failure is among them, an empty forced reply).
   Open point for the author: the shared LLM-call budget of the hierarchical arms with
   Sonnet.
+  **Progress (2026-12-29), RE3-TT pilot and final dev configuration:** engineering pilot
+  on 10 RE3-TT cases (preregistration section 3; Sonnet 4.6, A2): with 80 tool calls, 8/10
+  cases hit the cap and 3 ended without a final JSON (`pilot-RE3TT-A2-sonnet/`); the cap was
+  raised to 120 (author) and the rerun (`pilot-RE3TT-A2-sonnet-cap120/`) gave 9 scored,
+  0 format failures, 1 wall-clock error (an evidence agent made 2 LLM calls in 900 s;
+  probably API latency, to be checked), `max_llm_calls = 30` reached in 6/10; 0.70 USD per
+  case. gpt-oss-120b on dev with the final budgets (tools 120, LLM calls 30) and the
+  envelope rule (`dev-final-{A1,A2,B2}-gptoss/`), AC@1 / AC@3 / Avg@5: A1 0.500 / 0.767 /
+  0.700, A2 0.633 / 0.800 / 0.773, B2 0.600 / 0.767 / 0.747, 90/90 scored, no envelope
+  removed, max tool calls 25. Sonnet A3 on dev with the dense backend
+  (`dev-A3-sonnet/`): 0.800 / 1.000 / 0.953, 3.21 USD; superseded by the hybrid backend of
+  RDS-044 (PR #71), like the partial `dev-A4-sonnet` (stopped after 6 cases, not versioned).
 - [~] **RCE-012** Measure tokens/case; refine cost estimate (plan §6); user
   confirms scope.
   **Progress (2026-12-15):** gpt-oss-120b on RE2-OB dev, mean tokens per case (input +
