@@ -15,9 +15,9 @@
   }
  },
  "dims": 4096,
- "embed_seconds": 35.2,
- "chunks_sha256": "2480ee4635d4a0421863041568c831451d8eac33910e4dcbdcaccb645e102ed1",
- "vectors_sha256": "421bf2ddcb3369428bb85df1b01d9ca26a4717747495726c190a6ec1b8fed409",
+ "embed_seconds": 32.4,
+ "chunks_sha256": "465a34e083478e2b249686e6f757b7ccb01d15fbe2cada23af03f0a97335308f",
+ "vectors_sha256": "bfb36577abeb85c6c56aebb814f5f52006b0cc8fb830dcaef08cf694e7a37376",
  "perturbation": {
   "level": "neutral",
   "kg_sha256": "536ecd21ec04eeec4619b51a41b8eb822b233e15c570743f8691e4ffbd4a17f6",

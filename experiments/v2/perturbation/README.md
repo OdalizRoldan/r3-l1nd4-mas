@@ -117,6 +117,12 @@ still blocks a perturbed run on them (6 / 28 hits). Before any perturbed run:
    `uv run python -m agent_v2.knowledge.rag.lexical` (it rewrites all four `bm25.json`; only
    the two `neutral/` ones should change). The new `chunks_sha256` must equal the values in
    the table.
+   Done 2026-12-29: both indexes re-embedded with the frozen embedder (same model on the
+   endpoint: re-embedding a sample of unperturbed chunks reproduced the cached vectors,
+   cosine >= 0.9999); `chunks_sha256` equal to the table, vectors sha256 OB `bfb36577...`,
+   TT `ea807fa8...`; only the two `neutral/` BM25 records changed. The knowledge
+   leak gate on the renamed RAG backends (`dense_v0` and `hybrid_qexp_v4`, OB and TT)
+   passes with 0 hits.
 2. Reload the TT neutral stack (Bolt 7693) with the TT load command of "Renamed KG stacks"
    (`--report-out experiments/v2/perturbation/kg_load_tt.json`); the report's
    `renamed_kg_sha256` must be `52909afdda5b9e1e445c2a72302e605c7ee8a52e4d8d13c402fa8c464987bb63`.
