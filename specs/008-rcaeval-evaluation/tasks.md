@@ -346,6 +346,19 @@
   removed, max tool calls 25. Sonnet A3 on dev with the dense backend
   (`dev-A3-sonnet/`): 0.800 / 1.000 / 0.953, 3.21 USD; superseded by the hybrid backend of
   RDS-044 (PR #71), like the partial `dev-A4-sonnet` (stopped after 6 cases, not versioned).
+  **Progress (2026-12-30), A3/A4 on dev with `hybrid_qexp_v4` (final budgets: tools 120,
+  LLM calls 30):** runs `experiments/v2/runs/dev-final-{A3,A4}-{gptoss,sonnet}/`, 30/30
+  scored in each, no format failures. AC@1 / AC@3 / Avg@5: gpt-oss A3 0.500 / 0.733 / 0.693,
+  A4 0.667 / 0.800 / 0.800; Sonnet A3 0.800 / 1.000 / 0.960, A4 0.700 / 0.867 / 0.847.
+  `max_llm_calls = 30` reached in 1 case (gpt-oss A4) and 2 cases (Sonnet A4); max tool
+  calls 13 / 25 (gpt-oss A3 / A4) and 29 / 71 (Sonnet). Envelope rule applied in every
+  Sonnet case (prose before the JSON), never with gpt-oss. Incident: the Sonnet A4 run hit
+  the Anthropic workspace usage limit at case 14 (HTTP 400, recorded as non-infrastructure,
+  so not retried); the 17 error records were removed from `cases.jsonl` (backup kept
+  outside the repo) and the cases rerun on resume after the author raised the limit. The
+  billing limit should be classed as infrastructure (open point, with the wall-clock error
+  of the RE3-TT pilot). Sonnet A1, A2 and B2 on dev ran with the earlier tool caps (40 / 80),
+  not with 120.
 - [~] **RCE-012** Measure tokens/case; refine cost estimate (plan §6); user
   confirms scope.
   **Progress (2026-12-15):** gpt-oss-120b on RE2-OB dev, mean tokens per case (input +
@@ -367,6 +380,11 @@
   and cost with caching: A1 about 69k, $0.095 ($0.235 without cache); B2 about 103k, $0.160
   ($0.339); A2 about 99k, $0.280 ($0.395). Spent on the gate, smokes and dev runs: about
   $17 of the $30 loaded.
+  **Progress (2026-12-30):** A3/A4 with `hybrid_qexp_v4` on RE2-OB dev, mean tokens per
+  case (input + output): gpt-oss A3 about 68k, A4 about 61k; Sonnet A3 about 70k, $0.103 per
+  case ($0.237 without cache, $3.09 the run); Sonnet A4 about 116k, $0.287 ($0.439, $8.61 the
+  run; the partial spend of the case cut by the usage limit is not in the records). Anthropic
+  spend to date about $47.
 - [~] **RCE-013** Write `preregistration.md` (single primary endpoint per spec §3-4, power
   simulation, fallback rule; H1-H7, metrics, Holm family, TOST
   margins, budgets, models, arms); user commits and tags

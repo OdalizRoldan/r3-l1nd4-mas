@@ -1,0 +1,90 @@
+{
+ "run_id": "dev-final-A4-sonnet",
+ "arm": "A4",
+ "arm_config": {
+  "architecture": "hierarchical",
+  "knowledge": "rag",
+  "l3": true
+ },
+ "split": "dev",
+ "dataset": "RE2",
+ "system": "OB",
+ "config_sha256": {
+  "arms_yaml": "c5a2950ac7e6c283d1473ac3b6ae71198716c0fff0a09f4f9cb1fecd7e32f8e0",
+  "models_yaml": "a435383312e840170b8ddf901d61074314e73548d95b75fe8b53bc531d846300",
+  "prompts": "6b5ab6d204cff09d0793279d822960808ba854d458a6280df522a6529ed26a85",
+  "arm": "bda2e457a22807ea62208e4e057cdd693b7746be3ce1adb055ef975679c9ab94",
+  "model": "sonnet-4.6"
+ },
+ "budgets": {
+  "max_llm_calls": 30,
+  "max_tool_calls": 120,
+  "max_input_tokens": 400000,
+  "max_output_tokens": 40000,
+  "max_wall_clock_s": 900,
+  "max_l3_rounds": 2,
+  "max_subagent_llm_calls": 4
+ },
+ "l3": {
+  "g_variant": "strict",
+  "tol_s": 15,
+  "tol_fallback_s": 30
+ },
+ "provider": {
+  "name": "sonnet-4.6",
+  "provider": "anthropic",
+  "model": "claude-sonnet-4-6",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "prompt_caching": {
+   "ttl": "5m",
+   "mode": "automatic (top-level cache_control)"
+  }
+ },
+ "run_order": {
+  "seed": 20261218,
+  "rep": 1,
+  "key": "sha256(seed|arm|model|rep)[:16]",
+  "derived_seed": 12277052932696480781,
+  "n": 30,
+  "order_sha256": "0384be2b4737bd62cc8b953f48f78d4dfccd435723ca07af8deb8f239232ec24",
+  "order": [
+   "c847453ae28",
+   "c331c1cee10",
+   "ccfaed60640",
+   "c410a89dc06",
+   "cc7518fba06",
+   "c28909f450e",
+   "cfba2f76ddb",
+   "c6dbc7461fb",
+   "ca0da064034",
+   "c8fca2358d7",
+   "c1a44aa6bcc",
+   "c19f8550540",
+   "c6cf75fd205",
+   "c5ff0f6f5de",
+   "cfa373d100f",
+   "c3e772b9b18",
+   "c8f9418404a",
+   "c34f9239e83",
+   "c55f6c6aa70",
+   "cc262c1b469",
+   "c1742fae04c",
+   "c06c37ec801",
+   "c1f3e165830",
+   "c0c13d7e162",
+   "c18fcfce9c5",
+   "c4d5d06efc4",
+   "c51bc6d3f75",
+   "cd63d390461",
+   "c58ff4277b7",
+   "cc22aa11dad"
+  ]
+ },
+ "retry_policy": {
+  "max_attempts": 3,
+  "wait_s": 30.0,
+  "retry_on": "infrastructure",
+  "classification_version": 1
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "run_id": "dev-final-A3-sonnet",
+ "arm": "A3",
+ "arm_config": {
+  "architecture": "single",
+  "knowledge": "rag",
+  "l3": true
+ },
+ "split": "dev",
+ "dataset": "RE2",
+ "system": "OB",
+ "config_sha256": {
+  "arms_yaml": "c5a2950ac7e6c283d1473ac3b6ae71198716c0fff0a09f4f9cb1fecd7e32f8e0",
+  "models_yaml": "a435383312e840170b8ddf901d61074314e73548d95b75fe8b53bc531d846300",
+  "prompts": "6bd2186330f2a408b03628c9556ed99f9ad20fdfe6d6d6bc59c7f5e7be885328",
+  "arm": "143f96cd497cc5525beb0d25cd79a1c2bc809e412c37d5fd77c093e72a70f1ce",
+  "model": "sonnet-4.6"
+ },
+ "budgets": {
+  "max_llm_calls": 30,
+  "max_tool_calls": 120,
+  "max_input_tokens": 400000,
+  "max_output_tokens": 40000,
+  "max_wall_clock_s": 900,
+  "max_l3_rounds": 2,
+  "max_subagent_llm_calls": 4
+ },
+ "l3": {
+  "g_variant": "strict",
+  "tol_s": 15,
+  "tol_fallback_s": 30
+ },
+ "provider": {
+  "name": "sonnet-4.6",
+  "provider": "anthropic",
+  "model": "claude-sonnet-4-6",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "prompt_caching": {
+   "ttl": "5m",
+   "mode": "automatic (top-level cache_control)"
+  }
+ },
+ "run_order": {
+  "seed": 20261218,
+  "rep": 1,
+  "key": "sha256(seed|arm|model|rep)[:16]",
+  "derived_seed": 7364075271816147440,
+  "n": 30,
+  "order_sha256": "1380db5c092e3f491e7740de5aab9a752b133b1acad12edc1fcd17742026ebfe",
+  "order": [
+   "c3e772b9b18",
+   "cfa373d100f",
+   "cc22aa11dad",
+   "c4d5d06efc4",
+   "c28909f450e",
+   "c6dbc7461fb",
+   "c1f3e165830",
+   "c58ff4277b7",
+   "c18fcfce9c5",
+   "c331c1cee10",
+   "c51bc6d3f75",
+   "c410a89dc06",
+   "c847453ae28",
+   "ca0da064034",
+   "c1a44aa6bcc",
+   "c1742fae04c",
+   "c8f9418404a",
+   "c6cf75fd205",
+   "cc7518fba06",
+   "c0c13d7e162",
+   "c06c37ec801",
+   "cfba2f76ddb",
+   "c34f9239e83",
+   "c5ff0f6f5de",
+   "c8fca2358d7",
+   "c55f6c6aa70",
+   "c19f8550540",
+   "cc262c1b469",
+   "ccfaed60640",
+   "cd63d390461"
+  ]
+ },
+ "retry_policy": {
+  "max_attempts": 3,
+  "wait_s": 30.0,
+  "retry_on": "infrastructure",
+  "classification_version": 1
+ }
+}
