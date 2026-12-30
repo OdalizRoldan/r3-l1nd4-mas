@@ -1513,7 +1513,7 @@
    }
   }
  ],
- "commit_at_run": "2f30859",
+ "commit_at_run": "e887ff3",
  "dev": {
   "ac1_per_run": {
    "tune-4-A2-gptoss": 0.6,
@@ -1531,7 +1531,7 @@
  },
  "generator": "experiments/v2/results/prereg_sim/power_sim.py",
  "inputs_sha256": {
-  "agent_v2/stats/methods.py": "37e6d1014c07f324d997f1cd7ed0e5843b2e495493a9bb7532aeb62cca310bda",
+  "agent_v2/stats/methods.py": "5a2226435118b6c1abb287ec114be0389f6227e4076a94187d9d7d97cab32d9a",
   "experiments/v2/baselines/re2-ob/baro.json": "f0176b3e957ef26a8d6f14cc71ee5a0b8cf9c7e6d84bd3f683342464820c4c77",
   "experiments/v2/baselines/re2-ob/circa.json": "38a9283584064d2c5f4297f9ed2eaafa84db1d82a97010be77319ba3c0b76452",
   "experiments/v2/baselines/re2-ob/mmbaro.json": "aa7b6d272f67f0e9a9e411a49c2f5006de67a3d29cab2a91ae5679a03c1dfc86",
@@ -1543,7 +1543,7 @@
   "experiments/v2/baselines/re2-tt/mmcirca.json": "4e799477386ae6efa4c87834e44007c69606004a8f85a2929796e96fffa36052",
   "experiments/v2/baselines/re2-tt/rcd.json": "e7cdbd372d8b5769f48fbe4f27dc39606fb5d253655accf7cd7d162bbc758ec2",
   "experiments/v2/baselines/re2-tt/tracerca.json": "f5483996f8910af74ed72d732d5dbd36fcc980a5bbea3756dc3b57fba638ef63",
-  "experiments/v2/cases.csv": "f99da3b3d1463c844e71e84d082c4b0516d8ed7bb3bacf81a647544d193a999e",
+  "experiments/v2/cases.csv": "6ffb812a18ce6506504ce615cca3642985c009abc5ec1e6415d7ed815056fcca",
   "experiments/v2/results/prereg_sim/power_sim.py": "6ca3d1d9e1699a2c36bcb72e0956a1fa10cbac99bf47b193777783cf5487752f",
   "experiments/v2/runs/tune-4-A2-gptoss/cases.jsonl": "5d06ccb78244e34c9779fb8d011890c9199f5e72e39b35050a2cda2ee88a062e",
   "experiments/v2/runs/tune-4-A4-gptoss/cases.jsonl": "63ad6c058601e11343a72258e37062cac91133451ba6129f5d1dbb9de9907371",
