@@ -211,6 +211,14 @@ query rewriting, embedder changes. `arms.yaml` sha256 after the change (file byt
 `config_sha256.arms_yaml` `8abcab392d215e5db5f27dd289f7ffede3c0697cb89459f3a7c8fdf7e49338fc`).
 A3/A4 dev runs and token measurements made with the dense-only backend (RCE-011/012) are
 not comparable with the adopted variant.
+
+**Result of the retrieval check (2026-12-29) and decision (author, 2026-12-30).** Overall
+recall@5 / recall@10 / hit@5 on the 37 queries: V0 0.421 / 0.647 / 0.730, V1 0.379 /
+0.521 / 0.649, V4 0.344 / 0.477 / 0.676; V4 is higher than V0 on OB (recall@5 0.352 vs
+0.302, hit@5 0.706 vs 0.588) and lower on TT (0.337 vs 0.523)
+(`experiments/v2/rag/retrieval_eval_rds044.md`). As the decision rule above states, the
+check is descriptive: the author kept V4 `hybrid_qexp_v4` after seeing it. The lower TT
+retrieval of the baseline's knowledge source is reported as a limitation of the RAG arms.
 - `config/v2/models.yaml` (model ids; vLLM version, quantization and parser as
   recorded by the admission gate).
 - Prompt files and commit of `agent_v2/`.
