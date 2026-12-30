@@ -17,6 +17,15 @@ pinned source checkout:
 whose sha256 differs from the record here is a different index: Ollama and vLLM versions can
 change the vectors. `load_index` refuses cache files that do not match their own manifest.
 
+RDS-044 (code-aware hybrid RAG): `<sys>/bm25.json` and `neutral/<sys>/bm25.json` pin
+the BM25 index the backend rebuilds in memory from the sha-checked `chunks.jsonl`
+(tokenizer version, k1, b, vocabulary and document-frequency sha256, RRF constant,
+expansion rule). Regenerate with `uv run python -m agent_v2.knowledge.rag.lexical`. The
+variant retrieval check writes `retrieval_eval_rds044.{json,md}`
+(`retrieval_eval --variants ...`); it needs the 37 query vectors once from the endpoint
+and caches them in `cache/queries/`. `retrieval_eval_rds044_lexical.{json,md}` holds the
+lexical-only diagnostics, which need no embeddings.
+
 The corpus is the set of files the KG is built from (S1, S2, S3, S5), checked by sha256
 against `experiments/v2/kg/<sys>/candidates.json`. The observed traces (S4) are not in it;
 compare RAG with the KG without S4 (RCE-009).

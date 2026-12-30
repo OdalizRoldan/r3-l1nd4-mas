@@ -145,6 +145,18 @@ tuning.
 - **RAG chunks keep their owner service (canonical name) and repo-relative path as
   metadata.** Paths in source code do not encode the label; under perturbation both are
   renamed with the rest.
+- **RAG retrieval (RDS-044, approved by the author 2026-12-22).** Hybrid dense + BM25
+  with reciprocal rank fusion (constant 60) and deterministic identifier-variant expansion
+  of the entity names in the lexical query. Allowed inputs: the chunk texts and the
+  entity names passed to the tool. Not allowed: anything the KG extractors derive (edges,
+  resolved hosts, call annotations, import or call-graph expansion). Same tool names,
+  arguments and result shape; k = 5 and the same per-call character cap for every
+  variant; characters per knowledge-tool result are logged per case
+  (`knowledge_results`). Under perturbation the BM25 index is built from the renamed
+  chunks and the expansion runs on the renamed names; the rename leak gate scans the BM25
+  vocabulary and the expansion variants (also as concatenations of contiguous words).
+  Chunk headers with owner service (the first bullet) are still not implemented (R2 was
+  not adopted).
 - **A5 `kg_text` (approved by the author 2026-12-09).** The whole KG is serialised as text in the context and counted
   against the input budget (TT: 455 edges). This is a different experiment from "the same
   tools returning text", which would be almost A2.

@@ -22,7 +22,7 @@ by ``sha256(SEED + kind + name)``, so ``svc-01`` does not reveal the alphabetica
 service. Only the "neutral" level exists (spec 008 revision of 2026-12-09 dropped the
 "plausible" level).
 
-Rewriting (``Rewriter``) runs two passes over any string:
+Rewriting (``Rewriter``) runs three passes over any string:
 
 1. Whole-token, case-insensitive: each original is split into parts at separators
    (``-``, ``_``, whitespace) and camel-case boundaries, and the parts may be joined by any
@@ -37,6 +37,22 @@ Rewriting (``Rewriter``) runs two passes over any string:
    ``GetQuoteRequest``) is replaced with the camel form of the neutral token (``Svc03``,
    ``Op0005``). The leak test does not require this (it only checks whole tokens); it
    removes the obvious remaining identity in code.
+3. Word runs inside identifiers (added 2026-12-23, RDS-044/RCE-025), mirroring what the
+   BM25 tokenizer and the extended leak gate see (``agent_v2/knowledge/rag/lexical.py``,
+   ``gate.joined_words``): an identifier is a maximal run of ``[A-Za-z0-9_.-]``, its words
+   are its camel-case parts (separators ``-``, ``_``, ``.`` also end a word). Any run of
+   contiguous words whose lowercase concatenation equals the concatenated parts of an
+   original (``frontend``, ``orderservice``, ``tsorderservice``, ``users``) is replaced,
+   leftmost first and longest at each position: ``frontendServer`` -> ``svc04Server``,
+   ``OrderServiceImpl`` -> ``Route21Impl``, ``USER_SERVICE_IP_URI`` -> ``ROUTE_31_IP_URI``,
+   ``order.service`` -> ``route-21``. Style: all capitals -> ``ROUTE_21``; a run with
+   separators -> hyphenated; otherwise PascalCase or lowerCamel after the first letter of
+   the run. A word is never cut: ``reorder``, ``cartography``, ``checkoutservicex`` and
+   ``authority`` stay. Single-word originals that are English words (OB ``Charge``,
+   ``Convert``, ``frontend``; TT ``auth``, ``users``) keep the policy of pass 1, which
+   already renames them as whole tokens: ``chargeCard`` -> ``op0014Card``,
+   ``getAllUsers`` -> ``getAllRoute38``. The pass is idempotent (no neutral token joins
+   into an original).
 
 Residual leakage that no token list catches (a log line describing what a service does,
 a lowercase name glued to another lowercase word) is a stated limitation of the test.
@@ -74,6 +90,34 @@ def _order(kind: str, names: list[str]) -> list[str]:
 def camel(neutral: str) -> str:
     """``svc-03`` -> ``Svc03``."""
     return "".join(p[:1].upper() + p[1:] for p in re.split(r"[-_]", neutral))
+
+
+# Pass 3 identifiers: the raw-token rule of the BM25 tokenizer (agent_v2/knowledge/rag/lexical.py).
+_IDENT = re.compile(r"[A-Za-z0-9_.\-]+")
+_SEG_C = re.compile(r"[-_.]+")
+
+
+def _run_key(words: list[re.Match], i: int, j: int) -> str:
+    return "".join(w.group(0).lower() for w in words[i:j + 1])
+
+
+def _styled(neutral: str, span: str) -> str:
+    """The neutral token in the case style of the replaced span.
+
+    All capitals (``ORDER_SERVICE``, ``AUTH``) -> ``ROUTE_21``; a span with separators
+    (``order.service``, ``Food-Service``) -> ``route-21`` / ``Route-21``; otherwise
+    PascalCase (``OrderService`` -> ``Route21``) or lowerCamel (``frontend`` -> ``svc04``)
+    after the first letter of the span, so the camel boundaries around it are kept.
+    """
+    np = [p for p in re.split(r"[-_]", neutral) if p]
+    letters = [c for c in span if c.isalpha()]
+    if len(letters) >= 2 and all(c.isupper() for c in letters):
+        return "_".join(p.upper() for p in np)
+    if _SEG_C.search(span):
+        out = "-".join(np)
+    else:
+        out = np[0] + "".join(p[:1].upper() + p[1:] for p in np[1:])
+    return out[:1].upper() + out[1:] if span[:1].isupper() else out
 
 
 def parts(token: str) -> list[str]:
@@ -184,11 +228,49 @@ class Rewriter:
         self._b = (re.compile(r"(?<![A-Z])(?:" + "|".join(f"({re.escape(t)})" for t in camel_toks)
                               + r")(?![a-z])") if camel_toks else None)
 
+        # Pass 3: word runs inside identifiers, keyed by the concatenation of the words.
+        self._c: dict[str, str] = {}
+        for t in toks:
+            key = "".join(parts(t))
+            prev = self._c.setdefault(key, rmap.entries[t])
+            if prev != rmap.entries[t]:
+                raise ValueError(f"{t!r} and another token join to {key!r} with two neutral "
+                                 f"names ({prev}, {rmap.entries[t]})")
+        self._c_max = max(map(len, self._c), default=0)
+        self._c_any = (re.compile("|".join(re.escape(k) for k in
+                                           sorted(self._c, key=lambda k: (-len(k), k))))
+                       if self._c else None)
+
     def text(self, s: str) -> str:
         s = self._a.sub(lambda m: self._neutral_a[m.lastindex - 1], s)
         if self._b is not None:
             s = self._b.sub(lambda m: self._neutral_b[m.lastindex - 1], s)
+        if self._c_any is not None:
+            s = _IDENT.sub(self._ident, s)
         return s
+
+    def _ident(self, m: re.Match) -> str:
+        """Pass 3 on one identifier (a maximal run of ``[A-Za-z0-9_.-]``)."""
+        tok = m.group(0)
+        if not self._c_any.search(_SEG_C.sub("", tok).lower()):
+            return tok                       # fast path: no key anywhere in the identifier
+        words = list(_CAMEL_PARTS.finditer(tok))
+        out, last, i = [], 0, 0
+        while i < len(words):
+            acc, best = "", None
+            for j in range(i, len(words)):
+                acc += words[j].group(0).lower()
+                if len(acc) > self._c_max:
+                    break
+                if acc in self._c:
+                    best = j                 # keep the longest run starting at word i
+            if best is None:
+                i += 1
+                continue
+            a, b = words[i].start(), words[best].end()
+            out += [tok[last:a], _styled(self._c[_run_key(words, i, best)], tok[a:b])]
+            last, i = b, best + 1
+        return "".join(out) + tok[last:] if out else tok
 
     def obj(self, o: Any, keep: frozenset[str] = frozenset()) -> Any:
         """Rewrite every string, dict keys included; top-level keys in ``keep`` are copied."""

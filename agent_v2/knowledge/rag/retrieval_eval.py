@@ -42,6 +42,24 @@ touches neither the dev nor the test split.
 Usage::
 
     uv run python -m agent_v2.knowledge.rag.retrieval_eval            # both embedders
+
+RDS-044: retrieval variants (code-aware RAG)
+--------------------------------------------
+``--variants`` runs the same queries, gold and metrics with the frozen embedder
+(``qwen3-embedding-8b``) under the retrieval variants of the ``rag`` backend
+(``backends/rag.py``: ``dense_v0`` = RDS-042, ``hybrid_v1`` = R1, ``hybrid_qexp_v4`` = R1+R4)
+and writes ``experiments/v2/rag/retrieval_eval_rds044.{json,md}``. The lexical-only
+diagnostics ``bm25_v1`` and ``bm25_qexp_v4`` need no embeddings and are never an arm.
+Decision rule (preregistration note of 2026-12-22, written before this run): the author
+adopted R1+R4 (``hybrid_qexp_v4``) on 2026-12-22; the recall@5/10 per tool of every variant
+are descriptive evidence only and no parameter is tuned on them. Per variant the check also
+reports the characters (and a chars/4 token estimate) of the five returned chunks after the
+license filter and the per-call cap. The dense query is the template text in every variant,
+so one query vector per query serves all of them; vectors are cached under
+``experiments/v2/rag/cache/queries/`` (unversioned) so the check can be re-run offline.
+
+    uv run python -m agent_v2.knowledge.rag.retrieval_eval --variants dense_v0 hybrid_v1 \\
+        hybrid_qexp_v4 bm25_v1 bm25_qexp_v4
 """
 from __future__ import annotations
 
@@ -221,6 +239,166 @@ def evaluate(embedder_ids=EMBEDDERS, load=None, make=None) -> dict:
     return out
 
 
+# --- RDS-044 variants ------------------------------------------------------------------
+
+FROZEN_EMBEDDER = "qwen3-embedding-8b"
+VARIANT_OUT = ROOT / "experiments/v2/rag/retrieval_eval_rds044"
+RDS042_JSON = ROOT / "experiments/v2/rag/retrieval_eval.json"
+
+
+class CachedQueryEmbedder:
+    """Query vectors keyed by sha256 of the query text, persisted per embedder; with
+    ``offline=True`` a missing vector raises instead of calling the endpoint."""
+
+    def __init__(self, inner, cache_dir: Path, offline: bool = False,
+                 embedder_id: str | None = None):
+        import numpy as np
+        self.inner, self.offline = inner, offline
+        self.id = embedder_id or inner.id
+        self.path = cache_dir / f"{self.id}.npz"
+        self.vecs: dict = dict(np.load(self.path)) if self.path.is_file() else {}
+        self.hits = self.misses = 0
+
+    def embed_query(self, text: str):
+        import hashlib
+        key = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        if key in self.vecs:
+            self.hits += 1
+            return self.vecs[key]
+        if self.offline or self.inner is None:
+            raise RuntimeError(f"no cached query vector for {text[:60]!r} (offline mode)")
+        self.misses += 1
+        v = self.inner.embed_query(text)
+        self.vecs[key] = v
+        return v
+
+    def save(self) -> None:
+        import numpy as np
+        if self.misses:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            np.savez(self.path, **self.vecs)
+
+
+def _result_size(chunks: list[Chunk], top: list[int], max_chars: int) -> dict:
+    from agent_v2.knowledge.backends.rag import cap_lines, strip_license
+    texts = [strip_license(chunks[i].text) for i in top]
+    lines, _, truncated = cap_lines(texts, [chunks[i].id for i in top], max_chars)
+    chars = sum(len(x) for x in lines)
+    return {"chars": chars, "approx_tokens": -(-chars // 4), "truncated": truncated}
+
+
+def _size_mean(rows: list[dict]) -> dict:
+    if not rows:
+        return {}
+    return {"chars_mean": round(sum(r["chars"] for r in rows) / len(rows), 1),
+            "chars_max": max(r["chars"] for r in rows),
+            "approx_tokens_mean": round(sum(r["approx_tokens"] for r in rows) / len(rows), 1),
+            "n_truncated": sum(1 for r in rows if r["truncated"])}
+
+
+def evaluate_variants(variants, embedder_id: str = FROZEN_EMBEDDER, load=None, make=None,
+                      query_cache: Path | None = None, offline: bool = False) -> dict:
+    """RDS-044: the RDS-042 queries under each retrieval variant (descriptive)."""
+    from agent_v2.knowledge.backends.rag import (DEFAULT_K, MAX_RESULT_CHARS, rank_chunks,
+                                                 variant_spec)
+    from agent_v2.knowledge.rag.lexical import RRF_K, BM25Index
+    if load is None:
+        from agent_v2.knowledge.rag.index import load_index as load
+    specs = {v: variant_spec(v, diagnostic=True) for v in variants}
+    need_dense = any(sp["dense"] for sp in specs.values())
+    emb = None
+    if need_dense:
+        if make is None and not offline:
+            from agent_v2.knowledge.rag.embedders import make_embedder as make
+        if query_cache is None:
+            from agent_v2.knowledge.rag.embedders import default_cache_dir
+            query_cache = default_cache_dir() / "queries"
+        emb = CachedQueryEmbedder(None if offline else make(embedder_id), query_cache,
+                                  offline, embedder_id)
+    out = {"embedder": embedder_id, "k": DEFAULT_K, "max_result_chars": MAX_RESULT_CHARS,
+           "rrf_k": RRF_K, "variants": {v: specs[v] for v in variants},
+           "per_query": {v: [] for v in variants}, "aggregate": {}, "result_size": {},
+           "queries": [], "dropped": [], "indexes": {}, "bm25": {}}
+    for system in SYSTEMS:
+        idx = load(system, embedder_id)
+        queries, dropped = build_queries(system, idx.chunks)
+        out["dropped"] += dropped
+        out["queries"] += [asdict(q) for q in queries]
+        out["indexes"][system] = {"chunks_sha256": idx.manifest["chunks_sha256"],
+                                  "vectors_sha256": idx.manifest["vectors_sha256"]}
+        bm25 = BM25Index.build([c.text for c in idx.chunks])
+        out["bm25"][system] = bm25.describe()
+        for q in queries:
+            qv = emb.embed_query(q.text) if need_dense else None
+            for v in variants:
+                order = rank_chunks(idx, None, bm25, q.tool, q.args, v, diagnostic=True,
+                                    query_vec=qv)
+                ranked = [idx.chunks[i].id for i in order[:max(KS)]]
+                out["per_query"][v].append({"system": system, "tool": q.tool, "args": q.args,
+                                            "n_gold": len(q.gold), "top10": ranked,
+                                            **score(q, ranked),
+                                            **_result_size(idx.chunks, order[:DEFAULT_K],
+                                                           MAX_RESULT_CHARS)})
+    for v in variants:
+        rows = out["per_query"][v]
+        out["aggregate"][v] = aggregate(rows)
+        groups: dict[str, list[dict]] = defaultdict(list)
+        for r in rows:
+            groups["overall"].append(r)
+            groups[f"system:{r['system']}"].append(r)
+            groups[f"tool:{r['tool']}"].append(r)
+        out["result_size"][v] = {g: _size_mean(rs) for g, rs in sorted(groups.items())}
+    if emb is not None:
+        emb.save()
+        out["query_vectors"] = {"cache_hits": emb.hits, "endpoint_calls": emb.misses}
+    if "dense_v0" in variants and RDS042_JSON.is_file():
+        old = json.loads(RDS042_JSON.read_text(encoding="utf-8"))["per_query"].get(embedder_id, [])
+        key = lambda r: (r["system"], r["tool"], json.dumps(r["args"], sort_keys=True))
+        ref = {key(r): r["top10"] for r in old}
+        same = [ref.get(key(r)) == r["top10"] for r in out["per_query"]["dense_v0"]]
+        out["dense_v0_vs_rds042"] = {"queries": len(same), "identical_top10": sum(same)}
+    return out
+
+
+def variants_to_markdown(res: dict) -> str:
+    vs = list(res["aggregate"])
+    groups = list(res["aggregate"][vs[0]].keys())
+    lines = ["# Code-aware RAG retrieval check (RDS-044)", "",
+             "Generated by `agent_v2/knowledge/rag/retrieval_eval.py --variants` (rules in its "
+             "docstring and in `agent_v2/knowledge/rag/lexical.py`).",
+             f"Embedder `{res['embedder']}`, k = {res['k']}, RRF constant {res['rrf_k']}, "
+             f"cap {res['max_result_chars']} characters per call. "
+             f"{len(res['queries'])} queries, {len(res['dropped'])} dropped. Macro averages.", "",
+             "Decision: R1+R4 (`hybrid_qexp_v4`) adopted by the author on 2026-12-22 before this "
+             "run; the numbers below are descriptive and nothing was tuned on them. `bm25_*` are "
+             "lexical-only diagnostics, never an arm.", "",
+             "## Recall@5 / recall@10 / hit@5", "",
+             "| Group | n | " + " | ".join(f"{v} R@5 | {v} R@10 | {v} hit@5" for v in vs) + " |",
+             "|---|---|" + "---|---|---|" * len(vs)]
+    for g in groups:
+        cells = []
+        for v in vs:
+            a = res["aggregate"][v][g]
+            cells += [f"{a['recall@5']:.3f}", f"{a['recall@10']:.3f}", f"{a['hit@5']:.3f}"]
+        lines.append(f"| {g} | {res['aggregate'][vs[0]][g]['n']} | " + " | ".join(cells) + " |")
+    lines += ["", "## Returned size per call (top 5, license filter and cap applied)", "",
+              "| Group | " + " | ".join(f"{v} chars | {v} ~tokens" for v in vs) + " |",
+              "|---|" + "---|---|" * len(vs)]
+    for g in groups:
+        cells = []
+        for v in vs:
+            z = res["result_size"][v][g]
+            cells += [f"{z['chars_mean']:.0f}", f"{z['approx_tokens_mean']:.0f}"]
+        lines.append(f"| {g} | " + " | ".join(cells) + " |")
+    lines += ["", "Truncated calls: " + ", ".join(
+        f"{v} {res['result_size'][v]['overall']['n_truncated']}" for v in vs) + "."]
+    if "dense_v0_vs_rds042" in res:
+        d = res["dense_v0_vs_rds042"]
+        lines += ["", f"`dense_v0` top-10 identical to the RDS-042 record in "
+                      f"{d['identical_top10']} of {d['queries']} queries."]
+    return "\n".join(lines) + "\n"
+
+
 def to_markdown(res: dict) -> str:
     groups = list(next(iter(res["aggregate"].values())).keys())
     lines = ["# RAG embedder retrieval check (RDS-042)", "",
@@ -245,8 +423,21 @@ def to_markdown(res: dict) -> str:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--embedders", nargs="+", default=list(EMBEDDERS))
-    p.add_argument("--out", type=Path, default=OUT)
+    p.add_argument("--out", type=Path, default=None)
+    p.add_argument("--variants", nargs="+", default=None,
+                   help="RDS-044: evaluate retrieval variants with the frozen embedder")
+    p.add_argument("--offline", action="store_true",
+                   help="use only cached query vectors (no endpoint call)")
     a = p.parse_args(argv)
+    if a.variants:
+        res = evaluate_variants(a.variants, offline=a.offline)
+        out = a.out or VARIANT_OUT
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.with_suffix(".json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
+        out.with_suffix(".md").write_text(variants_to_markdown(res), encoding="utf-8")
+        print(variants_to_markdown(res))
+        return 0
+    a.out = a.out or OUT
     res = evaluate(a.embedders)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.with_suffix(".json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")

@@ -156,6 +156,15 @@ frozen before test (spec 008).
   `Qwen/Qwen3-Embedding-8B` on a labelled retrieval check (recall@5, recall@10)
   over the v2 RAG corpus; adopt the better one, so the baseline is as strong as
   possible. Decision recorded before the dev freeze.
+  **FR12b Code-aware retrieval (RDS-044, author decision 2026-12-22).** The RAG backend
+  adds two deterministic, local, LLM-free code-retrieval techniques on top of the FR12
+  embedder: R1, a BM25 index over the same chunks with an identifier-aware tokenizer, fused
+  with the dense ranking by reciprocal rank fusion (constant 60); R4, expansion of each
+  entity name in the lexical query into its identifier variants by one fixed rule. k stays
+  5, a per-call character cap applies to every variant, and nothing derived by the KG
+  extractors enters RAG. The dense-only behaviour stays selectable (`dense_v0`); the arms
+  use R1+R4 (`hybrid_qexp_v4`). R2 (chunk headers), R3 (syntax-aware chunking), rerankers,
+  LLM query rewriting and embedder changes were not adopted.
 - **FR13 Optional interventional arm (C7).** An L3 variant that performs an
   interventional hypothesis test in the style of CIRCA (Li et al., KDD 2022:
   regression-based hypothesis testing on a causal graph derived from the call
@@ -225,7 +234,7 @@ and trace coverage, before any LLM run.
 | CA8 | Every agent output validates against the JSON Schema or is logged as `format_failure`; no LLM repairs output. | C6 |
 | CA9 | Scoring code imports no LLM client (test asserts it). | C6 |
 | CA10 | Four models pass (or are excluded by) the admission gate with the result recorded; each run logs provider, model, vLLM version, quantization, parser. | C10 |
-| CA11 | Embedding comparison recorded with recall@5/10; the RAG backend uses the winner. | C1, C9 |
+| CA11 | Embedding comparison recorded with recall@5/10; the RAG backend uses the winner. RDS-044: the retrieval variants (dense, R1, R1+R4) recorded with recall@5/10 per tool and returned characters per call on the same query set; the RAG backend uses R1+R4 with the same k and character cap for every variant. | C1, C9 |
 | CA12 | Classical baselines, simple-harness agent and (if runnable) one contemporary LLM agent produce outputs in the same schema. | C9 |
 | CA13 | Leak test passes with zero original names in all model inputs for each perturbed run; it is a hard gate in the runner. | C11 |
 | CA14 | Macro generator produces `.tex` macros and tables with provenance comments from result JSON; no number is hand-typed. | R3.1 |

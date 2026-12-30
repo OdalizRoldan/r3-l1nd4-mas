@@ -135,6 +135,16 @@ Tools (same names, args and return shape in every backend):
 - `rag`: builds a query string from the tool name and args, retrieves top-k
   chunks from the vector store built over the raw artifacts S1-S3 + S5 notes
   (not over the KG), returns chunk texts with source paths anonymized.
+  RDS-044 (author decision 2026-12-22): retrieval is hybrid by default
+  (`hybrid_qexp_v4`): the dense ranking is fused with a BM25 ranking over the same
+  chunks (identifier-aware tokenizer: whole token plus its `-`/`_`/`.`/camelCase parts,
+  lowercase; k1 = 1.2, b = 0.75) by reciprocal rank fusion with constant 60; the BM25
+  query appends the identifier variants of each entity name (one fixed rule: words,
+  joined plain/kebab/snake/Pascal/camel/UPPER_SNAKE, plus `_ADDR`/`_HOST`/`_PORT`); the
+  dense query is the unchanged template. k = 5 and a cap of 12 000 returned characters
+  per call hold for every variant (`dense_v0` = previous behaviour, `hybrid_v1` = R1).
+  Rules and constants: `agent_v2/knowledge/rag/lexical.py`; config in
+  `config/v2/arms.yaml` (`rag.variant`, `rag.max_result_chars`).
 - `kg_text`: returns the serialized relevant KG facts as text, without query
   semantics (tests "structure vs access").
 - `none`: tools not registered.
