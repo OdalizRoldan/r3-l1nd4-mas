@@ -11,6 +11,11 @@ Differences from ``rcaeval_metrics`` (kept for the classical baselines B1):
   (``redis-cart``, ``ts-order-mongo``), an alias (``frontendservice``), a different case
   (``CheckoutService``) or an unknown name makes the whole output a ``format_failure``.
   Nothing is repaired.
+- Envelope (author's decisions 2026-12-28/29, preregistered): before ``json.loads``,
+  ``extract_reply_json`` removes one code fence wrapping the reply and/or text before a JSON
+  object that ends the reply. Same rule for every model and arm. It removes a wrapper only;
+  the JSON is never edited, and text after the JSON or invalid JSON is still a
+  ``format_failure``.
 - Perturbed runs pass ``back_map`` (renamed -> original name); it is applied to the ranking
   before validation (FR15). A renamed name missing from the map is a ``format_failure``.
 - Outcomes are ``scored`` (``status == incident`` with a valid ranking), ``abstain``,
@@ -24,6 +29,7 @@ This module must not import any LLM client (RDS-055, enforced by a test).
 """
 from __future__ import annotations
 
+import json
 import math
 from dataclasses import dataclass, field
 from typing import Any, Iterable, Mapping
@@ -37,6 +43,69 @@ VALIDATIONS = ("confirmed", "unconfirmed", "not_run")
 REQUIRED = ("case_id", "status", "ranking", "rejected", "claimed_edges",
             "affected_services", "evidence_ids", "validation")
 OUTCOMES = ("scored", "abstain", "no_incident", "format_failure", "error")
+
+
+def strip_one_fence(text: str) -> tuple[str, bool]:
+    """Remove one code fence that wraps the whole reply; return (body, fence_removed).
+
+    Only an opening line ```` ``` ```` or ```` ```json ```` at the very start and a closing
+    ```` ``` ```` at the very end are removed; the JSON is not touched.
+    """
+    t = text.strip()
+    if not (t.startswith("```") and t.endswith("```") and len(t) >= 6):
+        return t, False
+    body = t[3:-3]
+    first, nl, rest = body.partition("\n")
+    if first.strip().lower() in ("", "json"):
+        body = rest if nl else ""
+    elif not first.lstrip().startswith("{"):
+        return t, False
+    if "```" in body:
+        return t, False
+    return body.strip(), True
+
+
+_DECODER = json.JSONDecoder()
+
+
+def extract_reply_json(text: str) -> tuple[str, str | None]:
+    """Envelope rule (author's decisions 2026-12-28/29, preregistered, every model and arm).
+
+    Returns ``(body, envelope)``; ``body`` goes to ``json.loads``. ``envelope`` is ``None``
+    (bare reply, or nothing could be extracted: the reply is returned as is and fails),
+    ``"fence"`` (one code fence wraps the whole reply), ``"prose"`` (text, then one JSON
+    object that ends the reply) or ``"prose+fence"`` (text, then one fenced JSON object that
+    ends the reply). The JSON itself is never edited; the discarded text stays in the
+    transcript. Anything after the JSON object is not removed, so such a reply fails.
+    """
+    t = text.strip()
+    try:
+        json.loads(t)
+        return t, None
+    except json.JSONDecodeError:
+        pass
+    body, fenced = strip_one_fence(t)
+    if fenced:
+        return body, "fence"
+    kind, tail = "prose", t
+    if t.endswith("```"):  # prose, then one fence that closes the reply
+        open_at = t.rfind("```", 0, len(t) - 3)
+        if open_at < 0:
+            return t, None
+        body, fenced = strip_one_fence(t[open_at:])
+        if not fenced:
+            return t, None
+        kind, tail = "prose+fence", body
+    i = tail.find("{")
+    while i >= 0:  # the earliest "{" whose object runs exactly to the end of the reply
+        try:
+            obj, end = _DECODER.raw_decode(tail, i)
+            if end == len(tail) and isinstance(obj, dict):
+                return tail[i:], kind
+        except json.JSONDecodeError:
+            pass
+        i = tail.find("{", i + 1)
+    return t, None
 
 
 @dataclass(frozen=True)

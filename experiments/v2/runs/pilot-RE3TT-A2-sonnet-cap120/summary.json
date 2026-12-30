@@ -1,0 +1,43 @@
+{
+ "run_id": "pilot-RE3TT-A2-sonnet-cap120",
+ "arm": "A2",
+ "model": "sonnet-4.6",
+ "n": 10,
+ "primary": {
+  "view": "primary",
+  "n_cases": 10,
+  "outcomes": {
+   "scored": 9,
+   "abstain": 0,
+   "no_incident": 0,
+   "format_failure": 0,
+   "error": 1
+  },
+  "n": 10,
+  "AC@1": 0.5,
+  "AC@2": 0.7,
+  "AC@3": 0.8,
+  "AC@4": 0.8,
+  "AC@5": 0.9,
+  "Avg@5": 0.74
+ },
+ "answered": {
+  "view": "answered",
+  "n_cases": 10,
+  "outcomes": {
+   "scored": 9,
+   "abstain": 0,
+   "no_incident": 0,
+   "format_failure": 0,
+   "error": 1
+  },
+  "n": 9,
+  "AC@1": 0.5555555555555556,
+  "AC@2": 0.7777777777777778,
+  "AC@3": 0.8888888888888888,
+  "AC@4": 0.8888888888888888,
+  "AC@5": 1.0,
+  "Avg@5": 0.8222222222222222
+ },
+ "note": "development run; not a result"
+}

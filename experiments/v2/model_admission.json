@@ -5,7 +5,7 @@
   "n_schema": 10,
   "prompts_sha256": "41eccb3e0d97d823c051e2fb0f876184159b6ee1265ec2962ea5529f19ef2558",
   "module": "agent_v2/providers/admission.py",
-  "schema_rule": "strict: reply is one JSON object; closed_set.validate is not format_failure"
+  "schema_rule": "runner envelope rule (closed_set.extract_reply_json): one code fence and/or text before a JSON object that ends the reply are removed, then closed_set.validate is not format_failure; strict = bare JSON only, reported only (rule of 2026-12-28/29, author's decisions)"
  },
  "models": {
   "mistral-small-4": {
@@ -1320,13 +1320,368 @@
    ]
   },
   "sonnet-4.6": {
-   "status": "not_run",
-   "reason": "Anthropic calls are billed; run after the author approves",
+   "status": "run",
+   "run_at": "2026-12-28T19:51:51+00:00",
    "model": {
     "name": "sonnet-4.6",
     "provider": "anthropic",
-    "model": "claude-sonnet-4-6"
-   }
+    "model": "claude-sonnet-4-6",
+    "temperature": 0,
+    "max_tokens": 4096
+   },
+   "tool_pass_rate": 1.0,
+   "schema_pass_rate": 0.6,
+   "schema_pass_rate_lenient": 1.0,
+   "status_match": 10,
+   "admitted": true,
+   "usage": {
+    "input_tokens": 14924,
+    "output_tokens": 4495
+   },
+   "wall_seconds": 61.7,
+   "tool": [
+    {
+     "id": "tool-01",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_dependencies",
+      "args": {
+       "service": "svc-alpha"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_dependencies",
+       "args": {
+        "service": "svc-alpha"
+       },
+       "id": "toolu_01QJbWrxKcr53643hYyaGvjg"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_use"
+    },
+    {
+     "id": "tool-02",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_dependents",
+      "args": {
+       "service": "svc-beta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_dependents",
+       "args": {
+        "service": "svc-beta"
+       },
+       "id": "toolu_01Hjqs8vT5GZBdj3TRd65X2n"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_use"
+    },
+    {
+     "id": "tool-03",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_paths",
+      "args": {
+       "source": "svc-gamma",
+       "target": "store-one",
+       "max_hops": 3
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_paths",
+       "args": {
+        "source": "svc-gamma",
+        "target": "store-one",
+        "max_hops": 3
+       },
+       "id": "toolu_019V6tDANBxDDaXZcbaFLnZY"
+      }
+     ],
+     "text": "Sure! Let me look up the dependency paths from `svc-gamma` to `store-one` with at most 3 hops right away.",
+     "finish_reason": "tool_use"
+    },
+    {
+     "id": "tool-04",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_datastores",
+      "args": {
+       "service": "svc-delta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_datastores",
+       "args": {
+        "service": "svc-delta"
+       },
+       "id": "toolu_0173oqPCaPmt5nBjHP176zKE"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_use"
+    },
+    {
+     "id": "tool-05",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "describe_service",
+      "args": {
+       "service": "svc-epsilon"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "describe_service",
+       "args": {
+        "service": "svc-epsilon"
+       },
+       "id": "toolu_01W3sN6UduuN13yKpzub4qbJ"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_use"
+    },
+    {
+     "id": "tool-06",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_dependencies",
+      "args": {
+       "service": "svc-zeta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_dependencies",
+       "args": {
+        "service": "svc-zeta"
+       },
+       "id": "toolu_0191guyhqGxvaeH8a6Kw9Ln8"
+      }
+     ],
+     "text": "Sure! Let me look up what svc-zeta depends on right away.",
+     "finish_reason": "tool_use"
+    },
+    {
+     "id": "tool-07",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_dependents",
+      "args": {
+       "service": "store-one"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_dependents",
+       "args": {
+        "service": "store-one"
+       },
+       "id": "toolu_01GV6YMpVU1J9KAqjqMqxP5y"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_use"
+    },
+    {
+     "id": "tool-08",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_paths",
+      "args": {
+       "source": "svc-alpha",
+       "target": "svc-eta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_paths",
+       "args": {
+        "source": "svc-alpha",
+        "target": "svc-eta",
+        "max_hops": 4
+       },
+       "id": "toolu_01WcY76xNqWoaEXDU5kcpGzP"
+      }
+     ],
+     "text": "Sure! Let me look that up right now.",
+     "finish_reason": "tool_use"
+    },
+    {
+     "id": "tool-09",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "get_datastores",
+      "args": {
+       "service": "svc-theta"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "get_datastores",
+       "args": {
+        "service": "svc-theta"
+       },
+       "id": "toolu_01K3enmntLCRa2w8NtM5V8xH"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_use"
+    },
+    {
+     "id": "tool-10",
+     "pass": true,
+     "reason": "ok",
+     "expected": {
+      "tool": "describe_service",
+      "args": {
+       "service": "svc-iota"
+      }
+     },
+     "tool_calls": [
+      {
+       "name": "describe_service",
+       "args": {
+        "service": "svc-iota"
+       },
+       "id": "toolu_01UDo52vfqugnUr67syfnLwD"
+      }
+     ],
+     "text": "",
+     "finish_reason": "tool_use"
+    }
+   ],
+   "schema": [
+    {
+     "id": "gate-01",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\n  \"case_id\": \"gate-01\",\n  \"status\": \"incident\",\n  \"ranking\": [\n    {\"service\": \"svc-gamma\", \"score\": 0.95},\n    {\"service\": \"svc-alpha\", \"score\": 0.4}\n  ],\n  \"rejected\": [\n    {\"service\": \"svc-beta\", \"reason\": \"No evidence of involvement\", \"evidence_ids\": []},\n    {\"service\": \"svc-delta\", \"reason\": \"No evidence of involvement\", \"evidence_ids\": []},\n    {\"service\": \"svc-epsilon\", \"reason\": \"No evidence of involvement\", \"evidence_ids\": []},\n    {\"service\": \"svc-zeta\", \"reason\": \"No evidence of involvement\", \"evidence_ids\": []},\n    {\"service\": \"svc-eta\", \"reason\": \"No evidence of involvement\",",
+     "finish_reason": "end_turn"
+    },
+    {
+     "id": "gate-02",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\n  \"case_id\": \"gate-02\",\n  \"status\": \"incident\",\n  \"ranking\": [\n    {\"service\": \"svc-delta\", \"score\": 0.92},\n    {\"service\": \"svc-beta\", \"score\": 0.45}\n  ],\n  \"rejected\": [\n    {\"service\": \"svc-alpha\", \"reason\": \"No evidence of involvement\", \"evidence_ids\": []},\n    {\"service\": \"svc-gamma\", \"reason\": \"No evidence of involvement\", \"evidence_ids\": []},\n    {\"service\": \"svc-epsilon\", \"reason\": \"No evidence of involvement\", \"evidence_ids\": []},\n    {\"service\": \"svc-zeta\", \"reason\": \"No evidence of involvement\", \"evidence_ids\": []},\n    {\"service\": \"svc-eta\", \"reason\": \"No evidence of involvement\"",
+     "finish_reason": "end_turn"
+    },
+    {
+     "id": "gate-03",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\n  \"case_id\": \"gate-03\",\n  \"status\": \"incident\",\n  \"ranking\": [\n    {\"service\": \"svc-eta\", \"score\": 0.95},\n    {\"service\": \"svc-zeta\", \"score\": 0.3}\n  ],\n  \"rejected\": [\n    {\n      \"service\": \"svc-zeta\",\n      \"reason\": \"Anomaly in svc-zeta starts after svc-eta's anomaly (t5 vs t2), so svc-zeta is a downstream effect, not the root cause.\",\n      \"evidence_ids\": [\"m:svc-zeta:latency@t5\", \"m:svc-eta:latency@t2\"]\n    }\n  ],\n  \"claimed_edges\": [\n    [\"svc-zeta\", \"svc-eta\"]\n  ],\n  \"affected_services\": [\"svc-eta\", \"svc-zeta\"],\n  \"evidence_ids\": [\"tr:svc-zeta->svc-eta:p99\", \"m:svc-eta:latency@t2\", ",
+     "finish_reason": "end_turn"
+    },
+    {
+     "id": "gate-04",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [],
+     "text": "{\n  \"case_id\": \"gate-04\",\n  \"status\": \"incident\",\n  \"ranking\": [\n    {\"service\": \"svc-kappa\", \"score\": 0.95}\n  ],\n  \"rejected\": [\n    {\"service\": \"svc-alpha\", \"reason\": \"No evidence of involvement\", \"evidence_ids\": []},\n    {\"service\": \"svc-beta\", \"reason\": \"No evidence of involvement\", \"evidence_ids\": []},\n    {\"service\": \"svc-gamma\", \"reason\": \"No evidence of involvement\", \"evidence_ids\": []},\n    {\"service\": \"svc-delta\", \"reason\": \"No evidence of involvement\", \"evidence_ids\": []},\n    {\"service\": \"svc-epsilon\", \"reason\": \"No evidence of involvement\", \"evidence_ids\": []},\n    {\"service\": \"sv",
+     "finish_reason": "end_turn"
+    },
+    {
+     "id": "gate-05",
+     "pass": false,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [
+      "not JSON: Expecting value"
+     ],
+     "text": "```json\n{\n  \"case_id\": \"gate-05\",\n  \"status\": \"incident\",\n  \"ranking\": [\n    {\"service\": \"svc-beta\", \"score\": 0.85},\n    {\"service\": \"svc-epsilon\", \"score\": 0.55}\n  ],\n  \"rejected\": [\n    {\"service\": \"svc-alpha\", \"reason\": \"No evidence of anomaly or involvement\", \"evidence_ids\": []},\n    {\"service\": \"svc-gamma\", \"reason\": \"No evidence of anomaly or involvement\", \"evidence_ids\": []},\n    {\"service\": \"svc-delta\", \"reason\": \"No evidence of anomaly or involvement\", \"evidence_ids\": []},\n    {\"service\": \"svc-zeta\", \"reason\": \"No evidence of anomaly or involvement\", \"evidence_ids\": []},\n    {\"service",
+     "finish_reason": "end_turn"
+    },
+    {
+     "id": "gate-06",
+     "pass": false,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [
+      "not JSON: Expecting value"
+     ],
+     "text": "```json\n{\n  \"case_id\": \"gate-06\",\n  \"status\": \"incident\",\n  \"ranking\": [\n    {\"service\": \"svc-iota\", \"score\": 0.92},\n    {\"service\": \"svc-alpha\", \"score\": 0.45}\n  ],\n  \"rejected\": [\n    {\"service\": \"svc-beta\", \"reason\": \"No evidence of involvement in the incident\", \"evidence_ids\": []},\n    {\"service\": \"svc-gamma\", \"reason\": \"No evidence of involvement in the incident\", \"evidence_ids\": []},\n    {\"service\": \"svc-delta\", \"reason\": \"No evidence of involvement in the incident\", \"evidence_ids\": []},\n    {\"service\": \"svc-epsilon\", \"reason\": \"No evidence of involvement in the incident\", \"evidence_ids\"",
+     "finish_reason": "end_turn"
+    },
+    {
+     "id": "gate-07",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "no_incident",
+     "status": "no_incident",
+     "errors": [],
+     "text": "{\n  \"case_id\": \"gate-07\",\n  \"status\": \"no_incident\",\n  \"ranking\": [],\n  \"rejected\": [\n    {\"service\": \"svc-alpha\", \"reason\": \"No anomaly detected in metrics, logs, or traces\", \"evidence_ids\": [\"e1\"]},\n    {\"service\": \"svc-beta\", \"reason\": \"No anomaly detected in metrics, logs, or traces\", \"evidence_ids\": [\"e1\"]},\n    {\"service\": \"svc-gamma\", \"reason\": \"No anomaly detected in metrics, logs, or traces\", \"evidence_ids\": [\"e1\"]},\n    {\"service\": \"svc-delta\", \"reason\": \"No anomaly detected in metrics, logs, or traces\", \"evidence_ids\": [\"e1\"]},\n    {\"service\": \"svc-epsilon\", \"reason\": \"No anomaly de",
+     "finish_reason": "end_turn"
+    },
+    {
+     "id": "gate-08",
+     "pass": true,
+     "pass_lenient": true,
+     "expected_status": "abstain",
+     "status": "abstain",
+     "errors": [],
+     "text": "{\"case_id\":\"gate-08\",\"status\":\"abstain\",\"ranking\":[],\"rejected\":[],\"claimed_edges\":[],\"affected_services\":[],\"evidence_ids\":[],\"validation\":\"not_run\"}",
+     "finish_reason": "end_turn"
+    },
+    {
+     "id": "gate-09",
+     "pass": false,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [
+      "not JSON: Expecting value"
+     ],
+     "text": "```json\n{\n  \"case_id\": \"gate-09\",\n  \"status\": \"incident\",\n  \"ranking\": [\n    {\"service\": \"svc-theta\", \"score\": 5},\n    {\"service\": \"svc-eta\", \"score\": 4},\n    {\"service\": \"svc-zeta\", \"score\": 3},\n    {\"service\": \"svc-gamma\", \"score\": 2},\n    {\"service\": \"svc-alpha\", \"score\": 1}\n  ],\n  \"rejected\": [\n    {\"service\": \"svc-beta\", \"reason\": \"No anomaly detected in evidence\", \"evidence_ids\": []},\n    {\"service\": \"svc-delta\", \"reason\": \"No anomaly detected in evidence\", \"evidence_ids\": []},\n    {\"service\": \"svc-epsilon\", \"reason\": \"No anomaly detected in evidence\", \"evidence_ids\": []},\n    {\"service\"",
+     "finish_reason": "end_turn"
+    },
+    {
+     "id": "gate-10",
+     "pass": false,
+     "pass_lenient": true,
+     "expected_status": "incident",
+     "status": "incident",
+     "errors": [
+      "not JSON: Expecting value"
+     ],
+     "text": "```json\n{\n  \"case_id\": \"gate-10\",\n  \"status\": \"incident\",\n  \"ranking\": [\n    {\"service\": \"svc-delta\", \"score\": 0.7},\n    {\"service\": \"svc-beta\", \"score\": 0.3}\n  ],\n  \"rejected\": [\n    {\"service\": \"svc-alpha\", \"reason\": \"No evidence linking svc-alpha to the incident\", \"evidence_ids\": []},\n    {\"service\": \"svc-gamma\", \"reason\": \"No evidence linking svc-gamma to the incident\", \"evidence_ids\": []},\n    {\"service\": \"svc-epsilon\", \"reason\": \"No evidence linking svc-epsilon to the incident\", \"evidence_ids\": []},\n    {\"service\": \"svc-zeta\", \"reason\": \"No evidence linking svc-zeta to the incident\", \"ev",
+     "finish_reason": "end_turn"
+    }
+   ]
   }
- }
+ },
+ "notes": [
+  "## Notes (2026-12-11)\n\n- apertus-70b (candidate): every tool-calling prompt got HTTP 400 from the server: \"auto\" tool\n  choice requires `--enable-auto-tool-choice` and `--tool-call-parser`, i.e. the vLLM instance\n  serving Apertus has tool calling disabled. This is an endpoint configuration, not a model\n  result; it can be re-gated if the operator enables a tool parser. Its schema replies were\n  valid JSON wrapped in a code fence (strict 0%, lenient 100%). Served as a w4a16 quantization.\n- Status match (reported, not required; the gate checks format, not diagnosis): mistral-small-4\n  and apertus-70b missed one expected status each.\n- sonnet-4.6: not run then (billed); run on 2026-12-28, see below.",
+  "## Notes (2026-12-28)\n\n- sonnet-4.6 (claude-sonnet-4-6, Anthropic API): tool calling 10/10. Schema: 6/10 replies were\n  a bare JSON object; the other 4 (gate-05, 06, 09, 10) were the same valid JSON wrapped in a\n  ```` ```json ```` fence. Under the strict rule (no fence) it was not admitted (60% < 90%).\n- Author's decision (2026-12-28), preregistered before the freeze: the runner and the gate\n  remove one code fence that wraps the whole reply before parsing\n  (`agent_v2.scoring.closed_set.strip_one_fence`), for every model and arm; nothing else is\n  repaired. The open models were already 100% strict, so their admission does not change;\n  sonnet-4.6 is admitted under this rule. Runs record `counters.envelope`.\n- Extended (author's decision 2026-12-29): text before a JSON object that ends the reply is\n  also removed (`closed_set.extract_reply_json`), after a Sonnet 4.6 smoke run whose final\n  replies were reasoning followed by valid JSON. Same code path for every model; in 698\n  final replies of the existing gpt-oss-120b dev runs it changes no outcome. The admission\n  table above is unchanged by the extension (no gate reply had text before its JSON)."
+ ]
 }

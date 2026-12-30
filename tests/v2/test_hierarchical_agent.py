@@ -159,9 +159,15 @@ def test_shared_tool_budget_counts_subagent_calls():
 # --- final node unchanged ---------------------------------------------------------------
 
 def test_strict_json_failure_is_not_repaired():
-    a, _ = hier([text("```json\n" + answer(CASE_ID, ["paymentservice"]) + "\n```")])
+    a, _ = hier([text(answer(CASE_ID, ["paymentservice"]) + "\nHope this helps.")])
     res = a.run()
     assert res.outcome_hint == "format_failure"
+
+
+def test_one_fence_is_removed_in_the_orchestrator_too():
+    a, _ = hier([text("```json\n" + answer(CASE_ID, ["paymentservice"]) + "\n```")])
+    res = a.run()
+    assert res.outcome_hint == "done" and res.counters["envelope"] == {"fence": 1}
 
 
 def test_finalize_only_on_confirmed_loop():

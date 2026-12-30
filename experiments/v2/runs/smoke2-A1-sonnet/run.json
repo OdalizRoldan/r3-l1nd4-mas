@@ -1,0 +1,62 @@
+{
+ "run_id": "smoke2-A1-sonnet",
+ "arm": "A1",
+ "arm_config": {
+  "architecture": "single",
+  "knowledge": "kg",
+  "l3": true
+ },
+ "split": "dev",
+ "dataset": "RE2",
+ "system": "OB",
+ "config_sha256": {
+  "arms_yaml": "0507d67e2f45311e10c187180a3c08dad9e250d01a238e5c6aa74ad8e9941a35",
+  "models_yaml": "a435383312e840170b8ddf901d61074314e73548d95b75fe8b53bc531d846300",
+  "prompts": "6bd2186330f2a408b03628c9556ed99f9ad20fdfe6d6d6bc59c7f5e7be885328",
+  "arm": "d7b099751718562e5ae2d4b8fc1ebab43295248e2d8b939488e5ba9fc48eed78",
+  "model": "sonnet-4.6"
+ },
+ "budgets": {
+  "max_llm_calls": 30,
+  "max_tool_calls": 40,
+  "max_input_tokens": 400000,
+  "max_output_tokens": 40000,
+  "max_wall_clock_s": 900,
+  "max_l3_rounds": 2,
+  "max_subagent_llm_calls": 4
+ },
+ "l3": {
+  "g_variant": "strict",
+  "tol_s": 15,
+  "tol_fallback_s": 30
+ },
+ "provider": {
+  "name": "sonnet-4.6",
+  "provider": "anthropic",
+  "model": "claude-sonnet-4-6",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "prompt_caching": {
+   "ttl": "5m",
+   "mode": "automatic (top-level cache_control)"
+  }
+ },
+ "run_order": {
+  "seed": 20261218,
+  "rep": 1,
+  "key": "sha256(seed|arm|model|rep)[:16]",
+  "derived_seed": 11383684828246885320,
+  "n": 2,
+  "order_sha256": "f06890c0c4f7a4d2b8986c902efbc0ef146aecded1c81bc7e10354f424b5551b",
+  "order": [
+   "c06c37ec801",
+   "c0c13d7e162"
+  ]
+ },
+ "retry_policy": {
+  "max_attempts": 3,
+  "wait_s": 30.0,
+  "retry_on": "infrastructure",
+  "classification_version": 1
+ }
+}

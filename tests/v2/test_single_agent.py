@@ -204,8 +204,11 @@ def test_abstain_is_not_validated():
 # --- strict output (RDS-050) -----------------------------------------------------------
 
 @pytest.mark.parametrize("reply", [
-    "```json\n" + answer(CASE_ID, ["paymentservice"]) + "\n```",       # fenced
-    "Here is my answer: " + answer(CASE_ID, ["paymentservice"]),       # prose
+    answer(CASE_ID, ["paymentservice"]) + "\nHope this helps.",          # text after the JSON
+    "```json\n" + answer(CASE_ID, ["paymentservice"]) + "\n```\nDone.",  # text after a fence
+    "```json\n" + answer(CASE_ID, ["paymentservice"])[:-1] + "\n```",  # broken JSON in a fence
+    "Here is my answer: " + answer(CASE_ID, ["paymentservice"])[:-1],  # prose + broken JSON
+    "I think it is paymentservice.",                                   # no JSON at all
     answer(CASE_ID, ["CheckoutService"]),                              # not canonical
     answer(CASE_ID, ["redis"]),                                        # datastore
     answer("cOTHER", ["paymentservice"]),                              # wrong case id
@@ -216,6 +219,28 @@ def test_format_failures_are_never_repaired(reply):
     assert r.outcome_hint == "format_failure" and r.errors
     assert len(a.model.calls) == 1          # the model is not asked to fix its output
     assert R.classify(r, "OB", CASE_ID).outcome == "format_failure"
+
+
+@pytest.mark.parametrize("reply,kind", [
+    ("```json\n" + answer(CASE_ID, ["paymentservice"]) + "\n```", "fence"),
+    ("```\n" + answer(CASE_ID, ["paymentservice"]) + "\n```", "fence"),
+    ("\n\n```JSON\n" + answer(CASE_ID, ["paymentservice"]) + "\n```\n", "fence"),
+    ("The emailservice is the cause:\n- earliest onset {t=0}\n\n"
+     + answer(CASE_ID, ["paymentservice"]), "prose"),
+    ("Reasoning first.\n```json\n" + answer(CASE_ID, ["paymentservice"]) + "\n```", "prose+fence"),
+])
+def test_envelope_around_the_final_json_is_removed(reply, kind):
+    """Envelope rule (author's decisions 2026-12-28/29): same for every model and arm."""
+    a = agent([text(reply)])
+    r = a.run()
+    assert r.outcome_hint == "done" and r.output["validation"] == "confirmed"
+    assert r.counters["envelope"] == {kind: 1}
+    assert len(a.model.calls) == 1
+
+
+def test_bare_reply_counts_no_fence():
+    r = agent([text(answer(CASE_ID, ["paymentservice"]))]).run()
+    assert "envelope" not in r.counters
 
 
 # --- budgets (RDS-054) -----------------------------------------------------------------

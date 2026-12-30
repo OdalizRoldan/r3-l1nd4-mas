@@ -1,0 +1,90 @@
+{
+ "run_id": "dev-A1-sonnet",
+ "arm": "A1",
+ "arm_config": {
+  "architecture": "single",
+  "knowledge": "kg",
+  "l3": true
+ },
+ "split": "dev",
+ "dataset": "RE2",
+ "system": "OB",
+ "config_sha256": {
+  "arms_yaml": "0507d67e2f45311e10c187180a3c08dad9e250d01a238e5c6aa74ad8e9941a35",
+  "models_yaml": "a435383312e840170b8ddf901d61074314e73548d95b75fe8b53bc531d846300",
+  "prompts": "6bd2186330f2a408b03628c9556ed99f9ad20fdfe6d6d6bc59c7f5e7be885328",
+  "arm": "d7b099751718562e5ae2d4b8fc1ebab43295248e2d8b939488e5ba9fc48eed78",
+  "model": "sonnet-4.6"
+ },
+ "budgets": {
+  "max_llm_calls": 30,
+  "max_tool_calls": 40,
+  "max_input_tokens": 400000,
+  "max_output_tokens": 40000,
+  "max_wall_clock_s": 900,
+  "max_l3_rounds": 2,
+  "max_subagent_llm_calls": 4
+ },
+ "l3": {
+  "g_variant": "strict",
+  "tol_s": 15,
+  "tol_fallback_s": 30
+ },
+ "provider": {
+  "name": "sonnet-4.6",
+  "provider": "anthropic",
+  "model": "claude-sonnet-4-6",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "prompt_caching": {
+   "ttl": "5m",
+   "mode": "automatic (top-level cache_control)"
+  }
+ },
+ "run_order": {
+  "seed": 20261218,
+  "rep": 1,
+  "key": "sha256(seed|arm|model|rep)[:16]",
+  "derived_seed": 11383684828246885320,
+  "n": 30,
+  "order_sha256": "da6b83ce4917644a85b7de46a9dffb5eff32d87f5bb89259d11aa9ca5dc23928",
+  "order": [
+   "c1f3e165830",
+   "cfba2f76ddb",
+   "c847453ae28",
+   "c1742fae04c",
+   "cfa373d100f",
+   "c0c13d7e162",
+   "cc22aa11dad",
+   "c6dbc7461fb",
+   "c331c1cee10",
+   "c3e772b9b18",
+   "c28909f450e",
+   "cc262c1b469",
+   "c18fcfce9c5",
+   "cc7518fba06",
+   "c5ff0f6f5de",
+   "ccfaed60640",
+   "c55f6c6aa70",
+   "c1a44aa6bcc",
+   "c8fca2358d7",
+   "c34f9239e83",
+   "c4d5d06efc4",
+   "c51bc6d3f75",
+   "c06c37ec801",
+   "c8f9418404a",
+   "ca0da064034",
+   "c6cf75fd205",
+   "c19f8550540",
+   "c58ff4277b7",
+   "cd63d390461",
+   "c410a89dc06"
+  ]
+ },
+ "retry_policy": {
+  "max_attempts": 3,
+  "wait_s": 30.0,
+  "retry_on": "infrastructure",
+  "classification_version": 1
+ }
+}

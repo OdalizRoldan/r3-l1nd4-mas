@@ -54,7 +54,11 @@ l3:
 budgets:
   max_llm_calls: 30           # raised from 20 on 2026-12-16 (author): under option C the
                                # hierarchical arms hit 20 in 6-14/30 dev cases (tune-4)
-  max_tool_calls: 40
+  max_tool_calls: 120         # raised from 40 to 80 on 2026-12-29 (author): Sonnet 4.6 issues
+                               # 2.5 parallel tool calls per LLM turn (gpt-oss 0.9) and hit 40
+                               # in A2 dev; gpt-oss never exceeded 22. Raised to 120 the same
+                               # day after the RE3-TT pilot (prereg section 3): A2 hit 80 in
+                               # 8/10 TT cases. Same for every model.
   max_input_tokens: 400000
   max_output_tokens: 40000
   max_wall_clock_s: 900

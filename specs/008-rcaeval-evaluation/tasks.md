@@ -273,6 +273,11 @@
   factorial model (default gpt-oss-120b).
   **Decision (author, 2026-12-15):** gpt-oss-120b is the second factorial model (admitted,
   `experiments/v2/model_admission.md`). Sonnet 4.6 gate still pending (billed).
+  **Progress (2026-12-28):** Sonnet 4.6 gate run: tool calls 100%, strict schema 60% (code
+  fences), 100% under the envelope rule of `preregistration.md` §6.7 (author's decision
+  2026-12-28, extended to prose before the final JSON on 2026-12-29; same code path for every
+  model; offline audit of 698 gpt-oss final replies: 0 outcome changes). Admitted
+  (`experiments/v2/model_admission.{json,md}`).
 - [~] **RCE-011** Tune prompts, budgets, windows, `tol` on dev (30 cases) only.
   **Progress (2026-12-15):** four iterations with gpt-oss-120b (the second factorial model,
   author's decision 2026-12-15) on the 30 RE2-OB dev cases, log
@@ -307,6 +312,29 @@
   open point: the hierarchical arms now hit `max_llm_calls = 20` in 6-14 of 30 cases
   (3 empty forced replies -> `format_failure` in one A2 run); budget choice for the author
   before the freeze.
+  **Progress (2026-12-29), Sonnet 4.6 on dev (prompt caching 5m, one run each):** runs
+  `experiments/v2/runs/dev-{A1,A2,B2}-sonnet/`. AC@1 / AC@3 / Avg@5: A1 0.800 / 1.000 /
+  0.953; B2 0.867 / 1.000 / 0.973; A2 0.700 / 0.833 / 0.827 (29 scored, 1 format_failure).
+  Final replies with prose before the JSON in all 89 scored cases (envelope rule).
+  Sonnet issues about 2.5 tool calls per LLM turn (gpt-oss about 0.9): A2 hit
+  `max_tool_calls = 40` on its first case (`dev-A2-sonnet-cap40/`, forced prose reply ->
+  format_failure), so the cap was raised to 80 for every model (author, 2026-12-29;
+  gpt-oss never exceeded 22). With 80, A2 used 27-78 tool calls, and `max_llm_calls = 30`
+  bound in 8 of 30 cases (the one format_failure is among them, an empty forced reply).
+  Open point for the author: the shared LLM-call budget of the hierarchical arms with
+  Sonnet.
+  **Progress (2026-12-29), RE3-TT pilot and final dev configuration:** engineering pilot
+  on 10 RE3-TT cases (preregistration section 3; Sonnet 4.6, A2): with 80 tool calls, 8/10
+  cases hit the cap and 3 ended without a final JSON (`pilot-RE3TT-A2-sonnet/`); the cap was
+  raised to 120 (author) and the rerun (`pilot-RE3TT-A2-sonnet-cap120/`) gave 9 scored,
+  0 format failures, 1 wall-clock error (an evidence agent made 2 LLM calls in 900 s;
+  probably API latency, to be checked), `max_llm_calls = 30` reached in 6/10; 0.70 USD per
+  case. gpt-oss-120b on dev with the final budgets (tools 120, LLM calls 30) and the
+  envelope rule (`dev-final-{A1,A2,B2}-gptoss/`), AC@1 / AC@3 / Avg@5: A1 0.500 / 0.767 /
+  0.700, A2 0.633 / 0.800 / 0.773, B2 0.600 / 0.767 / 0.747, 90/90 scored, no envelope
+  removed, max tool calls 25. Sonnet A3 on dev with the dense backend
+  (`dev-A3-sonnet/`): 0.800 / 1.000 / 0.953, 3.21 USD; superseded by the hybrid backend of
+  RDS-044 (PR #71), like the partial `dev-A4-sonnet` (stopped after 6 cases, not versioned).
 - [~] **RCE-012** Measure tokens/case; refine cost estimate (plan §6); user
   confirms scope.
   **Progress (2026-12-15):** gpt-oss-120b on RE2-OB dev, mean tokens per case (input +
@@ -322,6 +350,12 @@
   `config/v2/pricing.yaml` via `agent_v2/reporting/cost.py` (`agent_v2/README.md`, "Prompt
   caching"). Turning it on for the Sonnet runs before the freeze is the author's decision;
   if turned on, it must be declared in the preregistration.
+  **Decision (author, 2026-12-28):** caching `5m` on for Sonnet 4.6 only, declared in
+  `preregistration.md` §4.2.
+  **Progress (2026-12-29):** Sonnet 4.6 on RE2-OB dev, tokens per case (input + output)
+  and cost with caching: A1 about 69k, $0.095 ($0.235 without cache); B2 about 103k, $0.160
+  ($0.339); A2 about 99k, $0.280 ($0.395). Spent on the gate, smokes and dev runs: about
+  $17 of the $30 loaded.
 - [~] **RCE-013** Write `preregistration.md` (single primary endpoint per spec §3-4, power
   simulation, fallback rule; H1-H7, metrics, Holm family, TOST
   margins, budgets, models, arms); user commits and tags
