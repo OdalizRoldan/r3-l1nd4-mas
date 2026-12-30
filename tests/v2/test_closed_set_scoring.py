@@ -1,6 +1,8 @@
 """Closed-set scorer for the LLM arms, rename-leak tokens, and no LLM client in scoring."""
 from __future__ import annotations
 
+import pytest
+
 import ast
 import json
 import unittest
@@ -174,3 +176,37 @@ class TestNoLLMInScoring(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# --- envelope rule (author's decision 2026-12-28) ------------------------------------------
+
+@pytest.mark.parametrize("text,body,removed", [
+    ('{"a": 1}', '{"a": 1}', False),
+    ('  {"a": 1}\n', '{"a": 1}', False),
+    ('```json\n{"a": 1}\n```', '{"a": 1}', True),
+    ('```\n{"a": 1}\n```', '{"a": 1}', True),
+    ('```{"a": 1}```', '{"a": 1}', True),
+    ('```python\n{"a": 1}\n```', '```python\n{"a": 1}\n```', False),
+    ('Answer:\n```json\n{"a": 1}\n```', 'Answer:\n```json\n{"a": 1}\n```', False),
+    ('```json\n{"a": 1}\n```\n```\n{}\n```', '```json\n{"a": 1}\n```\n```\n{}\n```', False),
+    ('```json\n{"a": "x```y"}\n```', '```json\n{"a": "x```y"}\n```', False),
+])
+def test_strip_one_fence(text, body, removed):
+    from agent_v2.scoring.closed_set import strip_one_fence
+    assert strip_one_fence(text) == (body, removed)
+
+
+@pytest.mark.parametrize("text,body,kind", [
+    ('{"a": 1}', '{"a": 1}', None),
+    ('```json\n{"a": 1}\n```', '{"a": 1}', "fence"),
+    ('I checked it.\n{"a": {"b": 2}}', '{"a": {"b": 2}}', "prose"),
+    ('noise {x} then {"a": 1}', '{"a": 1}', "prose"),
+    ('Here:\n```json\n{"a": 1}\n```', '{"a": 1}', "prose+fence"),
+    ('{"a": 1}\nthanks', '{"a": 1}\nthanks', None),
+    ('Here:\n```json\n{"a": 1}\n```\nthanks', 'Here:\n```json\n{"a": 1}\n```\nthanks', None),
+    ('prose {"a": 1', 'prose {"a": 1', None),
+    ('prose [1, 2]', 'prose [1, 2]', None),
+])
+def test_extract_reply_json(text, body, kind):
+    from agent_v2.scoring.closed_set import extract_reply_json
+    assert extract_reply_json(text) == (body, kind)

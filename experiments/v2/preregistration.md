@@ -180,6 +180,15 @@ becomes secondary. The switch is decided and recorded before the tag.
   chosen at the E1 gate (default gpt-oss-120b) [OPEN-9].
 - Main arms A2, A4, B2: one further open model if the budget allows.
 - Model is a factor, never a replicate.
+- Admission gate results (2026-12-28, `experiments/v2/model_admission.md`):
+  gpt-oss-120b, Qwen3.8-27B, Mistral-Small-4 and Sonnet 4.6 admitted; Sonnet 4.6
+  under the envelope rule of section 6.7 (strict schema 60%, with the rule 100%).
+  The gate and the runner use the same rule for every model.
+- Anthropic prompt caching (decided 2026-12-28): on for Sonnet 4.6
+  (`prompt_caching: 5m` in `config/v2/models.yaml`, automatic top-level
+  `cache_control`). It changes billing only: request content is identical and
+  `input_tokens` keeps counting every prompt token; cache reads and writes are
+  recorded per case and cost is computed from `config/v2/pricing.yaml`.
 
 ### 4.3 Frozen configuration to attach at tag time
 
@@ -330,7 +339,16 @@ For classical methods both are already stored (`overall` and
 - Budget exhaustion is not a failure: the system emits its ranking with
   `validation: "unconfirmed"` and it is scored as is (007).
 - `format_failure` (schema violation, never repaired by an LLM, 007 FR5) is
-  logged and reported as a rate.
+  logged and reported as a rate. Envelope rule (decided 2026-12-28, extended
+  2026-12-29): before parsing, `closed_set.extract_reply_json` removes one
+  Markdown code fence that wraps the reply and/or text written before a JSON
+  object that ends the reply, identically for every model and arm (one shared
+  code path). The JSON is never edited and the removed text stays in the
+  transcript; text after the JSON, a reply without a final JSON object or
+  invalid JSON remain `format_failure`. The share of final replies that needed
+  it is reported per model and arm, by kind (`counters.envelope`: fence, prose,
+  prose+fence). Offline audit on 2026-12-29: in the 698 final replies of the
+  existing gpt-oss-120b dev runs (tuning and smoke) the rule changes no outcome.
 - **Primary view (decided 2026-12-09): errors-as-miss.** `format_failure`,
   `abstain` (empty ranking) and errors count as misses in the primary
   analysis; the view that excludes them is a sensitivity analysis. Retry policy
@@ -440,6 +458,36 @@ v2 line before the tag.
   a limitation, L3 (frozen by RCE-008) is not reopened.
 - *Option C*: reduced case input for every LLM arm, pre-ranking only in A8/A8b
   (section 4.1).
+
+**Resolved on 2026-12-28** (author's decisions before the Sonnet 4.6 dev runs):
+
+- *Envelope rule* (part of RDS-050 / 007 FR5): one code fence wrapping the
+  reply is removed before parsing, for every model and arm; the admission gate
+  uses the same rule (section 6.7, section 4.2). Motivated by the Sonnet 4.6
+  gate: 4 of 10 schema replies were valid JSON inside a fence.
+- *Envelope rule, extended (2026-12-29)*: text written before a JSON object
+  that ends the reply is also removed (same code path for every model). In a
+  2-case Sonnet 4.6 smoke run both final replies were a paragraph of reasoning
+  followed by a valid JSON answer, despite the prompt asking for JSON only. The
+  open models' existing dev replies are unaffected (offline audit, section 6.7).
+- *Prompt caching*: on for Sonnet 4.6, 5-minute TTL (section 4.2).
+- *Tool-call budget* (2026-12-29): `max_tool_calls` raised from 40 to 80 for
+  every model and arm. On RE2-OB dev, Sonnet 4.6 issues about 2.5 tool calls per
+  LLM turn (gpt-oss-120b 0.9) because it requests several evidence tools in
+  parallel; its first A2 case reached 40 (shared by the orchestrator and the
+  evidence agents) and ended without an answer. gpt-oss-120b never exceeded 22,
+  so its dev runs are unaffected. The binding effort limit remains
+  `max_llm_calls = 30` and the token budgets.
+- *Tool-call budget after the RE3-TT pilot* (2026-12-29): `max_tool_calls`
+  raised from 80 to 120 for every model and arm. The RE3-TT engineering pilot
+  (section 3: budget and format only, results descriptive; Sonnet 4.6, A2, 10
+  cases stratified by service and fault, run
+  `experiments/v2/runs/pilot-RE3TT-A2-sonnet/`) reached 80 tool calls in 8 of 10
+  cases and ended 3 of them without a final JSON object (forced reply after the
+  budget). Cost 0.64 USD per case with caching, about 2.3 times RE2-OB dev. No
+  prompt was changed after the pilot.
+- *CIRCA on RE3-TT*: not run locally (two `ts-auth-service_f2` cases exceeded
+  120 min each); the published figure is used, as for RE2-TT and RE1-TT.
 
 1. **RE3 in the test sets.** 008 spec §6 puts RE3-OB in E2 (90 = 60 + 30),
    RE3-TT in E3 (120) and RE3-SS in E4 (120); 008 plan §6 counts 330 test

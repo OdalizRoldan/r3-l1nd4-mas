@@ -148,9 +148,15 @@ def test_tool_errors_are_results(tmp_path):
 
 
 def test_format_failure_is_not_repaired(tmp_path):
-    res = harness([text("```json\n" + answer(CASE_ID, ["paymentservice"]) + "\n```")],
+    res = harness([text(answer(CASE_ID, ["paymentservice"]) + "\nHope this helps.")],
                   tmp_path).run()
     assert res.outcome_hint == "format_failure" and res.output is None
+
+
+def test_one_fence_is_removed_like_the_other_arms(tmp_path):
+    res = harness([text("```json\n" + answer(CASE_ID, ["paymentservice"]) + "\n```")],
+                  tmp_path).run()
+    assert res.outcome_hint == "done" and res.counters["envelope"] == {"fence": 1}
 
 
 def test_same_budget_rules_as_single_agent(tmp_path):

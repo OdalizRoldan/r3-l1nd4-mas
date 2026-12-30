@@ -8,7 +8,9 @@ LangGraph, three nodes:
   evidence tools, ``verify_hypothesis``). Each call counts against the tool budget; a call
   beyond it returns an error message instead of running.
 - ``finalize``: strict output check. The reply must be one JSON object (``json.loads`` of
-  the stripped text; no fence stripping, no repair). It is validated with
+  the text after ``closed_set.extract_reply_json``: one code fence wrapping the reply
+  and/or text before a JSON object that ends it are removed, decisions of 2026-12-28/29,
+  same for every model; no other repair; ``counters["envelope"]`` counts them by kind). It is validated with
   ``agent_v2.scoring.closed_set.validate``; any failure ends the case as
   ``format_failure`` (FR5: never repaired, and the model is not asked to fix it, which
   would be a repair by an LLM). For ``status == incident`` the code runs L3 on rank 1 itself
@@ -37,7 +39,7 @@ from typing import Any, Callable, Mapping, TypedDict
 from agent_v2.agents import prompts as P
 from agent_v2.agents.evidence_tools import EvidenceTools
 from agent_v2.knowledge.interface import KnowledgeBackend
-from agent_v2.scoring.closed_set import validate
+from agent_v2.scoring.closed_set import extract_reply_json, validate
 from agent_v2.validation.consistency import CONFIRMED
 
 
@@ -219,8 +221,17 @@ class SingleAgent:
             return {"ok": False, "error": str(e)}
 
     def _finalize(self, s: State) -> State:
+        text, envelope = extract_reply_json(_text(s["messages"][-1].content))
+        upd = self._finalize_text(s, text)
+        if envelope:  # counted per final reply and kind, e.g. {"prose": 2}
+            c = upd.get("counters", s["counters"])
+            env = dict(c.get("envelope", {}))
+            env[envelope] = env.get(envelope, 0) + 1
+            upd["counters"] = {**c, "envelope": env}
+        return upd
+
+    def _finalize_text(self, s: State, text: str) -> State:
         from langchain_core.messages import HumanMessage
-        text = _text(s["messages"][-1].content).strip()
         try:
             out = json.loads(text)
         except json.JSONDecodeError as e:
