@@ -367,6 +367,15 @@
   of section 6.6. Two A6 cases were first recorded as wall-clock errors (about 4 500 s each)
   while the machine was stalled by memory pressure and the queue was killed; their records
   were removed and the cases rerun on resume (both scored, about 96 s each).
+  **Progress (2026-12-31), repetitions on dev (input for section 6.6 and the power
+  simulation):** gpt-oss-120b reps 2 and 3 of A1-A4 and B2 (`dev-final-<arm>-gptoss-rep{2,3}/`,
+  `--rep`), AC@1 rep1 / rep2 / rep3 (mean): A1 0.500 / 0.500 / 0.433 (0.478), A2 0.633 /
+  0.533 / 0.667 (0.611), A3 0.500 / 0.533 / 0.400 (0.478), A4 0.667 / 0.533 / 0.667 (0.622),
+  B2 0.600 / 0.633 / 0.600 (0.611); 3 format failures in 450 cases. Pairwise top-1
+  agreement between runs (of 30): A1 18-22, A2 21-23, A3 18-22, A4 21-22, B2 25-27; the
+  same top-1 in all three runs: A1 15, A2 19, A3 16, A4 18, B2 25. Sonnet 4.6 A1 rep 2
+  (`dev-final-A1-sonnet-rep2/`, 2.93 USD): AC@1 0.767 (rep 1 0.800), top-1 agreement with
+  rep 1 in 27 of 30 cases.
 - [~] **RCE-012** Measure tokens/case; refine cost estimate (plan §6); user
   confirms scope.
   **Progress (2026-12-15):** gpt-oss-120b on RE2-OB dev, mean tokens per case (input +
