@@ -178,6 +178,13 @@ becomes secondary. The switch is decided and recorded before the tag.
   Gemini optional, deferred. All at T=0.
 - Full factorial A1-A4 and extra arms: 2 models = Sonnet 4.6 + one open model
   chosen at the E1 gate (default gpt-oss-120b) [OPEN-9].
+- **Scope by budget (author, 2026-12-31; replaces the line above for Sonnet 4.6).**
+  gpt-oss-120b runs the whole design: A1-A7, A9t, B2, perturbation, healthy controls,
+  RE3 main arms, 3 repetitions of the main arms. Sonnet 4.6 runs A2, A4 and B2 only, on
+  the RE2 test cases of OB (60) and TT (90), one run per case, plus 2 extra repetitions
+  of the same three arms on the non-determinism subset of section 6.6 (20 cases). Not
+  run with Sonnet 4.6: A1, A3, A5-A7, A9t, perturbation, healthy controls, RE3. What
+  each hypothesis keeps is listed in section 12 (resolved on 2026-12-31).
 - Main arms A2, A4, B2: one further open model if the budget allows.
 - Model is a factor, never a replicate.
 - Admission gate results (2026-12-28, `experiments/v2/model_admission.md`):
@@ -323,6 +330,20 @@ Multiplicity handling for secondary metrics is not specified [OPEN-14].
   paired analysis. On dev, two identical single runs agreed on rank 1 in only
   18-22 of 30 cases (RCE-011), so any single-run AC@1 difference below about
   0.1 on 30 cases is declared within run-to-run noise and is not interpreted.
+- **Sonnet 4.6 (author's decision 2026-12-31, budget).** One run per case on the full
+  test sets; repetitions 2 and 3 only on the non-determinism subset, for A2, A4 and B2.
+  Basis measured on dev: two runs of Sonnet 4.6 A1 agreed on rank 1 in 27 of 30 cases
+  (`dev-A1-sonnet/` vs `dev-final-A1-sonnet-rep2/`), against 18-23 of 30 for
+  gpt-oss-120b on A1-A4 (three runs each, RCE-011). The Sonnet 4.6 H1 test therefore uses
+  single runs; the subset gives its per-case agreement and the spread of the A2 - A4
+  difference across the three runs, reported next to the result. This is weaker than
+  averaging three runs on every case and is reported as a limitation.
+- **Non-determinism subset (selection rule, 2026-12-31).** 20 RE2 test cases: for each
+  system (OB, TT) and each of its 5 injected services, 2 cases with different fault
+  types, drawn with the order seed (20261218) from the test cases; the list is written to
+  `experiments/v2/nondeterminism_subset.csv` by `experiments/v2/
+  select_nondeterminism_subset.py` (drawn 2026-12-31, sha256 `53ca8354...`), before any
+  test run. The same subset serves both models.
 
 ### 6.7 Failed, timed-out and malformed cases
 
@@ -488,6 +509,20 @@ v2 line before the tag.
   prompt was changed after the pilot.
 - *CIRCA on RE3-TT*: not run locally (two `ts-auth-service_f2` cases exceeded
   120 min each); the published figure is used, as for RE2-TT and RE1-TT.
+
+**Resolved on 2026-12-31** (author's decision on the Sonnet 4.6 scope, re-scoping
+before the tag under section 8, not a deviation):
+
+- *Sonnet 4.6 scope*: A2, A4, B2 on RE2 OB test (60) and TT test (90), one run per
+  case, with repetitions 2-3 on the 20-case non-determinism subset (sections 4.2 and
+  6.6). Projected cost about 255 USD with prompt caching (dev and RE3-TT pilot cost per
+  case). gpt-oss-120b keeps the whole design, 3 repetitions of the main arms.
+- *What each hypothesis keeps with Sonnet 4.6*: H1 (A2 vs A4), H2, H3, H4 (TT vs OB
+  part) and H5 (arm x model interaction on A2/A4) are tested with both models. H4
+  (no-traces part, A9t), H6 (A2 vs A7) and H7 (A1 vs A2, A3 vs A4) are tested with
+  gpt-oss-120b only. Perturbation (section 6.3) and the healthy-control false-positive
+  rate are gpt-oss-120b only; whether Sonnet 4.6 profits from knowing the Online
+  Boutique names is not tested and is reported as a limitation.
 
 1. **RE3 in the test sets.** 008 spec §6 puts RE3-OB in E2 (90 = 60 + 30),
    RE3-TT in E3 (120) and RE3-SS in E4 (120); 008 plan §6 counts 330 test
