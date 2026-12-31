@@ -1,0 +1,43 @@
+{
+ "run_id": "dev-final-A3-sonnet",
+ "arm": "A3",
+ "model": "sonnet-4.6",
+ "n": 30,
+ "primary": {
+  "view": "primary",
+  "n_cases": 30,
+  "outcomes": {
+   "scored": 30,
+   "abstain": 0,
+   "no_incident": 0,
+   "format_failure": 0,
+   "error": 0
+  },
+  "n": 30,
+  "AC@1": 0.8,
+  "AC@2": 1.0,
+  "AC@3": 1.0,
+  "AC@4": 1.0,
+  "AC@5": 1.0,
+  "Avg@5": 0.96
+ },
+ "answered": {
+  "view": "answered",
+  "n_cases": 30,
+  "outcomes": {
+   "scored": 30,
+   "abstain": 0,
+   "no_incident": 0,
+   "format_failure": 0,
+   "error": 0
+  },
+  "n": 30,
+  "AC@1": 0.8,
+  "AC@2": 1.0,
+  "AC@3": 1.0,
+  "AC@4": 1.0,
+  "AC@5": 1.0,
+  "Avg@5": 0.96
+ },
+ "note": "development run; not a result"
+}

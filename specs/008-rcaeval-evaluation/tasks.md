@@ -346,6 +346,36 @@
   removed, max tool calls 25. Sonnet A3 on dev with the dense backend
   (`dev-A3-sonnet/`): 0.800 / 1.000 / 0.953, 3.21 USD; superseded by the hybrid backend of
   RDS-044 (PR #71), like the partial `dev-A4-sonnet` (stopped after 6 cases, not versioned).
+  **Progress (2026-12-30), A3/A4 on dev with `hybrid_qexp_v4` (final budgets: tools 120,
+  LLM calls 30):** runs `experiments/v2/runs/dev-final-{A3,A4}-{gptoss,sonnet}/`, 30/30
+  scored in each, no format failures. AC@1 / AC@3 / Avg@5: gpt-oss A3 0.500 / 0.733 / 0.693,
+  A4 0.667 / 0.800 / 0.800; Sonnet A3 0.800 / 1.000 / 0.960, A4 0.700 / 0.867 / 0.847.
+  `max_llm_calls = 30` reached in 1 case (gpt-oss A4) and 2 cases (Sonnet A4); max tool
+  calls 13 / 25 (gpt-oss A3 / A4) and 29 / 71 (Sonnet). Envelope rule applied in every
+  Sonnet case (prose before the JSON), never with gpt-oss. Incident: the Sonnet A4 run hit
+  the Anthropic workspace usage limit at case 14 (HTTP 400, recorded as non-infrastructure,
+  so not retried); the 17 error records were removed from `cases.jsonl` (backup kept
+  outside the repo) and the cases rerun on resume after the author raised the limit. The
+  billing limit should be classed as infrastructure (open point, with the wall-clock error
+  of the RE3-TT pilot). Sonnet A1, A2 and B2 on dev ran with the earlier tool caps (40 / 80),
+  not with 120.
+  **Progress (2026-12-30), extra arms with gpt-oss-120b on dev (final config):**
+  `dev-final-{A5,A6,A7}-gptoss/`, AC@1 / AC@3 / Avg@5: A5 (KG as text) 0.600 / 0.800 /
+  0.760, A6 (no knowledge) 0.667 / 0.833 / 0.807, A7 (A2 without L3) 0.500 / 0.767 / 0.713
+  (29 scored, 1 format_failure). A6 matches A4 (0.667) and beats A2 (0.633) on AC@1: on OB
+  dev the knowledge source adds nothing measurable with gpt-oss, within the run-to-run noise
+  of section 6.6. Two A6 cases were first recorded as wall-clock errors (about 4 500 s each)
+  while the machine was stalled by memory pressure and the queue was killed; their records
+  were removed and the cases rerun on resume (both scored, about 96 s each).
+  **Progress (2026-12-31), repetitions on dev (input for section 6.6 and the power
+  simulation):** gpt-oss-120b reps 2 and 3 of A1-A4 and B2 (`dev-final-<arm>-gptoss-rep{2,3}/`,
+  `--rep`), AC@1 rep1 / rep2 / rep3 (mean): A1 0.500 / 0.500 / 0.433 (0.478), A2 0.633 /
+  0.533 / 0.667 (0.611), A3 0.500 / 0.533 / 0.400 (0.478), A4 0.667 / 0.533 / 0.667 (0.622),
+  B2 0.600 / 0.633 / 0.600 (0.611); 3 format failures in 450 cases. Pairwise top-1
+  agreement between runs (of 30): A1 18-22, A2 21-23, A3 18-22, A4 21-22, B2 25-27; the
+  same top-1 in all three runs: A1 15, A2 19, A3 16, A4 18, B2 25. Sonnet 4.6 A1 rep 2
+  (`dev-final-A1-sonnet-rep2/`, 2.93 USD): AC@1 0.767 (rep 1 0.800), top-1 agreement with
+  rep 1 in 27 of 30 cases.
 - [~] **RCE-012** Measure tokens/case; refine cost estimate (plan §6); user
   confirms scope.
   **Progress (2026-12-15):** gpt-oss-120b on RE2-OB dev, mean tokens per case (input +
@@ -367,6 +397,11 @@
   and cost with caching: A1 about 69k, $0.095 ($0.235 without cache); B2 about 103k, $0.160
   ($0.339); A2 about 99k, $0.280 ($0.395). Spent on the gate, smokes and dev runs: about
   $17 of the $30 loaded.
+  **Progress (2026-12-30):** A3/A4 with `hybrid_qexp_v4` on RE2-OB dev, mean tokens per
+  case (input + output): gpt-oss A3 about 68k, A4 about 61k; Sonnet A3 about 70k, $0.103 per
+  case ($0.237 without cache, $3.09 the run); Sonnet A4 about 116k, $0.287 ($0.439, $8.61 the
+  run; the partial spend of the case cut by the usage limit is not in the records). Anthropic
+  spend to date about $47.
 - [~] **RCE-013** Write `preregistration.md` (single primary endpoint per spec §3-4, power
   simulation, fallback rule; H1-H7, metrics, Holm family, TOST
   margins, budgets, models, arms); user commits and tags
@@ -471,6 +506,13 @@
   both neutral indexes (`VLLM_BASE_URL`) and rewrite `neutral/<sys>/bm25.json`; reload the
   TT neutral stack (7693) and rewrite `kg_load_tt.json`. Commands in
   `experiments/v2/perturbation/README.md`.
+  **Progress (2026-12-30), first perturbed runs (dev, engineering check, gpt-oss-120b):**
+  `dev-neutral-{A2,A4}-gptoss/` on RE2-OB dev with the neutral rename (renamed KG on Bolt
+  7692, neutral RAG indexes re-embedded on 2026-12-29), 30/30 scored each, the leak gate
+  passed. AC@1 / AC@3 / Avg@5: A2 0.433 / 0.833 / 0.767 (unperturbed 0.633 / 0.800 /
+  0.773), A4 0.533 / 0.800 / 0.767 (unperturbed 0.667 / 0.800 / 0.800). AC@1 drops 0.20
+  (A2) and 0.13 (A4), AC@3 does not; dev only, single runs, not a test of the perturbation
+  hypothesis.
 - [ ] **RCE-026** Non-determinism subset (20 cases x 3).
 - [ ] **RCE-027** Gate: A2 above chance and compared with BARO; report.
 

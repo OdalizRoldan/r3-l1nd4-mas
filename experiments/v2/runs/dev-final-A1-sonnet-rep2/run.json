@@ -1,0 +1,90 @@
+{
+ "run_id": "dev-final-A1-sonnet-rep2",
+ "arm": "A1",
+ "arm_config": {
+  "architecture": "single",
+  "knowledge": "kg",
+  "l3": true
+ },
+ "split": "dev",
+ "dataset": "RE2",
+ "system": "OB",
+ "config_sha256": {
+  "arms_yaml": "c5a2950ac7e6c283d1473ac3b6ae71198716c0fff0a09f4f9cb1fecd7e32f8e0",
+  "models_yaml": "a435383312e840170b8ddf901d61074314e73548d95b75fe8b53bc531d846300",
+  "prompts": "6bd2186330f2a408b03628c9556ed99f9ad20fdfe6d6d6bc59c7f5e7be885328",
+  "arm": "d7b099751718562e5ae2d4b8fc1ebab43295248e2d8b939488e5ba9fc48eed78",
+  "model": "sonnet-4.6"
+ },
+ "budgets": {
+  "max_llm_calls": 30,
+  "max_tool_calls": 120,
+  "max_input_tokens": 400000,
+  "max_output_tokens": 40000,
+  "max_wall_clock_s": 900,
+  "max_l3_rounds": 2,
+  "max_subagent_llm_calls": 4
+ },
+ "l3": {
+  "g_variant": "strict",
+  "tol_s": 15,
+  "tol_fallback_s": 30
+ },
+ "provider": {
+  "name": "sonnet-4.6",
+  "provider": "anthropic",
+  "model": "claude-sonnet-4-6",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "prompt_caching": {
+   "ttl": "5m",
+   "mode": "automatic (top-level cache_control)"
+  }
+ },
+ "run_order": {
+  "seed": 20261218,
+  "rep": 2,
+  "key": "sha256(seed|arm|model|rep)[:16]",
+  "derived_seed": 12433168053606418612,
+  "n": 30,
+  "order_sha256": "cbbea8ab06bcd11df4f6f8a55a03d0816aae0cab98614b5e0e4816a33abf2183",
+  "order": [
+   "c1a44aa6bcc",
+   "ca0da064034",
+   "c6cf75fd205",
+   "c8f9418404a",
+   "cfba2f76ddb",
+   "cc22aa11dad",
+   "cfa373d100f",
+   "c18fcfce9c5",
+   "c3e772b9b18",
+   "c1f3e165830",
+   "ccfaed60640",
+   "c19f8550540",
+   "c5ff0f6f5de",
+   "c06c37ec801",
+   "c55f6c6aa70",
+   "c58ff4277b7",
+   "c331c1cee10",
+   "c410a89dc06",
+   "c0c13d7e162",
+   "cc262c1b469",
+   "c847453ae28",
+   "cc7518fba06",
+   "c1742fae04c",
+   "c51bc6d3f75",
+   "c28909f450e",
+   "c34f9239e83",
+   "c6dbc7461fb",
+   "c8fca2358d7",
+   "cd63d390461",
+   "c4d5d06efc4"
+  ]
+ },
+ "retry_policy": {
+  "max_attempts": 3,
+  "wait_s": 30.0,
+  "retry_on": "infrastructure",
+  "classification_version": 1
+ }
+}
