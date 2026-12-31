@@ -1,0 +1,101 @@
+{
+ "run_id": "dev-final-A7-gptoss",
+ "arm": "A7",
+ "arm_config": {
+  "architecture": "hierarchical",
+  "knowledge": "kg",
+  "l3": false
+ },
+ "split": "dev",
+ "dataset": "RE2",
+ "system": "OB",
+ "config_sha256": {
+  "arms_yaml": "c5a2950ac7e6c283d1473ac3b6ae71198716c0fff0a09f4f9cb1fecd7e32f8e0",
+  "models_yaml": "a435383312e840170b8ddf901d61074314e73548d95b75fe8b53bc531d846300",
+  "prompts": "6b5ab6d204cff09d0793279d822960808ba854d458a6280df522a6529ed26a85",
+  "arm": "1810c57a1755656ff2705dd75d2b1bac1685e415527b275b21ef1cbaea274262",
+  "model": "gpt-oss-120b"
+ },
+ "budgets": {
+  "max_llm_calls": 30,
+  "max_tool_calls": 120,
+  "max_input_tokens": 400000,
+  "max_output_tokens": 40000,
+  "max_wall_clock_s": 900,
+  "max_l3_rounds": 2,
+  "max_subagent_llm_calls": 4
+ },
+ "l3": {
+  "g_variant": "strict",
+  "tol_s": 15,
+  "tol_fallback_s": 30
+ },
+ "provider": {
+  "name": "gpt-oss-120b",
+  "provider": "openai_compat",
+  "model": "openai/gpt-oss-120b",
+  "temperature": 0,
+  "max_tokens": 4096,
+  "base_url_env": "VLLM_BASE_URL",
+  "server": "LiteLLM proxy in front of vLLM",
+  "models_entry": {
+   "id": "openai/gpt-oss-120b",
+   "object": "model",
+   "created": 1677610602,
+   "owned_by": "openai",
+   "max_input_tokens": 131072,
+   "max_output_tokens": 131072
+  },
+  "upstream_model": "openai/gpt-oss-120b",
+  "vllm_version": "unknown",
+  "quantization": "unknown",
+  "tool_parser": "unknown",
+  "max_input_tokens": 131072
+ },
+ "run_order": {
+  "seed": 20261218,
+  "rep": 1,
+  "key": "sha256(seed|arm|model|rep)[:16]",
+  "derived_seed": 9410413222223330142,
+  "n": 30,
+  "order_sha256": "1cde8b4fbe944842994d44653fc2da33424a41c08fc298f0cf64417505ee594c",
+  "order": [
+   "c8f9418404a",
+   "cc22aa11dad",
+   "c06c37ec801",
+   "c3e772b9b18",
+   "c8fca2358d7",
+   "c4d5d06efc4",
+   "c6dbc7461fb",
+   "c6cf75fd205",
+   "c55f6c6aa70",
+   "ccfaed60640",
+   "cfba2f76ddb",
+   "c410a89dc06",
+   "cc7518fba06",
+   "ca0da064034",
+   "c28909f450e",
+   "c51bc6d3f75",
+   "c1742fae04c",
+   "c58ff4277b7",
+   "c0c13d7e162",
+   "c1f3e165830",
+   "c847453ae28",
+   "cfa373d100f",
+   "c331c1cee10",
+   "c19f8550540",
+   "c1a44aa6bcc",
+   "c5ff0f6f5de",
+   "cd63d390461",
+   "cc262c1b469",
+   "c18fcfce9c5",
+   "c34f9239e83"
+  ]
+ },
+ "retry_policy": {
+  "max_attempts": 3,
+  "wait_s": 30.0,
+  "retry_on": "infrastructure",
+  "classification_version": 1
+ }
+}

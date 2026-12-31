@@ -359,6 +359,14 @@
   billing limit should be classed as infrastructure (open point, with the wall-clock error
   of the RE3-TT pilot). Sonnet A1, A2 and B2 on dev ran with the earlier tool caps (40 / 80),
   not with 120.
+  **Progress (2026-12-30), extra arms with gpt-oss-120b on dev (final config):**
+  `dev-final-{A5,A6,A7}-gptoss/`, AC@1 / AC@3 / Avg@5: A5 (KG as text) 0.600 / 0.800 /
+  0.760, A6 (no knowledge) 0.667 / 0.833 / 0.807, A7 (A2 without L3) 0.500 / 0.767 / 0.713
+  (29 scored, 1 format_failure). A6 matches A4 (0.667) and beats A2 (0.633) on AC@1: on OB
+  dev the knowledge source adds nothing measurable with gpt-oss, within the run-to-run noise
+  of section 6.6. Two A6 cases were first recorded as wall-clock errors (about 4 500 s each)
+  while the machine was stalled by memory pressure and the queue was killed; their records
+  were removed and the cases rerun on resume (both scored, about 96 s each).
 - [~] **RCE-012** Measure tokens/case; refine cost estimate (plan §6); user
   confirms scope.
   **Progress (2026-12-15):** gpt-oss-120b on RE2-OB dev, mean tokens per case (input +
@@ -489,6 +497,13 @@
   both neutral indexes (`VLLM_BASE_URL`) and rewrite `neutral/<sys>/bm25.json`; reload the
   TT neutral stack (7693) and rewrite `kg_load_tt.json`. Commands in
   `experiments/v2/perturbation/README.md`.
+  **Progress (2026-12-30), first perturbed runs (dev, engineering check, gpt-oss-120b):**
+  `dev-neutral-{A2,A4}-gptoss/` on RE2-OB dev with the neutral rename (renamed KG on Bolt
+  7692, neutral RAG indexes re-embedded on 2026-12-29), 30/30 scored each, the leak gate
+  passed. AC@1 / AC@3 / Avg@5: A2 0.433 / 0.833 / 0.767 (unperturbed 0.633 / 0.800 /
+  0.773), A4 0.533 / 0.800 / 0.767 (unperturbed 0.667 / 0.800 / 0.800). AC@1 drops 0.20
+  (A2) and 0.13 (A4), AC@3 does not; dev only, single runs, not a test of the perturbation
+  hypothesis.
 - [ ] **RCE-026** Non-determinism subset (20 cases x 3).
 - [ ] **RCE-027** Gate: A2 above chance and compared with BARO; report.
 
