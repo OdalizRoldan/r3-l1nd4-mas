@@ -413,6 +413,11 @@
   **Note (2026-12-22):** `preregistration.md` §4.3 gains the RDS-044 retrieval variants and
   their decision rule (adopt R1+R4; V0/V1/V4 recall@5/10 per tool descriptive only), written
   before the retrieval check is rerun.
+  **Note (2026-12-31):** Sonnet 4.6 scope decided by the author (budget): A2, A4, B2 on RE2
+  OB + TT test, one run per case, repetitions 2-3 on a 20-case non-determinism subset
+  (`experiments/v2/nondeterminism_subset.csv`, drawn by seed); about 255 USD projected.
+  gpt-oss-120b keeps the whole design. Written in `preregistration.md` sections 4.2, 6.6
+  and 12; still to be tagged.
   **Progress (2026-12-09):** aligned with the revised spec (H1 sole confirmatory
   endpoint, A8b/A9t, healthy controls 360/360 s, errors-as-miss primary);
   7 open points resolved, listed at the top of section 12.
